@@ -1,0 +1,1002 @@
+var MAP_MIRRORS = [
+'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/music-links@c9cddd373940744eb74690450d0744428c80daeb/eldran-world-map.png',
+'https://fastly.jsdelivr.net/gh/zihanzhang590-create/music-links@c9cddd373940744eb74690450d0744428c80daeb/eldran-world-map.png',
+'https://cdn.jsdelivr.net/gh/zihanzhang590-create/music-links@c9cddd373940744eb74690450d0744428c80daeb/eldran-world-map.png',
+'https://raw.githubusercontent.com/zihanzhang590-create/music-links/main/eldran-world-map.png',
+'/music/eldran-world-map.png'
+];
+var MAP_LOC_BASES = [
+'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/music-links@c9cddd373940744eb74690450d0744428c80daeb/locations/',
+'https://fastly.jsdelivr.net/gh/zihanzhang590-create/music-links@c9cddd373940744eb74690450d0744428c80daeb/locations/',
+'https://cdn.jsdelivr.net/gh/zihanzhang590-create/music-links@c9cddd373940744eb74690450d0744428c80daeb/locations/',
+'https://raw.githubusercontent.com/zihanzhang590-create/music-links/main/locations/'
+];
+var MAP_LOC_ALIAS = {"sky_halo":"holy_cap","sky_keep":"cloud_keep","sky_rift":"rift_lake","sea_azure":"azure_port","sea_anchor":"silveranchor","sea_tidewind":"tidewind","sea_moon":"moonhook","sea_starbay":"starbay_main"};
+var MAP_LOC_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["amber_post", "ash_outpost", "bell_meadow", "bld_alchemy_spire", "bld_azure_feast", "bld_bell_tree", "bld_bell_village", "bld_core_anvil", "bld_dawn_plaza", "bld_drg_forge", "bld_fairy_spring", "bld_frost_rice", "bld_gear_wheel", "bld_goldscale_hq", "bld_goldwheat_inn", "bld_grand_theater", "bld_graystone_market", "bld_healing_house", "bld_honey_gallery", "bld_inquisition", "bld_iron_shackle", "bld_knight_arena", "bld_lily_moss", "bld_mirage_tower", "bld_mirror_ice", "bld_oak_dewhall", "bld_pinecone_granary", "bld_rabbit_igloo", "bld_robul_guild", "bld_royal_library", "bld_salt_pavilion", "bld_shadow_alchemy", "bld_snow_brewery", "bld_star_library", "bld_star_sanctum", "bld_sunken_market", "bld_velvet_loom", "bone_wastes", "dream_abyss", "est_npc_blackreef", "est_npc_blackthorn", "est_npc_crystal", "est_npc_dawnwind", "est_npc_eveningwine", "est_npc_goldstar", "est_npc_goldwheat", "est_npc_ironoak", "est_npc_moonpigeon", "est_npc_quietbell", "est_npc_silverbridge", "est_npc_whitedew", "est_npc_whitelaw", "est_npc_whitelion", "glow_flower_valley", "harpy_cliff", "hot_spring_drg", "lily_fairy_glade", "mist_deer_valley", "moonlight_altar", "purple_mist_valley", "rotbone_hills", "sigh_outpost", "slime_cavern", "snow_rabbit_hollow", "sunken_temple", "wheat_bridge", "wonder_bloodtemple", "wonder_cathedral", "wonder_council", "wonder_dragonhall", "wonder_goldtower", "wonder_lighthouse", "wonder_starship","ice_canyon","frost_dome","dragon_nest","dragon_cliff","snow_post","thunder_step","red_court","dragon_city","silverfrost","anvil","frostiron","cloud_keep","holy_cap","aurelia","bell_city","whitestone","mirror_lake","velvet","oak_town","tidewind","moonhook","silveranchor","azure_port","starbay_main","amber_wine","whitedew_abbey","herb_village","lily_valley","windmill_town","freshscale","seabuckthorn","coldpine","mistpine","starfall_mine","birch_farm","robul","warcry","centaur_plain","chronos","arcadia","rift_lake","crimson_desert","star_well","redrock_lion","amber_salt","bone_gorge","world_tree","root_market","dark_palace","dark_forest","blood_castle","twilight_pass","snake_valley","sky_sat","sky_fall","sky_court","sky_thermal","sea_crimson","sea_wreck","sea_atoll","sea_mermaid","sea_fogreef","sea_brokenanchor","sea_tidewhisper","sea_sailbay","und_drow","und_crack","und_sewer","und_prison","und_temple","und_blood","abyss_canyon","dg_mossmine","dg_sluice","dg_sunspire","dg_frostlair","dg_starabyss","bld_broken_spear","bld_silver_bell","bld_broken_anchor","bld_bridge_inn","bld_shadow_lounge","bld_royal_palace","bld_grand_cathedral","bld_guild_hq","bld_magic_academy","bld_maid_manor","bld_dew_contract","bld_auction_hall","bld_ironthorn_prison","bld_gwen_shop","bld_rusty_key","bld_dwarf_forge","bld_palemoon_keep","bld_elf_throne","bld_obsidian_throne","bld_molten_hall","est_baron_west","est_viscount_mid","est_count_inner","est_holy_grant","est_holydk_fort","est_freehold","est_drg_cliff","est_drg_keep","est_blood_manor","est_shop_mid","est_guild_cross","est_ship_sloop","est_ship_brig"]);
+var MAP_SUB_BLDS = {"holy_cap":[{"id":"bld_royal_palace","ic":"👑","n":"圣辉皇宫","sub":"内城西峰 · 圣辉皇宫与蔷薇御花园（伊莎贝拉/莱拉）"},{"id":"bld_grand_cathedral","ic":"⛪","n":"大圣堂中枢","sub":"内城东峰 · 圣母寝殿与白百合禁区（艾莉希亚/奥菲莉亚/赛西莉亚）"},{"id":"bld_guild_hq","ic":"⚔️","n":"协会总署","sub":"下城外郭 · 冒险者协会总署星盘母殿（温蒂）"},{"id":"bld_magic_academy","ic":"🔮","n":"魔导学院","sub":"中城西台 · 皇家魔导学院与星象魔导塔（索菲亚/米拉贝尔）"},{"id":"bld_maid_manor","ic":"🫖","n":"女仆公馆","sub":"中城东附楼 · 白石专属女仆公馆（玛格丽特/克莱尔）"},{"id":"bld_dew_contract","ic":"📜","n":"晨露契约所","sub":"下城外环 · 晨露自愿契约所（安洁/佩妮）"},{"id":"bld_auction_hall","ic":"⚖️","n":"鎏金拍卖行","sub":"金秤大道 · 帝国皇家商会总行与鎏金穹顶拍卖场"},{"id":"bld_ironthorn_prison","ic":"⛓️","n":"铁棘塔","sub":"圣火港南孤礁 · 帝国铁棘塔海崖重刑狱（卡珊德拉/米蕾娅）"},{"id":"bld_gwen_shop","ic":"🍰","n":"莓霜针线屋","sub":"常春藤学者巷 · 灵罗娃娃裁缝甜品屋（格温）"},{"id":"bld_silver_bell","ic":"🔔","n":"银铃旅店","sub":"白石工坊街 · 玛莎大婶的三层石木旅店（玛莎/温妮/奥莉薇亚）"},{"id":"est_holy_grant","ic":"✨","n":"白百合圣赐庄园","sub":"玩家私产 · 圣都内环外缘圣赐庄园（圣辉堡/科莱特）"},{"id":"bld_dawn_plaza","ic":"🔔","n":"晨曦广场","sub":"下城外郭 · 青铜钟楼与白荆棘圣像（莫里斯/露西尔/奥蕾拉）"},{"id":"bld_healing_house","ic":"🏥","n":"圣都施疗院","sub":"大圣堂东侧 · 白百合救济院（赛西莉亚/莉莉安）"},{"id":"bld_inquisition","ic":"⚖️","n":"审问庭驻所","sub":"广场西侧 · 异端审问庭外围驻所（薇薇安）"},{"id":"bld_goldscale_hq","ic":"💰","n":"金秤大道总行","sub":"下城东西轴 · 万国金秤大道与帝国皇家商会总行"},{"id":"bld_knight_arena","ic":"🛡️","n":"圣银演武场","sub":"中城东侧 · 圣银骑士团演武场（莱拉）"},{"id":"bld_grand_theater","ic":"🎭","n":"圣火湾大剧场","sub":"临海悬崖 · 圣火湾大剧场"},{"id":"bld_royal_library","ic":"📚","n":"皇家大图书馆","sub":"中城学者巷 · 皇家大图书馆与夜宴沙龙"},{"id":"bld_sunken_market","ic":"🕳️","n":"沉钟暗市","sub":"排水道南段 · 圣都唯一地下黑市"},{"id":"est_npc_blackthorn","ic":"🖤","n":"黑荆棘巡礼庄园","sub":"名门封地 · 薇薇安圣赐庄园"},{"id":"est_npc_whitelaw","ic":"⚖️","n":"白石天平庄园","sub":"名门封地 · 奥古斯都伯爵封地"},{"id":"est_npc_moonpigeon","ic":"🕊️","n":"月影白鸽小筑","sub":"名门封地 · 赛琳中城圣赐邸宅"},{"id":"est_npc_quietbell","ic":"🎐","n":"静铃符文小庄","sub":"名门封地 · 诺拉圣赐溪畔庄园"},{"id":"est_npc_blackreef","ic":"🌊","n":"黑礁海崖庄园","sub":"名门封地 · 卡珊德拉侯爵海岸庄园"}],"robul":[{"id":"bld_broken_spear","ic":"🍺","n":"断矛酒馆","sub":"罗布尔中心 · 佣兵与情报集散酒馆（塞拉菲娜/莫妮卡/梅琳/布兰琪）"},{"id":"bld_dwarf_forge","ic":"⚒️","n":"矮人锻造坊","sub":"黑炉街 · 铜须索林矮人铁匠铺（索林/艾尔莎）"},{"id":"bld_rusty_key","ic":"🗝️","n":"锈钥匙黑市","sub":"黑炉街后巷地下溶洞 · 地下黑市暗巷（格雷/维拉/莉莉姆/瑟兰）"},{"id":"est_freehold","ic":"🏕️","n":"灰风自由寨","sub":"玩家私产 · 罗布尔西侧化外灰风自由自治领（零皇室税）"},{"id":"est_guild_cross","ic":"💰","n":"鎏金驼铃商行","sub":"玩家私产 · 跨陆二阶商行总号与武装商队"},{"id":"bld_iron_shackle","ic":"⛓️","n":"铁枷奴隶场","sub":"南门泥街 · 法外灰色奴隶场（克劳德/露娜）"},{"id":"bld_robul_guild","ic":"⚔️","n":"罗布尔协会","sub":"主街北侧 · 冒险者协会大厅与觉醒星盘（蕾娜）"},{"id":"bld_graystone_market","ic":"🧺","n":"灰石百族杂货市","sub":"酒馆与黑炉街间 · 露天百族易货大市（叽咕/洛蒂）"}],"tidewind":[{"id":"bld_broken_anchor","ic":"⚓","n":"断锚酒馆","sub":"潮风港南岸码头 · 断锚水手酒馆（格蕾塔）"}],"sea_tidewind":[{"id":"bld_broken_anchor","ic":"⚓","n":"断锚酒馆","sub":"潮风港南岸码头 · 断锚水手酒馆（格蕾塔）"}],"mirror_lake":[{"id":"bld_bridge_inn","ic":"🌉","n":"桥头旅店","sub":"银溪渡七孔青石拱桥畔 · 中环水陆大驿（艾米雅/烈影）"},{"id":"est_viscount_mid","ic":"🏰","n":"银溪子爵庄园","sub":"玩家私产 · 中环银溪南岸子爵商道庄园（牧场酒坊/科莱特）"},{"id":"est_shop_mid","ic":"⚖️","n":"金穗微风商行","sub":"玩家私产 · 中环银溪渡黄金商道铺面与车马行"},{"id":"est_npc_silverbridge","ic":"🌉","n":"银桥伯爵河谷堡","sub":"名门封地 · 洛兰伯爵河谷堡"}],"dark_palace":[{"id":"bld_obsidian_throne","ic":"👑","n":"绯月王座厅","sub":"黑曜魔宫主殿 · 永夜女魔王权座（莫甘娜/贝阿朵莉丝/塞薇拉）"},{"id":"bld_shadow_lounge","ic":"🍸","n":"暗影酒廊","sub":"夜宴王都暗影集市 · 星月暗影酒廊（丝黛拉）"},{"id":"bld_shadow_alchemy","ic":"🧪","n":"暗影炼金坊","sub":"暗影集市 · 巴尔萨泽暗影炼金工坊"}],"blood_castle":[{"id":"bld_palemoon_keep","ic":"🌙","n":"苍月孤堡","sub":"血雾带南崖 · 苍白蔷薇哥特孤堡（蕾蒂西亚）"},{"id":"est_blood_manor","ic":"🦇","n":"绯雾暗夜血堡","sub":"玩家私产 · 永夜血雾带绯雾暗夜庄园与地下血窖"},{"id":"purple_mist_valley","ic":"💜","n":"紫雾幻谷","sub":"魅魔族原生领地与夜昙幻梦汤屋（梅菲丝/蒂芙尼）"},{"id":"dream_abyss","ic":"🌌","n":"裂梦迷渊","sub":"紫雾幻谷深层梦魇圣地（幽璃）"}],"world_tree":[{"id":"bld_elf_throne","ic":"🌿","n":"树冠王庭","sub":"世界神树树冠 · 银叶王座仙境（希尔薇娅）"},{"id":"moonlight_altar","ic":"🌙","n":"月光祭坛与生命泉眼","sub":"圣泉疗愈净化圣所（芙洛拉）"},{"id":"sigh_outpost","ic":"🏹","n":"叹息古林哨所","sub":"高原北缘树冠箭楼防线（艾琳娜）"}],"red_court":[{"id":"bld_molten_hall","ic":"🔥","n":"熔金殿堂","sub":"赤焰王庭主宫 · 赤金龙柱与雪域玫瑰露台（阿斯塔莉亚/艾拉丝/维多利亚）"}],"oak_town":[{"id":"est_baron_west","ic":"🏰","n":"晨露男爵庄园","sub":"玩家私产 · 西境开拓带晨露领白石男爵庄园（麦田/科莱特）"},{"id":"bld_goldwheat_inn","ic":"🍺","n":"金麦穗酒馆","sub":"十字广场 · 农贸早市与犬裔看板娘菲奥娜"},{"id":"est_npc_ironoak","ic":"🛡️","n":"铁橡男爵庄园","sub":"名门封地 · 加雷斯男爵边防封地"},{"id":"est_npc_dawnwind","ic":"🏹","n":"晨风羽箭猎庄","sub":"名门封地 · 洛琳圣赐猎庄"}],"bell_city":[{"id":"est_count_inner","ic":"👑","n":"紫薇伯爵庄园","sub":"玩家私产 · 内环腹地紫薇晴坡伯爵大庄园（葡萄园战马场/科莱特）"},{"id":"est_npc_goldwheat","ic":"👑","n":"金穗白玉公爵堡","sub":"名门封地 · 格温多琳公爵大领"},{"id":"est_npc_eveningwine","ic":"🍇","n":"月光晚风庄园","sub":"名门封地 · 艾莉诺子爵酒乡领地"}],"frostiron":[{"id":"est_holydk_fort","ic":"🐉","n":"圣焰龙堡大领","sub":"玩家私产 · 北线霜铁战略级圣焰龙堡大领（圣·龙骑士专属）"},{"id":"est_npc_whitelion","ic":"🦁","n":"白狮曙光堡庄","sub":"名门封地 · 克蕾雅北境圣赐堡庄"}],"snow_post":[{"id":"est_drg_cliff","ic":"🐉","n":"霜焰悬崖栖巢","sub":"玩家私产 · 极北雪线南崖一阶悬崖龙巢与地热灵泉"}],"dragon_city":[{"id":"est_drg_keep","ic":"🐉","n":"赤曜秘窟龙堡","sub":"玩家私产 · 赤焰王庭与龙脊王城南崖二阶秘窟龙堡"},{"id":"bld_drg_forge","ic":"🔥","n":"地热锻造坊","sub":"城西火山槽 · 巴克龙血锻造坊与万翼栖廊"},{"id":"hot_spring_drg","ic":"♨️","n":"炽泉栖谷","sub":"龙脊王城东北 · 巨龙熔泉露天大浴池（芙蕾丝）"}],"silveranchor":[{"id":"est_ship_sloop","ic":"⚓","n":"星帆号快船","sub":"玩家私产 · 银锚湾单桅武装快船（12船员·2门火炮）"},{"id":"est_ship_brig","ic":"⚓","n":"破浪号商船","sub":"玩家私产 · 银锚湾双桅武装商船（30船员·6门火炮）"}],"sea_anchor":[{"id":"est_ship_sloop","ic":"⚓","n":"星帆号快船","sub":"玩家私产 · 东海单桅武装快船（12船员·2门火炮）"},{"id":"est_ship_brig","ic":"⚓","n":"破浪号商船","sub":"玩家私产 · 东海双桅武装商船（30船员·6门火炮）"}],"crimson_desert":[{"id":"bld_mirage_tower","ic":"🏮","n":"赤狐幻蜃楼","sub":"千帆沙港 · 绯夜掌管的沙海奇幻高楼"}],"anvil":[{"id":"bld_core_anvil","ic":"⚒️","n":"地心天砧大熔炉","sub":"铁砧堡腹地 · 矮人锻造圣地奇观"}],"arcadia":[{"id":"bld_star_library","ic":"✨","n":"星辉大书库","sub":"阿卡迪亚中心 · 星辉秘塔与附魔铭文公会"}],"chronos":[{"id":"bld_gear_wheel","ic":"⚙️","n":"星轨巨轮工坊","sub":"科洛诺斯广场 · 魔导机械巨轮与蒸汽船坞"}],"aurelia":[{"id":"bld_alchemy_spire","ic":"🧪","n":"琉璃炼金圣塔","sub":"奥蕾莉亚核心 · 七彩琉璃圣塔与温泉温室"},{"id":"est_npc_crystal","ic":"💎","n":"琉璃泉庄园","sub":"名门封地 · 艾薇琳伯爵温泉庄园"},{"id":"est_npc_goldstar","ic":"🌟","n":"曜金星辉庄园","sub":"名门封地 · 索菲亚圣赐学术庄园"}],"velvet":[{"id":"bld_velvet_loom","ic":"🧵","n":"华服圣殿","sub":"维尔薇特核心 · 银梭纺都星绸织锦殿堂"}],"azure_port":[{"id":"bld_azure_feast","ic":"🍢","n":"饕餮渔火食街","sub":"蔚蓝港码头 · 东海料理之都美食长街"}],"sky_court":[{"id":"bld_star_sanctum","ic":"🌌","n":"星母圣殿内殿","sub":"星陨悬庭 · 星穹王座与星辉母池（塞勒涅）"}],"whitedew_abbey":[{"id":"est_npc_whitedew","ic":"🤍","n":"白露百合圣庄","sub":"名门封地 · 赛西莉亚圣女圣赐庄园"}],"bell_meadow":[{"id":"bld_bell_tree","ic":"🔔","n":"听风铃树","sub":"高原中央百米古樱神树 · 春末听风花孕圣地"},{"id":"bld_honey_gallery","ic":"🍯","n":"晒蜜玻璃廊","sub":"原木风栅与透明玻璃廊 · 盛放琥珀绯铃花蜜"},{"id":"bld_salt_pavilion","ic":"🧂","n":"岩盐石桌花亭","sub":"花海岔路口 · 以玫瑰岩盐换取花蜜的歇脚亭"},{"id":"bld_bell_village","ic":"🏡","n":"花藤角魔木屋","sub":"弯角木雕山墙木屋群与悬铃风车廊"}],"snow_rabbit_hollow":[{"id":"bld_mirror_ice","ic":"🧊","n":"寒镜蓝冰台","sub":"万年镜面平冰坡 · 换毛期雪兔趴冰散热冷床"},{"id":"bld_snow_brewery","ic":"🍶","n":"霜米冰窟酒坊","sub":"冰崖半地穴恒温酒窖 · 窖藏各年份雪兔酿"},{"id":"bld_frost_rice","ic":"🌾","n":"冰泉雪米梯田","sub":"微温冰眼梯田 · 种植晶莹寒霜雪米"},{"id":"bld_rabbit_igloo","ic":"🏠","n":"毛皮雪屋群","sub":"冰崖避风处 · 厚毛皮门帘雪兔圆顶雪舍"}],"lily_fairy_glade":[{"id":"bld_oak_dewhall","ic":"🌳","n":"巨橡树心集露厅","sub":"千年空心巨橡树内 · 水晶承露池与螺旋苔梯"},{"id":"bld_lily_moss","ic":"🌼","n":"铃兰晨露苔台","sub":"雪白铃兰厚苔林隙 · 妖精低空采露嬉戏台"},{"id":"bld_pinecone_granary","ic":"🌰","n":"树顶松果储粮屋","sub":"树冠顶端松果小屋与藤蔓吊桥 · 自然诞生灵地"},{"id":"bld_fairy_spring","ic":"💧","n":"萤火聚灵泉","sub":"幽谷灵泉与活体花苞藤亭"}],"root_market":[{"id":"glow_flower_valley","ic":"🌺","n":"荧光花谷","sub":"翡翠高原北麓 · 森妖花灵原生秘谷（翠蔓/绯蕊）"},{"id":"mist_deer_valley","ic":"🦌","n":"雾隐鹿谷","sub":"树根集市东北 · 鹿裔亚人温暖家园（芷兰/瑶瑶）"}],"snake_valley":[{"id":"bone_wastes","ic":"💀","n":"永眠骸骨荒原与冥府骨殿","sub":"亡灵国度与大巫妖栖所（幽纱）"}],"twilight_pass":[{"id":"harpy_cliff","ic":"🪶","n":"风啸云崖与羽冠悬巢","sub":"哈比族悬崖家园"}],"dark_forest":[{"id":"rotbone_hills","ic":"🪨","n":"腐骨地穴与灰岩丘陵","sub":"哥布林与豺狼人巢穴营地"}],"dg_starabyss":[{"id":"slime_cavern","ic":"💧","n":"虹光钟乳溶洞","sub":"沉没星辉神殿地下 · 拟态史莱姆秘沼（露蜜儿）"}]};
+function isLocImgOn(){
+try{var v=topWin.localStorage.getItem('eld_vn_cdn');if(v==='0')return false;}catch(e){}
+return true;
+}
+var MAP_LOC2_BASES = [
+'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-2@626695d8bf0e066b84de960be73967a5d9af6aed/locations/',
+'https://fastly.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-2@626695d8bf0e066b84de960be73967a5d9af6aed/locations/',
+'https://cdn.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-2@626695d8bf0e066b84de960be73967a5d9af6aed/locations/',
+'https://raw.githubusercontent.com/zihanzhang590-create/eldran-assets-2/626695d8bf0e066b84de960be73967a5d9af6aed/locations/'
+];
+var MAP_NIGHT2_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["bld_royal_palace","bld_grand_cathedral","bld_guild_hq","bld_magic_academy","bld_maid_manor","bld_dew_contract","bld_auction_hall","bld_ironthorn_prison","bld_gwen_shop","bld_silver_bell","bld_broken_spear","bld_dwarf_forge","bld_rusty_key","bld_broken_anchor","bld_bridge_inn","bld_obsidian_throne","bld_shadow_lounge","bld_palemoon_keep","bld_elf_throne","bld_molten_hall"]);
+var MAP_LOC4_BASES = [
+'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@a662a00422d26196e0a5b602b60fd18abcf194bb/locations/',
+'https://fastly.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@a662a00422d26196e0a5b602b60fd18abcf194bb/locations/',
+'https://cdn.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@a662a00422d26196e0a5b602b60fd18abcf194bb/locations/',
+'https://raw.githubusercontent.com/zihanzhang590-create/eldran-assets-4/a662a00422d26196e0a5b602b60fd18abcf194bb/locations/'
+];
+var MAP_LOC4_DAY_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["amber_post", "ash_outpost", "bell_meadow", "bld_alchemy_spire", "bld_azure_feast", "bld_bell_tree", "bld_bell_village", "bld_core_anvil", "bld_dawn_plaza", "bld_drg_forge", "bld_fairy_spring", "bld_frost_rice", "bld_gear_wheel", "bld_goldscale_hq", "bld_goldwheat_inn", "bld_grand_theater", "bld_graystone_market", "bld_healing_house", "bld_honey_gallery", "bld_inquisition", "bld_iron_shackle", "bld_knight_arena", "bld_lily_moss", "bld_mirage_tower", "bld_mirror_ice", "bld_oak_dewhall", "bld_pinecone_granary", "bld_rabbit_igloo", "bld_robul_guild", "bld_royal_library", "bld_salt_pavilion", "bld_shadow_alchemy", "bld_snow_brewery", "bld_star_library", "bld_star_sanctum", "bld_sunken_market", "bld_velvet_loom", "bone_wastes", "dream_abyss", "est_npc_blackreef", "est_npc_blackthorn", "est_npc_crystal", "est_npc_dawnwind", "est_npc_eveningwine", "est_npc_goldstar", "est_npc_goldwheat", "est_npc_ironoak", "est_npc_moonpigeon", "est_npc_quietbell", "est_npc_silverbridge", "est_npc_whitedew", "est_npc_whitelaw", "est_npc_whitelion", "glow_flower_valley", "harpy_cliff", "hot_spring_drg", "lily_fairy_glade", "mist_deer_valley", "moonlight_altar", "purple_mist_valley", "rotbone_hills", "sigh_outpost", "slime_cavern", "snow_rabbit_hollow", "sunken_temple", "wheat_bridge", "wonder_bloodtemple", "wonder_cathedral", "wonder_council", "wonder_dragonhall", "wonder_goldtower", "wonder_lighthouse", "wonder_starship"]);
+var MAP_NIGHT4_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["amber_post", "ash_outpost", "bell_meadow", "bld_alchemy_spire", "bld_azure_feast", "bld_bell_tree", "bld_bell_village", "bld_core_anvil", "bld_dawn_plaza", "bld_drg_forge", "bld_fairy_spring", "bld_frost_rice", "bld_gear_wheel", "bld_goldscale_hq", "bld_goldwheat_inn", "bld_grand_theater", "bld_graystone_market", "bld_healing_house", "bld_honey_gallery", "bld_inquisition", "bld_iron_shackle", "bld_knight_arena", "bld_lily_moss", "bld_mirage_tower", "bld_mirror_ice", "bld_oak_dewhall", "bld_pinecone_granary", "bld_rabbit_igloo", "bld_robul_guild", "bld_royal_library", "bld_salt_pavilion", "bld_snow_brewery", "bld_star_library", "bld_star_sanctum", "bld_velvet_loom", "est_npc_blackreef", "est_npc_blackthorn", "est_npc_crystal", "est_npc_dawnwind", "est_npc_eveningwine", "est_npc_goldstar", "est_npc_goldwheat", "est_npc_ironoak", "est_npc_moonpigeon", "est_npc_quietbell", "est_npc_silverbridge", "est_npc_whitedew", "est_npc_whitelaw", "est_npc_whitelion", "glow_flower_valley", "harpy_cliff", "hot_spring_drg", "lily_fairy_glade", "mist_deer_valley", "moonlight_altar", "rotbone_hills", "sigh_outpost", "snow_rabbit_hollow", "sunken_temple", "wheat_bridge", "wonder_cathedral", "wonder_council", "wonder_dragonhall", "wonder_goldtower", "wonder_lighthouse", "wonder_starship"]);
+var MAP_LOC3_BASES = [
+'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-3@5cafc9816b6a270855687a82d55bfa83ea582725/locations/',
+'https://fastly.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-3@5cafc9816b6a270855687a82d55bfa83ea582725/locations/',
+'https://cdn.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-3@5cafc9816b6a270855687a82d55bfa83ea582725/locations/',
+'https://raw.githubusercontent.com/zihanzhang590-create/eldran-assets-3/5cafc9816b6a270855687a82d55bfa83ea582725/locations/'
+];
+var MAP_LOC3_DAY_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["star_well", "redrock_lion", "amber_salt", "bone_gorge"]);
+var MAP_NIGHT3_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["star_well", "redrock_lion", "amber_salt", "bone_gorge", "est_baron_west", "est_viscount_mid", "est_count_inner", "est_holy_grant", "est_holydk_fort", "est_freehold", "est_drg_cliff", "est_drg_keep", "est_shop_mid", "est_guild_cross", "est_ship_sloop", "est_ship_brig"]);
+var MAP_NIGHT_SET = (function(a){var m={};for(var i=0;i<a.length;i++)m[a[i]]=1;return m;})(["amber_post", "ash_outpost", "bell_meadow", "bld_alchemy_spire", "bld_azure_feast", "bld_bell_tree", "bld_bell_village", "bld_core_anvil", "bld_dawn_plaza", "bld_drg_forge", "bld_fairy_spring", "bld_frost_rice", "bld_gear_wheel", "bld_goldscale_hq", "bld_goldwheat_inn", "bld_grand_theater", "bld_graystone_market", "bld_healing_house", "bld_honey_gallery", "bld_inquisition", "bld_iron_shackle", "bld_knight_arena", "bld_lily_moss", "bld_mirage_tower", "bld_mirror_ice", "bld_oak_dewhall", "bld_pinecone_granary", "bld_rabbit_igloo", "bld_robul_guild", "bld_royal_library", "bld_salt_pavilion", "bld_snow_brewery", "bld_star_library", "bld_star_sanctum", "bld_velvet_loom", "est_npc_blackreef", "est_npc_blackthorn", "est_npc_crystal", "est_npc_dawnwind", "est_npc_eveningwine", "est_npc_goldstar", "est_npc_goldwheat", "est_npc_ironoak", "est_npc_moonpigeon", "est_npc_quietbell", "est_npc_silverbridge", "est_npc_whitedew", "est_npc_whitelaw", "est_npc_whitelion", "glow_flower_valley", "harpy_cliff", "hot_spring_drg", "lily_fairy_glade", "mist_deer_valley", "moonlight_altar", "rotbone_hills", "sigh_outpost", "snow_rabbit_hollow", "sunken_temple", "wheat_bridge", "wonder_cathedral", "wonder_council", "wonder_dragonhall", "wonder_goldtower", "wonder_lighthouse", "wonder_starship","star_well", "redrock_lion", "amber_salt", "bone_gorge", "est_baron_west", "est_viscount_mid", "est_count_inner", "est_holy_grant", "est_holydk_fort", "est_freehold", "est_drg_cliff", "est_drg_keep", "est_shop_mid", "est_guild_cross", "est_ship_sloop", "est_ship_brig","holy_cap","robul","oak_town","mirror_lake","bell_city","aurelia","arcadia","chronos","velvet","anvil","azure_port","freshscale","tidewind","moonhook","silveranchor","frostiron","silverfrost","dragon_city","crimson_desert","starbay_main","ice_canyon","frost_dome","dragon_nest","dragon_cliff","snow_post","thunder_step","red_court","cloud_keep","whitestone","amber_wine","whitedew_abbey","herb_village","lily_valley","windmill_town","seabuckthorn","coldpine","mistpine","starfall_mine","birch_farm","warcry","centaur_plain","rift_lake","world_tree","root_market","snake_valley","sky_court","sky_sat","sky_fall","sky_thermal","sea_crimson","sea_wreck","sea_atoll","sea_fogreef","sea_brokenanchor","sea_tidewhisper","sea_sailbay","bld_royal_palace","bld_grand_cathedral","bld_guild_hq","bld_magic_academy","bld_maid_manor","bld_dew_contract","bld_auction_hall","bld_ironthorn_prison","bld_gwen_shop","bld_silver_bell","bld_broken_spear","bld_dwarf_forge","bld_rusty_key","bld_broken_anchor","bld_bridge_inn","bld_obsidian_throne","bld_shadow_lounge","bld_palemoon_keep","bld_elf_throne","bld_molten_hall"]);
+function isMapNightTime(tStr){
+if(typeof topWin.__eldIsNightTime==='function')return topWin.__eldIsNightTime(tStr);
+var s=String(tStr||''),m=s.match(/(\d{1,2})\s*[:：]\s*\d{2}/);
+if(m){var h=parseInt(m[1],10);return (h>=19||h<6);}
+return /深夜|午夜|子夜|夜晚|入夜|星夜|月夜/.test(s);
+}
+function hasLocNightImg(ndId){
+if(!ndId)return false;
+var cid=MAP_LOC_ALIAS[ndId]||ndId;
+return !!MAP_NIGHT_SET[cid];
+}
+function getLocImgUrls(ndId,wantNight){
+if(!ndId||!isLocImgOn())return [];
+var cid=MAP_LOC_ALIAS[ndId]||ndId;
+if(!MAP_LOC_SET[cid])return [];
+var bIdx=(typeof topWin.__eldBestCdnIdx==='number'&&topWin.__eldBestCdnIdx>=0&&topWin.__eldBestCdnIdx<MAP_LOC_BASES.length)?topWin.__eldBestCdnIdx:0;
+var order=[bIdx];for(var bi=0;bi<MAP_LOC_BASES.length;bi++){if(bi!==bIdx)order.push(bi);}
+var out=[];
+if(wantNight&&MAP_NIGHT_SET[cid]){var _nb=MAP_NIGHT4_SET[cid]?MAP_LOC4_BASES:(MAP_NIGHT3_SET[cid]?MAP_LOC3_BASES:(MAP_NIGHT2_SET[cid]?MAP_LOC2_BASES:MAP_LOC_BASES));for(var ni=0;ni<order.length;ni++)out.push(_nb[order[ni]]+cid+'_night.webp');}
+var _db=MAP_LOC4_DAY_SET[cid]?MAP_LOC4_BASES:(MAP_LOC3_DAY_SET[cid]?MAP_LOC3_BASES:MAP_LOC_BASES);
+for(var di=0;di<order.length;di++)out.push(_db[order[di]]+cid+'.webp');
+return out;
+}
+function mapFacCode(f){
+if(f==='人族')return 'h';if(f==='龙族')return 'd';if(f==='魔族'||f==='地渊')return 'm';
+if(f==='精灵')return 'e';if(f==='海洋')return 's';if(f==='奇观')return 'c';return 'n';
+}
+var MAP_UI_META = {
+ice_canyon:{sn:'冰晶峡谷',m:1,lp:'t'},frost_dome:{sn:'霜花暖穹',lp:'r'},dragon_nest:{sn:'炽光龙巢',lp:'t'},dragon_cliff:{sn:'陨龙圣崖',lp:'t'},abyss_canyon:{sn:'深渊峡谷',m:1,lp:'t'},
+snow_post:{sn:'雪线哨站',lp:'b'},thunder_step:{sn:'雷鸣岩阶',lp:'t'},red_court:{sn:'赤焰王庭',m:1,lp:'t'},dragon_city:{sn:'龙脊王城',lp:'l'},
+silverfrost:{sn:'银霜镇',lp:'l'},anvil:{sn:'铁砧堡',m:1,lp:'b'},frostiron:{sn:'霜铁要塞',lp:'r'},cloud_keep:{sn:'断云空堡',lp:'r'},
+holy_cap:{sn:'圣都',m:1,lp:'r'},aurelia:{sn:'奥蕾莉亚',lp:'l'},bell_city:{sn:'晨钟城',lp:'b'},whitestone:{sn:'白石关',lp:'l'},
+mirror_lake:{sn:'银溪渡',lp:'b'},velvet:{sn:'维尔薇特',lp:'b'},oak_town:{sn:'橡木镇',lp:'l'},tidewind:{sn:'潮风港',lp:'r'},
+moonhook:{sn:'月钩岬',lp:'r'},silveranchor:{sn:'银锚湾',m:1,lp:'r'},azure_port:{sn:'蔚蓝港',m:1,lp:'r'},starbay_main:{sn:'碎星海湾',m:1,lp:'b'},robul:{sn:'罗布尔',m:1,lp:'b'},
+amber_wine:{sn:'琥珀酿酒镇',lp:'r'},whitedew_abbey:{sn:'圣泉修道院',lp:'b'},herb_village:{sn:'药香村',lp:'l'},lily_valley:{sn:'铃兰村',lp:'t'},windmill_town:{sn:'风车牧羊镇',lp:'l'},freshscale:{sn:'鲜鳞湾',lp:'r'},seabuckthorn:{sn:'沙棘驿',lp:'b'},coldpine:{sn:'寒松堡',lp:'l'},mistpine:{sn:'雾松里',lp:'l'},starfall_mine:{sn:'落星矿镇',lp:'b'},birch_farm:{sn:'白桦农庄',lp:'l'},
+warcry:{sn:'战歌原野',lp:'t'},centaur_plain:{sn:'苍风圣原',m:1,lp:'b'},chronos:{sn:'科洛诺斯',lp:'r'},arcadia:{sn:'阿卡迪亚',lp:'b'},
+rift_lake:{sn:'天坠湖',m:1,lp:'b'},crimson_desert:{sn:'绯砂绿洲',m:1,lp:'r'},star_well:{sn:'星月古井驿',m:1,lp:'l'},redrock_lion:{sn:'红岩狮垒',m:1,lp:'l'},amber_salt:{sn:'琥珀盐泉村',m:1,lp:'b'},bone_gorge:{sn:'枯骨沙峡',lp:'t'},world_tree:{sn:'世界神树',m:1,lp:'l'},root_market:{sn:'雾隐鹿谷',lp:'t'},
+dark_palace:{sn:'夜宴王都',m:1,lp:'b'},dark_forest:{sn:'黑暗森林',lp:'t'},blood_castle:{sn:'绯月古堡',lp:'r'},twilight_pass:{sn:'暮色峡谷',lp:'r'},
+snake_valley:{sn:'盘蛇谷',lp:'b'},
+sky_court:{sn:'星陨悬庭',m:1,lp:'t'},sky_sat:{sn:'七浮岩',lp:'l'},sky_fall:{sn:'悬空天瀑',lp:'r'},sky_thermal:{sn:'龙域升流',m:1,lp:'t'},
+sky_keep:{sn:'断云空坪',lp:'r'},sky_halo:{sn:'圣都光环',m:1,lp:'r'},sky_rift:{sn:'高空裂隙',m:1,lp:'b'},
+sea_anchor:{sn:'银锚母港',m:1,lp:'l'},sea_tidewind:{sn:'潮风军港',lp:'l'},sea_moon:{sn:'月钩渔场',lp:'l'},sea_crimson:{sn:'赤礁黑港',m:1,lp:'t'},
+sea_wreck:{sn:'沉船坟场',m:1,lp:'b'},sea_atoll:{sn:'星陨环礁',m:1,lp:'b'},sea_azure:{sn:'蔚蓝港',m:1,lp:'l'},sea_starbay:{sn:'碎星海湾',lp:'r'},sea_mermaid:{sn:'人鱼宫殿',m:1,lp:'b'},sea_fogreef:{sn:'沉雾黑礁湾',lp:'b'},sea_brokenanchor:{sn:'断锚流放岛',m:1,lp:'r'},sea_tidewhisper:{sn:'潮歌雾礁市',m:1,lp:'t'},sea_sailbay:{sn:'风帆荒湾',lp:'l'},
+und_drow:{sn:'黑曜蕈城',m:1,lp:'b'},und_crack:{sn:'地裂暗道',lp:'r'},und_sewer:{sn:'圣都暗渠',m:1,lp:'l'},und_prison:{sn:'铁棘水牢',lp:'r'},
+und_temple:{sn:'星辉裂隙',m:1,lp:'b'},und_blood:{sn:'绯雾暗渠',m:1,lp:'r'},
+dg_mossmine:{sn:'一阶·苔石矿窟',m:1,lp:'t'},dg_sluice:{sn:'二阶·潮蚀水闸',m:1,lp:'l'},dg_sunspire:{sn:'三阶·炽沙碑廊',m:1,lp:'b'},dg_frostlair:{sn:'四阶·冰脊寒窟',m:1,lp:'t'},bell_meadow:{sn:'绯铃花海',lp:'b'},snow_rabbit_hollow:{sn:'寒镜雪洼',lp:'l'},lily_fairy_glade:{sn:'铃兰荫林',lp:'t'},
+dg_starabyss:{sn:'五阶·星辉深渊',m:1,lp:'b'}
+};
+function preloadEldMap(cb, forceRetry){
+var st = topWin.__eldMapBg || (topWin.__eldMapBg = {status:'idle', okUrl:'', idx:0, cbs:[]});
+if (typeof cb === 'function' && st.cbs.indexOf(cb) === -1) st.cbs.push(cb);
+if (forceRetry) { st.status = 'idle'; st.okUrl = ''; st.idx = 0; }
+if (st.status === 'ok' && st.okUrl) { if (typeof cb === 'function') cb(st); return; }
+if (st.status === 'loading') return;
+st.status = 'loading';
+function notifyAll(){ var list = st.cbs.slice(); st.cbs = []; list.forEach(function(fn){ try{ fn(st); }catch(e){} }); }
+function tryIdx(i){
+if (i >= MAP_MIRRORS.length) { st.status = 'fail'; notifyAll(); return; }
+st.idx = i;
+var url = MAP_MIRRORS[i], done = false;
+var im = doc.createElement('img');
+try { im.referrerPolicy = 'no-referrer'; } catch(e) {}
+var tm = topWin.setTimeout(function(){ if (!done) { done = true; im.onload = im.onerror = null; tryIdx(i + 1); } }, 8500);
+im.onload = function(){
+if (done) return;
+if (im.naturalWidth > 0) { done = true; clearTimeout(tm); st.status = 'ok'; st.okUrl = url; notifyAll(); }
+else { done = true; clearTimeout(tm); tryIdx(i + 1); }
+};
+im.onerror = function(){ if (done) return; done = true; clearTimeout(tm); tryIdx(i + 1); };
+im.src = url;
+}
+tryIdx(0);
+}
+// lazy: preload map image on demand
+var MAP_LAYERS = [
+{k:'main',t:'🌍 大陆全境',sub:'九大板块 · 六大工艺圣地 · 双线长城'},
+{k:'sky',t:'☁️ 苍穹空域',sub:'星陨悬庭3000m · 龙域升流 · 白荆棘光环'},
+{k:'sea',t:'⚓ 东海与深海',sub:'四大法外港 · 外海三秘境 · 碎星海湾 · 自由荒湾'},
+{k:'under',t:'🕳️ 地渊与暗渠',sub:'黑曜蕈城 · 圣都排水道 · 星辉地下裂隙'},
+{k:'dungeon',t:'🗝️ 五大地牢',sub:'一至五阶阶梯地下城 · 三幕机关与首领试炼'}
+];
+var MAP_FACT_COL = {
+'龙族':'#e65100','人族':'#f0c960','魔族':'#b359d9','精灵':'#4caf50',
+'中立':'#d9b56c','海洋':'#29b6f6','奇观':'#40c4ff','地渊':'#9575cd','地牢':'#ff7043'
+};
+var MAP_NODES = [
+{id:'ice_canyon',n:'冰晶峡谷',x:22.3,y:17.9,l:'main',f:'龙族',lv:'Lv.18–35',hub:'冰晶炼金/白龙领',npcs:'米娅、莉薇娅、凛晶、托比',goods:'万年不化寒霜冰块、高纯冰晶',note:'极北西段万年冰壁裂谷，极光结界塔所在。',kw:/冰晶峡谷|极光结界塔|冰晶矿脉|冰晶矿洞|白龙领|极夜冰雷秘谷/},
+{id:'frost_dome',n:'霜花暖穹',x:26.5,y:19.2,l:'main',f:'龙族',lv:'Lv.12–28',hub:'白龙酿酒/原初炼金',npcs:'雪莉、爱茵莱斯特、莓糖',goods:'极光雪莓酒、雪莓糕',note:'透明冰晶生态穹顶，零下三十度暴雪中的二十度花房村。',kw:/霜花暖穹|极光玻璃村|幼龙托育苑|白龙酿酒花房|白龙家园/},
+{id:'dragon_nest',n:'炽光龙巢',x:51.0,y:16.5,l:'main',f:'龙族',lv:'Lv.15–40',hub:'龙族孵育圣地',npcs:'缇娅、莓糖、巴尔克、绯晶、珀光',goods:'地热晶矿、野生龙蛋奇遇',note:'陨星孵育谷，纯血真龙与劣血亚龙卵生孵化圣地。',kw:/炽光龙巢|陨星孵育谷|龙巢暖崖|龙巢/},
+{id:'dragon_cliff',n:'陨龙圣崖',x:44.8,y:14.5,l:'main',f:'龙族',lv:'Lv.30–90',hub:'太古龙语/觉醒试炼',npcs:'太古红龙老祖·奥蕾莉丝',goods:'太古龙语残卷',note:'极北最高精神圣地，亚龙Lv.30+觉醒纯血真龙试炼场。',kw:/陨龙圣崖|龙语石碑林|太古龙语/},
+{id:'abyss_canyon',n:'深渊峡谷 · 堕落龙渊',x:34.5,y:12.8,l:'main',f:'龙族',lv:'Lv.50–90',hub:'永渊孤皇禁地 · 太古裂隙',npcs:'永渊孤皇·诺克蒂娅',goods:'深渊黑曜晶、永渊烬火石',note:'极北西中缘的无底黑曜裂谷，四百十二年前太古深渊裂隙爆发之地。深红黑焰与裂纹星辉封印长存，深渊堕落魔龙孤皇独守于此。',kw:/深渊峡谷|极北深渊裂谷|堕落龙渊|诺克蒂娅的龙巢/},
+{id:'snow_post',n:'雪线哨站',x:43.5,y:24.5,l:'main',f:'龙族',lv:'Lv.16–38',hub:'黑曜堡垒前线',npcs:'布伦希尔德、卡琳娜、雷娜塔、托比、巴尔克',goods:'北境寒铁、霜狼皮',note:'极北龙族国境总关，纯血真龙畅行，无证外族严拦。',kw:/雪线哨站|黑曜堡垒|碎石谷|冻原霜火|霜焰悬崖栖巢|极北雪线南崖/},
+{id:'thunder_step',n:'雷鸣岩阶',x:58.5,y:17.5,l:'main',f:'龙族',lv:'Lv.22–45',hub:'黑龙引雷淬兵',npcs:'暗雷黑龙战团',goods:'暴风麦酒、暗雷晶簇',note:'黑曜堡垒后方暗紫雷暴峡谷，龙脊斗技坑与豪饮营。',kw:/雷鸣岩阶|暴风豪饮营|龙脊斗技坑/},
+{id:'red_court',n:'赤焰王庭',x:71.5,y:17.4,l:'main',f:'龙族',lv:'Lv.26–60',hub:'蒂娜皇室中枢',npcs:'阿斯塔莉亚、艾拉丝、维多利亚、绯莉娅、索兰雅',goods:'熔岩暖玉、皇室红莲蜜',note:'活火山与黑曜山交汇处的龙族最高皇宫，建有雪域红玫瑰露台。',kw:/赤焰王庭|熔金殿堂|龙眠黑曜宫|火山熔岩带|玫瑰露台|蒂娜皇室|雷炎熔岩裂谷|极北荒崖/},
+{id:'dragon_city',n:'龙脊王城',x:67.2,y:20.5,l:'main',f:'龙族',lv:'Lv.20–45',hub:'地热锻造(原初轨)',npcs:'巴克、瓦莱丽亚、芙蕾丝、炽绒、绯晶',goods:'火山炙烤龙兽肉干、龙锻鉴宝镜',note:'双尺度立体龙城，含万翼栖廊、鎏金宝窟、炽泉栖谷与驼铃外市。',kw:/龙脊王城|地热锻造坊|炽泉栖谷|万翼栖廊|巨龙熔泉|鎏金宝窟|宝窟鉴赏行|龙脊外市|龙翼温泉镇/},
+{id:'silverfrost',n:'银霜镇',x:36.8,y:24.8,l:'main',f:'中立',lv:'Lv.6–18',hub:'雪狐冰晶商镇',npcs:'白露、雪绒、爱茵莱斯特、缇娅、莓糖',goods:'寒霜魔晶、银狐毛皮、雪山温泉酒',note:'凛冬圣脊雪山温泉谷商镇，雪狐裔与磐岩蛮牛共治。',kw:/银霜镇|凛冬圣脊|寒风孤崖|磐岩矿营|雪狐冰晶工坊|雪山温泉驿|磐岩热酒窟|寒带商镇|银霜/},
+{id:'anvil',n:'铁砧堡',x:52.8,y:26.8,l:'main',f:'中立',lv:'Lv.8–24',hub:'⚒️ 锻造之都(正轨)',npcs:'芙兰卡、布伦达、巴尔克',goods:'矮人淬火油、百炼冷钢、北境寒铁',note:'中立山岭矮人铸铁圣地，内藏奇观【地心天砧】。',kw:/铁砧堡|锻造之都|地心天砧|铁砧/},
+{id:'frostiron',n:'霜铁要塞',x:60.6,y:25.4,l:'main',f:'人族',lv:'Lv.14–38',hub:'北线长城·龙骑高塔',npcs:'希尔达、克蕾雅、霜翼',goods:'北境寒铁打火石、飞龙皮护腕',note:'帝国北线钢铁雄关与驯龙高塔，正式龙骑士考核点。',kw:/霜铁要塞|北线长城|驯龙高塔|白狮曙光|霜铁镇北|龙骑停机坪|飞龙高塔|北境防线|霜铁/},
+{id:'cloud_keep',n:'断云赤棘空堡',x:77.6,y:20.4,l:'main',f:'人族',lv:'Lv.40–86',hub:'圣·龙骑士传奇秘堡',npcs:'维蕾娜·圣罗兰、银龙露米娜',goods:'雪顶赤棘茶、星穹龙鳞',note:'圣都西北千尺裂云绝崖孤堡，传奇圣龙骑与社恐银龙隐居地。',kw:/断云赤棘空堡|断云空堡|赤棘空堡|裂云峰/},
+{id:'holy_cap',n:'圣都·圣辉城',x:79.8,y:28.3,l:'main',f:'人族',lv:'Lv.1–95',hub:'帝国中枢/白石女仆公馆/晨露契约所',npcs:'伊莎贝拉、奥菲莉亚、艾莉希亚、赛西莉亚、薇薇安、罗莎琳德、莱拉、贝拉、玛格丽特、克莱尔、安洁、佩妮等',goods:'全大陆奇珍、大拍卖行、专属女仆、合法自愿契约',note:'白石三叠悬崖山城，顶悬白荆棘光环；中城设白石专属女仆公馆，外环设晨露自愿契约所（严禁非自愿虐待）。',kw:/圣都|圣辉城|圣城|白石之都|圣辉皇宫|蔷薇御花园|大圣堂|圣母寝殿|白百合禁区|白百合|圣银骑士团|白荆棘圣殿|圣银演武场|圣裔|内寝殿|晨曦广场|青铜钟楼|红瓦平民坊|钟声里|圣火港|圣火湾|晨露集市|晨露百货|金鸢尾|学者巷|常春藤|白石市政厅|高等法院|白石女仆公馆|白石专属女仆公馆|女仆公馆|白石执事行会|执事行会|晨露契约所|晨露自愿契约所|施疗院|救济院|收容所|慈幼|审问庭|督查院|巡查司|银铃旅店|白石工坊街|铁棘塔|金秤大道|皇家商会|铸币局|大拍卖行|皇家魔导|魔导学院|魔导塔|大图书馆|绯红丝绒|假面沙龙|官署|检控司|度支司|典仪院|审计署|黑礁海崖|黑礁庄园|白石天平|黑荆棘|月影白鸽|静铃符文|圣银蔷薇|圣枪白石|协会总署|星盘母殿|审判石碑|圣都内城|圣都中城|圣都下城|圣都外环/},
+{id:'aurelia',n:'奥蕾莉亚',x:73.2,y:30.2,l:'main',f:'人族',lv:'Lv.5–25',hub:'🧪 炼金之都/琉璃药香女仆馆',npcs:'艾薇琳、索菲亚、菲莉丝',goods:'星辉稳定剂、高纯魔药、药香草',note:'琉璃泉城，圣都西线门户与炼金公会总部。',kw:/奥蕾莉亚|琉璃泉城|琉璃泉|百草谷|琉璃药香|药香女仆|炼金公会|炼金之都|琉璃庄园|琉璃堡|曜金星辉|曜金庄园/},
+{id:'bell_city',n:'晨钟城·晚风谷',x:75.5,y:34.5,l:'main',f:'人族',lv:'Lv.4–22',hub:'内环粮仓与酿酒乡',npcs:'格温多琳、艾莉诺、赛西莉亚',goods:'晚风谷红酒、甜麦酒、金穗麦',note:'内环波浪麦海与白石葡萄梯田，毗邻白露溪圣泉修道院。',kw:/晨钟城|金穗原|晚风谷|琥珀酿酒|金穗庄园|金穗白玉|金穗堡|公爵堡|月光晚风|月光葡萄|紫薇晴坡|伯爵堡|内环腹地/},
+{id:'whitestone',n:'白石关',x:66.5,y:33.2,l:'main',f:'人族',lv:'Lv.8–20',hub:'内环入京海关',npcs:'贝琳达(巡视)、帝国税官',goods:'军备补给、帝国路引核验',note:'西线进入帝国核心内环的扼喉石关。',kw:/白石关|扼喉要塞|入京关隘|帝国海关/},
+{id:'mirror_lake',n:'天镜圣湖·银溪渡',x:70.9,y:41.9,l:'main',f:'人族',lv:'Lv.4–20',hub:'中环水陆枢纽/百拱天渠',npcs:'洛兰伯爵、琴音、烈影、蕾雯、风铃、粟米、白果',goods:'银溪白条鱼、河运商货',note:'烟波百里淡水内海，倒映浮空岛与光环，连银溪大裂谷与铃兰村。',kw:/天镜圣湖|银溪渡|银溪|银波行旅|银桥伯爵|银桥河谷堡|银桥堡|桥头旅店/},
+{id:'velvet',n:'维尔薇特',x:66.2,y:48.8,l:'main',f:'人族',lv:'Lv.5–20',hub:'🧵 裁缝与制革之都(正轨)',npcs:'克洛伊',goods:'月光防裂丝蜡、冬绒织锦、云絮羊毛',note:'银梭纺都，全大陆高阶法袍与轻甲圣地，附卫星风车牧羊镇。',kw:/维尔薇特|银梭纺都|银梭礼仪|银梭大道|裁缝之都/},
+{id:'oak_town',n:'橡木开拓镇',x:55.5,y:36.5,l:'main',f:'人族',lv:'Lv.1–16',hub:'西线断层崖长城门户',npcs:'贝琳达、洛琳、加雷斯、菲奥娜、露露',goods:'烟熏大火腿、驱兽松油膏、白桦清蜜',note:'西境边防青石长城主镇，墙外接白桦农庄与溪谷伐木村。',kw:/橡木开拓镇|橡木|西境边防|橡木边防|金麦穗|老兵铁匠铺|铁橡男爵|铁橡庄园|铁橡堡|晨风羽箭|羽箭猎庄|青石镇边|晨露领|白石男爵堡|西境开拓带/},
+{id:'tidewind',n:'潮风港',x:82.5,y:36.8,l:'main',f:'人族',lv:'Lv.8–26',hub:'东海造船厂/海军司令部',npcs:'海军大提督·玛琳娜',goods:'海船补给、东海海鲜',note:'东海白垩绝壁中继深水军港，帝国东海舰队母港之一。',kw:/潮风港|海鸥湾|潮风海风|断锚水手|靖波海湾/},
+{id:'moonhook',n:'月钩岬',x:81.5,y:44.5,l:'main',f:'人族',lv:'Lv.1–25',hub:'🎣 垂钓圣地/海钓公会',npcs:'首席钓圣·露西娅、琴音',goods:'五阶钓竿秘饵、珍鱼悬赏栏(+50%~100%)',note:'绝壁百竿悬崖栈桥与发光海蚀洞，全大陆最高价海钓悬赏点。',kw:/月钩岬|垂钓港镇|百竿栈桥|海盐鱼汤馆|海钓公会/},
+{id:'silveranchor',n:'银锚湾',x:80.2,y:52.2,l:'main',f:'人族',lv:'Lv.10–30',hub:'⚓ 远洋海务总署/海风女仆分署',npcs:'塞西尔、萝丝、珊妮、老约翰',goods:'远洋舰船建造、私掠特许状、古海图',note:'通往东海外海三秘境的远洋母港与百船坞。',kw:/银锚湾|海务总署|百船坞|海风女仆分署|银锚船坞|远洋母港/},
+{id:'azure_port',n:'蔚蓝港',x:81.2,y:57.8,l:'main',f:'人族',lv:'Lv.4–22',hub:'🍖 荒野料理之都(东海南岸海港)',npcs:'夏洛特、渔火村厨师团',goods:'蔚蓝秘制高汤底、香料、百鱼宴',note:'圣辉帝国东海银锚湾正南的繁华自由海港与料理之都，北接银锚湾远洋航线、南连鲜鳞湾渔火村并西通碎星海湾、西南经沙棘驿通赤沙大荒漠。',kw:/蔚蓝港|料理之都|美食家公会|美食公会|蔚蓝/},
+{id:'starbay_main',n:'碎星海湾·人鱼海域入口',x:30.5,y:78.5,l:'main',f:'海洋',lv:'Lv.14–40',hub:'🧜 人鱼海域入口 / 珊瑚浅湾',npcs:'塞壬娜、洛蕾莱、帕芙、希娅、塞莱斯蒂娅',goods:'深海星光珍珠、珊瑚晶、潮汐秘酿',note:'翡翠高原南崖下璀璨星光浅湾，由此换乘水下呼吸魔药或人鱼引渡可潜入海底人鱼宫殿（详见「东海与深海」层）。',kw:/碎星海湾|人鱼海域|星光浅湾|珊瑚浅湾/},
+{id:'amber_wine',n:'晚风谷·琥珀酿酒镇',x:78.2,y:34.2,l:'main',f:'人族',lv:'Lv.4–16',hub:'🍷 皇室红酒与麦酒名镇',npcs:'酿酒匠师、晨钟城商队',goods:'晚风谷陈酿红酒、蜂蜜麦酒',note:'晨钟城东侧白石葡萄梯田名镇，专供圣都贵族与全大陆酒馆名酒。',kw:/琥珀酿酒镇|琥珀酿酒|晚风谷酿酒/,sub:1},
+{id:'whitedew_abbey',n:'白露溪·圣泉修道院镇',x:74.8,y:38.2,l:'main',f:'人族',lv:'Lv.4–18',hub:'✨ 教廷朝圣疗养圣泉',npcs:'赛西莉亚(偶访)、修道院药师',goods:'白露圣泉水、安神草茶',note:'晨钟城南侧溪谷瀑布疗养镇，紧邻赛西莉亚的白露百合圣庄。',kw:/圣泉修道院镇|白露溪|圣泉修道院|白露百合/,sub:1},
+{id:'herb_village',n:'百草坡·药香村',x:70.4,y:31.8,l:'main',f:'人族',lv:'Lv.2–12',hub:'🌿 炼金之都温泉药田村',npcs:'药香村农夫、炼金采药学徒',goods:'新鲜止血草、发光薄荷、安神草',note:'奥蕾莉亚西南温泉阶梯药田卫星村，日日向炼金公会直供鲜药。',kw:/百草坡|药香村/,sub:1},
+{id:'lily_valley',n:'三叶草谷·铃兰村',x:64.2,y:39.2,l:'main',f:'人族',lv:'Lv.2–12',hub:'🌼 墙内田园与烟叶蜂蜜乡',npcs:'归化猫/犬/兔/鹿裔村民',goods:'三叶草清蜜、南方陈年烟叶',note:'中环治安极佳的富庶田园村落，盛产老书记官莫里斯钟爱的陈年烟叶。',kw:/三叶草谷|铃兰村/,sub:1},
+{id:'windmill_town',n:'云絮原·风车牧羊镇',x:62.5,y:46.8,l:'main',f:'人族',lv:'Lv.3–14',hub:'🐑 裁缝之都原毛牧场镇',npcs:'牧羊人、维尔薇特采毛商',goods:'云絮细羊毛、羊奶干酪',note:'维尔薇特西北风车牧羊卫星镇，为银梭纺都供应雪白长毛羊绒。',kw:/云絮原|风车牧羊镇|牧羊镇/,sub:1},
+{id:'freshscale',n:'鲜鳞湾·渔火村',x:80.6,y:62.5,l:'main',f:'人族',lv:'Lv.3–15',hub:'🐟 料理之都渔火卫星村',npcs:'老渔夫、渔火厨师团',goods:'深海银枪鱼、鲜鳞鱼干、渔火酱',note:'蔚蓝港南侧海岸岬角渔镇，十一月举办盛大千舟渔火祭，绕南岸海路西通碎星海湾。',kw:/鲜鳞湾|渔火村|白沙赶海村/,sub:1},
+{id:'seabuckthorn',n:'沙棘驿·驼铃镇',x:74.2,y:63.8,l:'main',f:'人族',lv:'Lv.6–18',hub:'🐪 荒漠东缘边贸驼铃驿',npcs:'赤狐商旅、帝国驿卒',goods:'沙棘果干、耐旱水囊、沙海香料',note:'蔚蓝港西南内陆与赤沙大荒漠东缘之间的帝国边贸驿镇，赤狐商队东行入港必经。',kw:/沙棘驿|驼铃镇/,sub:1},
+{id:'coldpine',n:'寒松堡·矿冶镇',x:63.5,y:28.5,l:'main',f:'人族',lv:'Lv.6–18',hub:'⛏️ 北线长城寒铁后勤镇',npcs:'寒松矿工、帝国军需官',goods:'初炼寒铁锭、松木炭',note:'霜铁要塞南侧后勤军镇，源源不断为北线长城与铁砧堡供应寒铁。',kw:/寒松堡|矿冶镇/,sub:1},
+{id:'mistpine',n:'雾松里·温泉驿镇',x:57.6,y:29.8,l:'main',f:'人族',lv:'Lv.4–16',hub:'♨️ 北上雪山温泉疗养驿',npcs:'爱茵莱斯特(偷溜)、白·龙之子菲雪(炫糕)、雪狐商队',goods:'地热蒸栗子糕、抗寒暖身药剂',note:'北上铁砧堡与银霜镇前最后一处温暖温泉驿镇，常有贪吃白龙少女偷溜来买栗子糕。',kw:/雾松里|温泉驿镇|雾松/,sub:1},
+{id:'starfall_mine',n:'落星矿镇·辉石谷',x:56.8,y:45.6,l:'main',f:'人族',lv:'Lv.6–20',hub:'💎 魔晶与古代合金矿镇',npcs:'矿镇采矿队、技师行商',goods:'魔晶原矿、古代合金碎片',note:'帝国西南边陲矿脉枢纽，向科洛诺斯与阿卡迪亚源源输送魔晶原矿。',kw:/落星矿镇|辉石谷/,sub:1},
+{id:'birch_farm',n:'白桦农庄·溪谷伐木村',x:51.8,y:37.8,l:'main',f:'人族',lv:'Lv.1–8',hub:'🌾 墙外免税开拓村落带',npcs:'采药兔娘露露、守夜犬娘粟米、巡林圣游侠洛琳',goods:'白桦树汁清蜜、冷杉木雕、干香菇',note:'橡木开拓镇西侧青石长城外免税村落带，民风淳朴但常遭哥布林与恶狼袭扰。',kw:/白桦农庄|溪谷伐木村|外围村落带/,sub:1},
+{id:'robul',n:'罗布尔',x:45.2,y:41.8,l:'main',f:'中立',lv:'Lv.1–15',hub:'多种族共存市集/黑市/法外奴隶场(≤Lv.9)',npcs:'蕾娜、塞拉菲娜、索林、格雷、克劳德、露娜、梅琳、菲尔、妮可拉、叽咕、洛蒂、维拉、赛蕾娜',goods:'百族特产杂货、矮人修械、辣烤肉干、伪造路引',note:'三不管多种族共存枢纽：灰石百族杂货市熙攘易货，南门法外铁枷奴隶场货源封顶≤Lv.9。',kw:/罗布尔|断矛|黑炉街|锈钥匙|铁枷|南门泥街|灰石百族杂货市|百族杂货市|金秤百族货栈|铜须铁匠铺/},
+{id:'warcry',n:'战歌原野',x:40.5,y:33.5,l:'main',f:'中立',lv:'Lv.8–22',hub:'霜蹄战兽人角斗场',npcs:'布蕾尔、玛格达(断崖废堡)',goods:'霸主龙血酒、飞龙皮重甲',note:'中央缓冲带北侧豪迈兽人草原，战歌角斗场五连胜可重塑狂血战魂。',kw:/战歌原野|霜蹄部落|断崖废堡|战歌角斗场|霜蹄/},
+{id:'centaur_plain',n:'苍风圣原',x:50.2,y:59.3,l:'main',f:'中立',lv:'Lv.12–42',hub:'🐎 人马圣域/青铜鞍铠圣坊',npcs:'希波吕忒、阿塔兰忒、伊丽丝、米莉亚',goods:'苍原誓约织锦鞍、青铜护蹄风铃、青苹果蜜酒',note:'奔雷古高原，万蹄风环都与苍穹风息圣泉所在，顶配马铠鞍具圣地。',kw:/苍风圣原|奔雷古高原|万蹄风环都|风息圣泉|千矛竞速|鞍铠圣坊|琥珀商道|风语长原|无垠大平原|麦穗岗|断桥村|古巨石阵|虹光钟乳溶洞|凝胶秘沼|灰岩丘陵|灰岩营地/},
+{id:'chronos',n:'科洛诺斯',x:58.5,y:51.9,l:'main',f:'中立',lv:'Lv.8–26',hub:'⚙️ 魔导技师之都(正轨)',npcs:'诺薇娅、米露、小铛',goods:'发条校准仪、魔导齿轮、连发手弩、避水呼吸面罩',note:'齿轮重镇，内矗奇观【星轨巨轮】，可造发条武装与探险机械。',kw:/科洛诺斯|齿轮重镇|发条城|技师之都/},
+{id:'arcadia',n:'阿卡迪亚',x:34.6,y:60.0,l:'main',f:'中立',lv:'Lv.8–28',hub:'✨ 附魔之都(正轨)',npcs:'奥萝拉',goods:'星辉稳定剂、技能卷轴、星辉铭文',note:'星辉秘塔，大书库可启迪【星辉魔导脉】与学习高阶铭文。',kw:/阿卡迪亚|星辉秘塔|附魔之都|铭文公会|星辉大书库/},
+{id:'rift_lake',n:'界隙天坠湖',x:61.2,y:64.3,l:'main',f:'奇观',lv:'Lv.8–35',hub:'🌌 炼金/附魔+15%圣地 · 奇鱼池',npcs:'各族采水炼金师、寻宝垂钓客',goods:'星液蒸馏纯露、星液琉璃坠、星辉钻',note:'百米黑崖无源封闭星湖，八百米时空裂缝倾泻悬空天瀑，孕育星液奇鱼。',kw:/界隙天坠湖|天坠湖|无源星湖|裂穹之镜|悬空裂隙天瀑/},
+{id:'crimson_desert',n:'赤沙大荒漠·绯砂绿洲',x:73.8,y:74.8,l:'main',f:'中立',lv:'Lv.6–28',hub:'赤狐幻蜃楼/香料商路',npcs:'绯夜、沙琳(烈阳砺刃场)',goods:'沙海香料、赤狐幻术路标、埋沙黄金遗物',note:'鎏金沙海，昼热夜寒；绯砂绿洲由赤狐商盟与烈阳狮裔共治。',kw:/赤沙大荒漠|鎏金沙海|绯砂绿洲|幻蜃楼|烈阳砺刃场|烈阳斗技场|千帆沙港|绯砂夜市/},
+{id:'star_well',n:'星月古井驿',x:65.6,y:70.2,l:'main',f:'中立',lv:'Lv.5–18',hub:'🦊 赤狐夜行水驿/观星亭',npcs:'赤狐观星女巫、沙海向导',goods:'星井冰薄荷茶、赤狐指星盘、防沙面纱',note:'荒漠西缘太古深井冷泉水驿，昼避暑夜亮星灯，衔接天坠湖与绯砂绿洲。',kw:/星月古井驿|星月古井|古井驿|沙海观星驿/},
+{id:'redrock_lion',n:'红岩狮垒·烈阳石村',x:64.4,y:78.4,l:'main',f:'中立',lv:'Lv.8–26',hub:'🦁 烈阳狮裔崖壁部落/驯兽栏',npcs:'烈阳狮裔长老、沙暴驯兽师',goods:'狮鬃烈火酒、红岩磨刀石、岩甲沙驼',note:'荒漠西南赭红绝壁纯武部落，设烈阳锻火坛与沙驼狮鹫驯兽栏，痛恨捕奴队。',kw:/红岩狮垒|烈阳石村|狮裔部落/},
+{id:'amber_salt',n:'琥珀盐泉村',x:71.8,y:84.2,l:'main',f:'中立',lv:'Lv.4–16',hub:'🦎 沙蜥盐泉/沙海南下海路枢纽',npcs:'沙蜥裔盐商、海陆游牧民',goods:'琥珀玫瑰岩盐、盐烤沙蝎、天然琉璃矿砂',note:'荒漠南缘七彩盐碱温泉滩，向西贯通碎星海湾、向东直连鲜鳞湾，打破沙漠孤岛格局。',kw:/琥珀盐泉村|琥珀盐泉|盐泉村/},
+{id:'bone_gorge',n:'枯骨沙峡·沙盗黑市营',x:70.6,y:68.6,l:'main',f:'中立',lv:'Lv.10–25',hub:'☠️ 流沙法外黑市/古神殿线索',npcs:'扎哈拉、赤狐叛商、荒漠盗墓贼、赤蝎帮',goods:'赤蝎淬刃油、防塌探测罗盘、伪造商盟牌',note:'太古巨兽肋骨阴影下的流沙法外黑市，不问通缉令，毗邻三阶地牢太阳碑廊。',kw:/枯骨沙峡|沙盗黑市营|沙盗黑市|流沙黑市/},
+{id:'world_tree',n:'世界神树·翡翠林海',x:23.0,y:59.8,l:'main',f:'精灵',lv:'Lv.12–48',hub:'精灵树冠王庭/月光圣泉',npcs:'希尔薇娅、艾尔菲娜、芙洛拉、希尔芙',goods:'世界树晨露花酿、生命泉水',note:'西南雪崖高原盆地核心，三千米碧玉神树支撑自然结界。',kw:/世界神树|翡翠林海|树冠王庭|银叶王座|月光祭坛|生命泉眼|精灵圣泉|翡翠高原|精灵王国|银蜜采花村|星露织风|古树回音/},
+{id:'root_market',n:'树根集市·雾隐鹿谷',x:30.8,y:56.5,l:'main',f:'精灵',lv:'Lv.4–22',hub:'精灵贸易口/雾隐鹿谷家园',npcs:'艾琳娜、塞拉斯、芷兰、枫影、露芽、瑶瑶、银枝婆婆、可可、翠蔓、绯蕊',goods:'精灵附魔弓、山茶护角油、灵泉花露酒、灵草',note:'山口贸易集市与鹿裔温馨家园（百草雾屋/灵泉暖浴池/茸角工坊/静谧鹿角林），毗邻荧光花谷。',kw:/树根集市|雾隐鹿谷|灵泉林地|鹿谷|百草雾屋|灵泉暖浴池|浣纱溪|茸角工坊|苔藓茸角|古桦篝火坪|雾幕守望哨塔|静谧鹿角林|鹿角林|叹息古林|荧光花谷|星露花亭|月华共鸣/},
+{id:'dark_palace',n:'黑曜魔宫·夜宴王都',x:19.7,y:32.8,l:'main',f:'魔族',lv:'Lv.18–60',hub:'魔境中枢/暗影炼金锻造(暗夜轨)',npcs:'莫甘娜、贝阿朵莉丝、莉莉姆、巴尔萨泽、塞薇拉、瓦尔基娅、涅菲莉娅、伊芙琳、莉莉丝',goods:'永夜黑可可挞、暗影魔导器、禁忌卷轴',note:'永夜极光盆地心脏，魔族最高王权与暗夜工艺晋升总署。',kw:/黑曜魔宫|夜宴王都|暗影集市|绯月王座厅|断剑禁塔|暗影炼金|深渊魔导|夜宴暗影斗技场|鬼火赌坊|魔境夜巷|魔王宫|魔族王都/},
+{id:'dark_forest',n:'黑暗森林·蛛网宫',x:14.8,y:26.5,l:'main',f:'魔族',lv:'Lv.4–28',hub:'🧵 蛛网织命宫(暗夜裁缝轨)',npcs:'丝缇娜、织月、莉兹(腐骨地穴)',goods:'暗夜魔导蛛丝、发光毒菇',note:'遮天暗夜古林，高枝筑有阿剌克涅空中网宫，底藏腐骨地穴与地裂暗道。',kw:/黑暗森林|蛛网巢穴|蛛网织命|腐骨地穴|菌灯夜茶|吊篮集市|银丝织造|千丝树冠|暗夜密林/},
+{id:'blood_castle',n:'绯月古堡·紫雾幻谷',x:21.5,y:42.2,l:'main',f:'魔族',lv:'Lv.14–45',hub:'绯月血庭/夜昙幻梦膳坊',npcs:'卡蜜拉、卢克蕾齐娅、蕾蒂西亚、瓦伦蒂娜、幽璃(裂梦迷渊)、梅菲丝、蒂芙尼、黛西',goods:'百年绯红血酒、夜昙香露、血晶',note:'血雾地热带，北为血族古堡群与苍月孤堡，南为魅魔紫雾幻谷与裂梦迷渊。',kw:/绯月古堡|苍月孤堡|绯雾血堡|绯雾庄园|绯雾暗夜庄园|紫雾幻谷|魅影庄园|裂梦迷渊|梦晶断崖|血雾带|夜昙梦雾|夜昙幻梦|夜昙汤屋|梦舞剧场|调香阁|紫晶温巢|血族古堡/},
+{id:'twilight_pass',n:'暮色峡谷·风啸云崖',x:32.4,y:36.3,l:'main',f:'魔族',lv:'Lv.12–32',hub:'魔狼前线/哈比悬巢',npcs:'西格莉德、芙蕾雅、希尔菲、风铃、晴羽',goods:'魔狼烟熏肉排、猛禽风羽',note:'黑脊断穹山脉东缘主裂口，魔狼狂战军团扼守，崖顶栖居哈比族。',kw:/暮色峡谷|魔狼营地|风啸云崖|羽冠悬巢|暖羽织巢|云海晒果|风铃空中邮站|暮色狼骨街|灰烬营|蚀月哨/},
+{id:'snake_valley',n:'盘蛇温泉谷·骸骨荒原',x:17.5,y:48.2,l:'main',f:'魔族',lv:'Lv.6–35',hub:'🐍 拉弥亚聚落/暖血炼金',npcs:'萨菲拉、赤璃、翠鳞、汐雅、糯糯、幽纱(冥府骨殿)',goods:'暖血温泉膏、热带蜜果干、神经毒囊',note:'魔境西南硫磺地热暖沼，拉弥亚蛇尾族大本营，南接永眠骸骨荒原。',kw:/盘蛇温泉谷|硫磺暖沼|暖沼|草药岩棚|黑曜哨崖|暖泉浅池|永眠骸骨荒原|骸骨荒原|冥府骨殿|乱葬岗|死灵禁区/},
+
+{id:'sky_sat',n:'七浮岩·云牧草甸',x:43.8,y:31.5,l:'sky',f:'奇观',lv:'Lv.6–90',hub:'浮绒云羊牧场 / 深处太古禁殿',npcs:'绒雪、云羊牧民、太古守殿魔像(深处)',goods:'云绒毛、风铃翼羊奶、星辉钻原矿、反重力星辉碎片',note:'七座公转卫星浮岩：外侧五岩为软萌云羊族的云牧草甸与云雾暖泉，最深封印岩藏Lv.50–90太古禁殿。',kw:/七浮岩|云牧草甸|云雾暖泉|星辉矿簇|太古禁殿/},
+{id:'sky_fall',n:'悬空天瀑·虹环灵池',x:52.4,y:38.2,l:'sky',f:'奇观',lv:'Lv.10–45',hub:'☁️ 云端垂钓池 / 星民沐浴灵池',npcs:'星遥、戏水星民与云羊少女',goods:'云海风鳐、虹光云鲤、云雾以太水露',note:'飞泻云海的七彩彩虹天瀑与灵池，星民少女常此沐浴弹琴，并开放专属云端垂钓池。',kw:/悬空天瀑|虹环灵池/},
+{id:'sky_court',n:'星陨悬庭·星母圣殿',x:47.9,y:35.1,l:'sky',f:'奇观',lv:'Lv.12–90',hub:'纯女性云端圣域(星母掌权·禁飞艇)',npcs:'星母塞勒涅、星岚、璃月、星遥、绵朵',goods:'云顶星露茶、云绒松饼、反重力星纹、星轨引坠',note:'三千米高空四百年绝尘纯女性圣域，由丰满温威的星母塞勒涅统御星裔与云羊族，唯真龙托翼、飞行亚龙或哈比羽翼强穿云幕星障可登。',kw:/星陨悬庭|浮空列岛|浮空岛|星母圣殿|星辉白玉城|断云检戒台|云幕星障|观星书库|星茶露台|星辉母池/},
+{id:'sky_thermal',n:'龙域地热升流航道',x:61.5,y:20.0,l:'sky',f:'龙族',lv:'Lv.20–45',hub:'巨龙高速滑翔航道',npcs:'极北巡空真龙编队',goods:'无（半小时飞越雪峰）',note:'火山地脉喷涌的温暖高空升流带，纯血巨龙跨城通勤高速路。',kw:/地热升流|升流航道/},
+{id:'sky_keep',n:'断云赤棘空堡(空坪)',x:77.6,y:20.4,l:'sky',f:'人族',lv:'Lv.40–86',hub:'圣龙骑高空降落坪',npcs:'维蕾娜·圣罗兰、银龙露米娜',goods:'赤棘云顶茶',note:'三千尺绝崖顶层玻璃花房与露台，银龙露米娜偶尔偷偷探头看云。',kw:/断云赤棘空堡/},
+{id:'sky_halo',n:'白荆棘天穹光环',x:79.8,y:26.2,l:'sky',f:'人族',lv:'禁飞圣域',hub:'圣都500m高空结界',npcs:'圣殿空防结界灵',goods:'无',note:'悬于圣都大圣堂五百米高空的旋转白金光环，禁绝敌对魔物空袭。',kw:/白荆棘天穹光环|天穹光环/},
+{id:'sky_rift',n:'界隙高空时空裂缝',x:61.2,y:61.0,l:'sky',f:'奇观',lv:'Lv.40–80',hub:'800m高空银紫裂痕',npcs:'异界裂隙波动',goods:'异界金属残片、漂流晶瓶',note:'界隙天坠湖正上方八百米处的位面裂痕，严禁盲目贴近吸入。',kw:/时空裂隙|裂隙天瀑/},
+
+{id:'sea_anchor',n:'银锚湾远洋母港',x:80.2,y:52.2,l:'sea',f:'人族',lv:'Lv.10–25',hub:'远洋出航总署/造船坞',npcs:'塞西尔、萝丝、老约翰',goods:'远洋补给、星象六分仪',note:'东海出航起点，私掠特许状办理处。',kw:/银锚湾/},
+{id:'sea_tidewind',n:'潮风港军港',x:82.5,y:36.8,l:'sea',f:'人族',lv:'Lv.8–26',hub:'⚓ 东海海军司令部/造船厂',npcs:'海军大提督·玛琳娜',goods:'海船补给、东海海鲜',note:'东海白垩绝壁中继深水军港，帝国东海舰队母港之一。',kw:/潮风港|海鸥湾/},
+{id:'sea_moon',n:'月钩岬海钓浅海',x:81.5,y:44.5,l:'sea',f:'人族',lv:'Lv.1–22',hub:'🎣 月钩岬渔场',npcs:'露西娅',goods:'极光冰鳍鲑、金斑珊瑚鲷',note:'绝壁栈桥下洋流丰沛，风暴与微雨天出没传说级巨鱼。',kw:/月钩岬/},
+{id:'sea_crimson',n:'赤礁自由港',x:89.8,y:39.1,l:'sea',f:'海洋',lv:'Lv.12–30',hub:'🏴‍☠️ 法外火山销赃港(+25%)',npcs:'黑帆船长·阿斯特丽德',goods:'火山黑岩朗姆、黑市销赃溢价+25%',note:'银锚湾东航半日的猩红火山月牙岛，港内禁火拼，通缉犯出海大本营。',kw:/赤礁自由港|碎礁黑港|碎礁深海沟|东海暗礁带/},
+{id:'sea_wreck',n:'迷雾沉船坟场',x:90.6,y:51.4,l:'sea',f:'海洋',lv:'Lv.10–22',hub:'深海打捞带/《逐星之羽》',npcs:'溺亡骸骨水手、礁岩巨章鱼',goods:'古代银币、古海图、星辉演化兵胚',note:'浓雾暗礁海域，配六分仪与魔导潜水钟下潜打捞失落沉宝。',kw:/迷雾沉船坟场|沉船坟场/},
+{id:'sea_atoll',n:'星陨环礁',x:89.8,y:64.6,l:'sea',f:'海洋',lv:'Lv.22–45',hub:'灾变海底观测塔/《星陨残卷》',npcs:'残星魁首·阿斯特拉、海渊利维坦',goods:'太古星辉铭板、星辉钻',note:'东海极东星陨砸出的环形黑曜岛，中央星辉泄湖沉睡太古观测塔。',kw:/星陨环礁/},
+{id:'sea_azure',n:'蔚蓝港·鲜鳞湾',x:81.2,y:57.8,l:'sea',f:'人族',lv:'Lv.4–20',hub:'东海南岸渔港商埠',npcs:'夏洛特',goods:'深海鱼肉、香料贸易',note:'位于银锚湾正南的繁华商港，北承东海碧涛线、南绕岬角西通碎星海湾。',kw:/蔚蓝港|鲜鳞湾/},
+{id:'sea_starbay',n:'碎星海湾',x:30.5,y:78.5,l:'sea',f:'海洋',lv:'Lv.6–28',hub:'发光星屑白沙滩',npcs:'帕芙、希娅',goods:'海晶蜜果露、潮音留声海螺',note:'翡翠高原南崖下湛蓝海湾，夜泛银蓝荧光藻，西侧受人鱼迷雾保护。',kw:/碎星海湾/},
+{id:'sea_mermaid',n:'海底人鱼宫殿',x:25.2,y:84.5,l:'sea',f:'海洋',lv:'Lv.15–68',hub:'海渊王庭/千丈光珊瑚塔',npcs:'塞壬娜、洛蕾莱、帕芙、希娅、塞莱斯蒂娅',goods:'深海星光珍珠坠、潮汐避水祝福',note:'五百米深海珊瑚谷梦幻水下王都，避水结界内干爽温暖，陆地伴侣可呼吸。',kw:/海底人鱼宫殿|人鱼宫殿|千丈光珊瑚塔/},
+{id:'sea_fogreef',n:'沉雾黑礁湾',x:85.2,y:58.2,l:'sea',f:'海洋',lv:'Lv.14–30',hub:'🕯️ 走私与违禁魔导改装港',npcs:'雾锚黑匠·卡洛琳、维斯珀·暗潮',goods:'消音暗影帆、假港籍铜牌、黑市魔导炮弹',note:'银锚湾东南浓雾玄武岩暗湾，挂三盏幽蓝灯笼或吹三声雾哨进港，专接违禁船改与幽蓝暗渠急单。',kw:/沉雾黑礁湾|黑礁湾|雾锚暗坞/},
+{id:'sea_brokenanchor',n:'断锚流放岛',x:95.0,y:44.5,l:'sea',f:'海洋',lv:'Lv.16–36',hub:'🏴‍☠️ 黑旗议会 / 血潮角斗场',npcs:'断锚议长·巴博萨、绯浪双铳·卡特琳娜、阿斯特丽德',goods:'断锚黑火药桶、未鉴定沉船秘锁箱、跨海战俘与亡命水手',note:'赤礁正东孤绝火山群岛，港门拉双道精铁沉链，一切纠纷进岛心【血潮角斗场】签生死状单挑定输赢。',kw:/断锚流放岛|流放岛|黑旗议会|血潮角斗场/},
+{id:'sea_tidewhisper',n:'潮歌雾礁市',x:44.0,y:76.2,l:'sea',f:'海洋',lv:'Lv.12–30',hub:'🧜 半淹没海渊双层浮市',npcs:'珊瑚姬·米拉蕾娅、潜渊老杰克',goods:'发光海螺避雾灯、太古鲸骨鱼竿胚、深海7折珍奇',note:'碎星海湾以东浅海珊瑚巨环，水上栈桥浮市与水下珊瑚回廊并存，设满月潮汐暗拍亭，严禁捕奴船靠近。',kw:/潮歌雾礁市|雾礁市|海渊浮市|潮汐暗拍亭/},
+{id:'sea_sailbay',n:'风帆荒湾（自由建港锚地）',x:82.4,y:67.8,l:'sea',f:'中立',lv:'Lv.1–40',hub:'🌊 第7类独立港口 · 0皇室税自由荒湾',npcs:'港务看守老舵手',goods:'自主关税、干船坞代修、海陆免税通商',note:'东海无主天然良湾，0爵位全种族皆可圈湾筑堤自立第7类独立海湾港口，最高可升Lv.4沧海自由枢纽并建太古海神灯塔。',kw:/风帆荒湾|风帆湾|荒湾木栈/},
+
+{id:'und_drow',n:'幽暗地渊·黑曜蕈城',x:23.5,y:63.5,l:'under',f:'地渊',lv:'Lv.18–40',hub:'暗精灵母系都城/暗月织坊',npcs:'莫瑞丝、夜璃',goods:'暗月幽影丝、黑曜毒晶、地渊菌酿',note:'翡翠高原正下方千米地底的发光巨蕈与黑曜尖塔之城。',kw:/黑曜蕈城|幽暗地渊|暗月渊都|主母议会殿/},
+{id:'und_crack',n:'黑暗森林地裂暗道',x:19.5,y:45.2,l:'under',f:'地渊',lv:'Lv.14–30',hub:'地表↔地渊秘密裂隙',npcs:'暗精灵巡渊暗哨、夜璃',goods:'发光地底苔、暗影矿',note:'连通黑暗森林/永夜魔境与幽暗地渊的隐蔽地下通道。',kw:/地裂暗道|黑曜地裂/},
+{id:'und_sewer',n:'圣都旧城排水道·古墓',x:79.8,y:30.5,l:'under',f:'人族',lv:'Lv.2–14',hub:'黑户潜行暗渠/沉钟暗市',npcs:'维拉、墓穴食尸鬼、赛蕾娜',goods:'暗市违禁品、旧日银币',note:'贯穿圣都下城地底，东连银铃旅店后院，深处通往旧日墓穴与沉钟暗市。',kw:/地下排水道|沉钟暗市|旧日地下墓穴|旧城区排水道/},
+{id:'und_prison',n:'铁棘塔B1潮汐水牢',x:83.2,y:31.2,l:'under',f:'人族',lv:'Lv.15–45',hub:'海崖重刑狱暗渠',npcs:'卡珊德拉、米蕾娅',goods:'22:00换岗15分盲区',note:'东海海崖重刑狱底层潮汐水牢，暗连海蚀暗渠。',kw:/铁棘塔.*水牢|潮汐水牢|B1.*水牢/},
+{id:'und_temple',n:'沉没星辉神殿地下裂隙',x:48.5,y:48.5,l:'under',f:'奇观',lv:'Lv.10–45',hub:'五阶深渊/《黎明断誓》',npcs:'星璃(守殿瓷偶)、露蜜儿、莹泡(凝胶秘沼)、莉亚娜',goods:'泰坦炉心、古代合金、星辉遗兵',note:'大平原半沉遗迹底层，通往 Lv.28–45 太古星辉裂隙深渊。',kw:/沉没星辉神殿|星辉裂隙深渊|星辉祭坛/},
+{id:'und_blood',n:'绯雾暗渠秘道',x:21.5,y:41.5,l:'under',f:'魔族',lv:'Lv.12–30',hub:'血族跨陆暗渠网',npcs:'薇尔、蕾蒂西亚、卡蜜拉',goods:'暗渠走私奇货、百年血酒',note:'连接绯月古堡、苍月孤堡与人族黑市的秘密地下血族水道。',kw:/绯雾暗渠|苍月秘道/},
+
+{id:'dg_mossmine',n:'一阶·苔石狼嗥古矿窟',x:51.2,y:39.2,l:'dungeon',f:'地牢',lv:'Lv.1–4',hub:'⛏️ 新手阶梯地牢 · 昏暗矿道/铁轨塌方机关',npcs:'灰鬃霜狼王(Lv.4)、矿窟哥布林头目(Lv.4)',goods:'精铁矿、魔兽碎晶、满配凡铁兵刃、15–35银',note:'罗布尔东侧与橡木镇西侧交界断层岩坡下的废弃古矿窟。二幕无照明强制遇袭，可拉锈闸塌方阻援或撬矿车得补给。',kw:/苔石狼嗥古矿窟|苔石矿窟|荒草狼穴|废弃苔藓矿洞|灰岩狼穴/},
+{id:'dg_sluice',n:'二阶·潮蚀沉钟旧水闸',x:81.8,y:39.6,l:'dungeon',f:'地牢',lv:'Lv.5–9',hub:'🌊 进阶阶梯地牢 · 6h潮汐钟/锈链泄水轮',npcs:'旧闸骸骨船长(Lv.9)、暗丝蛛母(Lv.8)',goods:'百炼冷钢、暗影蛛丝、完整魔晶、精铸蓝图、1–3金',note:'东海潮风港以南白垩海崖废弃潮汐船闸。退潮可抄货舱近路，涨潮浅水涉行(闪-10%/火-20%/雷+25%)，转铜轮可冲散骸骨群。',kw:/潮蚀沉钟旧水闸|沉钟旧闸|沉船旧闸|断塔毒蛛地窟/},
+{id:'dg_sunspire',n:'三阶·炽沙日轮太阳碑廊',x:69.5,y:70.8,l:'dungeon',f:'地牢',lv:'Lv.10–16',hub:'☀️ 试炼阶梯地牢 · 灼热沙窟/黄铜日晷三镜',npcs:'灼沙日轮魔像(Lv.16)、熔砂巨虫、黄金守卫偶',goods:'赤沙烈焰晶核、星辉秘银、古代符文、魔导主材、5–12金',note:'赤沙大荒漠东北缘、沙棘驿西侧半埋沙丘古廊。全程🔥炽热(无炎抗每幕-8%HP)，校准三面黄铜日晷光镜可熔开封印宝库。',kw:/炽沙日轮太阳碑廊|灼沙太阳碑廊|太阳碑廊|炽沙碑廊/},
+{id:'dg_frostlair',n:'四阶·冰脊古龙眠寒窟',x:31.8,y:21.2,l:'dungeon',f:'地牢',lv:'Lv.18–26',hub:'❄️ 极境阶梯地牢 · 绝对极寒/冰棱震落/《裂穹残脊》',npcs:'万年极地冰霜巨像(Lv.25)、霜翼飞龙、雷翼狮鹫',goods:'北境寒铁、极地冰晶、亚龙鳞片、高纯魔晶、15–35金',note:'凛冬圣脊雪山北段、银霜镇西北冰壁裂谷深处。全程❄️极寒(无御寒回蓝减半)，震落冰锥可晕重甲、烈焰融古龙棺削首领20%冰甲。',kw:/冰脊古龙眠寒窟|冰脊古代龙眠秘窟|古龙眠寒窟|冰脊寒窟/},
+{id:'bell_meadow',n:'绯铃花海 · 晨露牧风原',x:46.5,y:69.5,l:'main',f:'中立',lv:'Lv.6–16',hub:'🔔 绯铃角魔高原花海/玫瑰岩盐换花蜜',npcs:'蜜铃(Lv.10)、铃薇(Lv.13)',goods:'绯铃花蜜、花海草茶、双生铃木偶',note:'苍风圣原正南向阳缓坡花海，纯女自由氏族绯铃角魔家园；携琥珀盐泉玫瑰岩盐前来最易赢得信赖。',kw:/绯铃花海|晨露牧风原|听风铃树|晒蜜玻璃廊|岩盐石桌花亭/},
+{id:'snow_rabbit_hollow',n:'寒镜雪洼 · 霜米冰窟',x:31.2,y:26.8,l:'main',f:'中立',lv:'Lv.6–15',hub:'❄️ 极北雪兔冰谷/消暑按摩换雪兔酿',npcs:'雪糯(Lv.8)、米霜(Lv.12)',goods:'新鲜/三年/五年雪兔酿、寒霜雪米',note:'凛冬雪山西侧隐秘背阴冰谷，纯女极北雪兔裔秘居；换毛期燥热贴蓝冰散热，帮其消暑按摩可获珍藏雪兔酿。',kw:/寒镜雪洼|霜米冰窟|寒镜蓝冰台|冰泉雪米梯田|雪兔毛皮雪屋/},
+{id:'lily_fairy_glade',n:'铃兰荫林 · 橡果微光谷',x:26.2,y:54.2,l:'main',f:'精灵',lv:'Lv.6–16',hub:'🧚 森林妖精秘境/妖精之泪治愈奇药',npcs:'青芽(Lv.14)、铃露(Lv.9)',goods:'森林妖精之泪、橡果浆果点心',note:'翡翠高原北麓古橡微光谷，纯女低空微翼森林妖精聚落；纯良爱哭却藏惊人怪力，眼泪外敷内服疗效惊人。',kw:/铃兰荫林|橡果微光谷|巨橡树心集露厅|铃兰晨露苔台|树顶松果储粮屋|萤火聚灵泉/},
+{id:'dg_starabyss',n:'五阶·太古星辉裂隙深渊',x:49.8,y:50.8,l:'dungeon',f:'奇观',lv:'Lv.28–45+',hub:'🌌 传说终局地牢 · 重力轮换/残星三碑/团本攻坚',npcs:'泰坦守卫(Lv.32)、霜火九头蛇(Lv.32)、魔龙分影(Lv.45)、星穹裁决偶(Lv.80)',goods:'太古圣遗铭片、霸主核、史诗神兵图、35–100金',note:'沉没星辉神殿底层崩塌井道下（暗连星陨环礁）。单双层轮换低重力浮空与星蚀重压，拆3座残星方尖碑破首领30%壁垒，支持携军势团本攻坚。',kw:/太古星辉裂隙深渊|星辉裂隙深渊|深渊裂隙地窟/}
+];
+var MAP_EDGES = [
+['ice_canyon','frost_dome',20,'land'],['frost_dome','dragon_cliff',50,'land'],['frost_dome','snow_post',60,'land'],
+['ice_canyon','abyss_canyon',40,'land'],['abyss_canyon','dragon_cliff',35,'land'],['dragon_cliff','dragon_nest',30,'land'],['dragon_nest','red_court',60,'land'],['dragon_nest','thunder_step',40,'land'],
+['snow_post','thunder_step',50,'land'],['snow_post','silverfrost',30,'land'],['snow_post','anvil',70,'land'],
+['thunder_step','dragon_city',40,'land'],['dragon_city','red_court',20,'land'],['dragon_city','frostiron',100,'land'],
+['silverfrost','anvil',60,'land'],['silverfrost','warcry',70,'land'],['anvil','frostiron',30,'land'],
+['frostiron','holy_cap',110,'land'],['frostiron','aurelia',70,'land'],['frostiron','whitestone',80,'land'],
+['holy_cap','cloud_keep',25,'land'],['holy_cap','aurelia',25,'land'],['holy_cap','bell_city',25,'land'],
+['holy_cap','tidewind',50,'land'],['aurelia','bell_city',20,'land'],['aurelia','whitestone',30,'land'],
+['bell_city','mirror_lake',40,'land'],['whitestone','mirror_lake',40,'land'],['whitestone','oak_town',50,'land'],
+['mirror_lake','velvet',50,'land'],['mirror_lake','moonhook',60,'land'],['mirror_lake','oak_town',70,'land'],
+['tidewind','moonhook',40,'land'],['moonhook','silveranchor',50,'land'],['velvet','silveranchor',70,'land'],
+['velvet','chronos',60,'land'],['velvet','crimson_desert',80,'land'],['oak_town','robul',30,'land'],
+['oak_town','chronos',80,'land'],['robul','warcry',50,'land'],['robul','twilight_pass',70,'land'],
+['robul','centaur_plain',70,'land'],['robul','chronos',60,'land'],['warcry','twilight_pass',90,'land'],
+['twilight_pass','dark_palace',70,'land'],['twilight_pass','dark_forest',70,'land'],['twilight_pass','blood_castle',60,'land'],
+['dark_palace','dark_forest',50,'land'],['dark_palace','blood_castle',50,'land'],['blood_castle','snake_valley',50,'land'],
+['snake_valley','world_tree',80,'land'],['world_tree','root_market',40,'land'],['root_market','arcadia',30,'land'],
+['root_market','robul',100,'land'],['arcadia','centaur_plain',60,'land'],['arcadia','starbay_main',90,'land'],
+['centaur_plain','chronos',50,'land'],['centaur_plain','rift_lake',50,'land'],['centaur_plain','starbay_main',90,'land'],
+['chronos','rift_lake',50,'land'],['rift_lake','star_well',22,'land'],['star_well','crimson_desert',30,'land'],['star_well','redrock_lion',26,'land'],['redrock_lion','crimson_desert',28,'land'],['redrock_lion','amber_salt',26,'land'],['crimson_desert','amber_salt',24,'land'],['amber_salt','starbay_main',68,'land'],['amber_salt','freshscale',42,'land'],['crimson_desert','bone_gorge',18,'land'],['bone_gorge','seabuckthorn',22,'land'],['crimson_desert','seabuckthorn',35,'land'],['seabuckthorn','azure_port',25,'land'],
+['crimson_desert','silveranchor',100,'land'],
+['sea_anchor','sea_crimson',60,'sea'],['sea_crimson','sea_wreck',70,'sea'],['sea_wreck','sea_atoll',100,'sea'],
+['sea_anchor','sea_moon',40,'sea'],['sea_moon','sea_tidewind',40,'sea'],['sea_tidewind','sea_crimson',50,'sea'],['sea_anchor','sea_azure',45,'sea'],
+['sea_azure','sea_starbay',60,'sea'],['sea_starbay','sea_mermaid',15,'sea'],['sea_anchor','sea_fogreef',55,'sea'],['sea_fogreef','sea_wreck',55,'sea'],['sea_fogreef','sea_atoll',85,'sea'],['sea_crimson','sea_brokenanchor',85,'sea'],['sea_wreck','sea_brokenanchor',65,'sea'],['sea_starbay','sea_tidewhisper',55,'sea'],['sea_tidewhisper','sea_azure',65,'sea'],['sea_anchor','sea_sailbay',35,'sea'],['sea_azure','sea_sailbay',30,'sea'],
+['und_drow','und_crack',30,'under'],['und_crack','und_blood',60,'under'],['und_blood','und_sewer',140,'under'],
+['und_sewer','und_prison',20,'under'],['und_sewer','und_temple',120,'under'],
+['sky_court','sky_sat',4,'sky'],['sky_court','sky_fall',4,'sky'],['sky_court','sky_thermal',16,'sky'],
+['sky_court','sky_halo',20,'sky'],['sky_court','sky_rift',16,'sky'],['sky_thermal','sky_keep',12,'sky'],
+['sky_keep','sky_halo',6,'sky']
+,
+['velvet','azure_port',35,'land'],['silveranchor','azure_port',40,'land'],['azure_port','freshscale',12,'land'],
+['freshscale','starbay_main',65,'land'],['bell_city','amber_wine',10,'land'],['bell_city','whitedew_abbey',14,'land'],
+['whitedew_abbey','mirror_lake',14,'land'],['aurelia','herb_village',10,'land'],['whitestone','lily_valley',16,'land'],
+['lily_valley','mirror_lake',16,'land'],['velvet','windmill_town',12,'land'],['windmill_town','lily_valley',20,'land'],
+['frostiron','coldpine',14,'land'],['coldpine','aurelia',32,'land'],['coldpine','mistpine',18,'land'],
+['mistpine','anvil',22,'land'],['mistpine','whitestone',22,'land'],['oak_town','birch_farm',10,'land'],
+['birch_farm','robul',20,'land'],['oak_town','starfall_mine',28,'land'],['starfall_mine','chronos',20,'land'],
+['starfall_mine','velvet',30,'land'],
+['dg_mossmine','dg_sluice',65,'dungeon'],['dg_mossmine','dg_starabyss',42,'dungeon'],['dg_mossmine','dg_frostlair',55,'dungeon'],['dg_sluice','dg_sunspire',70,'dungeon'],['dg_sunspire','dg_starabyss',52,'dungeon'],['dg_frostlair','dg_starabyss',68,'dungeon'],
+['bell_meadow','centaur_plain',24,'land'],['bell_meadow','arcadia',32,'land'],['bell_meadow','redrock_lion',42,'land'],['bell_meadow','amber_salt',52,'land'],
+['snow_rabbit_hollow','silverfrost',16,'land'],['snow_rabbit_hollow','dg_frostlair',22,'dungeon'],
+['lily_fairy_glade','world_tree',18,'land'],['lily_fairy_glade','root_market',14,'land']
+];
+var MAP_REALMS = [
+{n:'极北龙域',col:'rgba(230,90,25,0.18)',bd:'#ff8a50',pts:'12,12 78,10 82,21 63,23 48,27 25,23 14,20'},
+{n:'永夜魔境',col:'rgba(155,60,210,0.20)',bd:'#ce82ff',pts:'8,22 28,25 36,36 35,47 18,52 7,46'},
+{n:'翡翠林海',col:'rgba(60,180,90,0.20)',bd:'#7ee08f',pts:'9,53 31,51 35,62 30,72 12,72 8,62'},
+{n:'圣辉帝国',col:'rgba(235,195,85,0.18)',bd:'#ffe082',pts:'54,23 82,22 86,39 84,64 77,63 68,54 56,43 53,33'},
+{n:'苍风圣原',col:'rgba(120,205,110,0.16)',bd:'#a8e6a3',pts:'36,53 58,53 56,68 41,69 35,61'},
+{n:'赤沙大荒漠',col:'rgba(230,130,50,0.20)',bd:'#ffb74d',pts:'58,62 76,63 78,79 62,82 54,70'},
+{n:'东海外海',col:'rgba(45,170,235,0.14)',bd:'#66d1ff',pts:'84,33 95,33 95,71 84,71'}
+];
+function eldMapFindPath(fromId,toId){
+if(!fromId||!toId||fromId===toId)return null;
+var adj={};
+MAP_EDGES.forEach(function(e){
+if(!adj[e[0]])adj[e[0]]=[];if(!adj[e[1]])adj[e[1]]=[];
+adj[e[0]].push({to:e[1],w:e[2],m:e[3]});adj[e[1]].push({to:e[0],w:e[2],m:e[3]});
+});
+var dist={},prev={},vis={};dist[fromId]=0;
+var q=[fromId];
+while(q.length){
+q.sort(function(a,b){return (dist[a]||1e9)-(dist[b]||1e9);});
+var u=q.shift();if(vis[u])continue;vis[u]=1;
+if(u===toId)break;
+var ns=adj[u]||[];
+for(var i=0;i<ns.length;i++){
+var v=ns[i].to,nd=(dist[u]||0)+ns[i].w;
+if(dist[v]===undefined||nd<dist[v]){dist[v]=nd;prev[v]=u;q.push(v);}
+}
+}
+if(dist[toId]===undefined)return null;
+var path=[],cur=toId;while(cur){path.unshift(cur);cur=prev[cur];}
+return{path:path,hours:dist[toId]};
+}
+var MAP_LAYER_PARENT={
+sky_court:'centaur_plain',sky_sat:'centaur_plain',sky_fall:'centaur_plain',sky_thermal:'dragon_city',sky_keep:'cloud_keep',sky_halo:'holy_cap',sky_rift:'rift_lake',
+sea_anchor:'silveranchor',sea_tidewind:'tidewind',sea_moon:'moonhook',sea_crimson:'silveranchor',sea_wreck:'silveranchor',sea_atoll:'silveranchor',sea_azure:'azure_port',sea_starbay:'starbay_main',sea_mermaid:'starbay_main',sea_fogreef:'silveranchor',sea_brokenanchor:'silveranchor',sea_tidewhisper:'starbay_main',sea_sailbay:'silveranchor',
+und_drow:'world_tree',und_crack:'dark_forest',und_sewer:'holy_cap',und_prison:'holy_cap',und_temple:'centaur_plain',und_blood:'blood_castle',
+dg_mossmine:'robul',dg_sluice:'tidewind',dg_sunspire:'crimson_desert',dg_frostlair:'silverfrost',dg_starabyss:'centaur_plain'
+};
+function eldMapDetectLoc(locStr,layerK){
+var s=String(locStr||'').trim();if(!s)return null;
+var cands=MAP_NODES.filter(function(nd){return !layerK||nd.l===layerK;});
+var best=null,bestScore=0;
+for(var i=0;i<cands.length;i++){
+var nd=cands[i],sc=0;
+if(nd.kw){var m=s.match(nd.kw);if(m&&m[0])sc=m[0].length*10+(nd.l==='main'?0:2);}
+var nParts=nd.n.split('·');
+for(var p=0;p<nParts.length;p++){var np=nParts[p].trim();if(np.length>=2&&s.indexOf(np)!==-1){var ns=np.length*12+5;if(ns>sc)sc=ns;}}
+if(sc>bestScore){bestScore=sc;best=nd;}
+}
+return best;
+}
+function eldMapDetectForLayer(locStr,layerK){
+var hit=eldMapDetectLoc(locStr,layerK);
+if(hit)return hit;
+var any=eldMapDetectLoc(locStr,'');
+if(!any)return null;
+if(layerK==='main'&&MAP_LAYER_PARENT[any.id]){
+return MAP_NODES.find(function(x){return x.id===MAP_LAYER_PARENT[any.id];})||null;
+}
+if(layerK&&layerK!=='main'&&layerK!=='dungeon'){
+var sub=MAP_NODES.find(function(x){return x.l===layerK&&MAP_LAYER_PARENT[x.id]===any.id;});
+if(sub)return sub;
+}
+return null;
+}
+function eldMapTravelInfo(st,baseH,isSeaOrSky,tgtId,useRelay){
+var race=String((st&&st.种族)||''),acc=String((st&&st.饰品)||''),wth=(String((st&&st.时间)||'').split(/\s*[·•]\s*/)[2]||'晴');
+var mts=Array.isArray(st&&st.坐骑)?st.坐骑:[],ptns=Array.isArray(st&&st.伴侣)?st.伴侣:[],asts=Array.isArray(st&&st.不动资产)?st.不动资产:[],bagS=(Array.isArray(st&&st.随身物品)?st.随身物品:[]).join(' ');
+var isDrgChild=/龙之子|半龙人/.test(race);
+var hasTrueDrg=(/龙/.test(race)&&!/亚龙|飞龙|地行龙|龙之子|半龙人/.test(race))||ptns.some(function(x){return /真龙|红龙|白龙|黑龙|银龙|霜焰|雷炎|冰雷/.test(String(x))&&!/龙之子|半龙人|不在场/.test(String(x));});
+var hasWyv=mts.some(function(x){return /飞龙|亚龙|狮鹫/.test(String(x))&&!/不在场/.test(String(x));})||/哈比|羽翼|星裔|星民|亚龙|飞龙/.test(race);
+var hasShip=asts.some(function(x){return /船员[：:]|周航运利[：:]/.test(String(x));});
+var hasHorse=mts.some(function(x){return !/不在场/.test(String(x));});
+var hasMagSaddle=mts.some(function(x){return /【(?:魔导|史诗)】[^|｜}]*鞍/.test(String(x));});
+var isMer=/人鱼|海妖/.test(race)||/潮汐珍珠|深海星泪|水下呼吸/.test(bagS+' '+acc);
+var isCen=/人马/.test(race),hasWindAnk=/苍风银铃脚链/.test(acc);
+var mode='步行',mult=1.0,tags=[];
+if(isSeaOrSky==='under'){mode='🕳️ 地渊潜行 / 暗渠穿行';mult=1.0;tags.push('地下通道禁高空直飞');}
+else if(tgtId==='sea_mermaid'){mode=isMer?'🧜 潮汐潜游 / 避水下潜':'🤿 寻引渡或避水秘药下潜';mult=isMer?0.65:1.15;tags.push('五百米深海结界');}
+else if(hasTrueDrg){mode='🐉 真龙振翼 / 托翼之礼';mult=0.08;tags.push('高空升流跨洲直飞');}
+else if(hasWyv){mode='🪽 飞行亚龙 / 羽翼空行';mult=0.14;tags.push('跨山空行');}
+else if(isDrgChild&&isSeaOrSky!=='sky'&&isSeaOrSky!=='sea'){mode='🪽 半龙翼低空掠行';mult=0.22;tags.push('低空越崖免摔·不可直登3000米浮空岛');}
+else if(isSeaOrSky==='sea'){mode=hasShip?'⚓ 自家远洋舰船':'⛵ 雇乘商船航行';mult=hasShip?0.24:0.32;tags.push('海船日夜兼程');}
+else if(useRelay){mode='🐎 官道驿站快马换乘';mult=0.35;tags.push('付费换马提速2.8倍');}
+else if(isCen){mode='🐎 人马风裔疾驰';mult=0.40;tags.push('草原风裔极速');}
+else if(hasHorse){mode='🏇 跨乘战马/坐骑';mult=0.42;if(hasMagSaddle){mult*=0.80;tags.push('魔导/史诗马鞍-20%');}}
+if(hasWindAnk&&isSeaOrSky!=='sea'){mult*=0.85;tags.push('苍风银铃脚链-15%');}
+if(isSeaOrSky!=='under'&&/暴雨|暴雪|沙暴|雷暴/.test(wth)){mult*=1.35;tags.push(wth+'恶劣天气+35%');}
+var h=Math.max(0.5,Math.round(baseH*mult*2)/2);
+return{mode:mode,hours:h,tags:tags,wth:wth,canFly:(hasTrueDrg||hasWyv)};
+}
+function eldMapCalcRoute(st,selNode,lyr,useRelay){
+var curSame=eldMapDetectForLayer((st&&st.所在地)||'',lyr);
+var routeRes=(curSame&&selNode&&curSame.id!==selNode.id)?eldMapFindPath(curSame.id,selNode.id):null;
+if(!routeRes&&selNode&&lyr==='dungeon'){
+var curMainD=eldMapDetectForLayer((st&&st.所在地)||'','main'),tgtAnchor=MAP_LAYER_PARENT[selNode.id]||'robul';
+var mrD=(curMainD&&curMainD.id!==tgtAnchor)?eldMapFindPath(curMainD.id,tgtAnchor):null;
+var baseHD=mrD?(mrD.hours+2):(curMainD&&curMainD.id===tgtAnchor?2:12);
+routeRes={path:[selNode.id],hours:baseHD,cross:true};
+}else if(!routeRes&&selNode&&lyr!=='main'){
+var hubId=lyr==='sky'?'sky_halo':(lyr==='sea'?'sea_anchor':'und_sewer');
+if(selNode.id!==hubId){var hr=eldMapFindPath(hubId,selNode.id);if(hr)routeRes={path:hr.path,hours:hr.hours+(lyr==='sky'?3:4),cross:true};}
+else routeRes={path:[hubId],hours:(lyr==='sky'?3:4),cross:true};
+}
+var rawH=routeRes?routeRes.hours:(lyr==='sky'?8:(lyr==='sea'?14:(lyr==='under'?10:12)));
+return{curNode:curSame,routeRes:routeRes,est:eldMapTravelInfo(st,rawH,lyr,selNode?selNode.id:'',useRelay)};
+}
+var HB_TABS = [
+{k:'atlas',t:'🗺️ 交互舆图',html:''},
+{
+k: 'map', t: '📜 V6.5新志',
+html:
+'<div class="hb-sec"><div class="hb-h">V6.7.0 终极全大陆 361 实景大圆满 · 三大自然秘裔与 6 新女主 · 尼希尔 · 四角色公式终校（世界书 524条 · 战斗 V3.12.2 · ver 67）</div><div class="hb-li">• <b>🌄 全大陆实景由 222 张飙升至 361 张（新增 <code>eldran-assets-4@a662a004...</code> 全套 139 张 · A–E 五批全齐）</b>：覆盖 <b>A批三大新秘境(30张)</b>、<b>B批旧漏画大地标与秘境(26张)</b>、<b>C批圣都/罗布尔/六大工艺圣地与星母内殿(42张)</b>、<b>D批七大满阶终局奇观(13张)</b>、<b>E批帝国十四名门私人庄园(28张)</b>，全部 960×540 WebP 昼夜同机位锁定，四线 CDN 容灾！</div><div class="hb-li">• <b>🌸 新增三大纯女自然秘裔族群 + 3 处独立舆图秘境 + 6 位差异化具名少女（严格公式×门槛）</b>：<b>【绯铃角魔】</b>（<b>开局可选</b> · <code>绯铃花海 (46.5,69.5)</code> · 蜜铃/铃薇 · 玫瑰岩盐换绯铃花蜜/双生铃巫术/男性无特权仅好奇）、<b>【极北雪兔裔】</b>（<code>寒镜雪洼 (31.2,26.8)</code> · 雪糯/米霜 · 换毛期贴冰散热/消暑按摩换雪兔酿）、<b>【森林妖精】</b>（<code>铃兰荫林 (26.2,54.2)</code> · 青芽/铃露 · 低空至树顶飞行/外敷内服过头治愈之泪+惊人怪力）；现存均走原生古法，生理均兼容异族胎生。</div><div class="hb-li">• <b>⚔️ 新增流浪剑士巫妖【尼希尔】+ 四名定制角色严格公式终校</b>：新增 UID 511<b>【尼希尔】</b>（Lv.30 战士·灵巧轻刃，修正 <code>致命要害</code>）；<b>空条馄饨</b>砍除 Lv.1 未达门槛副职；<b>娜娜(小红)</b>严格按 Lv.7 双脉法师公式校准为 <code>HP 198 / MP 300</code> 并砍除超门槛技；<b>莎拉</b>全项达标保留。</div><div class="hb-li">• <b>🔧 繁体兼容补字 &amp; 热更新模块脱壳就绪</b>：<code>_eldT2S</code> 补齐 <code>窪→洼 / 術→术</code> 等高频缺字，<code>core.js</code> 原生支持云端热更新仓 <code>eldran-core</code> 模块接管与本地离线双模。</div></div><div class="hb-sec"><div class="hb-h">V6.6.8 繁体中文全兼容 · 独立门店经营（12昼夜内景） · 三名定制新角色（222实景 · 世界书 511条 · ver 66）</div><div class="hb-li">• <b>🌏 繁体中文全链路兼容（港澳台玩家专属优化）</b>：核心内置超轻量繁简归一化引擎 <code>__eldT2S</code>（1000+ 繁简/异体字映射），全面打通 <b>NPC 繁体立绘识别、阵营名牌、舞台立绘列、<code>「」『』</code> 对话框、222 张昼夜实景、装备/技能/专长/副职弹窗、交互战斗与资产解析</b>，全程繁体游玩零漏图！</div><div class="hb-li">• <b>🏪 全新独立「门店经营」玩法 + 12 张 960×540 昼夜内景横幅（总计 222 张实景）</b>：工坊新增独立 <code>🏪 门店</code> 页签，涵盖六大细分业态（武器防具工坊/炼金魔药屋/甜点茶肆酒馆/奇珍华服阁/宠兽坐骑驿坊/暗巷黑市典当行），顶部实景横幅随游戏时间自动切昼夜（锁 <code>eldran-assets-3@5a960ab1...</code> 四线 CDN）；支持<b>亲自看店 vs 委托店长</b>、<b>商行直供（45%成本·跨区×1.72溢价）/ 自家手作零成本上架</b>、先租后买、四档定价与每周大客户定制单！</div><div class="hb-li">• <b>✨ 新增 3 名玩家定制具名角色（世界书 507 ➔ 511 条）</b>：黑炉街穿越破局者<b>【圣渊破局者 · 空条馄饨】</b>（Lv.1 深渊圣·龙之子）、暮色峡谷南缘法外战团首领<b>【「赤狼女王」莎拉】</b>（Lv.18 魔狼战士）与罗布尔北郊林地幼年双脉真龙<b>【迷途双脉真龙 · 娜娜（小红）】</b>（Lv.7 雷炎熔穹双脉真龙）。</div></div><div class="hb-sec"><div class="hb-h">V6.6.7 全室外昼夜实景大圆满 · 战斗V3.12.1精修 · 灵体触发双闭环（210张实景 · 世界书 507条）</div><div class="hb-li">• <b>🌄 新增 20 张 960×540 实景横幅（总计 210 张 · 92 处全昼夜双态）</b>：独立实装赤沙大荒漠 4 座新聚落全昼夜 8 张（星月古井驿/红岩狮垒/琥珀盐泉村/枯骨沙峡）与全部 12 处室外玩家私产夜景 12 张，锁 <code>eldran-assets-3@5cafc981...</code> 四线 CDN；领地政务横幅同步支持随游戏时间自动切换夜景！</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.12.1 核心修复</b>：修复灵体合体技伤害倍率平方核爆与无单体目标空耗 MP；修复伙伴/敌人 <code>|灵体:</code> 括号内 <code>｜</code> 被拦腰截断；补全敌方 <code>|灵体:</code> 对称实算；修复光暗混居（2天使+1恶魔等）圣疗净值算法；彻底清理旧版残留 <code>Lv.10实体分身</code> 冲突按钮。</div><div class="hb-li">• <b>🧭 天使/恶魔与完璧女宿主触发双闭环</b>：为露西尔/塞拉菲尔/奥蕾拉/克里斯汀/阿撒托莉/玛尔菲补齐精准复合地标触发词，并在 8 处常驻地标补入轻量引路钩子；同步统一 28 行 <code>[StatusPanel]</code> 口径与纯灵体 <code>0 / 0（待继承·未附身）</code> 规范。</div></div><div class="hb-sec"><div class="hb-h">V6.6.6 灵体共鸣大重做·完璧女宿主·沙海四新聚落（战斗 V3.12.0 · 世界书 V6.6.6 · 507条）</div><div class="hb-li">• <b>⚙️😈 多灵体共鸣与合体技（上限 4 灵体）</b>：未附身 0 攻/不可见/72h 离体倒计时；Lv.10–29 短暂投影、Lv.30+ 宿主身侧常驻显形（全属性继承宿主，好感≥60可心念召唤/召回）；同系 100%/50%/25%/15% 防爆伤递减＋混居×0.80内耗；好感 60/80/100 解锁武器自适应合体技（1次/灵体/战＋1T冷却）；新增全员固定 <code>✨ 灵体</code> 栏（含 NPC 面板）。</div><div class="hb-li">• <b>🌹 双完璧可攻略女宿主 & 双轨收服</b>：新增【圣银守誓者·露西尔(Lv.46)】与【绯烬女爵·克里斯汀(Lv.48)】；支持路线A连宿主带灵体同收，或路线B了结誓愿/复仇和平解约后在 72h 内缔结【终生真契】。</div><div class="hb-li">• <b>🏜️ 赤沙大荒漠四座常驻新聚落</b>：舆图主层新增【星月古井驿】【红岩狮垒·烈阳石村】【琥珀盐泉村】【枯骨沙峡·沙盗黑市营】，贯通南下碎星海湾与鲜鳞湾商路。</div></div><div class="hb-sec"><div class="hb-h">V6.6.4 战牧强化·偷袭等级修复·双索引静态内嵌版（战斗 V3.11.4 · 世界书 V6.6.4）</div><div class="hb-li">• <b>⚡ 双立绘索引静态内嵌（零延迟零请求）</b>：将 NAI 5·风A（78 位双立绘 / 330 张）与 NAI 5·风B（193 位双立绘 / 445 张）两份 <code>manifest.json</code> 直接静态内嵌核心脚本，开箱即刻点亮全员 1,027 张立绘与 <code>×3 / ×4 / ×5</code> 角标，免去首次联网探测。</div><div class="hb-li">• <b>✝️ 战牧惩戒全面加强（交互战斗 V3.11.4 ＋ 世界书同步）</b>：神术惩戒与钝器/圣矛伤害由 +20% 升至 <b>+35%</b> 且附带 <b>15% 破魔穿甲</b>；近战平A/钝击自动以圣力灌注（取物/魔攻高者结算，告别刮痧）；施放治疗神术新增 <b>+15%</b> 战地急救加成，攻守兼备。</div><div class="hb-li">• <b>🐛 修复偷袭怪物误显 Lv.1 致经验为 0 的 Bug</b>：战斗解析器新增三层容错——自动纠偏 AI 偷袭时漏写「阶级」列导致的列偏移、自动扫描整行 <code>Lv.X / X级</code>，并可从战斗文字说明栏反捞真实等级，彻底杜绝等级归 1 与 0 经验。</div><div class="hb-li">• <b>🐉 龙之子诞生法则双途径（世界书 UID 439）</b>：明确龙之子既可由完璧纯血女真龙「无垢凝卵」诞生（现有已登场 NPC 如菲雪/瑟莉丝均保持无垢诞生），亦可由真龙化形后与伴侣正常交合孕育子嗣。</div></div><div class="hb-sec"><div class="hb-h">V6.6.3 全员252位三画风终极立绘版（1027张全身立绘 · 单人3–5张 · 三仓全锁 Commit）</div><div class="hb-li">• <b>🌟 实装第二套 NAI 5·风B 全员 445 张立绘（独立新仓零超限）</b>：全员 252 位 NPC 补齐第二套 NAI 5 画风（<b>59 位单图 + 193 位双立绘 = 445 张 WebP</b>），独立挂载 <code>zihanzhang590-create/eldran-assets-3@c7ae52fc...</code>（四线 CDN 容灾），与 <code>music-links@c9cddd37...</code>（208 老角色 4.5）及 <code>eldran-assets-2@626695d8...</code>（44 新角色 4.5 + 330 张 NAI 5·风A + 20 张建筑夜景）构成三仓分流，彻底规避 jsDelivr 50MB 403。</div><div class="hb-li">• <b>🎨 三画风一键全局切换 × 全员 3–5 张自由切图（共 1,027 张立绘）</b>：冒险手账「立绘管理」升级为四态画风切换（<b>🌟 NAI 5·B</b> / <b>✨ NAI 5·A</b> / <b>🎨 NAI 4.5</b> / <b>🎲 跨画风随机 + ↻ 洗牌</b>，新档默认开箱即用 NAI 5·B）；启动自动并行拉取并按 Commit 缓存两份 <code>manifest.json</code>（零 404 探测），图鉴角标实时显示单人总张数（<code>×3</code> / <code>×4</code> / <code>×5</code>），全屏灯箱底栏 <b>◀ / ▶（← / →）</b> 畅刷 3–5 张立绘并可 <b>📌 设为常用</b> 单人锁定。</div><div class="hb-li">• <b>📂 存档兼容与无缝继承</b>：核心升级至 <code>ver 58 / data-v 6630</code>，旧版 <code>eld_vn_pins</code> 锁定与命途存档冷备 100% 向下兼容；配套世界书保持 V6.6.1 原样（501 条），导入新卡自动热洗楼层，老存档无缝续玩。</div></div><div class="hb-sec"><div class="hb-h">V6.6.2 全员252位双画风立绘实装版（NAI 4.5 × NAI 5 · 多立绘灯箱 · 锁 Commit 防 403）</div><div class="hb-li">• <b>🖼️ 全员 252 位 NPC 立绘全覆（补齐 44 位新角色与市井平民）</b>：原 208 位老角色维持锁定 <code>music-links@c9cddd37...</code>；新增 36 位核心新角色与 8 位 <code>UID 330</code> 平民 NAI 4.5 立绘及 <b>330 张 NAI 5（174 单图 + 78 双立绘）</b>与 20 张建筑夜景统一锁定 <code>eldran-assets-2@626695d8...</code>，四线 CDN 自动复用最快线路并防超 50MB 403。</div><div class="hb-li">• <b>🎨 NAI 5 ⇄ NAI 4.5 双画风一键切换 × 零 404 多立绘灯箱</b>：冒险手账「立绘管理」新增全局画风切换（<b>✨ NAI 5 新版 / 🎨 NAI 4.5 经典 / 🎲 跨画风随机 + ↻ 洗牌</b>，默认开箱即用 NAI 5）；前端自动拉取并缓存 <code>portraits_nai5/manifest.json</code> 精准识别全部双立绘角色，单图角色零多余 404 探测。全屏大图灯箱底栏新增 <b>◀ / ▶ 切图（支持键盘 ← / →）</b> 与 <b>📌 设为常用</b> 单人锁定，切换后实时同步对话框与楼顶舞台。</div><div class="hb-li">• <b>📋 词典补齐与无缝继承</b>：补全 8 位平民阵营与称谓、<code>绯雪圣礼使/圣诞老人/奥莉/莉薇</code> 别名及 8 位新增男性词典；核心升级至 <code>ver 57 / data-v 6620</code>，导入后自动热洗已有楼层。世界书保持 V6.6.1 原样（501 条），老存档 100% 无缝继承。</div></div><div class="hb-sec"><div class="hb-h">V6.6.1 命途存档与跨卡迁移合并版（多档隔离 · 世界书对齐 · 一键全导入）</div><div class="hb-li">• <b>📂 命途存档与档案迁移二合一</b>：将开局「命途存档」与「旅者档案迁移」合并为全站共享的 <code>◆ 命途存档与跨卡迁移中心</code>（降临铭刻与冒险手账双端直连），一套界面搞定开局模板、换卡续玩、导入旧 <code>.jsonl</code> 对齐世界书与跨设备文件冷备。</div><div class="hb-li">• <b>🛡️ 三层独立防串档架构</b>：<code>上次开局[自动模板]</code> 仅创角写入、<code>4个手动固定槽</code> 永久锁定、<code>近期聊天档(最多8档)</code> 按 <code>chatId</code> 独立后台静默留档，彻底杜绝多聊天互覆盖与串档。</div><div class="hb-li">• <b>⚡ 智能一键全导入 ＋ 世界书对齐守护</b>：顶栏实时检测当前世界书挂载人设，换绑新版世界书或切档时一键刷正；在已有对话楼层点击全导入自动锁死楼层仅同步世界书与双仓/编年史，0 号楼空白聊天则一步无缝续玩；新增全量冷备 <code>.json</code> 导出/导入（100% 兼容 V6.4–V6.6 旧导出文件），无惧清理浏览器站点数据或换设备。</div></div><div class="hb-sec"><div class="hb-h">V6.6.0 暗教·天使恶魔·命途本地存档·全私产父子切图大扩展版</div><div class="hb-li">• <b>🕯️ 三大新黑暗宗教反派 ＋ 6 位具名首领</b>：新增【猩红渴肉教团】（玛尔戈斯/伊芙蕾）、【永黯虚空圣会】（克洛维斯/维斯塔）、【灰烬灾疫密教】（墨尔维斯/卡拉），与残星教团构成四大跨陆暗敌。</div><div class="hb-li">• <b>⚙️ 机械天使 × 😈 灵体恶魔纯对立体系与双可选种族</b>：新增 4 位对立 NPC（塞拉菲尔/奥蕾拉/阿撒托莉/玛尔菲）及可选种族 <code>机械天使[伪附身]</code>、<code>灵体恶魔[伪附身]</code>；终生唯一宿主同生共死、MVU 直接呈加成后宿主面板并挂附身状态徽章；战斗 <b>V3.11.3</b> 实算双态 Buff/恶魔圣光痛击 +30% Debuff 及 <b>Lv.10+ 实体分身</b>主动技。</div><div class="hb-li">• <b>🩸 血奴上限全面放宽 & 🍺 四维声望酒馆风评系统</b>：血奴限额放宽至 新裔5/男爵15/子爵30/伯爵60/侯爵以上无上限；四维声望高/低将在各大酒馆自然触发赞美歌颂或诋毁造谣风评，MVU 顶栏同步亮出风评胶囊。</div><div class="hb-li">• <b>🏛️ 舆图醒目可点建筑画廊 ＋ 全 13 处玩家私产父子切图 ＋ MVU 协会等级修复</b>：勾选「建筑」后节点亮起醒目可点金边 <code>🏛️N</code> 胶囊，直开建筑与庄园大图画廊并连灯箱赏大图；全部 13 处玩家庄园/商行/舰船（含白百合圣赐庄园）接入正文楼顶父子切图与舆图；修复 MVU 协会 F–S 徽章漏显；统一星璃/米露/阿丽亚归入 <code>✨ 星辉/天穹</code>。</div><div class="hb-li">• <b>📂 降临铭刻「命途存档抽屉」</b>：新增跨聊天本地存档抽屉（含 <code>上次开局 [自动]</code> ＋ 4 个自定义用户保存槽位），一键读写全部捏人表单。</div></div><div class="hb-sec"><div class="hb-h">V6.5.4 182全昼夜实景升级版 · 20城内建筑夜景双仓路由 · 舆图可勾选建筑栏 · 正文父子地标切图</div><div class="hb-li">• <b>🌙 20 座城内单体建筑夜景全实装（182 张总实景 · 76 处昼夜双态）</b>：新增 <code>eldran-assets-2@main/locations/</code> 独立四线 CDN 路由专载全部 20 张 <code>bld_*_night.webp</code>（圣都10/罗布尔3/夜宴王都2/潮风港/银溪渡/绯月古堡/世界神树/赤焰王庭），原 162 张继续锁定 <code>music-links@c9cddd37...</code>，四线失败自动回退白天原图零 404。</div><div class="hb-li">• <b>🏛️ 舆图顶栏新增可勾选「建筑」复选框（默认不勾选）</b>：平日保持极简舆图界面；勾选后立即在 8 座主城亮起 <code>🏛️</code> 建筑角标、展开底部详情卡的城内建筑昼夜实景栏，并在无建筑节点提供 8 城 20 建筑直达入口。</div><div class="hb-li">• <b>🌄 正文顶部抵达名片新增「父子地标双向切图 ＋ 主城下属建筑浏览」</b>：身处子建筑可一键切看 <code>🌄 主城全景</code> 或切回 <code>🏛️ 当前建筑</code>；身处 8 座含建筑主城亦可直接展开 <code>🏛️ 城内建筑(N) ▾</code> 自由预览全部下属建筑实景，全程自动联动 19:00–05:59 夜景与全屏赏大图。</div></div><div class="hb-sec"><div class="hb-h">V6.5.3 终校全通精修版 · 162全昼夜地标防截胡 · 战斗 V3.11.2 · 491条世界书双向闭环</div><div class="hb-li">• <b>🗺️ 抵达名片防截胡全修</b>：收紧圣都跨城宽泛词（修复<code>黑曜堡垒·演武场</code>、<code>龙脊王城演武场</code>、<code>星辉白玉城外环</code>误弹圣都）；调优<code>霜花暖穹</code>、<code>暗影集市酒廊</code>与<code>断云赤棘空堡</code>匹配次序；悬浮 BGM 播放器补齐 <code>testingcf</code> 国内高速首跳。</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.11.2 全技能入库</b>：26 位新 NPC 的 24 门专属技能全量补录至战斗核心 <code>KMP</code> 与群攻/控场/毒刃判定表，彻底消除默认耗蓝或错类结算。</div><div class="hb-li">• <b>📚 491 条世界书地标反向引路闭环</b>：银溪渡、夜宴王都、白露溪修道院、白石关、凛冬圣脊雪山、寒松堡、冰晶峡谷、圣都下城钟声里、蔚蓝港、鲜鳞湾、黑炉街、五大地下城图鉴与苍风圣原全部补齐新 NPC 常驻引路钩子，并统一全书战斗与版本口径至 <b>V6.5.3 / V3.11.2</b>。</div></div><div class="hb-sec"><div class="hb-h">V6.5.2 终极故事大扩展版 · 26 位鲜活 NPC(491条世界书) · 162张全大陆昼夜地标与建筑实景(56室外全昼夜) · 节日盛装联动</div><div class="hb-li">• <b>🎭 新增 26 位强故事线 NPC（0 常驻 Token · 全带地标触发）</b>：含 5 位岁时节日限定盛装奇人（女圣诞老人<b>诺艾尔</b>、极光冰雕匠<b>露丝卡</b>、盲眼花灵琴师<b>薇奥拉</b>、深海拾遗巫女<b>汐琳</b>、千面梦魇女爵<b>瑟兰</b>，状态栏日历倒计时/节期当天自动括号播报出没地点）；高阶孤僻女龙之子<b>瑟莉丝</b>(Lv.38)×隐情太古龙母<b>法芙娜</b>(Lv.62)母女宿命线；5 位鲜活酒馆灵魂人物（断矛端酒娘<b>莫妮卡</b>、银铃猫裔打杂丫头<b>温妮</b>、断锚独眼老板娘<b>格蕾塔</b>、银溪渡算盘账房<b>艾米雅</b>、夜宴暗影侍酒娘<b>丝黛拉</b>）；出逃烤肉战牧修女<b>布兰琪</b>与逃家翡翠二公主<b>奥莉薇亚</b>；以及圣剑姬<b>伊索尔德</b>、血猎×血族姐妹<b>凯瑟琳/尤菲</b>、森/暗双生精灵<b>希尔瓦娜/卡西娅</b>、水闸船医<b>海伦娜</b>、坠星歌姬<b>星汐</b>、失忆日轮遗偶<b>阿丽亚</b>、病弱谋士<b>维罗妮卡</b>、怕深海人鱼<b>米洛拉</b>、寻父女铁匠<b>艾尔莎</b>与断矛人马女骑<b>伊莲娜</b>。</div><div class="hb-li">• <b>🛠️ 前端 4 项体验精修</b>：手账内置图鉴切阵营/检索改局部刷新彻底零回顶；<b>塞勒涅/星岚/璃月/星遥/星璃</b>全部迁回 <code>✨ 星辉/天穹</code> 阵营；状态栏 <code>👥 在场</code> 升级为迷你可折叠芯片，彻底杜绝完整伙伴卡在场被切碎刷屏；日历行自动括号提醒节日盛装 NPC 实时位置。</div></div><div class="hb-sec"><div class="hb-h">V6.5.1 精校完全版 · 白荆棘圣诞节 · 五大地下城(73地标) · 副职重平衡</div><div class="hb-li">• <b>🔧 V6.5.1 全量精校修复</b>：修复五大地牢图层主城反向误判；补全战斗 V3.11.1 五大地牢地下暗处（血族防白昼误晒）、室内长柄与涨潮浅水涉行实算；接入 12/24–25 圣诞商行 +15% / 领地民心 +3 唯一数据源实算；探险页签按所在地自动选地牢、远洋避险委任排重、开局副职门槛即时提醒与世界书 4 处口径统一。</div><div class="hb-li">• <b>🎄 人族圣诞盛典【白荆棘圣诞节】（12/24–25）</b>：嵌入冬月圣火守夜周高潮，圣都与人族诸城立起冬青银松圣树、办红冬青圣诞夜市与壁炉拆礼约会；状态栏日历自动倒计时提醒，节期旅店/酒馆/夜市 8 折、帝国领地民心 +3、商行周收 +15%、圣诞双日赠礼好感 ×1.5。</div><div class="hb-li">• <b>🗝️ 交互舆图第 5 图层【五大地牢】× 73 张专属地标横幅</b>：精准标绘【一阶·苔石狼嗥古矿窟】【二阶·潮蚀沉钟旧水闸】【三阶·炽沙日轮太阳碑廊】【四阶·冰脊古龙眠寒窟】【五阶·太古星辉裂隙深渊】坐标与三幕机关机制，全套接入 <code>dg_*.webp</code> 抵达转场名片、大陆直算耗时与工坊遗迹三幕锁骰。</div><div class="hb-li">• <b>⚒️ 副职高门槛重塑 × 委托收益防倒挂</b>：六艺拆为【民生三艺（Lv.3+·1.5–2.5金）】与【高精秘法三艺（技师5金/炼金6金·魔力≥80/附魔8金·魔力≥120+魔力感知）】，取消街边 15 银拿证；工艺委托纯代工费封顶在同阶冒险悬赏 35%–45%，普通商铺按 65%–75% 回收，珍宝阁寄售限 3–5 件/周。</div></div><div class="hb-sec"><div class="hb-h">V6.5.0 差分胶囊 · 68地标转场 · 情绪滤镜 · 留守实算 · 风闻录 · 开局技能自动补全</div><div class="hb-li">• <b>🗺️ 新增极北地标【深渊峡谷 · 堕落龙渊】</b>：独立拆离诺克蒂娅隐世禁地（<code>abyss_canyon.webp</code>），接入 68 张地标四线 CDN，舆图角标同步新增 <code>🌊</code> 港口与 <code>👥</code> 驻守伙伴显示。</div><div class="hb-li">• <b>✨ 0 Token 前端全面进化</b>：状态栏新增数值变动差分胶囊（HP/MP/EXP/财富/声望/好感）；跨城换地自动弹可折叠 16:9 抵达风景名片；立绘支持情绪/重伤/高好感纯 CSS 滤镜，手账新增 208 位按需检索图鉴与逐条删直链。</div><div class="hb-li">• <b>🏛️ 留守岗位实算 × 羁绊四阶刻度 × 大陆风闻录</b>：留守伙伴按职业/副职/种族自动折算收益（上限 +20%），羁绊墙标注 40/60/80/100 里程碑刻度，手账自动归档近 15 楼【风闻/号外/传闻】。</div><div class="hb-li">• <b>⚔️ 战斗 V3.11.0 × 降临铭刻硬锁</b>：双人连携按双方职业/元素特化招式名与反应（含光暗终焉共鸣/炽霜融爆/双龙耀世等）＋5大地域/天气元素词条；开局高等级自动配齐里程碑技能，等级 1–100 / 金币 0–100,000 / 银币 0–99 / 声望 ±100 全硬钳制。</div></div><div class="hb-sec"><div class="hb-h">V6.4.5 208位立绘×67地标提速 · 蔚蓝港归位东海 · 顶栏上下排布 · 旧档免重捏续玩 · 多人防串台</div><div class="hb-li">• <b>🏰 开局三栏多资产 × 唯一数据源实算</b>：支持庄园/商行/港口/龙巢/血堡跨栏多选开局；状态栏折叠卡与政务面板共用唯一实算公式（同步覆盖 7 大满阶奇观与血堡+商行联营）。</div><div class="hb-li">• <b>🖼️ B+A 全身立绘引擎（208位NPC正式实装）</b>：内置 208 位全员 2:3 全身立绘精准白名单与 6 组简称别名，开箱默认亮图（四线 CDN 自动容灾、路人零 404，含 67 处交互舆图建筑横幅与 Esc 分层关闭）；楼顶可折叠全身舞台 + 对话框智能锁脸 + 点击弹全屏毛玻璃大图；手账随时一键开关省流或自定义直链覆盖。</div><div class="hb-li">• <b>📖 编年史 / 羁绊墙 / 里程碑 / 档案迁移</b>：手账新增自动编年史、好感关系墙与 10 项传奇里程碑，并支持一键导出/选文件直写世界书（含双仓、编年史与自定义立绘）。</div><div class="hb-li">• <b>🛡️ 465 条世界书全量校准</b>：恢复 29 条高频规则 AND_ANY 双词防误触，统一 7 大终局奇观、四季节庆历法、传家本命铭刻规范与法外三港 NPC 档案。</div></div><div class="hb-sec"><div class="hb-h">V6.3.2 独立港口 · 自由王城 · 四法外港入图 · 远洋锁骰 · 三皮肤全域同步</div><div class="hb-li">• <b>🌊 第 7 类独立资产【海湾与港口】</b>：新增 10 段港口折叠卡与全套港口政务面板（Lv.1 荒湾木栈 → Lv.4 沧海自由枢纽），支持 5%–25% 实时关税滑块、六大港建、三岗人事（港务总管/缉私水师长/船坞大匠），并与商行自动激活【海陆免税通商 +15%】，自船靠泊 0 关税半价极速修船。</div><div class="hb-li">• <b>👑 化外终局【自由王城 Lv.5】& 圣都双机构 Lv.2+ 统一开放</b>：自由自治领新增 Lv.5 自由王城（800 人口、全设施 Lv.3 造价 -15%、×1.55、0 皇室税），全面对标帝国 ✦圣阶；白石女仆协会与晨露自愿契约所统一向 Lv.2+ 自由领开放（须签《境外禁虐履约保证书》）。</div><div class="hb-li">• <b>⛵ 远洋高频遭遇锁骰面板</b>：工坊中枢新增第 4 拓展页签【⛵ 远洋】，内置四条东海航线（35%/60%/70%/85% 遭遇率）、恶劣天气 +25% 海怪权重与十二类动态事件锁骰，战斗类自动生成海战/水下衔接指引。</div><div class="hb-li">• <b>🎨 状态栏默认展开＋一键折叠 & 三套可切换皮肤</b>：状态栏顶栏与悬浮条新增【▾ 收起/展开】与三皮肤切换（⚜️ 黑金圣殿 / ❄️ 圣龙霜金 / 🌹 绯月暗红），并彻底修复降临铭刻速开路线错配与种族切换脚本报错。</div></div><div class="hb-sec"><div class="hb-h">V6.2.0 圣龙霜金双入口 · 战斗V3.10防爆平衡 · 商情/探险/手账/暂存单 · 17大心结支线与大陆奇观</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.10.0 防爆重构</b>：多项常规增伤改为加算池（超 +120% 启动边际递减），彻底根治中后期数值膨胀；同步实装舰船改装/任职/奇观【太古海神灯塔/太古星帆核心】海战护盾与炮威联动与水下非水栖禁骑铁律。</div><div class="hb-li">• <b>⚒️ 交互中枢四大新页签（零 Token 懒加载）</b>：右上角工坊中枢新增【📖 冒险手账】【📈 每周跑商行情】【🏛️ 遗迹三幕防 S/L 锁骰】与【📋 跨面板行动暂存单】，一键打包同步叙事。</div><div class="hb-li">• <b>🌹 世界书 457 条深度拓展</b>：新增学者巷双宗师裁缝甜点店主【灵罗娃娃·格温】、17 位核心伴侣 50/80/100 纵向心结支线与庄园共处剧场、满阶【大陆奇观工程】、季度【鎏金苍穹秘密大拍卖会】及五大异域长线扎根闭环。</div></div><div class="hb-sec"><div class="hb-h">V6.1.0 圣龙专精 · 四维商界 · 舰船海战水下 · 化外自治领 · 全资产升阶与多产合并</div><div class="hb-li">• <b>✨ 圣·龙之子独立圣光/破魔七脉 & 人龙双爵位三胶囊</b>：彻底区分普通龙之子与圣·龙之子种族专精；状态栏顶部自动拆分为人族爵位👑、龙庭尊位🐉与帝国官职🏛️最多三枚彩色徽章。</div><div class="hb-li">• <b>⚖️ 第四维声望【商界】</b>：商贸、工艺委托、拍卖与中立城邦独立核算商界声望（20/50/80 享折扣与净利加成，≤-75 亮牌 🚨 被商会封杀），不再万物皆加人族声望。</div><div class="hb-li">• <b>⚓ 舰船政务 + 海战守护 + 水下血战（战斗 V3.9.0）</b>：2 水手操 1 门有效火炮，支持总舵手/首席炮长/水手长委任、炮阶船壳改造与船规定制；海战敌方必攻船体，主角或手动队友消耗本回合行动下令全炮齐发；船体归 0 沉没时常规全灭，人鱼/海洋种族或携避水道具可【🌊 弃船入海】无缝转入【水下独立战区】（三档水下适应度与溺水 Debuff）。</div><div class="hb-li">• <b>🏕️ 化外自由自治领 & 全资产升阶/合并联营</b>：全种族免爵位在人族疆域外自建 0 皇室税、无圣法领地（奴隶仅限罗布尔/战俘，可正常行商）；新增【⬆️ 升阶目标】页签、设施 Lv.1–Lv.3 升级（圣裔领地/双界龙庭独尊 ✦圣阶）、跨产切页保草稿、金库互调与同类资产【🤝 合并扩编】！</div></div><div class="hb-sec"><div class="hb-h">V6.0.1 龙之子七脉 · 5倍大舆图 · 金库双仓 · 留手活捉 · 防炮灰全量修复</div><div class="hb-li">• <b>🐉✨ 全新独立双源【龙之子 / 圣·龙之子】</b>：无父系完璧母系无垢凝卵，血脉前缀直标 7 大龙脉，独立无分支、全兵器免跨职、随级五阶贴肤龙鳞甲（含战盔叠穿人甲封顶85%）、实体半龙翼低空掠行（不可登浮空岛）、三倍食量大胃王，含 16 门专属龙脉异常技与创角快捷预设。</div><div class="hb-li">• <b>🗺️ 5 倍史诗大舆图 & 11 座人族卫星村镇</b>：全大陆东西扩至 2600–3200 km（纯硬核无传送阵，新增官道驿马换乘），蔚蓝港归位人族南岸海港，补标碎星海湾与 11 座卫星村镇（顶栏开关可切）。</div><div class="hb-li">• <b>💰 资产/宝窟金库直扣建房 & 人事单职互斥</b>：领地/龙巢新增独立金库（公仓变现直入、建房优先扣金库），私仓支持单件/批量自由存取，大账房/总管家/守备教头全资产单职互斥灰禁。</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.8.1 & 三层防掉格式</b>：新增【🪢 留手活捉】开关（35%收力+1HP锁血制服+≥15级威压生擒）与【🩹 0HP 重伤休养3天禁出战 & 0 EXP】防炮灰；8 条折叠卡零回溯提速并配完整 JS 兜底重建器。</div></div><div class="hb-sec"><div class="hb-h">V5.9.0 浮空岛纯女性圣域 · 龙血局部显化 · 百工扩容 · 经验药水重平衡</div><div class="hb-li">• <b>☁️ 浮空岛【星陨悬庭】重制（绝尘纯女性圣域 · 星母掌权）</b>：彻底废除飞空艇设定，四百十二年无外人踏足；新增两大苍穹新种族<b>【星穹星裔】</b>与软萌<b>【浮绒云羊族】</b>、五大云端圣域、云端垂钓池与 6 位角色（丰满温威的至高<b>星母塞勒涅</b>、星岚、璃月、星遥、云羊女仆长绵朵、云茶小羊绒雪）。</div><div class="hb-li">• <b>🐉 龙骑士 / 圣·龙骑士【局部龙血显化】（战斗 V3.8.0 实装）</b>：探索常驻【龙瞳洞悉】与【虚幻光翼瞬跃/高空免摔】；未骑龙时战斗每战限开 1 次（15MP·2回合，不占出手），获 15% 最大生命龙鳞护盾、+10% 穿甲且豁免室内长柄冲锋限制（圣·龙骑额外净 1 负面），与骑龙互斥不超标。</div><div class="hb-li">• <b>⚒️ 六大工艺大扩容（新增 31 项造物与 4 门铭文）</b>：新增铁皮硬化药剂/圣光解咒露/龙息抗性合剂/魔导自动渔轮/发条侦察雀/避水呼吸面罩/恒温营帐/鹿皮消音猎靴/百鱼宴等全套造物与【轻盈/汲蓝/聚财/反重力星纹】铭文。</div><div class="hb-li">• <b>🧪 经验药水三重防刷锁</b>：新增 7 日<b>【以太饱和CD】</b>、单瓶经验封顶（低级≤300/中级≤1800/浓缩全生限3瓶且高倍职按1倍结算）及地牢/奇观硬原料（8金/30金/120金）。</div></div><div class="hb-sec"><div class="hb-h">V5.8.5 舆图全地标精准定位与本族自动发送 · 冷门百族群像(新增22位NPC含瑶瑶) · 女仆分部 · 鱼饵降价</div><div class="hb-li">• <b>🗺️ 高清大陆舆图底图上线</b>：接入 <code>eldran-world-map.png</code> 三节点加速直链，无网自动无缝回退离线羊皮纸矢量底图；<b>MVU 状态栏顶栏所在地改为全宽横排</b>，长地名彻底告别竖排挤压。</div><div class="hb-li">• <b>🦌 鹿裔家园【雾隐鹿谷】全面扩容 × 磨角定情</b>：新增六大生活建筑（百草雾屋/灵泉暖浴池/茸角工坊/古桦篝火坪/雾幕哨塔/静谧鹿角林）、<b>互相摩擦鹿角【贴角礼/鹿角之誓】</b>、望日满月雾灯节与 5 位常驻乡亲（芷兰/枫影/露芽/嘴硬黏人灵鹿女瑶瑶/银枝婆婆），并补齐<b>犬裔(粟米/烈影)、兔裔(白果)、狗头人(小铛)、梦魇(幽璃)、蛛网(织月)、史莱姆(莹泡)、花灵(绯蕊)、哈比(晴羽)、狮裔(沙琳)、人偶(星璃)、不死冥裔(幽纱)、火灵(炽绒)、冰元素(凛晶)、食人魔(碎岩)</b>共 15 位冷门种族常驻乡亲与家园建筑习俗！</div><div class="hb-li">• <b>🏛️ 白石女仆协会诸城分部</b>：圣都总馆延伸至奥蕾莉亚、维尔薇特、晨钟城、银溪渡、潮风港、月钩岬、银锚湾、橡木镇与霜铁要塞，新增待聘炼金疗养女仆<b>菲莉丝</b>(58金)与海风膳房女仆<b>珊妮</b>(62金)。</div><div class="hb-li">• <b>🎣 五阶鱼饵亲民降价＋实效增强</b>：精良3银(+1.6%/+0.5%)｜稀有10银(+3.0%/+1.0%)｜珍稀28银(+4.5%/+1.6%)｜传说海渊龙涎圣饵由2金大降至<b>65银</b>(+6.0%/+2.2%，单竿5分)！</div></div><div class="hb-sec"><div class="hb-h">V5.7.0 圣都女仆/契约圣法 · 远程战术优势 · 80+好感挡刀 · 罗布尔百族生态</div><div class="hb-li">• <b>🏛️ 圣都女仆公馆 × 晨露自愿契约所 × 罗布尔≤Lv.9上限</b>：圣都中城新增【白石专属女仆公馆】（玛格丽特、特级政务女仆克莱尔，45–120金，终身唯一主人·禁退换转卖），外环新增【晨露自愿契约所】（公证女官安洁、自愿兔裔佩妮，8–35金，无铁笼无颈环，地位低于女仆）；非自愿虐待即触圣法严裁！罗布尔铁枷奴隶场硬锁货源上限 ≤Lv.9。</div><div class="hb-li">• <b>🏹 六职业远程优势 × 80+好感残血挡刀（战斗 V3.8.0）</b>：游侠远狙先手+25%（苍穹狙击+5%、免多人摸近惩罚、白昼罚减半、91+大失败仅转正面不遇袭）；队伍有前排近战时，敌方近战75%被前排牵制且后排获额外闪避（<b>游侠+18%/法咒祭+10%</b>）；<b>好感≥80的队友/仆从/奴隶/坐骑</b>同享伴侣级 <b>75%残血挡刀</b>（但誓约连携技仍为伴侣专属）。</div><div class="hb-li">• <b>🏘️ 罗布尔【灰石百族杂货市】× 妮可拉盲盒大砍 × 钓竿识别修复</b>：新增哥布林修械匠【叽咕】与矮人女掌柜【洛蒂】展现百族共存日常；妮可拉奇货袋专长爆率由30%大砍至 <b>1%（限定1次，7日CD）</b>；彻底修复五阶钓竿与别名鱼饵识别。</div></div><div class="hb-sec"><div class="hb-h">V5.6.0 纯离线矢量简易舆图 · 真龙龙巢 · 蛇族扩充 · 全库触发大修</div><div class="hb-li">• <b>🗺️ 纯离线羊皮纸矢量简易舆图（0 Token · 0 外链秒开）</b>：切至左侧第 1 页「🗺️ 交互舆图」，内置纯离线手绘风 SVG 羊皮纸山河海域与势力疆域底图（零外部图床请求不卡不报错），支持大陆/苍穹/海域/地渊四层切换、实时状态栏定位与通缉/资产/任务角标、最短路径与坐骑/真龙【托翼之礼】耗时演算及「🧭 一键启程」！</div><div class="hb-li">• <b>🐉 真龙专属【龙巢领地】与四态政务双仓</b>：纯血真龙（及觉醒真龙亚龙）可在极北与雪山开辟【🐉 龙巢领地】写入 /不动资产，点击卡片打开四态政务统筹宝窟魔晶、7 大龙巢设施（熔岩锻炉/极光温巢/龙巢孵育池等）、自定义巢律与【龙眠】修行红利！</div><div class="hb-li">• <b>🐍 盘蛇温泉谷 · 拉弥亚群像扩充</b>：新增绿翡毒药师<b>翠鳞</b>（独制耐寒暖血温泉膏）、墨玉缠卫<b>汐雅</b>、纯白治愈幼蛇<b>糯糯</b>，并全面补强赤璃与全库 151 位 NPC 的两级触发词与 21 处枢纽常驻名册引路！</div><div class="hb-li">• <b>🐉 龙族五阶龙鳞/利爪 × 双形态隔离 × 三大双血脉</b>：亚龙灰禁人类兵器/人甲/六职，直接进化五阶爪鳞（Lv.30+可挑战试炼觉醒真龙一次性补职补技）；真龙龙化自动切换龙鳞+龙爪+巨龙技能组；补齐辉金霜焰/雷炎熔穹/极夜冰雷双血脉与【🔥燃烧】【🧊冻僵】异常。</div><div class="hb-li">• <b>💻 PC / 手机三态自适应修复</b>：悬浮条支持「自动 ➔ 💻PC ➔ 📱手机」三态循环，PC 端状态栏与交互舆图自动无损宽屏放大。</div></div><div class="hb-sec"><div class="hb-h">八大奇观 · 界隙天坠湖 · 月钩岬 · 铁棘塔</div>' +
+'<div class="hb-li">• <b>🌌 无源神迹【界隙天坠湖】</b>：大平原东南与沙海交界百米黑崖盆地，悬空天瀑滋养星液奇鱼，湖畔炼金/附魔享<b>+15%圣地加成</b>并伴生星辉钻与星液琉璃坠。</div>' +
+'<div class="hb-li">• <b>铁棘塔重刑狱</b>：B1潮汐水牢｜1F放风坪(14:00黑市/周三05:30驳船)｜2F重犯区(女狱友<b>米蕾娅</b>)｜3F贵族单间｜顶层狱长厅；每晚<b>22:00换岗15分盲区</b>。</div>' +
+'<div class="hb-li">• <b>垂钓圣地·月钩岬</b>：百竿栈桥、制竿秘饵坊与高价【珍鱼悬赏栏】(+50%~100%)，首席钓圣<b>露西娅</b>坐镇。</div></div>'
+},
+{
+k: 'build', t: '⚔️ 战斗星盘',
+html:
+'<div class="hb-sec"><div class="hb-h">死斗先手潜行检定 × 跨职武器铁律 × 多人同乘</div>' +
+'<div class="hb-li"><span class="hb-tag">防口胡偷袭</span>正文禁口胡偷袭秒杀或提前扣血，开战由面板<b>锁骰掷 D100 潜行检定</b>(重甲-25%/骑乘龙化-30%/敌高≥5级锁死0%反遇袭/≥91大失败反遇袭)；成功仅主角首击<b>+20%</b>且仅控主目标1人；<b>游侠远程狙击+25%</b>且豁免多人惩罚、91+大失败不反遭贴脸遇袭。</div>' + '<div class="hb-li"><span class="hb-tag">远程掩护</span>我方有前排近战时，敌近战75%被牵制且后排享距闪（<b>游侠+18%/法咒祭+10%</b>）；<b>好感≥80队友/仆从/奴隶/坐骑</b>同享伴侣级<b>75%残血挡刀</b>（不含伴侣专属连携技）。</div>' +
+'<div class="hb-li"><span class="hb-tag">跨职惩罚</span>强拿他职兵器倍率压至<b>×0.65</b>、禁用【武器】技与分支克制（【圣遗】与纯兽/真龙爪鳞豁免）。</div>' +
+'<div class="hb-li"><span class="hb-tag">多人同乘</span>战马/人马2人、亚龙/龙化真龙20人；同乘受等量初始伤并各自独立结算防具/双抗/护盾，绝不误伤地面友方！</div></div>' +
+'<div class="hb-sec"><div class="hb-h">3.0% 圣职星盘 × 圣龙骑升格 × 独立马鞍</div>' +
+'<div class="hb-li">• 未认证常规纯血于<b>✦ 觉醒</b>星盘掷骰认证（<b>固定3.0%</b>冲天金光，每档锁1次防刷）；战马/亚龙须系独立【🪑 马鞍】方可骑乘（真龙禁套鞍）。</div></div>'
+},
+{
+k: 'fish', t: '🎣 垂钓合徽',
+html:
+'<div class="hb-sec"><div class="hb-h">西幻垂钓 × 五阶竿饵 × 整数KG × 固定EXP</div>' +
+'<div class="hb-li"><span class="hb-tag">双红线</span>鱼外奇物基础＜1%(封顶≤5%)｜贵重鱼(封顶≤10%)；整数KG计市值，EXP按品阶定额(+3/+12/+45/+180/+600)；支持挂机连钓、界隙湖与悬空天瀑云海专属鱼池，100耐力归零锁<b>24h CD</b>。</div>' +
+'<div class="hb-li"><span class="hb-tag">15合徽</span>任意两门副职齐达二阶·匠师即亮流金联合徽章，联动工坊+8%/修缮+60%/爆弹+20%。</div></div>'
+},
+{
+k: 'craft', t: '⚒️ 遗兵工坊',
+html:
+'<div class="hb-sec"><div class="hb-h">五大太古星辉遗兵 · 传闻与掉落链</div>' +
+'<div class="hb-li">• <b>《黎明断誓》</b>：断矛诗人里昂 ➔ 沉没星辉神殿底层泰坦。｜<b>《蚀月银牙》</b>：11/15大拍卖/截杀残星/封魔井。</div>' +
+'<div class="hb-li">• <b>《逐星之羽》</b>：银锚湾购图 ➔ 沉船坟场。｜<b>《星陨残卷》</b>：星陨环礁海底塔。｜<b>《裂穹残脊》</b>：冰脊龙眠秘窟。</div></div>' +
+'<div class="hb-sec"><div class="hb-h">一站式交互中枢（点右上角 ⚒️）</div>' +
+'<div class="hb-li">• 集成六大工艺、自创蓝图、<b>🎣 挂机垂钓</b>、<b>✦ 3.0%职业星盘</b>与<b>🏛️ 四态资产政务（领地/商行/血堡/龙巢）</b>，关闭即 0 常驻负担！</div></div>'
+}
+];
+function closeHandbook() {
+var nodes = doc.querySelectorAll('#eld-hb-modal');
+for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+if (topWin.__eldHbEsc) {
+try { doc.removeEventListener('keydown', topWin.__eldHbEsc); } catch (e) {}
+topWin.__eldHbEsc = null;
+}
+}
+function openHandbook(initTabK) {
+if (topWin.__eldCraft && typeof topWin.__eldCraft.closeModal === 'function') topWin.__eldCraft.closeModal();
+if (doc.getElementById('eld-hb-modal')) {
+closeHandbook();
+return;
+}
+var m = doc.createElement('div');
+m.id = 'eld-hb-modal';
+m.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483000;background:rgba(6,5,3,0.82);display:flex;align-items:center;justify-content:center;padding:52px 12px 24px;box-sizing:border-box;margin:0;';
+var activeK = initTabK || 'atlas';
+var bgSt0 = topWin.__eldMapBg || {};
+var curSt = (typeof topWin.__eldGetStat === 'function') ? topWin.__eldGetStat() : {};
+var curLocRaw = (curSt && curSt.所在地) || '';
+var detAny = eldMapDetectLoc(curLocRaw, '');
+var initLyr = detAny ? detAny.l : 'main';
+var ms = {lyr:initLyr,selId:detAny?detAny.id:'holy_cap',subBldId:'',nightMode:'auto',festMode:'auto',showRealms:false,showRoutes:true,showSubs:false,showBlds:false,useRelay:false,lblMode:'smart',scale:1,tx:0,ty:0,imgOk:!!(bgSt0.status==='ok'&&bgSt0.okUrl),imgUrl:bgSt0.okUrl||'',imgStat:bgSt0.status||'loading',pickMode:false,pickClicks:0,pickTxt:''};
+function getWantFlags(st){
+var s=String((st&&st.状态)||'');
+return{h:/被人族通缉|帝国通缉|教廷通缉/.test(s),d:/被龙族通缉|龙庭通缉/.test(s),m:/被魔族通缉|魔境通缉/.test(s)};
+}
+function getStationedAt(nd,st){
+var out=[];if(!nd||!nd.kw||!st)return out;
+var astHere=[];
+(Array.isArray(st.不动资产)?st.不动资产:[]).forEach(function(asRaw){
+var asS=String(asRaw||'');
+if(nd.kw.test(asS)){var an=asS.split('{')[0].trim();if(an&&an!=='无')astHere.push(an);}
+});
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
+(Array.isArray(st[rf[0]])?st[rf[0]]:[]).forEach(function(raw){
+var sr=String(raw||''),nm=sr.split('{')[0].trim();if(!nm||nm==='无')return;
+var aw=sr.match(/不在场\s*[（(]([^）)]+)[）)]/);
+if(!aw)return;
+var locW=aw[1].trim();
+var hit=nd.kw.test(locW)||astHere.some(function(an){return locW.indexOf(an)!==-1||an.indexOf(locW)!==-1;});
+if(hit)out.push(rf[1]+nm);
+});
+});
+return out;
+}
+function getPinBadges(nd,st,want){
+var b='';
+if(want.h&&/holy_cap|frostiron|aurelia|whitestone|oak_town/.test(nd.id))b+='🚨';
+if(want.d&&/red_court|dragon_city|snow_post/.test(nd.id))b+='🚨';
+if(want.m&&/dark_palace|blood_castle|twilight_pass/.test(nd.id))b+='🚨';
+var asts=Array.isArray(st&&st.不动资产)?st.不动资产:[];
+for(var i=0;i<asts.length;i++){
+var as=String(asts[i]||'');
+if(nd.kw&&nd.kw.test(as)){
+b+=/泊位[：:]|港誉[：:]|港建[：:]/.test(as)?'🌊':/龙威[：:]|巢律[：:]/.test(as)?'🐉':/血律[：:]|采血领民/.test(as)?'🦇':/商规[：:]|雇员[：:]/.test(as)?'⚖️':/船员[：:]/.test(as)?'⚓':'🏰';
+break;
+}
+}
+if(getStationedAt(nd,st).length)b+='👥';
+var qs=Array.isArray(st&&st.任务)?st.任务:[];
+for(var j=0;j<qs.length;j++){if(nd.kw&&nd.kw.test(String(qs[j]||''))){b+='📜';break;}}
+return b;
+}
+function buildMapHtml(){
+curSt = (typeof topWin.__eldGetStat === 'function') ? topWin.__eldGetStat() : {};
+var bgNow = topWin.__eldMapBg || {};
+if(bgNow.status==='ok'&&bgNow.okUrl){ms.imgOk=true;ms.imgUrl=bgNow.okUrl;ms.imgStat='ok';}
+else if(bgNow.status==='fail'){ms.imgStat='fail';}
+var want = getWantFlags(curSt);
+var lyrObj = MAP_LAYERS.find(function(x){return x.k===ms.lyr;}) || MAP_LAYERS[0];
+var nodes = MAP_NODES.filter(function(x){return x.l===ms.lyr;});
+var curNode = eldMapDetectForLayer((curSt&&curSt.所在地)||'', ms.lyr);
+var selNode = nodes.find(function(x){return x.id===ms.selId;}) || curNode || nodes[0];
+if(selNode)ms.selId = selNode.id;
+var calcR = selNode ? eldMapCalcRoute(curSt, selNode, ms.lyr, ms.useRelay) : {curNode:curNode,routeRes:null,est:null};
+if(calcR.curNode)curNode = calcR.curNode;
+var routeRes = calcR.routeRes;
+var routeIds = routeRes ? routeRes.path : [];
+var svgParts = [];
+if(!ms.imgOk){
+svgParts.push('<defs><radialGradient id="eldSeaG" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#1e3847"/><stop offset="100%" stop-color="#10202b"/></radialGradient><linearGradient id="eldLandG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d5c59b"/><stop offset="52%" stop-color="#c4af80"/><stop offset="100%" stop-color="#b49a68"/></linearGradient></defs>');
+svgParts.push('<rect x="0" y="0" width="100" height="56.25" fill="url(#eldSeaG)"/>');
+svgParts.push('<g stroke="rgba(220,200,150,0.09)" stroke-width="0.16"><line x1="0" y1="14" x2="100" y2="14"/><line x1="0" y1="28" x2="100" y2="28"/><line x1="0" y1="42" x2="100" y2="42"/><line x1="25" y1="0" x2="25" y2="56.25"/><line x1="50" y1="0" x2="50" y2="56.25"/><line x1="75" y1="0" x2="75" y2="56.25"/></g>');
+svgParts.push('<path d="M11,13 C18,6 42,5 62,7 C75,8 82,11 81,18 C85,22 86,29 84,35 C83,42 82,47 78,46 C73,45 64,45 55,44 C47,45 38,44 31,46 C22,48 14,44 12,37 C9,31 7,22 11,13 Z" fill="url(#eldLandG)" stroke="#5c4627" stroke-width="0.5"/>');
+svgParts.push('<path d="M12,13 C22,7 54,6 79,10 C80,13 77,15 62,15 C45,16 26,15 12,13 Z" fill="rgba(235,244,252,0.52)" stroke="none"/>');
+svgParts.push('<path d="M9,22 C13,15 26,16 33,22 C35,26 28,30 16,29 C11,28 8,25 9,22 Z" fill="rgba(96,52,130,0.30)" stroke="none"/>');
+svgParts.push('<path d="M11,31 C16,29 31,29 34,35 C33,40 24,42 15,39 C11,37 10,34 11,31 Z" fill="rgba(56,138,72,0.32)" stroke="none"/>');
+svgParts.push('<path d="M58,36 C65,35 75,36 77,43 C74,46 65,46 58,42 Z" fill="rgba(214,142,60,0.34)" stroke="none"/>');
+svgParts.push('<ellipse cx="70.9" cy="23.6" rx="2.6" ry="1.5" fill="#2c6684" stroke="#6aa6c2" stroke-width="0.25"/>');
+svgParts.push('<circle cx="61.2" cy="36.2" r="1.45" fill="#3a3378" stroke="#7dd4ff" stroke-width="0.28"/>');
+svgParts.push('<path d="M35,14 L38,12 L41,14 L45,11.5 L49,14 L54,12 L58,14.5 M31,18 L34,20.5 L33,24.5 L31,28" fill="none" stroke="rgba(90,68,42,0.55)" stroke-width="0.45" stroke-linecap="round"/>');
+svgParts.push('<path d="M62,15 Q67,19 70.9,23.6 Q74,27 80,29" fill="none" stroke="rgba(68,148,188,0.65)" stroke-width="0.4"/>');
+svgParts.push('<ellipse cx="89.8" cy="22.0" rx="2.3" ry="1.5" fill="#8f4a37" stroke="#e3c16f" stroke-width="0.3"/><ellipse cx="90.6" cy="28.9" rx="2.1" ry="1.3" fill="#5e686e" stroke="#9ec5d6" stroke-width="0.25"/><circle cx="89.8" cy="36.3" r="2.2" fill="none" stroke="#66c2eb" stroke-width="0.55"/>');
+svgParts.push('<g transform="translate(5.5,49.5)" opacity="0.65"><circle r="3.2" fill="none" stroke="#d9b56c" stroke-width="0.25"/><path d="M0,-3 L0.7,0 L0,3 L-0.7,0 Z M-3,0 L0,0.7 L3,0 L0,-0.7 Z" fill="#e3c16f"/><text x="0" y="-3.6" text-anchor="middle" font-size="2.2" fill="#f3e7c6">N</text></g>');
+}
+if(ms.lyr==='sky')svgParts.push('<rect x="0" y="0" width="100" height="56.25" fill="rgba(16,28,48,0.38)"/>');
+else if(ms.lyr==='sea')svgParts.push('<rect x="0" y="0" width="100" height="56.25" fill="rgba(8,26,42,0.30)"/>');
+else if(ms.lyr==='under')svgParts.push('<rect x="0" y="0" width="100" height="56.25" fill="rgba(16,10,24,0.58)"/>');
+else if(ms.lyr==='dungeon')svgParts.push('<rect x="0" y="0" width="100" height="56.25" fill="rgba(24,12,8,0.44)"/>');
+if(ms.showRealms && ms.lyr==='main'){
+MAP_REALMS.forEach(function(rm){
+var pts = rm.pts.split(' ').map(function(p){var ab=p.split(',');return ab[0]+','+(parseFloat(ab[1])*0.5625).toFixed(2);}).join(' ');
+svgParts.push('<polygon points="'+pts+'" fill="'+rm.col+'" stroke="'+rm.bd+'" stroke-width="0.35" stroke-dasharray="1.2,0.8"/>');
+});
+}
+if(ms.showRoutes){
+MAP_EDGES.forEach(function(e){
+var a=nodes.find(function(x){return x.id===e[0];}),b=nodes.find(function(x){return x.id===e[1];});
+if(!a||!b)return;
+var col=e[3]==='sea'?'rgba(110,205,255,0.52)':e[3]==='sky'?'rgba(255,230,140,0.52)':e[3]==='under'?'rgba(195,140,255,0.52)':e[3]==='dungeon'?'rgba(255,138,80,0.52)':'rgba(245,220,150,0.42)';
+svgParts.push('<line x1="'+a.x+'" y1="'+(a.y*0.5625).toFixed(2)+'" x2="'+b.x+'" y2="'+(b.y*0.5625).toFixed(2)+'" stroke="'+col+'" stroke-width="0.28" stroke-dasharray="0.9,0.8"/>');
+});
+}
+if(routeIds.length>=2){
+var rPts=routeIds.map(function(id){var nd=nodes.find(function(x){return x.id===id;});return nd?(nd.x+','+(nd.y*0.5625).toFixed(2)):'';}).filter(Boolean).join(' ');
+if(rPts)svgParts.push('<polyline points="'+rPts+'" fill="none" stroke="#ffd54f" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round"/>');
+}
+var invS = (1 / Math.max(1, ms.scale)).toFixed(3);
+var stageCls = 'eld-map-stage lbl-' + ms.lblMode + (ms.scale >= 1.55 ? ' zoomed' : '');
+var pinsH = nodes.map(function(nd){
+var meta = MAP_UI_META[nd.id] || {};
+var shortN = meta.sn || nd.n.split('·')[0];
+var isSub = !!nd.sub;
+var isMaj = (!!meta.m || nodes.length <= 10) || (isSub && ms.showSubs);
+var lpCls = meta.lp ? (' lp-' + meta.lp) : '';
+var isCur=(curNode&&curNode.id===nd.id),isSel=(selNode&&selNode.id===nd.id),onRt=(routeIds.indexOf(nd.id)!==-1);
+var col=MAP_FACT_COL[nd.f]||'#e3c16f',bgs=getPinBadges(nd,curSt,want);
+var _bldCnt=(MAP_SUB_BLDS[nd.id]&&MAP_SUB_BLDS[nd.id].length)?MAP_SUB_BLDS[nd.id].length:0;
+var _bldPill=(ms.showBlds&&_bldCnt)?('<button type="button" class="eld-mpin-bld" data-mbld-open="'+nd.id+'" title="点击直接打开【'+esc(nd.n)+'】全部 '+_bldCnt+' 处建筑与庄园大图画廊">🏛️'+_bldCnt+'</button>'):'';
+return '<div class="eld-mpin'+(isMaj?' major':'')+(onRt?' on-route':'')+(isCur?' cur':'')+(isSel?' sel':'')+lpCls+'" data-mpin="'+nd.id+'" style="left:'+nd.x+'%;top:'+nd.y+'%;" title="'+esc(nd.n)+'">'
++(bgs?'<div class="eld-mpin-bgs">'+bgs+'</div>':'')
++_bldPill
++'<div class="eld-mpin-dot" style="background:'+col+';'+(isSub?'width:5.5px;height:5.5px;opacity:.88;':'')+'"></div>'
++'<div class="eld-mpin-lbl">'+(isCur?'📍':'')+esc(shortN)+'</div>'
++'</div>';
+}).join('');
+var routeBoxH = '';
+if(selNode){
+if(curNode && selNode.id === curNode.id){
+routeBoxH = '<div class="eld-map-rbox" style="color:#9be0a8;">📍 你当前正位于 <b>'+esc(selNode.n)+'</b> 区域（状态栏所在：'+esc((curSt&&curSt.所在地)||selNode.n)+'）。点击地图圆点或上方下拉选单即可演算路线；双指/＋号放大可展开全部次级地名！</div>';
+}else{
+var wpNames = routeIds.map(function(id){var x=MAP_NODES.find(function(n){return n.id===id;});return x?((MAP_UI_META[x.id]&&MAP_UI_META[x.id].sn)||x.n):id;});
+var est = calcR.est;
+var is24h=(/真龙|舰船|商船/.test(est.mode));
+var fmtH = est.hours >= (is24h?24:10) ? ('约 '+(Math.round(est.hours/(is24h?2.4:1.0))/10)+' 天（'+(is24h?'日夜兼程':'每日行军10h')+' · 总计 '+est.hours+'h）') : ('约 '+est.hours+' 小时');
+routeBoxH = '<div class="eld-map-rbox">'
++'<div>🧭 <b>路线演算：</b>'+(curNode?esc(curNode.n):esc((curSt&&curSt.所在地)||'当前位置'))+' ➔ <b style="color:#ffe082;">'+esc(selNode.n)+'</b></div>'
++(wpNames.length>2?'<div style="color:#bfb086;font-size:9.5px;">途经节点：'+esc(wpNames.join(' → '))+'</div>':'')
++'<div>🐎 <b>当前载具与加成：</b>'+esc(est.mode)+(est.tags.length?'（'+esc(est.tags.join(' · '))+'）':'')+'｜天气：'+esc(est.wth)+'</div>'
++'<div>⏳ <b>预计真实耗时：</b><b style="color:#9be0a8;">'+fmtH+'</b>'+(ms.lyr==='sky'&&!est.canFly&&!eldMapDetectLoc((curSt&&curSt.所在地)||'','sky')?' <span style="color:#ff9e9e;">⚠️ 需真龙托翼/飞行亚龙/哈比羽翼或星裔晶翼强穿云幕星障方可登岛</span>':'')+'</div>'
++'<button type="button" class="eld-map-go" data-map-go="1">🧭 一键启程前往【'+esc(selNode.n)+'】（填入输入框）</button>'
++'</div>';
+}
+}
+var subBlds = (selNode && MAP_SUB_BLDS[selNode.id]) ? MAP_SUB_BLDS[selNode.id] : [];
+var activeBld = subBlds.length ? (subBlds.find(function(b){return b.id===ms.subBldId;}) || null) : null;
+if (!activeBld && ms.subBldId) ms.subBldId = '';
+var dispImgId = activeBld ? activeBld.id : (selNode ? selNode.id : '');
+var dispTitle = activeBld ? (selNode.n + ' · ' + activeBld.n) : (selNode ? selNode.n : '');
+var dispHub = activeBld ? activeBld.sub : (selNode ? selNode.hub : '');
+var mapCid = dispImgId ? (MAP_LOC_ALIAS[dispImgId] || dispImgId) : '';
+var actFestM = (mapCid && typeof topWin.__eldMatchActiveFest === 'function') ? topWin.__eldMatchActiveFest((curSt && curSt.时间) || '', mapCid) : null;
+var showFest = !!(actFestM && ms.festMode !== 'off');
+var hasNtImg = !!(dispImgId && hasLocNightImg(dispImgId));
+var autoNt = isMapNightTime((curSt && curSt.时间) || '');
+var showNt = !showFest && hasNtImg && (ms.nightMode === 'night' || (ms.nightMode === 'auto' && autoNt));
+var baseLocUrls = dispImgId ? getLocImgUrls(dispImgId, hasNtImg && (ms.nightMode === 'night' || (ms.nightMode === 'auto' && autoNt))) : [];
+var locUrls = (showFest && typeof topWin.__eldGetFestUrls === 'function') ? topWin.__eldGetFestUrls(actFestM.id, baseLocUrls) : baseLocUrls;
+var locBannerH = '';
+if (selNode && locUrls.length) {
+var lFb = esc(locUrls.slice(1).join('|'));
+var lFac = showFest ? (actFestM.fac || mapFacCode(selNode.f)) : mapFacCode(selNode.f);
+var lSub = showFest ? (actFestM.ic + ' ' + actFestM.dateLbl + ' ｜ ' + actFestM.sub) : ((showNt ? '🌙 夜色 ｜ ' : '') + (activeBld ? ('🏛️ ' + activeBld.sub) : ('📍 ' + selNode.f + ' · ' + selNode.lv + (selNode.hub ? (' · ' + selNode.hub) : ''))));
+var todBtnH = actFestM
+? ('<button type="button" class="eld-map-tod'+(showFest?'':' is-nt')+'" data-map-festtog="'+(showFest?'off':'on')+'" title="点击切换节庆盛典实景与常规昼夜">'+(showFest?(actFestM.ic+' 庆典 ⇄ 常态'):('📍 常态 ⇄ '+actFestM.ic+'庆典'))+'</button>')
+: (hasNtImg ? ('<button type="button" class="eld-map-tod'+(showNt?' is-nt':'')+'" data-map-tod="'+(showNt?'day':'night')+'" title="点击切换昼/夜实景预览（默认随游戏时间 19:00–05:59 自动切换）">'+(showNt?'🌙 夜景 ⇄ ☀️':'☀️ 昼景 ⇄ 🌙')+'</button>') : '');
+var bTitleStr = showFest ? (actFestM.ic + ' ' + actFestM.n + ' · ' + dispTitle) : dispTitle;
+var bHubStr = showFest ? actFestM.sub : dispHub;
+locBannerH = '<div class="eld-map-banner" data-map-zoom-img="1" data-loc-name="'+esc(bTitleStr+(showNt?'（夜色）':''))+'" data-loc-fac="'+lFac+'" data-loc-sub="'+esc(lSub)+'" data-loc-url="'+esc(locUrls[0])+'" data-loc-fb="'+lFb+'">'
++'<img src="'+esc(locUrls[0])+'" data-fb="'+lFb+'" alt="'+esc(bTitleStr)+'" referrerpolicy="no-referrer" loading="eager" onload="window.__eldPinCdn&&window.__eldPinCdn(this)" onerror="var fb=(this.getAttribute(\'data-fb\')||\'\').split(\'|\').filter(Boolean);var bn=this.parentNode;if(fb.length){var nx=fb.shift();this.setAttribute(\'data-fb\',fb.join(\'|\'));this.src=nx;if(bn){bn.setAttribute(\'data-loc-url\',nx);bn.setAttribute(\'data-loc-fb\',fb.join(\'|\'));}}else if(bn){var cd=bn.parentNode;bn.remove();if(cd){var ct=cd.querySelector(\'.eld-map-ctop\');if(ct)ct.style.display=\'flex\';}}">'
++todBtnH
++'<span class="eld-map-bzoom">🔍 赏大图</span>'
++'<div class="eld-map-bgrad"><div class="eld-map-btitle"><strong>'+esc(bTitleStr)+'</strong>'+(showFest?'<span class="hb-tag" style="border-color:#ffe082;color:#fff5cc;background:rgba(66,42,10,.9);">🎉 岁时庆典</span>':(showNt?'<span class="hb-tag" style="border-color:#7ea8e6;color:#d6e8ff;background:rgba(18,30,54,.88);">🌙 夜色</span>':''))+'<span class="hb-tag">'+esc(activeBld?'城内建筑':selNode.f)+'</span><span class="hb-tag">'+esc(selNode.lv)+'</span></div><div class="eld-map-bhub">'+esc(bHubStr)+'</div></div>'
++'</div>';
+}
+var _bldCities = [['holy_cap','圣都(11)'],['robul','罗布尔(5)'],['mirror_lake','银溪渡(3)'],['dark_palace','夜宴王都(2)'],['blood_castle','绯月古堡(2)'],['silveranchor','银锚湾(2)'],['oak_town','橡木镇(1)'],['bell_city','晨钟城(1)'],['frostiron','霜铁要塞(1)'],['tidewind','潮风港(1)'],['snow_post','雪线哨站(1)'],['dragon_city','龙脊王城(1)'],['world_tree','世界神树(1)'],['red_court','赤焰王庭(1)']];
+var subBldBarH = ms.showBlds ? (subBlds.length ? (
+'<div class="eld-map-blds">'
++'<span class="eld-map-blbl">🏛️ 建筑与私产('+subBlds.length+'处)：</span>'
++'<button type="button" class="eld-map-bbtn'+(!activeBld?' act':'')+'" data-mbld="">🌄 全景</button>'
++subBlds.map(function(b){return '<button type="button" class="eld-map-bbtn'+(activeBld&&activeBld.id===b.id?' act':'')+'" data-mbld="'+b.id+'" title="'+esc(b.sub)+'">'+b.ic+' '+esc(b.n)+'</button>';}).join('')
++'<button type="button" class="eld-map-bbtn" data-mbld-open="'+selNode.id+'" style="border-color:#e6c065;color:#ffe699;background:#2b200e;">🖼️ 画廊大图</button>'
++'</div>'
+) : (
+'<div class="eld-map-blds">'
++'<span class="eld-map-blbl">🏛️ 本处无下属建筑 · 直达14处33建筑与庄园：</span>'
++_bldCities.map(function(c){return '<button type="button" class="eld-map-bbtn" data-mbld-city="'+c[0]+'">🏛️ '+c[1]+'</button>';}).join('')
++'</div>'
+)) : '';
+if (selNode && curNode && selNode.id === curNode.id && activeBld) {
+routeBoxH = '<div class="eld-map-rbox" style="color:#9be0a8;">📍 你当前正位于 <b>'+esc(selNode.n)+'</b> 区域 · 已选城内建筑 <b style="color:#ffe082;">'+esc(activeBld.n)+'</b><button type="button" class="eld-map-go" data-map-go="1" style="margin-top:5px;">🚪 步入【'+esc(selNode.n)+' · '+esc(activeBld.n)+'】（填入输入框）</button></div>';
+} else if (selNode && activeBld && routeBoxH.indexOf('data-map-go="1"') !== -1) {
+routeBoxH = routeBoxH.replace(/🧭 一键启程前往【[^】]+】/, '🧭 一键启程前往【'+esc(selNode.n)+' · '+esc(activeBld.n)+'】');
+}
+var cardH = selNode ? (
+'<div class="eld-map-card">'
++locBannerH
++subBldBarH
++'<div class="eld-map-ctop"'+(locBannerH?' style="display:none;"':'')+'><div><strong style="color:#fff2c2;font-size:12px;">'+esc(selNode.n)+'</strong> <span class="hb-tag">'+esc(selNode.f)+'</span><span class="hb-tag">'+esc(selNode.lv)+'</span></div><span style="font-size:9.5px;color:#d9b56c;">'+esc(selNode.hub)+'</span></div>'
++'<div style="color:#cfc096;margin-bottom:3px;">'+esc(selNode.note)+'</div>'
++'<div style="font-size:10px;color:#a89670;">👥 <b>常驻具名人物：</b><span style="color:#e3d6ae;">'+esc(selNode.npcs)+'</span></div>'
++'<div style="font-size:10px;color:#a89670;">🎁 <b>地域特产：</b><span style="color:#e3c16f;">'+esc(selNode.goods)+'</span></div>'
++(function(){var _sa=getStationedAt(selNode,curSt);return _sa.length?('<div style="font-size:10px;color:#9be0a8;margin-top:2px;">🚩 <b>驻守本处：</b>'+esc(_sa.join('、'))+'</div>'):'';})()
++routeBoxH
++'</div>'
+) : '';
+var lblCycleTxt = ms.lblMode==='smart'?'🏷️ 智能地名':(ms.lblMode==='all'?'🏷️ 全部地名':'🏷️ 极简地名');
+var jumpOpts = nodes.map(function(nd){return '<option value="'+nd.id+'"'+(selNode&&selNode.id===nd.id?' selected':'')+'>['+nd.f+'] '+esc(nd.n)+'</option>';}).join('');
+var bgStyle = ms.imgOk && ms.imgUrl ? ('background-image:url(' + esc(ms.imgUrl) + ');') : '';
+var statChip = ms.imgOk ? '' : (ms.imgStat==='fail' ? '<div class="eld-map-stat" data-map-retry="1">📡 离线草图 · 点此重试高清底图</div>' : '<div class="eld-map-stat" data-map-retry="1">⏳ 载入高清底图中...</div>');
+return '<div class="eld-map-bar">'
++'<div class="eld-map-lyrs">'+MAP_LAYERS.map(function(ly){return '<button type="button" class="eld-map-lbtn'+(ms.lyr===ly.k?' act':'')+'" data-mlyr="'+ly.k+'">'+ly.t+'</button>';}).join('')+'</div>'
++'<div class="eld-map-togs">'
++'<label><input type="checkbox" data-mtog="realms"'+(ms.showRealms?' checked':'')+'> 疆域</label>'
++'<label><input type="checkbox" data-mtog="routes"'+(ms.showRoutes?' checked':'')+'> 商路</label>'
++((ms.lyr==='main'||ms.lyr==='sea')?'<label title="勾选在地图节点显示可点金边【🏛️N】建筑与私产图标（点击直接打开大图画廊）"><input type="checkbox" data-mtog="blds"'+(ms.showBlds?' checked':'')+'> 建筑</label>':'')
++(ms.lyr==='main'?'<label title="显示帝国11座卫星村镇"><input type="checkbox" data-mtog="subs"'+(ms.showSubs?' checked':'')+'> 村镇</label><label title="估算官道付费快马换乘耗时"><input type="checkbox" data-mtog="relay"'+(ms.useRelay?' checked':'')+'> 驿马</label>':'')
++'<button type="button" class="eld-map-lbtn act" data-mlbl-cycle="1" title="切换地名密度：智能分级（放大自动展开）➔ 全部 ➔ 极简" style="padding:1px 6px;font-size:9.5px;">'+lblCycleTxt+'</button>'
++'<button type="button" class="eld-map-lbtn" data-map-festgal="1" title="鉴赏全部 8 张岁时节庆盛典横幅，并可一键定位举办城邦" style="padding:1px 6px;font-size:9.5px;border-color:#e6c065;color:#ffe699;background:#2b200e;">🎉 8大庆典</button>'
++'</div></div>'
++'<div class="eld-map-subbar"><select class="eld-map-jump" id="eld-map-jump" title="快速定位并选中本层地标">'+jumpOpts+'</select><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;">📍 '+esc((curSt&&curSt.所在地)||'未定位')+'</span></div>'
++'<div class="eld-map-vp" id="eld-map-vp">'
++statChip
++'<div class="'+stageCls+'" id="eld-map-stage" style="--inv-s:'+invS+';transform:translate('+ms.tx+'px,'+ms.ty+'px) scale('+ms.scale+');'+bgStyle+'">'
++(ms.imgOk&&ms.imgUrl?('<img class="eld-map-img" id="eld-map-img" alt="" referrerpolicy="no-referrer" src="'+ms.imgUrl+'"/>'):'')
++'<svg class="eld-map-svg" viewBox="0 0 100 56.25" preserveAspectRatio="none">'+svgParts.join('')+'</svg>'
++'<div class="eld-map-pins">'+pinsH+'</div>'
++'</div>'
++'<div class="eld-map-zctl">'
++'<button type="button" class="eld-map-zbtn" data-mzoom="in" title="放大（≥1.55×自动展开全部次级地名）">＋</button>'
++'<button type="button" class="eld-map-zbtn" data-mzoom="out" title="缩小">－</button>'
++'<button type="button" class="eld-map-zbtn" data-mzoom="rst" title="重置视角">🎯</button>'
++'</div>'
++'</div>'
++(ms.pickMode?'<div class="eld-map-pick">📐 <b>创作者取点模式已开启</b>（点地图任意位置读取精确百分比坐标，再连点5次标题退出）：<br><span id="eld-map-pick-val">'+esc(ms.pickTxt||'点击地图画布读取 x%, y% ...')+'</span></div>':'')
++cardH;
+}
+function bindMapViewport(){
+var vp=m.querySelector('#eld-map-vp'),stg=m.querySelector('#eld-map-stage');
+if(!vp||!stg)return;
+function applyStage(){
+var r=vp.getBoundingClientRect(),w=r.width||360,h=r.height||202;
+var minX=w-w*ms.scale,minY=h-h*ms.scale;
+ms.tx=Math.min(0,Math.max(minX,ms.tx));
+ms.ty=Math.min(0,Math.max(minY,ms.ty));
+stg.style.setProperty('--inv-s',(1/Math.max(1,ms.scale)).toFixed(3));
+stg.style.transform='translate('+ms.tx+'px,'+ms.ty+'px) scale('+ms.scale+')';
+stg.classList.toggle('zoomed',ms.scale>=1.55);
+}
+var pDrag=false,pMoved=false,sx=0,sy=0,ox=0,oy=0,pinchD=0,pinchS=1;
+function pStart(cx,cy){pDrag=true;pMoved=false;sx=cx;sy=cy;ox=ms.tx;oy=ms.ty;}
+function pMove(cx,cy){
+if(!pDrag)return;
+var dx=cx-sx,dy=cy-sy;
+if(!pMoved&&(Math.abs(dx)>6||Math.abs(dy)>6))pMoved=true;
+if(pMoved){ms.tx=ox+dx;ms.ty=oy+dy;applyStage();}
+}
+function pEnd(cx,cy,tgt){
+if(!pDrag)return;pDrag=false;
+if(!pMoved&&ms.pickMode&&tgt&&!tgt.closest('.eld-map-zctl')&&!tgt.closest('.eld-map-stat')){
+var r=vp.getBoundingClientRect();
+var px=((cx-r.left-ms.tx)/(r.width*ms.scale)*100).toFixed(1);
+var py=((cy-r.top-ms.ty)/(r.height*ms.scale)*100).toFixed(1);
+ms.pickTxt='{ id:"new_spot", n:"新地标", x:'+px+', y:'+py+', l:"'+ms.lyr+'" }';
+var pv=m.querySelector('#eld-map-pick-val');if(pv)pv.textContent=ms.pickTxt;
+}
+}
+vp.addEventListener('mousedown',function(e){if(e.button===0&&!e.target.closest('.eld-map-zctl')&&!e.target.closest('.eld-map-stat'))pStart(e.clientX,e.clientY);});
+vp.addEventListener('mousemove',function(e){pMove(e.clientX,e.clientY);});
+vp.addEventListener('mouseup',function(e){pEnd(e.clientX,e.clientY,e.target);});
+vp.addEventListener('mouseleave',function(){pDrag=false;});
+vp.addEventListener('touchstart',function(e){
+if(e.touches&&e.touches.length===2){
+pDrag=false;pMoved=true;
+pinchD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)||1;
+pinchS=ms.scale;
+}else if(e.touches&&e.touches.length===1&&!e.target.closest('.eld-map-zctl')&&!e.target.closest('.eld-map-stat')){
+pStart(e.touches[0].clientX,e.touches[0].clientY);
+}
+},{passive:true});
+vp.addEventListener('touchmove',function(e){
+if(e.touches&&e.touches.length===2&&pinchD>0){
+if(e.cancelable)e.preventDefault();
+var nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)||pinchD;
+ms.scale=Math.max(1,Math.min(3.5,+(pinchS*(nd/pinchD)).toFixed(2)));
+if(ms.scale<=1.02){ms.scale=1;ms.tx=0;ms.ty=0;}
+applyStage();
+}else if(pDrag&&e.touches&&e.touches.length===1){
+pMove(e.touches[0].clientX,e.touches[0].clientY);
+if(e.cancelable)e.preventDefault();
+}
+},{passive:false});
+vp.addEventListener('touchend',function(e){
+if(!e.touches||e.touches.length<2)pinchD=0;
+if(e.changedTouches&&e.changedTouches.length&&(!e.touches||e.touches.length===0))pEnd(e.changedTouches[0].clientX,e.changedTouches[0].clientY,e.target);
+});
+vp.addEventListener('wheel',function(e){
+e.preventDefault();
+var factor=e.deltaY<0?1.2:0.84;
+ms.scale=Math.max(1,Math.min(3.5,+(ms.scale*factor).toFixed(2)));
+if(ms.scale<=1.02){ms.scale=1;ms.tx=0;ms.ty=0;}
+applyStage();
+},{passive:false});
+}
+function draw() {
+var prevBd = m.querySelector('.hb-body'), prevScr = prevBd ? prevBd.scrollTop : 0;
+var cur = HB_TABS.find(function (x) { return x.k === activeK; }) || HB_TABS[0];
+var isAtlas = (activeK === 'atlas');
+m.innerHTML =
+'<div class="hb-card'+(isAtlas?' map-mode':'')+'">' +
+'<div class="hb-head"><span class="hb-title" data-map-ttl="1">'+(isAtlas?'🗺️ 艾尔德兰 · 五层交互舆图':'📖 艾尔德兰 · 旅者手札')+'</span><button type="button" class="hb-x" id="eld-hb-close" data-hb-close="1">✕ 关闭</button></div>' +
+'<div class="hb-tabs">' + HB_TABS.map(function (x) {
+return '<div class="hb-tab' + (x.k === activeK ? ' act' : '') + '" data-hbk="' + x.k + '">' + x.t + '</div>';
+}).join('') + '</div>' +
+'<div class="hb-body">' + (isAtlas ? buildMapHtml() : cur.html) + '</div>' +
+'<div class="hb-foot"><button type="button" class="hb-foot-btn" data-hb-close="1">收 起 并 关 闭</button></div>' +
+'</div>';
+if(isAtlas)bindMapViewport();
+var nextBd = m.querySelector('.hb-body'); if (nextBd && prevScr > 0) nextBd.scrollTop = prevScr;
+}
+function focusNodeOnMap(ndId){
+var nd = MAP_NODES.find(function(x){return x.id===ndId;});
+if(!nd)return;
+var vpF = m.querySelector('#eld-map-vp'), rF = vpF ? vpF.getBoundingClientRect() : null;
+if(rF && ms.scale > 1){
+ms.tx = Math.min(0, Math.max(rF.width - rF.width * ms.scale, rF.width * 0.5 - (nd.x / 100) * rF.width * ms.scale));
+ms.ty = Math.min(0, Math.max(rF.height - rF.height * ms.scale, rF.height * 0.5 - (nd.y / 100) * rF.height * ms.scale));
+}
+}
+doc.body.appendChild(m);
+draw();
+if(!ms.imgOk){
+preloadEldMap(function(res){
+if(!m.isConnected)return;
+ms.imgOk = !!(res && res.status==='ok' && res.okUrl);
+ms.imgUrl = (res && res.okUrl) || '';
+ms.imgStat = (res && res.status) || 'fail';
+if(activeK==='atlas')draw();
+}, ms.imgStat==='fail');
+}
+var tsX = 0, tsY = 0, handledTouch = false;
+function handleInteract(target, ev) {
+if (!target) return;
+if (target === m || (target.closest && target.closest('[data-hb-close]'))) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+closeHandbook();
+return;
+}
+var retryB = target.closest && target.closest('[data-map-retry]');
+if (retryB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.imgOk = false; ms.imgStat = 'loading'; draw();
+preloadEldMap(function(res){
+if(!m.isConnected)return;
+ms.imgOk = !!(res && res.status==='ok' && res.okUrl);
+ms.imgUrl = (res && res.okUrl) || '';
+ms.imgStat = (res && res.status) || 'fail';
+if(activeK==='atlas')draw();
+}, true);
+return;
+}
+var ttl = target.closest && target.closest('[data-map-ttl]');
+if (ttl && activeK === 'atlas') {
+ms.pickClicks++;
+if (ms.pickClicks >= 5) { ms.pickClicks = 0; ms.pickMode = !ms.pickMode; draw(); }
+return;
+}
+var tb = target.closest && target.closest('[data-hbk]');
+if (tb) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+activeK = tb.getAttribute('data-hbk');
+draw();
+return;
+}
+var lb = target.closest && target.closest('[data-mlyr]');
+if (lb) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.lyr = lb.getAttribute('data-mlyr');
+ms.scale = 1; ms.tx = 0; ms.ty = 0;
+var fn0 = MAP_NODES.find(function(x){return x.l===ms.lyr;});
+ms.selId = fn0 ? fn0.id : ''; ms.subBldId = ''; ms.nightMode = 'auto'; ms.festMode = 'auto';
+draw();
+return;
+}
+var lblC = target.closest && target.closest('[data-mlbl-cycle]');
+if (lblC) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.lblMode = ms.lblMode==='smart'?'all':(ms.lblMode==='all'?'min':'smart');
+draw();
+return;
+}
+var bldOpen = target.closest && target.closest('[data-mbld-open]');
+if (bldOpen) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var _oid = bldOpen.getAttribute('data-mbld-open') || '';
+var _ond = MAP_NODES.find(function(x){return x.id===_oid;});
+var _osb = MAP_SUB_BLDS[_oid] || [];
+if (_ond && _osb.length) {
+ms.selId = _oid;
+var _autoNtG = isMapNightTime((curSt && curSt.时间) || '');
+var _useNtG = (ms.nightMode === 'night' || (ms.nightMode === 'auto' && _autoNtG));
+var _gItems = [{id:_ond.id, ic:'🌄', n:_ond.n+'（主城全景）', sub:_ond.hub||_ond.note}].concat(_osb);
+var _lFacG = mapFacCode(_ond.f);
+var _cardsG = _gItems.map(function(it){
+var _hasNtI = hasLocNightImg(it.id);
+var _shNtI = _hasNtI && _useNtG;
+var _urlsI = getLocImgUrls(it.id, _shNtI);
+var _u0 = _urlsI[0] || '', _fb0 = esc(_urlsI.slice(1).join('|'));
+var _fullNm = it.id===_ond.id ? _ond.n : (_ond.n+' · '+it.n);
+var _subI = (_shNtI?'🌙 夜色 ｜ ':'') + (it.sub||'');
+return '<div class="eld-bgal-item">'
++'<div class="eld-bgal-imgw" data-bgal-zoom="1" data-loc-name="'+esc(_fullNm+(_shNtI?'（夜色）':''))+'" data-loc-fac="'+_lFacG+'" data-loc-sub="'+esc(_subI)+'" data-loc-url="'+esc(_u0)+'" data-loc-fb="'+_fb0+'">'
++(_u0?('<img src="'+esc(_u0)+'" data-fb="'+_fb0+'" referrerpolicy="no-referrer" loading="eager" onload="window.__eldPinCdn&&window.__eldPinCdn(this)" onerror="var fb=(this.getAttribute(\'data-fb\')||\'\').split(\'|\').filter(Boolean);var w=this.parentNode;if(fb.length){var nx=fb.shift();this.setAttribute(\'data-fb\',fb.join(\'|\'));this.src=nx;if(w){w.setAttribute(\'data-loc-url\',nx);w.setAttribute(\'data-loc-fb\',fb.join(\'|\'));}}else{this.style.display=\'none\';}">'):'')
++'<span class="eld-bgal-tag">'+(_shNtI?'🌙 夜色':(_hasNtI?'☀️ 昼/夜':'🏛️ 实景'))+'</span><span class="eld-bgal-z">🔍 赏大图</span></div>'
++'<div class="eld-bgal-meta"><div class="eld-bgal-t">'+it.ic+' '+esc(it.n)+'</div><div class="eld-bgal-s">'+esc(it.sub||'')+'</div>'
++'<button type="button" class="eld-map-bbtn" data-bgal-sel="'+esc(it.id===_ond.id?'':it.id)+'" style="margin-top:4px;width:100%;">📍 切至舆图预览并导航</button></div></div>';
+}).join('');
+var _ov = doc.getElementById('eld-bld-gal-ov'); if (_ov) _ov.remove();
+_ov = doc.createElement('div'); _ov.id = 'eld-bld-gal-ov'; _ov.className = 'eld-bgal-ov';
+_ov.innerHTML = '<div class="eld-bgal-box"><div class="eld-bgal-hd"><span>🏛️ '+esc(_ond.n)+' · 建筑与私产实景画廊（'+_osb.length+' 处）</span><button type="button" class="eld-bgal-x" id="eld-bgal-x">✕</button></div>'
++'<div class="eld-bgal-tip">点击任意风景图立即打开全屏高清灯箱鉴赏；点击下方按钮可在舆图定位并生成前往指令。</div>'
++'<div class="eld-bgal-scroll"><div class="eld-bgal-grid">'+_cardsG+'</div></div></div>';
+doc.body.appendChild(_ov);
+_ov.addEventListener('click', function(eg){
+if (eg.target === _ov || (eg.target.closest && eg.target.closest('#eld-bgal-x'))) { _ov.remove(); return; }
+var zm = eg.target.closest && eg.target.closest('[data-bgal-zoom]');
+if (zm && typeof topWin.__eldOpenPortraitLightbox === 'function') {
+var u = zm.getAttribute('data-loc-url')||'';
+if (u) topWin.__eldOpenPortraitLightbox(zm.getAttribute('data-loc-name')||'', zm.getAttribute('data-loc-fac')||'n', u, zm.getAttribute('data-loc-fb')||'', zm.getAttribute('data-loc-sub')||'');
+return;
+}
+var sl = eg.target.closest && eg.target.closest('[data-bgal-sel]');
+if (sl) {
+ms.selId = _oid; ms.subBldId = sl.getAttribute('data-bgal-sel')||''; ms.nightMode = 'auto'; ms.festMode = 'auto';
+_ov.remove(); focusNodeOnMap(_oid); draw();
+}
+});
+}
+return;
+}
+var pb0 = target.closest && target.closest('[data-mpin]');
+if (pb0) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.selId = pb0.getAttribute('data-mpin'); ms.subBldId = ''; ms.nightMode = 'auto'; ms.festMode = 'auto';
+draw();
+return;
+}
+var zb = target.closest && target.closest('[data-mzoom]');
+if (zb) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var za = zb.getAttribute('data-mzoom');
+var vpZ = m.querySelector('#eld-map-vp'), rZ = vpZ ? vpZ.getBoundingClientRect() : null;
+var oldS = ms.scale;
+if (za === 'in') ms.scale = Math.min(3.5, +(ms.scale * 1.45).toFixed(2));
+else if (za === 'out') { ms.scale = Math.max(1, +(ms.scale / 1.45).toFixed(2)); if (ms.scale <= 1.02) { ms.scale = 1; ms.tx = 0; ms.ty = 0; } }
+else { ms.scale = 1; ms.tx = 0; ms.ty = 0; }
+if (rZ && ms.scale > 1) {
+if (za === 'in' && oldS === 1 && ms.selId) { focusNodeOnMap(ms.selId); }
+else { var minXz = rZ.width - rZ.width * ms.scale, minYz = rZ.height - rZ.height * ms.scale; ms.tx = Math.min(0, Math.max(minXz, ms.tx)); ms.ty = Math.min(0, Math.max(minYz, ms.ty)); }
+}
+draw();
+return;
+}
+var festGalB = target.closest && target.closest('[data-map-festgal]');
+if (festGalB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+if (typeof topWin.__eldOpenFestGallery === 'function') {
+topWin.__eldOpenFestGallery(function(jumpId){
+var jnd = MAP_NODES.find(function(x){return x.id===jumpId;});
+if (jnd) {
+ms.lyr = jnd.l || 'main';
+if (jnd.sub) ms.showSubs = true;
+ms.selId = jnd.id; ms.subBldId = ''; ms.nightMode = 'auto'; ms.festMode = 'auto'; ms.festMode = 'auto';
+focusNodeOnMap(jnd.id); draw();
+}
+});
+}
+return;
+}
+var festTogB = target.closest && target.closest('[data-map-festtog]');
+if (festTogB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.festMode = festTogB.getAttribute('data-map-festtog') === 'off' ? 'off' : 'on';
+draw();
+return;
+}
+var todB = target.closest && target.closest('[data-map-tod]');
+if (todB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.nightMode = todB.getAttribute('data-map-tod') === 'night' ? 'night' : 'day';
+draw();
+return;
+}
+var zImg = target.closest && target.closest('[data-map-zoom-img]');
+if (zImg) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var lu = zImg.getAttribute('data-loc-url');
+if (lu && typeof topWin.__eldOpenPortraitLightbox === 'function') {
+topWin.__eldOpenPortraitLightbox(zImg.getAttribute('data-loc-name') || '', zImg.getAttribute('data-loc-fac') || 'n', lu, zImg.getAttribute('data-loc-fb') || '', zImg.getAttribute('data-loc-sub') || '');
+}
+return;
+}
+var bldCityB = target.closest && target.closest('[data-mbld-city]');
+if (bldCityB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var _cid0 = bldCityB.getAttribute('data-mbld-city') || '';
+if (_cid0) { ms.lyr = 'main'; ms.selId = _cid0; ms.subBldId = ''; ms.nightMode = 'auto'; ms.festMode = 'auto'; focusNodeOnMap(_cid0); draw(); }
+return;
+}
+var bldB = target.closest && target.closest('[data-mbld]');
+if (bldB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+ms.subBldId = bldB.getAttribute('data-mbld') || ''; ms.nightMode = 'auto'; ms.festMode = 'auto';
+draw();
+return;
+}
+var gob = target.closest && target.closest('[data-map-go]');
+if (gob) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var nd = MAP_NODES.find(function(x){return x.id===ms.selId;});
+if (nd) {
+curSt = (typeof topWin.__eldGetStat === 'function') ? topWin.__eldGetStat() : {};
+var cr0 = eldMapCalcRoute(curSt, nd, ms.lyr, ms.useRelay), cNd = cr0.curNode, r0 = cr0.routeRes, est0 = cr0.est;
+var sbList = MAP_SUB_BLDS[nd.id] || [], sbObj = ms.subBldId ? sbList.find(function(b){return b.id===ms.subBldId;}) : null;
+var destName = sbObj ? (nd.n + ' · ' + sbObj.n) : nd.n;
+var txt;
+if (cNd && cNd.id === nd.id && sbObj) {
+txt = '【🚪 城内前往】我穿过街巷，径直前往【' + destName + '】。请描写步入该建筑的环境细节与常驻人物动态，并同步推进 /时间 与 /所在地。';
+} else {
+var wps = r0 && r0.path.length > 2 ? ('（沿途经：' + r0.path.map(function(id){var q=MAP_NODES.find(function(n){return n.id===id;});return q?q.n:id;}).join(' → ') + '）') : '';
+txt = '【🗺️ 舆图启程】我从【' + ((curSt&&curSt.所在地)||(cNd?cNd.n:'当前所在')) + '】出发，采用「' + est0.mode + '」前往【' + destName + '】' + wps + '。预计耗费约 ' + est0.hours + ' 小时（当前天气：' + est0.wth + '）。沿途保持戒备并留意风物与奇遇，请顺势描写赶路见闻与抵达场景，并同步推进 /时间 与 /所在地。';
+}
+if (fillBox(txt, false)) closeHandbook();
+}
+return;
+}
+}
+m.addEventListener('change', function (e) {
+if (e.target && e.target.id === 'eld-map-jump') {
+ms.selId = e.target.value; ms.subBldId = ''; ms.nightMode = 'auto'; ms.festMode = 'auto';
+focusNodeOnMap(ms.selId);
+draw();
+return;
+}
+var tg = e.target && e.target.getAttribute && e.target.getAttribute('data-mtog');
+if (!tg) return;
+if (tg === 'realms') ms.showRealms = !!e.target.checked;
+else if (tg === 'routes') ms.showRoutes = !!e.target.checked;
+else if (tg === 'subs') ms.showSubs = !!e.target.checked;
+else if (tg === 'blds') { ms.showBlds = !!e.target.checked; if (!ms.showBlds) ms.subBldId = ''; }
+else if (tg === 'relay') ms.useRelay = !!e.target.checked;
+draw();
+});
+m.addEventListener('touchstart', function (e) {
+if (e.touches && e.touches.length === 1) {
+tsX = e.touches[0].clientX;
+tsY = e.touches[0].clientY;
+}
+}, { passive: true });
+m.addEventListener('touchend', function (e) {
+if (!e.changedTouches || !e.changedTouches.length) return;
+var dx = Math.abs(e.changedTouches[0].clientX - tsX);
+var dy = Math.abs(e.changedTouches[0].clientY - tsY);
+if (dx < 12 && dy < 12) {
+handledTouch = true;
+setTimeout(function () { handledTouch = false; }, 350);
+handleInteract(e.target, e);
+}
+});
+m.addEventListener('click', function (e) {
+if (handledTouch) return;
+handleInteract(e.target, e);
+});
+topWin.__eldHbEsc = function (e) {
+if (e && e.key === 'Escape') { if (doc.getElementById('eld-vn-lightbox')) return; closeHandbook(); }
+};
+doc.addEventListener('keydown', topWin.__eldHbEsc);
+}
+return { openHandbook: openHandbook, closeHandbook: closeHandbook };

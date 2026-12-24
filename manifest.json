@@ -1,1 +1,130 @@
-{"asset_repos":{"eldran-assets-2":{"locked_commits":{"locations_bld_night_20_and_portraits45_44_and_portraits_nai5_a_330":"626695d8bf0e066b84de960be73967a5d9af6aed"},"notes":"含 20 城内建筑夜景、44 新角色 NAI 4.5、330 张 NAI 5·风A 立绘与 manifest.json。","owner_repo":"zihanzhang590-create/eldran-assets-2","status":"frozen"},"eldran-assets-3":{"locked_commits":{"locations_desert4_and_estate_night_20":"5cafc9816b6a270855687a82d55bfa83ea582725","locations_fest_8":"a6161bbb43eb6729bc8ca7a66d96f6396d5f04e9","locations_shop_day_night_12":"5a960ab1bdcb6423247672e070c66232a6a48a51","portraits_nai5_b_445":"c7ae52fc1e3e6e23a233a8f5985a7657d96fe4ce"},"notes":"含 NAI 5·风B 445 张、8 张节庆、20 张沙海/私产夜景、12 张门店昼夜内景。","owner_repo":"zihanzhang590-create/eldran-assets-3","status":"active_near_cap"},"eldran-assets-4":{"locked_commits":{"locations_batch_a_to_e_139":"a662a00422d26196e0a5b602b60fd18abcf194bb"},"notes":"承接 A–E 批共 139 张 960x540 WebP 实景（约 11–12MB），139 条直链验 200。","owner_repo":"zihanzhang590-create/eldran-assets-4","status":"active"},"music-links":{"locked_commits":{"bgm_and_old_locations_and_portraits45_208":"c9cddd373940744eb74690450d0744428c80daeb"},"notes":"已接近 jsDelivr 50MB 限制，禁止继续追加新素材，永久锁 Commit。","owner_repo":"zihanzhang590-create/music-links","status":"frozen_near_50mb"}},"cdn_order":["https://testingcf.jsdelivr.net/gh/","https://fastly.jsdelivr.net/gh/","https://cdn.jsdelivr.net/gh/","https://raw.githubusercontent.com/"],"changelog":[{"date":"2026-12-24","highlights":["繁体中文全链路兼容（_eldT2S 引擎覆盖立绘/对话框/地标/弹窗/战斗/资产）","全新独立「🏪 门店经营」玩法＋12 张六大业态昼夜内景（全卡 222 实景）","新增 3 名玩家定制角色：空条馄饨、莎拉、娜娜（世界书 511 条）"],"version":"6.6.8"}],"min_shell_ver":66,"modules":{"bt":{"auto_update":true,"file":"bt.js","ver":"3.12.1"},"cc":{"auto_update":true,"file":"cc.js","ver":"6.6.8"},"core":{"auto_update":true,"file":"core.js","ver":"6.6.8"},"hb":{"auto_update":true,"file":"hb.js","ver":"6.6.8"},"st":{"auto_update":true,"file":"st.js","ver":"6.6.8"},"worldbook":{"auto_update":false,"file":"worldbook.json","prompt_user":true,"ver":"6.6.8"}},"project":"红玫瑰与白荆棘","repo":"zihanzhang590-create/eldran-core","runtime":{"battle_ver":"3.12.1","core_ver":66,"data_v":"6680","preserve_user_min_uid":9000,"preserve_user_uids":[121],"prose_v":"6680","worldbook_entries":511,"worldbook_max_uid":510,"worldbook_name":"红玫瑰与白荆棘_世界书_V6.6.8完整版"},"schema_version":1,"tag":"v6.6.8","updated_at":"2026-12-24","version":"6.6.8"}
+{
+  "schema_version": 1,
+  "project": "红玫瑰与白荆棘",
+  "repo": "zihanzhang590-create/eldran-core",
+  "version": "6.7.0",
+  "tag": "v6.7.0",
+  "updated_at": "2026-12-24",
+  "min_shell_ver": 67,
+  "runtime": {
+    "core_ver": 67,
+    "data_v": "6700",
+    "prose_v": "6700",
+    "battle_ver": "3.12.2",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V6.7.0完整版",
+    "worldbook_entries": 524,
+    "worldbook_max_uid": 523,
+    "total_location_images": 361,
+    "preserve_user_uids": [
+      121
+    ],
+    "preserve_user_min_uid": 9000
+  },
+  "cdn_order": [
+    "https://testingcf.jsdelivr.net/gh/",
+    "https://fastly.jsdelivr.net/gh/",
+    "https://cdn.jsdelivr.net/gh/",
+    "https://raw.githubusercontent.com/"
+  ],
+  "modules": {
+    "core": {
+      "file": "core.js",
+      "ver": "6.7.0",
+      "auto_update": true
+    },
+    "hb": {
+      "file": "hb.js",
+      "ver": "6.7.0",
+      "auto_update": true
+    },
+    "st": {
+      "file": "st.js",
+      "ver": "6.7.0",
+      "auto_update": true
+    },
+    "bt": {
+      "file": "bt.js",
+      "ver": "3.12.2",
+      "auto_update": true
+    },
+    "cc": {
+      "file": "cc.js",
+      "ver": "6.7.0",
+      "auto_update": true
+    },
+    "cc_css": {
+      "file": "cc.css",
+      "ver": "6.7.0",
+      "auto_update": true
+    },
+    "worldbook": {
+      "file": "worldbook.json",
+      "ver": "6.7.0",
+      "auto_update": false,
+      "prompt_user": true
+    }
+  },
+  "asset_repos": {
+    "music-links": {
+      "owner_repo": "zihanzhang590-create/music-links",
+      "status": "frozen_near_50mb",
+      "locked_commits": {
+        "bgm_and_old_locations_and_portraits45_208": "c9cddd373940744eb74690450d0744428c80daeb"
+      },
+      "notes": "已接近 jsDelivr 50MB 限制，禁止继续追加新素材，永久锁 40 位 Commit。"
+    },
+    "eldran-assets-2": {
+      "owner_repo": "zihanzhang590-create/eldran-assets-2",
+      "status": "frozen",
+      "locked_commits": {
+        "locations_bld_night_20_and_portraits45_44_and_portraits_nai5_a_330": "626695d8bf0e066b84de960be73967a5d9af6aed"
+      },
+      "notes": "含 20 城内建筑夜景、44 新角色 NAI 4.5、330 张 NAI 5·风A 立绘与 manifest.json。"
+    },
+    "eldran-assets-3": {
+      "owner_repo": "zihanzhang590-create/eldran-assets-3",
+      "status": "active_near_cap",
+      "locked_commits": {
+        "portraits_nai5_b_445": "c7ae52fc1e3e6e23a233a8f5985a7657d69fe4ce",
+        "locations_fest_8": "a6161bbb43eb6729bc8ca7a66d96f6396d5f04e9",
+        "locations_desert4_and_estate_night_20": "5cafc9816b6a270855687a82d55bfa83ea582725",
+        "locations_shop_day_night_12": "5a960ab1bdcb6423247672e070c66232a6a48a51"
+      },
+      "notes": "含 NAI 5·风B 445 张、8 张节庆、20 张沙海/私产夜景、12 张门店昼夜内景。"
+    },
+    "eldran-assets-4": {
+      "owner_repo": "zihanzhang590-create/eldran-assets-4",
+      "status": "active",
+      "locked_commits": {
+        "locations_batch_a_to_e_139": "a662a00422d26196e0a5b602b60fd18abcf194bb",
+        "batch_a": "eb7366b2",
+        "batch_b": "1eb83af6",
+        "batch_c": "686ff846",
+        "batch_d": "07eaee69",
+        "batch_e": "a662a004"
+      },
+      "notes": "全齐 139 张 960x540 WebP ≤90KB（A30/B26/C42/D13/E28），139 条直链已验 200。"
+    }
+  },
+  "changelog": [
+    {
+      "version": "6.7.0",
+      "date": "2026-12-24",
+      "highlights": [
+        "接入 eldran-assets-4 全套 139 张新实景（全卡 222 ➔ 361 张）",
+        "新增三大纯女自然秘裔与 3 处独立地标及 6 位 NPC（绯铃角魔[开局可选]/极北雪兔裔/森林妖精）",
+        "新增流浪剑士巫妖【尼希尔】(UID 511) 并严格按公式与门槛终校四名定制角色",
+        "补齐 _eldT2S 缺字（窪→洼 / 術→术）并上线 eldran-core 云端热更新代码仓包"
+      ]
+    },
+    {
+      "version": "6.6.8",
+      "date": "2026-12-24",
+      "highlights": [
+        "繁体中文全链路兼容（_eldT2S）",
+        "独立「🏪 门店经营」玩法＋12 张六大业态昼夜内景（全卡 222 实景）",
+        "新增空条馄饨、莎拉、娜娜（世界书 511 条）"
+      ]
+    }
+  ]
+}
