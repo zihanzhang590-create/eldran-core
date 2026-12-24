@@ -2,18 +2,18 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.0.1",
-  "tag": "v7.0.1",
+  "version": "7.0.2",
+  "tag": "v7.0.2",
   "updated_at": "2026-12-24",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 71,
-    "data_v": "7000",
-    "prose_v": "7000",
+    "core_ver": 72,
+    "data_v": "7020",
+    "prose_v": "7020",
     "battle_ver": "3.12.2",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.0.0完整版",
-    "worldbook_entries": 561,
-    "worldbook_max_uid": 560,
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.0.2完整版",
+    "worldbook_entries": 562,
+    "worldbook_max_uid": 561,
     "total_location_images": 381,
     "preserve_user_uids": [
       121
@@ -32,24 +32,24 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.0.1",
+      "ver": "7.0.2",
       "auto_update": true,
-      "size": 774760,
-      "sha256": "10427e20184800585baa4d68111ca854407f55c0b3dc9d0e5a017743440bbc60"
+      "size": 793250,
+      "sha256": "0301367f105d1a0828b5220cf25543c459a82ff5b1ff1d3df19fc11f0aa073fa"
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.0.0",
+      "ver": "7.0.2",
       "auto_update": true,
-      "size": 191779,
-      "sha256": "3070ada878892880447714a43d5921f5a23921ded85f9e6cbe130922a4ccd760"
+      "size": 194305,
+      "sha256": "40f51d925aa9a741aae3634997c75b3bb9f253554d03d84282efc4f8d48742c7"
     },
     "st": {
       "file": "st.js",
-      "ver": "7.0.1",
+      "ver": "7.0.2",
       "auto_update": true,
-      "size": 390711,
-      "sha256": "8bdf8597d98ef094974be4f2ecbbba0ae7438122643e88ee5a42f9b5ac834f06"
+      "size": 403919,
+      "sha256": "9fbd95d3431186a637f275ddb38322caf9091c6ad148fe5abe0abd6013e5d394"
     },
     "bt": {
       "file": "bt.js",
@@ -60,10 +60,10 @@
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.0.1",
+      "ver": "7.0.2",
       "auto_update": true,
-      "size": 338017,
-      "sha256": "be7850ad14986204505eb6627e5df476a3bad4faa3644960b12c30e73de09ca3"
+      "size": 351268,
+      "sha256": "64eb25676b13150a178065f9c8313713481b90fb6d88304c7db4a13cd8ce3d2e"
     },
     "cc_css": {
       "file": "cc.css",
@@ -74,11 +74,11 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.0.0",
+      "ver": "7.0.2",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2063200,
-      "sha256": "8977ae69a2ba43403f971594399bb9ae9ddf069611ec5b2fc5f8557191b85830"
+      "size": 2068733,
+      "sha256": "9a5741286434ab4be937dc51ca2568239d83ff4c2e48a5aabeb9cd5df4f526ed"
     }
   },
   "asset_repos": {
@@ -120,12 +120,25 @@
         "batch_d": "07eaee69",
         "batch_e": "a662a004",
         "portraits_v672_12chars_60": "4624aed046c16ec7846411c0cb83fcb8b638ff0b",
-        "venizia_locations_20_and_maps_2": "2a4d5ac23ecd63572a09b015742de4a6f4f7e945"
+        "venizia_locations_20_and_maps_2": "2a4d5ac23ecd63572a09b015742de4a6f4f7e945",
+        "eldran_world_map_v7": "106f4692afea8549213c83d9000cbbe606e207b2"
       },
-      "notes": "含 139 张艾大陆实景 WebP（a662a004...）＋ V6.7.2 新增 12 位 NPC 60 张立绘 WebP（4624aed0...）＋ V7.0.0 镜海白城·维涅齐亚 20 张昼夜实景 + 2 张 1600×900 地图底图（2a4d5ac2...），全验 HTTP 200。"
+      "notes": "含 139 张艾大陆实景 WebP（a662a004...）＋ V6.7.2 12位NPC 60张立绘（4624aed0...）＋ V7.0.0 维涅齐亚20张实景与2张地图（2a4d5ac2...）＋ V7.0.2 Muse全新重绘1600×900艾尔德兰主大陆高清版图（106f4692...），全验 HTTP 200。"
     }
   },
   "changelog": [
+    {
+      "version": "7.0.2",
+      "date": "2026-12-24",
+      "title": "艾大陆高清重绘版图 · GAL对话框修复 · 魔巢专属领地 · 化外法典去人族化 · 栏D商店与周一领钱提醒",
+      "highlights": [
+        "🗺️ 艾尔德兰主大陆底图全量重绘升级：换装 Muse 全新精绘 1600×900 WebP 羊皮纸高清版图（eldran-assets-4@106f4692...，仅 442KB 体积暴降 88%，88 处大陆/苍穹/海域/地牢节点零偏移精准锁位），与世界海图及维涅齐亚运河图画风完全统一。",
+        "💬 GAL 立绘对话框正则扩容修复：彻底修复同人名带较长神态/语气括号（>18字）漏触发立绘美化框问题，括号上限扩至 64 字，并兼容加粗名牌、长台词与英文引号，标题栏支持自动折行。",
+        "🔔 旅者状态栏新增「周一结算领钱提醒」：名下有资产、独立门店或官职周俸时，周一全天亮起醒目金边结算条并支持一键跳转资产结算/门店结账/官职领俸或「✓ 已领」静默收起（无产新手零干扰）。",
+        "👹 新增第 8 类魔物专属领地【魔巢】（UID 561 · 0正则变动）：全魔物/半魔物/纯兽可用，含 Lv.1–Lv.4 升阶、7 大魔巢设施、3 岗魔物人事、专属魔巢巢律、0 皇室税、第 8 满阶奇观【太古魔渊王座】及 11 种按种族适配的开局巢名。",
+        "🏕️ 化外自治领法律全面去人族化 ＋ 创角新增「栏D · 商店资产」：独立 4 大万族边疆法典类别并自动兼容迁移老存档旧法条；开局捏人新增栏D可选全部 6 大自有免租门店（与栏B商行组合自动升级商行直供），状态栏 0 正则变动原生直出魔巢与门店折叠卡。"
+      ]
+    },
     {
       "version": "7.0.1",
       "date": "2026-12-24",

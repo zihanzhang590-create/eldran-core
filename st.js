@@ -322,9 +322,9 @@ if(!Array.isArray(st.不动资产)||!st.不动资产.length)return false;
 var curLoc=String(locStr||'');
 return st.不动资产.some(function(x){
 var s=String(x||'');
-if(!/熔炉|温室|温巢|书房|书斋|工坊|酒坊|锻炉|船坞|龙眠坛/.test(s))return false;
+if(!/熔炉|温室|温巢|书房|书斋|工坊|酒坊|锻炉|船坞|龙眠坛|菌圃|图腾坛/.test(s))return false;
 var nm=s.split('{')[0].trim().split('·')[0].trim();
-return (nm&&curLoc.indexOf(nm)!==-1)||/自家|领地|主堡|庄园|血堡|龙巢|栖巢|龙堡|工坊/.test(curLoc);
+return (nm&&curLoc.indexOf(nm)!==-1)||/自家|领地|主堡|庄园|血堡|龙巢|栖巢|龙堡|魔巢|魔窟|巢堡|工坊/.test(curLoc);
 });
 }
 
@@ -818,8 +818,59 @@ var SEA_LOC_LAWS=[
 ]}
 ];
 var FREE_SUP_LAWS=[
-{n:'《化外实力自治（无圣法督查）》',d:'领地位于人族疆域之外，彻底免缴皇室税且无圣都督查院越境查法；一切内法与秩序由领主凭实力自主拍板！'},
-{n:'《化外女仆与契约奴分级准入（V6.3.1）》',d:'Lv.2【拓荒堡垒】及以上自由自治领凭领地契册与《境外禁虐履约保证书》可合法前往圣都【白石女仆协会】礼聘专属女仆（/仆从）及【晨露自愿契约所】签契自愿契约奴（/奴隶）；Lv.1 哨寨暂不开放（法外罗布尔铁枷≤Lv.9/战俘黑市无门槛）。跨陆行商与多产联营畅通！'}
+{n:'《化外万族主权自治（0皇室税·无圣法督查）》',d:'领地屹立于圣辉帝国与魔境王庭疆域之外，彻底免缴皇室税、废除人族纯血阶序且无督查院越境查法；一切自治宪章、百族秩序与公私契约皆由领主与各族议会凭实力自主拍板！'},
+{n:'《百族契约雇佣自由（化外无门槛）》',d:'化外自治领招募异族工匠、多族自由佣兵、雪狐/赤狐掌柜、矮人铁匠、森精灵游侠及魔裔顾问均零身份门槛；跨陆商道与多产联营畅通！（注：若另需跨海/跨境礼聘圣都【白石女仆协会】或【晨露自愿契约所】人族职员，仅在升至 Lv.2 拓荒堡垒后凭契约保证书开放。）'}
+];
+var LAIR_BLD=[
+{k:'hatchery',n:'孵化温巢',ic:'🥚',man:4,cost:26,rev:240,upk:40,food:0,unit:'增兵',uQty:18,uSuff:'席',good:'浓缩魔物营养髓',gQty:2,gVal:85,desc:'加速繁育魔仆与魔卫，巢穴守备编制上限 +18 人'},
+{k:'fungus',n:'毒瘴菌圃',ic:'🍄',man:4,cost:22,rev:340,upk:35,food:0,unit:'产菌',uQty:3,uSuff:'筐',good:'幽光剧毒菌菇筐',gQty:3,gVal:90,desc:'免耕地下魔物食粮与毒药材基地，自家炼金工坊成功率 +15%'},
+{k:'boneforge',n:'骸骨工坊',ic:'🦴',man:5,cost:38,rev:380,upk:55,food:0,unit:'工坊',uQty:1,uSuff:'座',good:'精淬魔骨兵甲料',gQty:2,gVal:135,desc:'拆解战利品重铸魔骨兵甲，自家锻造/技师工坊成功率 +15%'},
+{k:'crystvein',n:'魔晶矿脉',ic:'💎',man:5,cost:45,rev:560,upk:70,food:0,unit:'采晶',uQty:2,uSuff:'簇',good:'幽暗高纯魔晶簇',gQty:2,gVal:195,desc:'挖掘地脉魔晶供吞晶进化与暗市高价流通，魔巢核心财源'},
+{k:'trapmaze',n:'陷阱迷道',ic:'🕸️',man:3,cost:32,rev:120,upk:45,food:0,unit:'防卫',uQty:1,uSuff:'道',good:'',gQty:0,gVal:0,desc:'毒针、蛛网与落石暗道，魔巢防务战力 +25% 专坑讨伐队'},
+{k:'lootvault',n:'战利品黑窖',ic:'🗝️',man:4,cost:48,rev:640,upk:80,food:0,unit:'销赃',uQty:1,uSuff:'窖',good:'黑市销赃战利品箱',gQty:2,gVal:240,desc:'经罗布尔锈钥匙与灰帆暗线清洗遗物矿产，高额周净利'},
+{k:'totem',n:'荒野图腾坛',ic:'🔥',man:3,cost:58,rev:300,upk:75,food:0,unit:'图腾',uQty:1,uSuff:'坛',good:'凝煞魔魂晶石',gQty:1,gVal:270,desc:'凝聚荒野煞气使周魔威 +3，支持魔物血脉祭礼与荒野职业认证'}
+];
+var LAIR_SUP_LAWS=[
+{n:'《弱肉强食与巢主铁律（0皇室税）》',d:'魔巢彻底独立于人类帝国法典与教廷管辖之外，0 皇室税、无督查院越境查法；一切秩序唯凭巢主实力与魔威压制（魔威跌破 20 将引发群魔暴动篡位）。'},
+{n:'《暗穴隐匿戒》',d:'尽量避开在圣都近郊高调劫掠屠村而暴露主洞口坐标，否则将招来白荆棘圣殿骑士团或高阶冒险者讨伐队大规模清剿。'}
+];
+var LAIR_LOC_LAWS=[
+{cat:'统御巢规',opts:[
+{n:'庇护群魔令',fx:'总收入 -14%｜周魔威 +4｜流浪魔物归附',d:'公平分配矿晶、菌粮与战利品，群魔死心塌地追随巢主，极易迈入【魔威滔天】。',revM:0.86,upkM:1,mor:+4,pro:+1},
+{n:'魔威统御',fx:'总收入基准｜周魔威 +1｜秩序稳固',d:'赏罚分明、强者居上，收支与魔威平衡增长。',revM:1.0,upkM:1,mor:+1,pro:0},
+{n:'血腥压榨令',fx:'总收入 +38%｜维护 -15%｜周魔威 -7',d:'强征魔晶与战利品并克扣魔仆口粮，短期暴利但极易引发暴动与逃散。',revM:1.38,upkM:0.85,mor:-7,pro:-1}
+]},
+{cat:'暗市与掠夺令',opts:[
+{n:'暗穴休养生息',fx:'收入 -5%｜维护 -15%｜周魔威 +2｜低讨伐警戒',d:'隐蔽洞口专注挖矿种菌与进化发育，大幅压低维护与人类讨伐队关注。',revM:0.95,upkM:0.85,mor:+2,pro:0},
+{n:'魔晶供奉',fx:'收入 +15%｜周魔威 +1｜稳定暗市销路',d:'经罗布尔锈钥匙与灰帆暗线以矿晶毒菌换取金币与军备，稳健创收。',revM:1.15,upkM:1.0,mor:+1,pro:+2},
+{n:'商道劫掠令',fx:'收入 +32%｜维护 +10%｜周魔威 -2｜赏金悬赏风险',d:'遣精锐魔卫截杀过境商队与冒险者小队充实黑窖，暴利高危易招帝国通缉。',revM:1.32,upkM:1.10,mor:-2,pro:+2}
+]},
+{cat:'战备演训令',opts:[
+{n:'群魔狩猎演武',fx:'巢卫战力 +1阶｜维护 +18%｜周魔威 +2',d:'每周组织魔卫围猎演练与陷阱协同，战时入[BattleStart]魔卫军势战力大幅跃升。',revM:1.0,upkM:1.18,mor:+2,pro:0},
+{n:'吞晶节能令',fx:'维护 -12%｜收支稳健',d:'以廉价毒菌与矿晶残渣供养魔卫，压缩巢穴日常军饷开支。',revM:1.0,upkM:0.88,mor:0,pro:0}
+]}
+];
+var FREE_LOC_LAWS=[
+{cat:'化外税赋与筹饷',opts:[
+{n:'轻徭薄赋',fx:'总收入 -15%｜周民心 +4｜周繁荣 +2',d:'减免荒原拓荒摊派，各族流民、佣兵与匠人纷至沓来，极易迈入【万族归心】。',revM:0.85,upkM:1,mor:+4,pro:+2},
+{n:'自由互市',fx:'总收入 +5%｜周民心 +1｜周繁荣 +2',d:'免去繁苛人头税，仅按过境货栈与大集微抽互市规费，商旅兴旺且收支稳健。',revM:1.05,upkM:1,mor:+1,pro:+2},
+{n:'铁血征调',fx:'总收入 +38%｜维护 -10%｜周民心 -7',d:'战时高压摊派军资与重赋，短期财力暴涨，但易致自由民外流与佣兵哗变。',revM:1.38,upkM:0.90,mor:-7,pro:-1}
+]},
+{cat:'万族融治令',opts:[
+{n:'万族平等宪章',fx:'总收入 +12%｜周民心 +3｜周繁荣 +2',d:'彻底废除人族与异族血统高下，亚人、矮人、精灵、魔裔乃至温和魔物皆凭本事立足，每周期稳定吸引百族定居。',revM:1.12,upkM:1,mor:+3,pro:+2},
+{n:'灰线招贤',fx:'总收入 +25%｜周繁荣 +3｜邻境势力忌惮',d:'公开延揽被各方通缉的矮人秘匠、暗精灵学者、炼金怪才与流浪强者入驻，工坊与商税大涨。',revM:1.25,upkM:1,mor:0,pro:+3},
+{n:'强者为尊契约',fx:'总收入 +15%｜维护 -15%｜周民心 -1',d:'奉行荒原实力契约，以战功与实力分配话语权，大幅削减行政耗费并吸引兽人及好战佣兵团投奔。',revM:1.15,upkM:0.85,mor:-1,pro:+1}
+]},
+{cat:'边疆治安令',opts:[
+{n:'公允契约仲裁',fx:'周民心 +2｜周繁荣 +1｜多族共议断案',d:'设立由各族代表共治的契约仲裁庭，彻底摆脱圣都教会与旧贵族私审，护商保民。',revM:1.0,upkM:1,mor:+2,pro:+1},
+{n:'佣兵共治巡防',fx:'守备战力 +1阶｜维护 +15%｜周民心 +1',d:'重金聘请多族自由佣兵团轮值巡边，强势威慑强盗、捕奴团与越境探子。',revM:1.0,upkM:1.15,mor:+1,pro:+1},
+{n:'法外黑市宽容',fx:'总收入 +22%｜维护 -10%｜周民心 -2｜周繁荣 +2',d:'默许走私货栈、灰帆销赃与无主遗物暗市流通并按成抽头，暴利高危但客流汹涌。',revM:1.22,upkM:0.90,mor:-2,pro:+2}
+]},
+{cat:'化外产业令',opts:[
+{n:'免税百族大集',fx:'总收入 +10%｜周民心 +1｜周繁荣 +3',d:'面向七大陆行商与化外诸族开放定期免税大集，繁荣度飙升。',revM:1.10,upkM:1,mor:+1,pro:+3},
+{n:'秘药酿酒特产专营',fx:'葡萄园与药草温室收入 +30%｜周繁荣 +1',d:'统一品控并经灰帆商路外销果酒、炼金草药与各族风物，高附加值产业暴涨。',revM:1.0,upkM:1,mor:0,pro:+1,specBoost:1.3},
+{n:'战备屯田令',fx:'总收入 -5%｜维护 -15%｜周民心 +1',d:'推行军民混编轮耕与边塞囤粮，大幅压缩守备军饷与设施维护耗费。',revM:0.95,upkM:0.85,mor:+1,pro:0}
+]}
 ];
 var PRT_BLD=[
 {k:'pier',n:'深水泊位栈桥',ic:'⚓',man:4,cost:35,rev:360,upk:50,food:0,unit:'增泊',uQty:4,uSuff:'位',good:'',gQty:0,gVal:0,desc:'扩充最大泊位容量与来船吞吐量'},
@@ -890,6 +941,12 @@ prt:[
 {lv:2,n:'Lv.2·商贸良港',popMax:65,berthMax:10,wkShips:30,baseMaint:1500,maxFacLv:2,revM:1.25,cost:240,reqPop:0,reqPro:50,mats:[{k:'建筑石木',re:/建筑石木|石木/,q:6},{k:'精铁矿',re:/精铁矿|精铁|铁锭/,q:4}]},
 {lv:3,n:'Lv.3·铁甲深水港',popMax:130,berthMax:22,wkShips:65,baseMaint:3200,maxFacLv:3,revM:1.55,cost:620,reqPop:0,reqPro:72,mats:[{k:'百炼冷钢',re:/百炼冷钢|精钢|寒铁/,q:6},{k:'完整魔晶',re:/完整魔晶|魔晶/,q:4}]},
 {lv:4,n:'Lv.4·沧海自由枢纽',popMax:240,berthMax:45,wkShips:140,baseMaint:6500,maxFacLv:3,revM:2.00,cost:1500,reqPop:0,reqPro:88,facDisc:0.85,mats:[{k:'星辉秘银',re:/星辉秘银|秘银/,q:5},{k:'高纯魔晶',re:/高纯度魔晶|魔晶结晶/,q:4},{k:'古代残缺符文',re:/古代残缺符文|符文/,q:3}]}
+],
+lair:[
+{lv:1,n:'Lv.1·荒野魔窟',popMax:45,maxFacLv:1,revM:1.0,cost:0,reqPop:0,reqPro:0,mats:[]},
+{lv:2,n:'Lv.2·暗影巢堡',popMax:100,maxFacLv:2,revM:1.18,cost:180,reqPop:35,reqPro:58,mats:[{k:'完整魔晶',re:/完整魔晶|魔晶/,q:3}]},
+{lv:3,n:'Lv.3·魔物王穴',popMax:200,maxFacLv:2,revM:1.38,cost:480,reqPop:85,reqPro:74,mats:[{k:'高纯魔晶',re:/高纯度魔晶|魔晶结晶/,q:3},{k:'暗影黑曜晶/寒铁',re:/暗影黑曜晶|黑曜|寒铁/,q:4}]},
+{lv:4,n:'Lv.4·深渊魔城',popMax:400,maxFacLv:3,revM:1.60,cost:1350,reqPop:165,reqPro:88,facDisc:0.85,mats:[{k:'高纯魔晶',re:/高纯度魔晶|魔晶结晶/,q:5},{k:'古代残缺符文',re:/古代残缺符文|符文/,q:3}]}
 ]
 };
 function detectAssetLv(kind,castle,isHoly){
@@ -898,9 +955,9 @@ if(kind==='est'&&(isHoly||/圣阶|圣赐|圣辉|大公圣领/.test(s)))return 5;
 if(kind==='free'&&/自由王城|王城/.test(s))return 5;
 if(kind==='drg'&&/圣阶|双界龙庭/.test(s))return 5;
 var m=s.match(/Lv\.?\s*(\d+)/i);if(m)return Math.max(1,Math.min(5,parseInt(m[1],10)));
-if(/四阶|伯爵重镇|狮心纹章城堡|伯爵大庄园|太古穹顶|传奇|旗舰|亲王|公国|沧海自由枢纽|自由枢纽/.test(s))return 4;
-if(/三阶|子爵|赤曜王巢|金秤特许|巡洋|自由领主城|伯爵古堡|铁甲深水港|深水港/.test(s))return 3;
-if(/二阶|男爵石堡|男爵堡|秘窟龙堡|区域商行|双桅|拓荒堡垒|双塔|商贸良港/.test(s))return 2;
+if(/四阶|伯爵重镇|狮心纹章城堡|伯爵大庄园|太古穹顶|传奇|旗舰|亲王|公国|沧海自由枢纽|自由枢纽|深渊魔城/.test(s))return 4;
+if(/三阶|子爵|赤曜王巢|金秤特许|巡洋|自由领主城|伯爵古堡|铁甲深水港|深水港|魔物王穴/.test(s))return 3;
+if(/二阶|男爵石堡|男爵堡|秘窟龙堡|区域商行|双桅|拓荒堡垒|双塔|商贸良港|暗影巢堡/.test(s))return 2;
 return 1;
 }
 function getTierDef(kind,lv){var arr=ASSET_TIERS[kind]||ASSET_TIERS.est;return arr.find(function(x){return x.lv===lv;})||arr[0];}
@@ -917,9 +974,9 @@ addArr(st&&st.随身物品);addArr(wh&&wh.pub);addArr(wh&&wh.priv);
 return tot;
 }
 
-function getBldList(kind){return kind==='prt'?PRT_BLD:(kind==='sea'?SEA_BLD:(kind==='drg'?DRG_BLD:(kind==='bld'?BLD_BLD:(kind==='shp'?SHP_BLD:EST_BLD))));}
-function getSupList(kind){return kind==='prt'?PRT_SUP_LAWS:(kind==='sea'?SEA_SUP_LAWS:(kind==='free'?FREE_SUP_LAWS:(kind==='drg'?DRG_SUP_LAWS:(kind==='bld'?BLOOD_SUP_LAWS:(kind==='shp'?SHP_SUP_LAWS:SUP_LAWS)))));}
-function getLawCats(kind){return kind==='prt'?PRT_LOC_LAWS:(kind==='sea'?SEA_LOC_LAWS:(kind==='drg'?DRG_LOC_LAWS:(kind==='bld'?BLOOD_LOC_LAWS:(kind==='shp'?SHP_LOC_LAWS:LOC_LAWS))));}
+function getBldList(kind){return kind==='prt'?PRT_BLD:(kind==='sea'?SEA_BLD:(kind==='lair'?LAIR_BLD:(kind==='drg'?DRG_BLD:(kind==='bld'?BLD_BLD:(kind==='shp'?SHP_BLD:EST_BLD)))));}
+function getSupList(kind){return kind==='prt'?PRT_SUP_LAWS:(kind==='sea'?SEA_SUP_LAWS:(kind==='lair'?LAIR_SUP_LAWS:(kind==='free'?FREE_SUP_LAWS:(kind==='drg'?DRG_SUP_LAWS:(kind==='bld'?BLOOD_SUP_LAWS:(kind==='shp'?SHP_SUP_LAWS:SUP_LAWS))))));}
+function getLawCats(kind){return kind==='prt'?PRT_LOC_LAWS:(kind==='sea'?SEA_LOC_LAWS:(kind==='lair'?LAIR_LOC_LAWS:(kind==='free'?FREE_LOC_LAWS:(kind==='drg'?DRG_LOC_LAWS:(kind==='bld'?BLOOD_LOC_LAWS:(kind==='shp'?SHP_LOC_LAWS:LOC_LAWS))))));}
 
 function parseAssetObj(raw){
 var s=(typeof topWin.__eldT2S==='function'?topWin.__eldT2S(String(raw||'')):String(raw||'')).trim(),bi=s.indexOf('{');
@@ -927,12 +984,12 @@ if(bi===-1)return null;
 var nm=s.slice(0,bi).trim(),inner=s.slice(bi+1).replace(/\}\s*$/,''),ps=inner.split(/[|｜]/).map(function(x){return x.trim();});
 if(ps.length<7)return null;
 if(/^门店|业态[：:]|店长[：:]|货源[：:]|定价[：:]/.test(inner))return null;
-var kind=/泊位[：:]|港誉[：:]|港建[：:]|港规[：:]/.test(inner)?'prt':(/船体[：:]|船员[：:]|周航运利[：:]|船规[：:]/.test(inner)?'sea':(/龙威[：:]|巢律[：:]|宝窟[：:]/.test(inner)?'drg':(/采血领民[：:]|供血仆[：:]|血律[：:]/.test(inner)?'bld':(/雇员[：:]|商誉[：:]|商规[：:]/.test(inner)?'shp':(/自治法[：:]|自由自治领|化外领|自由王城/.test(inner)?'free':(/(?:^|[|｜])领民[：:]/.test(inner)?'est':''))))));
+var kind=/泊位[：:]|港誉[：:]|港建[：:]|港规[：:]/.test(inner)?'prt':(/船体[：:]|船员[：:]|周航运利[：:]|船规[：:]/.test(inner)?'sea':(/魔威[：:]|魔仆[：:]|巢规[：:]|魔窟[：:]|魔巢/.test(inner)?'lair':(/龙威[：:]|巢律[：:]|宝窟[：:]/.test(inner)?'drg':(/采血领民[：:]|供血仆[：:]|血律[：:]/.test(inner)?'bld':(/雇员[：:]|商誉[：:]|商规[：:]/.test(inner)?'shp':(/自治法[：:]|自由自治领|化外领|自由王城/.test(inner)?'free':(/(?:^|[|｜])领民[：:]/.test(inner)?'est':'')))))));
 if(!kind)return null;
 var _isHolyA=(kind==='est'||kind==='drg')&&/圣赐|圣辉|圣焰|教廷|圣阶|双界龙庭/.test(s);
 var _aLv=detectAssetLv(kind,ps[1]||'',_isHolyA),_td0=getTierDef(kind,_aLv);
 var _isImpPort=(kind==='prt')&&/帝国特许|帝国港|圣火港|潮风港|银锚湾|蔚蓝港|银帆/.test(s)&&!/荒湾|法外|自由荒湾|碎星|赤礁|沉雾|断锚/.test(s);
-var o={kind:kind,name:nm,rawFull:s,zone:ps[0]||'',castle:ps[1]||'',assetLv:_aLv,pop:kind==='prt'?(_td0.popMax||30):(kind==='sea'?12:(kind==='est'||kind==='free'?45:(kind==='bld'?36:12))),crewMax:_td0.popMax||16,berthUsed:3,berthMax:_td0.berthMax||4,wkShips:_td0.wkShips||12,tariff:10,isImpPort:_isImpPort,morale:kind==='prt'?65:72,prosp:kind==='prt'?65:48,food:(kind==='est'||kind==='free')?1200:(kind==='bld'?8:0),foodLabel:'',hullHp:_td0.hullMax||800,hullMax:_td0.hullMax||800,cannons:kind==='sea'?2:0,cannonTier:'凡铁',hullTier:'加固橡木壳',guardN:kind==='prt'?10:(kind==='shp'?6:12),guardLv:5,guardTxt:kind==='prt'?'10人·Lv.5水师':(kind==='sea'?'水手Lv.5':'12人·Lv.4卫队'),blds:{},bldLvs:{},laws:[],customLaws:[],isHoly:_isHolyA};
+var o={kind:kind,name:nm,rawFull:s,zone:ps[0]||'',castle:ps[1]||'',assetLv:_aLv,pop:kind==='prt'?(_td0.popMax||30):(kind==='sea'?12:(kind==='est'||kind==='free'?45:(kind==='bld'?36:(kind==='lair'?24:12)))),crewMax:_td0.popMax||16,berthUsed:3,berthMax:_td0.berthMax||4,wkShips:_td0.wkShips||12,tariff:10,isImpPort:_isImpPort,morale:kind==='prt'?65:72,prosp:kind==='prt'?65:48,food:(kind==='est'||kind==='free')?1200:(kind==='bld'?8:0),foodLabel:'',hullHp:_td0.hullMax||800,hullMax:_td0.hullMax||800,cannons:kind==='sea'?2:0,cannonTier:'凡铁',hullTier:'加固橡木壳',guardN:kind==='prt'?10:(kind==='shp'?6:12),guardLv:5,guardTxt:kind==='prt'?'10人·Lv.5水师':(kind==='sea'?'水手Lv.5':'12人·Lv.4卫队'),blds:{},bldLvs:{},laws:[],customLaws:[],isHoly:_isHolyA};
 var bList=getBldList(kind),lCats=getLawCats(kind),allStdLaws=[];
 lCats.forEach(function(c){c.opts.forEach(function(op){allStdLaws.push(op.n);});});
 for(var i=2;i<ps.length;i++){
@@ -941,11 +998,11 @@ if(/^泊位[：:]/.test(seg)){var bmS=seg.match(/(\d+)\s*\/\s*(\d+)/);if(bmS){o.
 else if(/^税率[：:]/.test(seg)){var tmS=seg.match(/(\d+)/);if(tmS)o.tariff=Math.max(5,Math.min(25,parseInt(tmS[1],10)));}
 else if(/^船体[：:]/.test(seg)){var hmS=seg.match(/(\d+)\s*\/\s*(\d+)/);if(hmS){o.hullHp=parseInt(hmS[1],10);o.hullMax=parseInt(hmS[2],10);}}
 else if(/^火炮[：:]/.test(seg)){var cmS=seg.match(/(\d+)/);if(cmS)o.cannons=parseInt(cmS[1],10);if(/史诗/.test(seg))o.cannonTier='史诗';else if(/魔导/.test(seg))o.cannonTier='魔导';else if(/精铸/.test(seg))o.cannonTier='精铸';else o.cannonTier='凡铁';}
-else if(/^(?:领民|采血领民|供血仆|雇员|眷属|亚龙|船员)[：:]/.test(seg)){var m=seg.match(/(\d+)(?:\s*\/\s*(\d+))?/);if(m){o.pop=parseInt(m[1],10);if(m[2])o.crewMax=parseInt(m[2],10);}}
-else if(/^(?:民心|威望|商誉|龙威|士气|港誉)[：:]/.test(seg)){var m2=seg.match(/(-?\d+)/);if(m2){o.morale=Math.max(0,Math.min(100,parseInt(m2[1],10)));if(kind==='prt')o.prosp=o.morale;}}
+else if(/^(?:领民|采血领民|供血仆|雇员|眷属|亚龙|船员|魔仆|魔物)[：:]/.test(seg)){var m=seg.match(/(\d+)(?:\s*\/\s*(\d+))?/);if(m){o.pop=parseInt(m[1],10);if(m[2])o.crewMax=parseInt(m[2],10);}}
+else if(/^(?:民心|威望|商誉|龙威|魔威|士气|港誉)[：:]/.test(seg)){var m2=seg.match(/(-?\d+)/);if(m2){o.morale=Math.max(0,Math.min(100,parseInt(m2[1],10)));if(kind==='prt')o.prosp=o.morale;}}
 else if(/^(?:繁荣|商脉)[：:]/.test(seg)){var m3=seg.match(/(\d+)/);if(m3)o.prosp=Math.max(0,Math.min(100,parseInt(m3[1],10)));}
-else if(/^(?:粮储|血窖|货仓|宝窟|港仓)[：:]/.test(seg)){
-var fv=seg.replace(/^(?:粮储|血窖|货仓|宝窟|港仓)[：:]/,'').trim();o.foodLabel=fv;
+else if(/^(?:粮储|血窖|货仓|宝窟|魔窟|港仓)[：:]/.test(seg)){
+var fv=seg.replace(/^(?:粮储|血窖|货仓|宝窟|魔窟|港仓)[：:]/,'').trim();o.foodLabel=fv;
 var m4=fv.match(/(\d+)/);
 if(m4){var fNum=parseInt(m4[1],10);o.food=((kind==='est'||kind==='free')&&/份|捆/.test(fv)&&!/KG/i.test(fv))?(fNum*10):fNum;}
 }
@@ -958,7 +1015,7 @@ if(gm)o.guardN=parseInt(gm[1],10);if(lm)o.guardLv=parseInt(lm[1],10);
 else if(/^(?:基建|设施|商路|改装|港建)[：:]/.test(seg)){if(kind==='sea'){if(/星辉/.test(seg))o.hullTier='星辉结界壳';else if(/魔导护壳/.test(seg))o.hullTier='魔导护壳';else if(/寒铁/.test(seg))o.hullTier='北境寒铁肋板';}
 var bRaw=seg.replace(/^(?:基建|设施|商路|改装|港建)[：:]/,'').trim();
 var bClean=bRaw.replace(/战马牧场(?:\s*[×xX*]\s*\d+)?|牧马场/g,'');
-var kwMap={farm:/麦田|良田|农田/,horse:/战马|牧马|养马/,pasture:/牧场|畜牧|长毛羊|羊群|奶牛/,vine:/葡萄|酒坊/,herb:/药草|药田|温室/,forge:/熔炉|铁匠/,quarry:/伐木|采石/,market:/集市|商栈/,barrack:/兵营/,dtower:/驯龙高塔/,cellar:/血窖/,bmanor:/采血庄园/,ward:/结界/,bats:/蝠巢/,shade:/遮阳|回廊/,canal:/暗渠/,bstudy:/书斋|血法/,ball:/宴会/,branch:/分号|铺面/,wagon:/货车|马车|商队/,escort:/护镖/,black:/黑市|暗线/,vault:/珍宝阁|寄售/,cold:/冷库/,mirror:/传讯镜/,dock:/船席|联营/,dforge:/熔岩锻炉|地火锻/,adome:/极光温巢|冰晶穹/,hotspr:/地热灵泉|温泉/,hatch:/孵育池|龙蛋/,dmarket:/宝窟外市|驼铃外市/,dwatch:/高空龙哨|龙哨/,daltar:/龙眠坛|龙眠祭坛/,cargo:/远洋大?货舱|防水货舱|货舱/,quarters:/扩建水手舱|水手舱/,divebell:/魔导潜水钟|潜水钟/,msail:/顺风铭文帆|破浪铭文帆|铭文帆/,ram:/北境寒铁撞角|寒铁撞角|撞角/,galley:/远洋鲜食厨房|厨房/,pier:/栈桥|泊位/,drydock:/干船坞|船厂/,customs:/海关|税仓|保税/,battery:/岸炮|海防炮/,lighthouse:/灯塔|气象塔/,tavern:/海员酒馆|补给站|水站/};
+var kwMap={farm:/麦田|良田|农田/,horse:/战马|牧马|养马/,pasture:/牧场|畜牧|长毛羊|羊群|奶牛/,vine:/葡萄|酒坊/,herb:/药草|药田|温室/,forge:/熔炉|铁匠/,quarry:/伐木|采石/,market:/集市|商栈/,barrack:/兵营/,dtower:/驯龙高塔/,cellar:/血窖/,bmanor:/采血庄园/,ward:/结界/,bats:/蝠巢/,shade:/遮阳|回廊/,canal:/暗渠/,bstudy:/书斋|血法/,ball:/宴会/,branch:/分号|铺面/,wagon:/货车|马车|商队/,escort:/护镖/,black:/黑市|暗线/,vault:/珍宝阁|寄售/,cold:/冷库/,mirror:/传讯镜/,dock:/船席|联营/,dforge:/熔岩锻炉|地火锻/,adome:/极光温巢|冰晶穹/,hotspr:/地热灵泉|温泉/,hatch:/孵育池|龙蛋/,dmarket:/宝窟外市|驼铃外市/,dwatch:/高空龙哨|龙哨/,daltar:/龙眠坛|龙眠祭坛/,cargo:/远洋大?货舱|防水货舱|货舱/,quarters:/扩建水手舱|水手舱/,divebell:/魔导潜水钟|潜水钟/,msail:/顺风铭文帆|破浪铭文帆|铭文帆/,ram:/北境寒铁撞角|寒铁撞角|撞角/,galley:/远洋鲜食厨房|厨房/,pier:/栈桥|泊位/,drydock:/干船坞|船厂/,customs:/海关|税仓|保税/,battery:/岸炮|海防炮/,lighthouse:/灯塔|气象塔/,tavern:/海员酒馆|补给站|水站/,hatchery:/孵化温巢|温巢|孵育/,fungus:/毒瘴菌圃|菌圃|毒菌/,boneforge:/骸骨工坊|骨坊/,crystvein:/魔晶矿脉|矿脉|魔晶矿/,trapmaze:/陷阱迷道|迷道|陷阱/,lootvault:/战利品黑窖|战利品窖|黑窖/,totem:/荒野图腾坛|图腾坛|魔威坛/};
 bList.forEach(function(bd){
 var re1=new RegExp(bd.n+'(?:\\s*Lv\\.?\\s*(\\d+))?\\s*[×xX*]\\s*(\\d+)','i'),re2=new RegExp(bd.n+'(?:\\s*Lv\\.?\\s*(\\d+))?','i');
 var src=(bd.k==='pasture')?bClean:bRaw;
@@ -975,16 +1032,17 @@ o.blds[bd.k]=(km&&km[2])?parseInt(km[2],10):1;
 }
 });
 }
-else if(/^(?:内法|自治法|血律|商规|巢律|船规|旗帜|港规)[：:]/.test(seg)){
-var lRaw=seg.replace(/^(?:内法|自治法|血律|商规|巢律|船规|旗帜|港规)[：:]/,'').trim();
+else if(/^(?:内法|自治法|血律|商规|巢律|巢规|船规|旗帜|港规)[：:]/.test(seg)){
+var lRaw=seg.replace(/^(?:内法|自治法|血律|商规|巢律|巢规|船规|旗帜|港规)[：:]/,'').trim();
 lRaw.split(/[、,，;；]/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(tok){
+if(kind==='free'){var _fm={'轻税仁政':'轻徭薄赋','标准什二税':'自由互市','苛捐重税':'铁血征调','纯血清律':'万族平等宪章','亚人特区':'万族平等宪章','明法赏罚':'公允契约仲裁','私狱劳役':'法外黑市宽容','严酷特权':'法外黑市宽容','免税自由集市':'免税百族大集','名酒药草专营':'秘药酿酒特产专营','骑士演武津贴':'佣兵共治巡防'};if(_fm[tok])tok=_fm[tok];}
 var matched=allStdLaws.find(function(sn){return tok.indexOf(sn)!==-1;});
 if(matched){if(o.laws.indexOf(matched)===-1)o.laws.push(matched);}
 else if(!/^无$|^基础|^默认/.test(tok)&&o.customLaws.indexOf(tok)===-1){o.customLaws.push(tok);}
 });
 }
 }
-if(!Object.keys(o.blds).length){if(kind==='prt'){o.blds.pier=1;o.blds.tavern=1;}else if(kind==='est'){o.blds.farm=2;o.blds.horse=1;}else if(kind==='free'){o.blds.farm=2;o.blds.quarry=1;}else if(kind==='sea'){o.blds.cargo=1;}else if(kind==='bld'){o.blds.cellar=1;o.blds.bmanor=2;}else if(kind==='drg'){o.blds.hotspr=1;o.blds.dmarket=1;}else{o.blds.branch=1;o.blds.wagon=1;}}
+if(!Object.keys(o.blds).length){if(kind==='prt'){o.blds.pier=1;o.blds.tavern=1;}else if(kind==='est'){o.blds.farm=2;o.blds.horse=1;}else if(kind==='free'){o.blds.farm=2;o.blds.quarry=1;}else if(kind==='sea'){o.blds.cargo=1;}else if(kind==='bld'){o.blds.cellar=1;o.blds.bmanor=2;}else if(kind==='drg'){o.blds.hotspr=1;o.blds.dmarket=1;}else if(kind==='lair'){o.blds.fungus=1;o.blds.crystvein=1;o.blds.trapmaze=1;o.blds.lootvault=1;}else{o.blds.branch=1;o.blds.wagon=1;}}
 if(kind==='sea'){o.crewMax=Math.max(o.crewMax||0,(_td0.popMax||16)+(o.blds.quarters||0)*8);}
 lCats.forEach(function(cat,ci){
 if(ci<3&&!cat.opts.some(function(op){return o.laws.indexOf(op.n)!==-1;}))o.laws.push(ci===0&&cat.opts[1]?cat.opts[1].n:cat.opts[0].n);
@@ -1036,6 +1094,8 @@ if(est.kind==='shp')morTier.n=est.morale>=90?'✦ 金秤名号':est.morale>=70?'
 if(est.kind==='drg')morTier.n=est.morale>=90?'✦ 太古龙威':est.morale>=70?'● 龙庭敬仰':est.morale>=40?'○ 龙巢安稳':est.morale>=20?'⚠️ 眷属散漫':'🔥 宝窟动荡';
 if(est.kind==='sea')morTier.n=est.morale>=90?'✦ 劈波斩浪':est.morale>=70?'● 士气高昂':est.morale>=40?'○ 航行平稳':est.morale>=20?'⚠️ 船员躁动':'🔥 哗变危局';
 if(est.kind==='prt')morTier.n=est.morale>=90?'✦ 沧海明珠':est.morale>=70?'● 商船云集':est.morale>=40?'○ 港务平稳':est.morale>=20?'⚠️ 商客流失':'🔥 淤塞荒废';
+if(est.kind==='free')morTier.n=est.morale>=90?'✦ 万族归心':est.morale>=70?'● 百族安居':est.morale>=40?'○ 自治平稳':est.morale>=20?'⚠️ 自由民离心':'🔥 边疆兵变';
+if(est.kind==='lair')morTier.n=est.morale>=90?'✦ 魔威滔天':est.morale>=70?'● 群魔臣服':est.morale>=40?'○ 巢穴平稳':est.morale>=20?'⚠️ 魔仆躁动':'🔥 群魔叛乱';
 if(est.kind==='est'||est.kind==='free')foodProd=Math.round(foodProd*morTier.fp);
 var revM=morTier.m*_tierRevM,upkM=1.0,morDelta=0,proDelta=0;
 lawObjs.forEach(function(l){revM*=l.revM;upkM*=l.upkM;morDelta+=l.mor;proDelta+=l.pro;});
@@ -1045,45 +1105,46 @@ if(est.kind==='bld'&&(est.blds.shade||0)>0)morDelta+=1*(est.blds.shade||0);
 if(est.kind==='shp'&&(est.blds.mirror||0)>0)proDelta+=3*(est.blds.mirror||0);
 if(est.kind==='drg'&&(est.blds.hotspr||0)>0)morDelta+=2*(est.blds.hotspr||0);
 if(est.kind==='drg'&&(est.blds.daltar||0)>0)morDelta+=3*(est.blds.daltar||0);
+if(est.kind==='lair'&&(est.blds.totem||0)>0)morDelta+=3*(est.blds.totem||0);
 if(est.kind==='prt'){morDelta+=(_prtInfo?_prtInfo.morTrf:0)+((est.blds.lighthouse||0)>0?1:0)+((est.blds.tavern||0)>0?1:0);}
 var stf=(wh&&wh.staff)||{};
 var staffRevM=(est.kind==='prt')?1.0:((stf.acct||stf.helm)?1.12:1.0);
 if(est.kind!=='prt'&&(stf.stew||stf.bosun))morDelta+=3;
-var proTier=(est.kind==='bld')?{n:'血窖稳固',m:1.0,popAdd:0,c:'#f0bcc6'}:(est.kind==='drg')?{n:'宝窟充盈',m:1.05,popAdd:0,c:'#ffe082'}:(est.prosp>=90?{n:'✦ 繁华名城(+15%收·名士投效)',m:1.15,popAdd:3,c:'#ffe680'}:est.prosp>=80?{n:'★ 商贸鼎盛(+10%收·刷魔导商)',m:1.10,popAdd:2,c:'#9be0a8'}:est.prosp>=60?{n:'● 市井兴旺(周+2人·刷精铸货)',m:1.0,popAdd:2,c:'#a8ebd8'}:est.prosp>=40?{n:'○ 商道初通(商队补给)',m:1.0,popAdd:0,c:'#d6c69c'}:{n:'· 初创开拓',m:1.0,popAdd:0,c:'#a6956c'});
+var proTier=(est.kind==='bld')?{n:'血窖稳固',m:1.0,popAdd:0,c:'#f0bcc6'}:(est.kind==='lair')?{n:'魔窟兴盛',m:1.0,popAdd:0,c:'#d7a8ff'}:(est.kind==='drg')?{n:'宝窟充盈',m:1.05,popAdd:0,c:'#ffe082'}:(est.prosp>=90?{n:'✦ 繁华名城(+15%收·名士投效)',m:1.15,popAdd:3,c:'#ffe680'}:est.prosp>=80?{n:'★ 商贸鼎盛(+10%收·刷魔导商)',m:1.10,popAdd:2,c:'#9be0a8'}:est.prosp>=60?{n:'● 市井兴旺(周+2人·刷精铸货)',m:1.0,popAdd:2,c:'#a8ebd8'}:est.prosp>=40?{n:'○ 商道初通(商队补给)',m:1.0,popAdd:0,c:'#d6c69c'}:{n:'· 初创开拓',m:1.0,popAdd:0,c:'#a6956c'});
 var zoneM=(est.kind==='est')?(/一等|圣都近郊|金鸢尾/.test(est.zone)?1.6:/二等|内环/.test(est.zone)?1.3:/三等|中环/.test(est.zone)?1.1:1.0):1.0;
-var baseHead=est.kind==='prt'?0:(est.pop*(est.kind==='est'?12:(est.kind==='shp'?25:15)));
+var baseHead=est.kind==='prt'?0:(est.pop*(est.kind==='est'?12:(est.kind==='lair'?14:(est.kind==='shp'?25:15))));
 var _stEco=null,_bizRepEco=0,_allEco=[];try{_stEco=getLatestStat();_bizRepEco=(_stEco&&_stEco.声望&&_stEco.声望.商界!=null)?Number(_stEco.声望.商界):0;_allEco=(Array.isArray(_stEco&&_stEco.不动资产)?_stEco.不动资产:[]);}catch(e){}
 var _bizM=(est.kind==='shp'||est.kind==='sea'||est.kind==='prt')?(_bizRepEco>=80?1.15:(_bizRepEco>=50?1.08:1.0)):1.0;
-var _ecHasLand=_allEco.some(function(x){return /(?:领民|采血领民|供血仆|龙威|自治法|自由自治领|自由王城|血律)[：:]/.test(String(x||''));});
+var _ecHasLand=_allEco.some(function(x){return /(?:领民|采血领民|供血仆|龙威|魔威|魔仆|巢规|自治法|自由自治领|自由王城|血律)[：:]/.test(String(x||''));});
 var _ecHasShp=_allEco.some(function(x){return /(?:雇员|商誉|商规)[：:]/.test(String(x||''));});
 var _ecHasSea=_allEco.some(function(x){return /(?:船体|船员|船规)[：:]/.test(String(x||''));});
 var _ecHasPrt=_allEco.some(function(x){return /(?:泊位|港誉|港建|港规)[：:]/.test(String(x||''));});
-var _synM=1.0;if(_ecHasLand&&_ecHasShp&&(est.kind==='est'||est.kind==='free'||est.kind==='drg'||est.kind==='bld'||est.kind==='shp'))_synM*=1.15;if(_ecHasShp&&_ecHasSea&&est.kind==='sea')_synM*=1.20;if(_ecHasPrt&&_ecHasShp&&(est.kind==='prt'||est.kind==='shp'))_synM*=1.15;
-var _rfW=est.rawFull||'',_wdrM=1.0;if((est.kind==='est'&&/白百合星辉大圣堂/.test(_rfW))||(est.kind==='free'&&/万族议会穹顶/.test(_rfW))||(est.kind==='drg'&&/赤曜星辰龙殿/.test(_rfW))||(est.kind==='bld'&&/永夜绯月圣殿/.test(_rfW)))_wdrM=1.20;else if((est.kind==='shp'&&/金秤圣贸总塔/.test(_rfW))||(est.kind==='sea'&&/太古星帆核心/.test(_rfW)))_wdrM=1.25;
+var _synM=1.0;if(_ecHasLand&&_ecHasShp&&(est.kind==='est'||est.kind==='free'||est.kind==='drg'||est.kind==='bld'||est.kind==='lair'||est.kind==='shp'))_synM*=1.15;if(_ecHasShp&&_ecHasSea&&est.kind==='sea')_synM*=1.20;if(_ecHasPrt&&_ecHasShp&&(est.kind==='prt'||est.kind==='shp'))_synM*=1.15;
+var _rfW=est.rawFull||'',_wdrM=1.0;if((est.kind==='est'&&/白百合星辉大圣堂/.test(_rfW))||(est.kind==='free'&&/万族议会穹顶/.test(_rfW))||(est.kind==='drg'&&/赤曜星辰龙殿/.test(_rfW))||(est.kind==='bld'&&/永夜绯月圣殿/.test(_rfW))||(est.kind==='lair'&&/太古魔渊王座/.test(_rfW)))_wdrM=1.20;else if((est.kind==='shp'&&/金秤圣贸总塔/.test(_rfW))||(est.kind==='sea'&&/太古星帆核心/.test(_rfW)))_wdrM=1.25;
 var _gB=(typeof topWin.__eldCalcGarrisonBonus==='function')?topWin.__eldCalcGarrisonBonus(est.name,est.kind,_stEco,stf):{garrM:1.0,morAdd:0,hazRed:0,names:[],tags:[]};
 morDelta+=(_gB.morAdd||0);
 var _isXmas=/12月(?:24|25)日/.test(String((_stEco&&_stEco.时间)||''));
 var _xmasM=(_isXmas&&est.kind==='shp')?1.15:1.0;
 if(_isXmas&&est.kind==='est')morDelta+=3;
 var grossRev=Math.round((baseHead+bldRev)*zoneM*revM*staffRevM*proTier.m*_bizM*_synM*_wdrM*_gB.garrM*_xmasM);
-var guardPay=(est.kind==='sea')?0:Math.round(est.guardN*(est.kind==='drg'?(6+est.guardLv*2):((est.kind==='est'||est.kind==='free')?(12+est.guardLv*4):(10+est.guardLv*5)))*upkM);
+var guardPay=(est.kind==='sea')?0:Math.round(est.guardN*(est.kind==='drg'?(6+est.guardLv*2):(est.kind==='lair'?(8+est.guardLv*3):((est.kind==='est'||est.kind==='free')?(12+est.guardLv*4):(10+est.guardLv*5))))*upkM);
 var maintCost=Math.round(bldUpk*upkM);
-var crownTax=(est.kind==='free'||est.kind==='sea'||(est.kind==='prt'&&!est.isImpPort))?0:Math.round(grossRev*(est.kind==='prt'?0.10:(est.isHoly?0.05:(est.kind==='est'?0.10:0.05))));
+var crownTax=(est.kind==='free'||est.kind==='lair'||est.kind==='sea'||(est.kind==='prt'&&!est.isImpPort))?0:Math.round(grossRev*(est.kind==='prt'?0.10:(est.isHoly?0.05:(est.kind==='est'?0.10:0.05))));
 var grossExp=guardPay+maintCost+crownTax;
 var netRev=grossRev-grossExp;
-var hasKnightLaw=lawObjs.some(function(l){return l.n==='骑士演武津贴';});
+var hasKnightLaw=lawObjs.some(function(l){return l.n==='骑士演武津贴'||l.n==='佣兵共治巡防'||l.n==='群魔狩猎演武';});
 var drillBonus=(stf.drill?2:0)+(hasKnightLaw?1:0);
 var effGuardLv=est.guardLv+drillBonus;
-var barrCap=(est.kind==='shp'?12:20)+(est.blds.barrack||0)*20+(est.blds.bats||0)*20+(est.blds.escort||0)*12+(est.blds.hatch||0)*15;
-var fortMul=1+((est.blds.ward||0)+(est.blds.dtower||0)+(est.blds.dwatch||0))*0.2+(est.blds.battery||0)*0.25;
+var barrCap=(est.kind==='shp'?12:20)+(est.blds.barrack||0)*20+(est.blds.bats||0)*20+(est.blds.escort||0)*12+(est.blds.hatch||0)*15+(est.blds.hatchery||0)*18;
+var fortMul=1+((est.blds.ward||0)+(est.blds.dtower||0)+(est.blds.dwatch||0))*0.2+((est.blds.battery||0)+(est.blds.trapmaze||0))*0.25+(est.blds.totem||0)*0.15;
 var defScore=Math.round(est.guardN*(10+effGuardLv*6)*fortMul);
-var battleLegionStr=est.name+(est.kind==='prt'?'港口缉私水师':est.kind==='drg'?'龙卫与亚龙军团':est.kind==='bld'?'夜行卫队':est.kind==='shp'?'商行护镖营':'领地守备军')+' | '+est.guardN+'人 | Lv.'+effGuardLv+' | '+(est.kind==='drg'?'亚龙血脉':est.kind==='bld'?'刺客':'战士');
+var battleLegionStr=est.name+(est.kind==='prt'?'港口缉私水师':est.kind==='lair'?'巢穴魔卫军团':est.kind==='drg'?'龙卫与亚龙军团':est.kind==='bld'?'夜行卫队':est.kind==='shp'?'商行护镖营':est.kind==='free'?'化外自由佣兵卫队':'领地守备军')+' | '+est.guardN+'人 | Lv.'+effGuardLv+' | '+(est.kind==='drg'?'亚龙血脉':est.kind==='bld'?'刺客':est.kind==='lair'?'魔物战士':'战士');
 var buffs=[];
 buffs.push({t:morTier.n+(morTier.m!==1?(' ×'+morTier.m):''),c:morTier.m>=1?'#9be0a8':(morTier.m>0?'#ffd54f':'#ff7b72')});
 if(est.kind!=='bld'&&est.prosp>=40)buffs.push({t:proTier.n,c:proTier.c});
-if(stf.acct)buffs.push({t:(est.kind==='prt'?'⚓港务总管(':est.kind==='sea'?'🧭总舵手(':'🧮大账房(')+stf.acct+(est.kind==='prt'?') +15%关税泊位':est.kind==='sea'?') +12%航运·船闪+10%':') +12%收'),c:'#a8ebd8'});
-if(stf.stew)buffs.push({t:(est.kind==='prt'?'🔧船坞大匠(':est.kind==='sea'?'⚓水手长(':'🏛️总管家(')+stf.stew+(est.kind==='prt'?') 港建-20%·修船+30%':') +3周'+(est.kind==='sea'?'士气':est.kind==='drg'?'龙威':est.kind==='bld'?'威望':est.kind==='shp'?'商誉':'民心')),c:'#a8ebd8'});
-if(stf.drill)buffs.push({t:(est.kind==='prt'?'🛡️缉私水师长(':est.kind==='sea'?'💣首席炮长(':'⚔️教头(')+stf.drill+(est.kind==='prt'?') 水师Lv+2·禁走私':est.kind==='sea'?') 炮伤+15%·暴15%':') 守备Lv+2'),c:'#ffe082'});
+if(stf.acct)buffs.push({t:(est.kind==='prt'?'⚓港务总管(':est.kind==='sea'?'🧭总舵手(':est.kind==='lair'?'🗝️黑窖军师(':'🧮大账房(')+stf.acct+(est.kind==='prt'?') +15%关税泊位':est.kind==='sea'?') +12%航运·船闪+10%':') +12%收'),c:'#a8ebd8'});
+if(stf.stew)buffs.push({t:(est.kind==='prt'?'🔧船坞大匠(':est.kind==='sea'?'⚓水手长(':est.kind==='lair'?'🔥巢穴大萨满(':'🏛️总管家(')+stf.stew+(est.kind==='prt'?') 港建-20%·修船+30%':') +3周'+(est.kind==='sea'?'士气':est.kind==='lair'?'魔威':est.kind==='drg'?'龙威':est.kind==='bld'?'威望':est.kind==='shp'?'商誉':'民心')),c:'#a8ebd8'});
+if(stf.drill)buffs.push({t:(est.kind==='prt'?'🛡️缉私水师长(':est.kind==='sea'?'💣首席炮长(':est.kind==='lair'?'⚔️督战头目(':'⚔️教头(')+stf.drill+(est.kind==='prt'?') 水师Lv+2·禁走私':est.kind==='sea'?') 炮伤+15%·暴15%':') 守备Lv+2'),c:'#ffe082'});
 if(est.kind==='prt'&&!est.isImpPort)buffs.push({t:'🌊自由荒湾 0皇室海税',c:'#9be0a8'});
 if(est.kind==='prt'&&_ecHasSea)buffs.push({t:'⚓自船免税·半价极速修船',c:'#8ec5eb'});
 if(est.kind==='prt'&&_prtInfo&&_prtInfo.smugRisk)buffs.push({t:'⚠️高税走私损耗(需缉私水师长)',c:'#ffb74d'});
@@ -1103,8 +1164,13 @@ if(est.kind==='shp'&&(est.blds.vault||0)>0)buffs.push({t:'💎珍宝阁 造物�
 if(est.kind==='drg'&&(est.blds.dforge||0)>0)buffs.push({t:'🔥熔岩锻炉 锻造+15%',c:'#ffb74d'});
 if(est.kind==='drg'&&(est.blds.adome||0)>0)buffs.push({t:'❄️极光温巢 炼金附魔+15%',c:'#9ad6ff'});
 if(est.kind==='drg'&&(est.blds.daltar||0)>0)buffs.push({t:'✨龙眠坛 8h龙眠+6%EXP',c:'#ffe082'});
+if(est.kind==='lair')buffs.push({t:'👹荒野魔巢 0皇室税',c:'#d7a8ff'});
+if(est.kind==='lair'&&(est.blds.boneforge||0)>0)buffs.push({t:'🦴骸骨工坊 锻造/技师+15%',c:'#e0c2ff'});
+if(est.kind==='lair'&&(est.blds.fungus||0)>0)buffs.push({t:'🍄毒瘴菌圃 炼金+15%',c:'#9be0a8'});
+if(est.kind==='lair'&&(est.blds.trapmaze||0)>0)buffs.push({t:'🕸️陷阱迷道 防务+25%',c:'#ffd57a'});
+if(est.kind==='lair'&&(est.blds.totem||0)>0)buffs.push({t:'🔥荒野图腾坛 周魔威+3',c:'#ffab91'});
 if((est.kind==='est'||est.kind==='free')&&(est.food<=0||foodProd<foodNeed))buffs.push({t:'⚠️粮食赤字预警',c:'#ff8a80'});
-if(lawObjs.some(function(l){return /苛捐|灰线|严酷|榨血|走私/.test(l.n);})||(est.customLaws&&est.customLaws.length))buffs.push({t:'🚨巡查/稽查关注中',c:'#ffb74d'});
+if(lawObjs.some(function(l){return /苛捐|灰线|严酷|榨血|走私|劫掠|压榨/.test(l.n);})||(est.kind!=='free'&&est.kind!=='lair'&&est.customLaws&&est.customLaws.length))buffs.push({t:(est.kind==='lair'?'🚨冒险者讨伐警戒中':est.kind==='free'?'⚠️邻境势力关注中':'🚨巡查/稽查关注中'),c:'#ffb74d'});
 return {usedMan:usedMan,freeMan:freeMan,prtInfo:_prtInfo,facDisc:((_tDef.facDisc||1)*(est.kind==='prt'&&stf.stew?0.80:1)),foodProd:foodProd,foodNeed:foodNeed,foodNet:foodProd-foodNeed,morTier:morTier,proTier:proTier,grossRev:grossRev,guardPay:guardPay,maintCost:maintCost,crownTax:crownTax,grossExp:grossExp,netRev:netRev,morDelta:morDelta,proDelta:proDelta,hasQuarry:hasQuarry,drillBonus:drillBonus,effGuardLv:effGuardLv,barrCap:barrCap,defScore:defScore,battleLegionStr:battleLegionStr,buffs:buffs};
 }
 function fmtAsset10(est,ec){
@@ -1134,6 +1200,9 @@ return est.name+'{'+[est.zone,est.castle,'采血领民:'+est.pop+'人','威望:'
 }
 if(est.kind==='drg'){
 return est.name+'{'+[est.zone,est.castle,'眷属:'+est.pop+'人','龙威:'+est.morale+'/100','宝窟:'+(est.foodLabel||('金币与魔晶('+est.food+'晶)')),'守备:'+est.guardTxt,'收支:'+revStr,'设施:'+(bParts.length?bParts.join('、'):'基础龙巢'),'巢律:'+(allLaws.length?allLaws.join('、'):'龙威威严')].join('|')+'}';
+}
+if(est.kind==='lair'){
+return est.name+'{'+[est.zone,est.castle,'魔仆:'+est.pop+'人','魔威:'+est.morale+'/100','魔窟:'+(est.foodLabel||('暗影魔晶与战利品('+est.food+'晶)')),'守备:'+est.guardTxt,'收支:'+revStr,'设施:'+(bParts.length?bParts.join('、'):'基础魔窟'),'巢规:'+(allLaws.length?allLaws.join('、'):'魔威统御')].join('|')+'}';
 }
 if(est.kind==='shp'){
 return est.name+'{'+[est.zone,est.castle,'雇员:'+est.pop+'人','商誉:'+est.morale+'/100','商脉:'+est.prosp+'/100','货仓:'+(est.foodLabel||'常备货箱'),'护卫:'+est.guardTxt,'收支:'+revStr,'商路:'+(bParts.length?bParts.join('、'):'基础总铺'),'商规:'+(allLaws.length?allLaws.join('、'):'金秤守信')].join('|')+'}';
@@ -1305,13 +1374,13 @@ var _sfxOn=true,_autoBgmOn=false,_offCheckOn=true;
 try{_sfxOn=topWin.localStorage.getItem('eld_sfx_on')!=='0';_autoBgmOn=topWin.localStorage.getItem('eld_auto_bgm')==='1';_offCheckOn=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v7.0.1'):'V7.0.1（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v7.0.2'):'V7.0.2（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
 +'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
 +'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
-+'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 71 · 战斗 V3.12.2 · 561条世界书 · 含 UID 531 防重名防火墙）<br>'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 72 · 战斗 V3.12.2 · 562条世界书 · 含魔巢/门店/UID 531 防重名墙）<br>'
 +'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
 +'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
 +'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
@@ -1429,7 +1498,7 @@ var _custListH=_pKeys.length?('<div style="margin-top:5px;border-top:1px dashed 
 return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:9.5px;background:#0a121a;padding:2px 5px;border-radius:3px;border:1px solid #263d54;"><span style="color:#d6ecff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>'+esc(pk)+'</b> <span style="color:#7895ad;">'+esc(String(_pmap[pk]).slice(0,28))+'</span></span><span style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-cf-act="npc-prev" data-npc-nm="'+esc(pk)+'" style="padding:1px 5px;font-size:8.5px;">🔍</button><button type="button" class="eld-cf-sbtn" data-cf-act="npc-del" data-npc-nm="'+esc(pk)+'" style="padding:1px 5px;font-size:8.5px;border-color:#a84444;color:#ffb4b4;">✕</button></span></div>';
 }).join('')+'</div>'):'';
 return '<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#ffb8cc;margin-bottom:4px;">💞 羁绊关系墙（'+_bonds.length+'位核心人物）</div>'+(_bonds.length?'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;">'+_bonds.join('')+'</div>':'<div style="font-size:9.5px;color:#8a7a55;">结识伴侣、队友或随侍后自动生成羁绊好感墙。</div>')+'</div>'
-+'<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#ffe680;margin-bottom:4px;">🏅 艾尔德兰传奇里程碑（已点亮 '+_achLit+'/10）</div>'+_achH+'</div>'+(function(){var _bagAll=String((st.武器||'')+' '+(st.防具||'')+' '+(Array.isArray(st.随身物品)?st.随身物品.join(' '):''));var _relList=['黎明断誓','蚀月银牙','逐星之羽','星陨残卷','裂穹残脊'];var _relGot=_relList.filter(function(r){return _bagAll.indexOf(r)!==-1;});var _estRaw=(Array.isArray(st.不动资产)?st.不动资产.join(' '):'');var _wList=['白百合星辉大圣堂','万族议会穹顶','太古海神灯塔','赤曜星辰龙殿','金秤圣贸总塔','太古星帆','永夜绯月圣殿'];var _wGot=_wList.filter(function(w){return _estRaw.indexOf(w)!==-1;});var _chTxt=(_chArr||[]).map(function(x){return x.e||'';}).join(' ')+_bagAll;var _cultList=['猩红渴肉','永黯虚空','灰烬灾疫','阿斯特拉'];var _cultHit=_cultList.filter(function(c){return _chTxt.indexOf(c)!==-1;});return '<div class="eld-cf-box" style="border-color:#9b7ad6;background:#130e1c;"><div style="font-size:10.5px;font-weight:bold;color:#e0c6ff;margin-bottom:4px;">🌌 终局三大长线挑战链（Lv.35–100 · 联动 UID 528）</div><div style="font-size:9.5px;color:#d6c8eb;line-height:1.65;">• 🕯️ <b>四大暗教与星陨大贤者围剿</b>：已涉足/追踪 <b>'+_cultHit.length+'/4</b>'+(_cultHit.length?'（'+_cultHit.join('·')+'）':'（Lv.25+ 酒馆/大圣堂可追查三大暗教与残星幕后）')+'<br>• ⚔️ <b>五大太古星辉遗兵共鸣</b>：已收集 <b>'+_relGot.length+'/5</b>'+(_relGot.length?'（'+_relGot.join('·')+'）':'（黎明断誓/蚀月银牙/逐星之羽/星陨残卷/裂穹残脊）')+'<br>• 🏛️ <b>七大满阶大陆奇观与万族峰会</b>：已落成 <b>'+_wGot.length+'/7</b>'+(_wGot.length?'（'+_wGot.join('·')+'）':'（任一满阶资产建成奇观即触发万族使节盛典）')+'</div></div>';})()
++'<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#ffe680;margin-bottom:4px;">🏅 艾尔德兰传奇里程碑（已点亮 '+_achLit+'/10）</div>'+_achH+'</div>'+(function(){var _bagAll=String((st.武器||'')+' '+(st.防具||'')+' '+(Array.isArray(st.随身物品)?st.随身物品.join(' '):''));var _relList=['黎明断誓','蚀月银牙','逐星之羽','星陨残卷','裂穹残脊'];var _relGot=_relList.filter(function(r){return _bagAll.indexOf(r)!==-1;});var _estRaw=(Array.isArray(st.不动资产)?st.不动资产.join(' '):'');var _wList=['白百合星辉大圣堂','万族议会穹顶','太古海神灯塔','赤曜星辰龙殿','金秤圣贸总塔','太古星帆','永夜绯月圣殿','太古魔渊王座'];var _wGot=_wList.filter(function(w){return _estRaw.indexOf(w)!==-1;});var _chTxt=(_chArr||[]).map(function(x){return x.e||'';}).join(' ')+_bagAll;var _cultList=['猩红渴肉','永黯虚空','灰烬灾疫','阿斯特拉'];var _cultHit=_cultList.filter(function(c){return _chTxt.indexOf(c)!==-1;});return '<div class="eld-cf-box" style="border-color:#9b7ad6;background:#130e1c;"><div style="font-size:10.5px;font-weight:bold;color:#e0c6ff;margin-bottom:4px;">🌌 终局三大长线挑战链（Lv.35–100 · 联动 UID 528）</div><div style="font-size:9.5px;color:#d6c8eb;line-height:1.65;">• 🕯️ <b>四大暗教与星陨大贤者围剿</b>：已涉足/追踪 <b>'+_cultHit.length+'/4</b>'+(_cultHit.length?'（'+_cultHit.join('·')+'）':'（Lv.25+ 酒馆/大圣堂可追查三大暗教与残星幕后）')+'<br>• ⚔️ <b>五大太古星辉遗兵共鸣</b>：已收集 <b>'+_relGot.length+'/5</b>'+(_relGot.length?'（'+_relGot.join('·')+'）':'（黎明断誓/蚀月银牙/逐星之羽/星陨残卷/裂穹残脊）')+'<br>• 🏛️ <b>八大满阶大陆奇观与万族峰会</b>：已落成 <b>'+_wGot.length+'/8</b>'+(_wGot.length?'（'+_wGot.join('·')+'）':'（任一满阶资产建成奇观即触发万族使节盛典）')+'</div></div>';})()
 +'<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#a8ebd8;margin-bottom:4px;">📖 旅者编年史时间轴（近 '+Math.min(12,_chArr.length)+' 条）</div>'+_chH+'</div>'
 +'<div class="eld-cf-box" style="border-color:#8a7243;background:#141008;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:4px;"><strong style="font-size:10.5px;color:#ffd98a;">📰 大陆风闻录（自动收录近 '+_rumArr.length+' 条）</strong><button type="button" class="eld-cf-sbtn" data-cf-act="rumor-ask" style="padding:2px 6px;font-size:9px;">🍺 填入打听风闻</button></div>'+_rumH+'</div>'
 +'<div class="eld-cf-box" style="border-color:#c9a24a;background:#161108;">'
@@ -1470,6 +1539,7 @@ _renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span class="eld-cf
 
 if(state.tab==='shop'){
 var _sdb=getMergedShops(st),_sList=_sdb.list;
+if(state.eTargetName&&_sList.length){var _hitSh=_sList.find(function(x){return x.name===state.eTargetName;});if(_hitSh){_sdb.selId=_hitSh.id;saveShopData(_sdb);}state.eTargetName='';}
 if(!state.shopNewMode&&_sList.length){
 if(!_sdb.selId||!_sList.some(function(x){return x.id===_sdb.selId;}))_sdb.selId=_sList[0].id;
 }
@@ -1760,7 +1830,7 @@ return;
 if(state.tab==='estate'){
 var rawEsts=(Array.isArray(st.不动资产)?st.不动资产:[]).map(parseAssetObj).filter(Boolean);
 if(!rawEsts.length){
-var noEstB='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH+'<div class="eld-cf-box" style="text-align:center;padding:16px 10px;color:#bfb086;">🏛️ 当前名下暂无可管辖的领地、商行、血堡或真龙龙巢。<br><span style="font-size:9.5px;color:#8a7a55;">（拥有领地/商行/血堡/真龙龙巢后，可在此统筹设施、存粮/宝窟、自定义法律、零Token公私双仓与留守委任！）</span></div>';
+var noEstB='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH+'<div class="eld-cf-box" style="text-align:center;padding:16px 10px;color:#bfb086;">🏛️ 当前名下暂无可管辖的领地、化外自治领、魔巢、商行、血堡或真龙龙巢。<br><span style="font-size:9.5px;color:#8a7a55;">（拥有领地/化外领/魔巢/商行/血堡/真龙龙巢后，可在此统筹设施、存粮/魔窟/宝窟、自定义法律、零Token公私双仓与留守委任！）</span></div>';
 _renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span class="eld-cf-tt">🏛️ 资产政务与双仓总览</span>'+(isModal?'<button type="button" class="eld-cf-x" data-cf-act="close">✕ 关闭</button>':'')+'</div>'+(isModal?('<div class="eld-cf-scroll">'+noEstB+_cartBarH+'</div><div class="eld-cf-foot"><button type="button" class="eld-cf-foot-btn" data-cf-act="close">收 起 并 关 闭</button></div>'):(noEstB+_cartBarH))+'</div>');
 return;
 }
@@ -1779,14 +1849,14 @@ state.eCostG=0;state.eVaultNetIn=0;state.eVaultSpend=0;state.eChanges=[];state.p
 var est=state.eObj,wh=loadWhData(est.name),ec=calcAssetEcon(est,wh),myGold=(st.财富&&st.财富.金币!=null)?Number(st.财富.金币):0;
 var curWeekId=getGameWeekId(st.时间||''),harvLocked=!!(curWeekId&&wh.lastHarvWeek===curWeekId);
 var hasTradeAsset=(est.kind==='shp')||rawEsts.some(function(x){return x.kind==='shp';})||(Array.isArray(st.不动资产)&&st.不动资产.some(function(s){return /船员[：:]|周航运利[：:]/.test(s);}));
-var kLbl=est.kind==='prt'?{ic:'🌊',ttl:'独立海湾与港口政务面板',pop:'港务人手',mor:'港誉',pro:'泊位/税率',proV:(ec.prtInfo?(Math.min(est.berthUsed||3,ec.prtInfo.berthMax)+'/'+ec.prtInfo.berthMax+'位 · '+ec.prtInfo.tariff+'%'):'3/4 · 10%'),lawT:'《海湾港口双轨与维护铁律》',locT:'港规（含自定义）',audit:est.isImpPort?'帝国海务总署 / 银帆舰队':'法外自由自治（须防海盗/海怪）'}:est.kind==='sea'?{ic:'⚓',ttl:'舰船政务与改造面板',pop:'船员',mor:'士气',pro:'船体',proV:est.hullHp+'/'+est.hullMax,lawT:'《海商总法与东海海规》',locT:'船长船规（含自定义）',audit:'港口海务总署 / 自由港海规'}:est.kind==='free'?{ic:'🏕️',ttl:'自由自治领政务（化外免税）',pop:'领民',mor:'民心',pro:'繁荣',proV:est.prosp+'/100',lawT:'《化外自治无圣法》',locT:'自治法典（完全自主）',audit:'无帝国督查院越境查法（仅受领民与强盗自然反噬）'}:est.kind==='drg'?{ic:'🐉',ttl:'真龙龙巢政务与宝窟双仓',pop:'眷属',mor:'龙威',pro:'宝窟',proV:(est.foodLabel||(est.food+'晶')),lawT:'《极北龙庭祖律》',locT:'龙巢巢律（含自定义）',audit:'极北【赤焰王庭·蒂娜皇室】督察'}:est.kind==='bld'?{ic:'🦇',ttl:'暗夜血堡政务与双仓',pop:'采血领民',mor:'威望',pro:'血窖',proV:est.food+'瓶',lawT:'《猩红圣约血律》',locT:'血堡血律（含自定义）',audit:'血庭【血律裁决团】定期巡查'}:est.kind==='shp'?{ic:'⚖️',ttl:'商行经营与双仓',pop:'雇员',mor:'商誉',pro:'商脉',proV:est.prosp+'/100',lawT:'《金秤商约总则》',locT:'商行商规（含自定义）',audit:'帝国检控司/商会联合稽查'}:{ic:'🏰',ttl:'领地政务与双仓总览',pop:'领民',mor:'民心',pro:'繁荣',proV:est.prosp+'/100',lawT:'《圣辉帝国总法》',locT:'领地内法（含自定义）',audit:'圣都【帝国封地督查院·贝拉】每周查法'};
+var kLbl=est.kind==='prt'?{ic:'🌊',ttl:'独立海湾与港口政务面板',pop:'港务人手',mor:'港誉',pro:'泊位/税率',proV:(ec.prtInfo?(Math.min(est.berthUsed||3,ec.prtInfo.berthMax)+'/'+ec.prtInfo.berthMax+'位 · '+ec.prtInfo.tariff+'%'):'3/4 · 10%'),lawT:'《海湾港口双轨与维护铁律》',locT:'港规（含自定义）',audit:est.isImpPort?'帝国海务总署 / 银帆舰队':'法外自由自治（须防海盗/海怪）'}:est.kind==='sea'?{ic:'⚓',ttl:'舰船政务与改造面板',pop:'船员',mor:'士气',pro:'船体',proV:est.hullHp+'/'+est.hullMax,lawT:'《海商总法与东海海规》',locT:'船长船规（含自定义）',audit:'港口海务总署 / 自由港海规'}:est.kind==='lair'?{ic:'👹',ttl:'魔巢政务与魔窟双仓（魔物专属）',pop:'魔仆',mor:'魔威',pro:'魔窟',proV:(est.foodLabel||(est.food+'晶')),lawT:'《荒野弱肉强食与巢主铁律》',locT:'魔巢巢规（含自定义）',audit:'无帝国督查（高调劫掠将招冒险者讨伐队）'}:est.kind==='free'?{ic:'🏕️',ttl:'自由自治领政务（化外万族免税）',pop:'领民',mor:'民心',pro:'繁荣',proV:est.prosp+'/100',lawT:'《化外万族主权自治》',locT:'万族自治法典（去人族偏置·完全自主）',audit:'无帝国督查院越境查法（仅受领民与邻境自然博弈）'}:est.kind==='drg'?{ic:'🐉',ttl:'真龙龙巢政务与宝窟双仓',pop:'眷属',mor:'龙威',pro:'宝窟',proV:(est.foodLabel||(est.food+'晶')),lawT:'《极北龙庭祖律》',locT:'龙巢巢律（含自定义）',audit:'极北【赤焰王庭·蒂娜皇室】督察'}:est.kind==='bld'?{ic:'🦇',ttl:'暗夜血堡政务与双仓',pop:'采血领民',mor:'威望',pro:'血窖',proV:est.food+'瓶',lawT:'《猩红圣约血律》',locT:'血堡血律（含自定义）',audit:'血庭【血律裁决团】定期巡查'}:est.kind==='shp'?{ic:'⚖️',ttl:'商行经营与双仓',pop:'雇员',mor:'商誉',pro:'商脉',proV:est.prosp+'/100',lawT:'《金秤商约总则》',locT:'商行商规（含自定义）',audit:'帝国检控司/商会联合稽查'}:{ic:'🏰',ttl:'领地政务与双仓总览',pop:'领民',mor:'民心',pro:'繁荣',proV:est.prosp+'/100',lawT:'《圣辉帝国总法》',locT:'领地内法（含自定义）',audit:'圣都【帝国封地督查院·贝拉】每周查法'};
 var estSelH=rawEsts.length>1?('<select class="eld-cf-inp" id="cf-esel" style="margin-bottom:5px;">'+rawEsts.map(function(x,xi){return '<option value="'+xi+'"'+(xi===state.eIdx?' selected':'')+'>管辖资产：'+esc(x.name)+'（'+esc(x.zone)+'）</option>';}).join('')+'</select>'):'';
 var _tNow=getTierDef(est.kind,est.assetLv||1);
 var subTabs='<div class="eld-est-subtabs" style="grid-template-columns:repeat(3,1fr);gap:3px;">'
 +'<div class="eld-cf-tab'+(state.eSub==='ov'?' act':'')+'" data-esub="ov">📊 账本('+esc(_tNow.n.split('·')[0])+')</div>'
 +'<div class="eld-cf-tab'+(state.eSub==='bld'?' act':'')+'" data-esub="bld">🏗️ '+(est.kind==='sea'?'火炮/改造':'设施')+'('+ec.usedMan+'/'+est.pop+')</div>'
 +'<div class="eld-cf-tab'+(state.eSub==='upg'?' act':'')+'" data-esub="upg">⬆️ 升阶目标</div>'
-+'<div class="eld-cf-tab'+(state.eSub==='law'?' act':'')+'" data-esub="law">⚖️ '+(est.kind==='sea'?'船规':est.kind==='free'?'自治法':'法律')+'</div>'
++'<div class="eld-cf-tab'+(state.eSub==='law'?' act':'')+'" data-esub="law">⚖️ '+(est.kind==='sea'?'船规':est.kind==='lair'?'巢规':est.kind==='free'?'自治法':'法律')+'</div>'
 +'<div class="eld-cf-tab'+(state.eSub==='wh'?' act':'')+'" data-esub="wh">📦 双仓/委任</div>'
 +'<div class="eld-cf-tab'+(state.eSub==='port'?' act':'')+'" data-esub="port">🌐 总览/合并('+rawEsts.length+')</div></div>';
 var subBody='';
@@ -1827,6 +1897,7 @@ else if(est.kind==='sea'){_eCid=(est.assetLv||1)>=2?'est_ship_brig':'est_ship_sl
 else if(est.kind==='shp'){_eCid=(est.assetLv||1)>=2?'est_guild_cross':'est_shop_mid';_eFac='n';}
 else if(est.kind==='bld'){_eCid='est_blood_manor';_eFac='m';}
 else if(est.kind==='drg'){_eCid=(est.assetLv||1)>=2?'est_drg_keep':'est_drg_cliff';_eFac='d';}
+else if(est.kind==='lair'){_eCid=/史莱姆|溶洞|凝胶/.test(_en)?'slime_cavern':(/冥府|白骨|骸骨|亡灵|不死|幽魂|怨灵/.test(_en)?'bone_wastes':(/梦魇|裂梦/.test(_en)?'dream_abyss':(/腐骨|灰岩/.test(_en)?'rotbone_hills':(/蛛|阿剌克涅|黑暗森林/.test(_en)?'dark_forest':((est.assetLv||1)>=4?'abyss_canyon':'rotbone_hills')))));_eFac='m';}
 else if(est.kind==='free'){_eCid='est_freehold';_eFac='n';}
 else{_eCid=est.isHoly?(/龙/.test(_en)?'est_holydk_fort':'est_holy_grant'):((est.assetLv||1)>=4?'est_count_inner':((est.assetLv||1)>=3?'est_viscount_mid':'est_baron_west'));_eFac='h';}
 var _eWantNt=!!(typeof topWin.__eldIsNightTime==='function'&&topWin.__eldIsNightTime(st.时间||'')&&topWin.__eldNightSet&&topWin.__eldNightSet[_eCid]);
@@ -1846,7 +1917,7 @@ subBody='<div class="eld-cf-box">'
 +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:10px;margin-bottom:6px;">'
 +'<div style="background:#0e0b07;padding:4px 6px;border:1px solid #2e2618;border-radius:2px;">👥 '+kLbl.pop+'：<b>'+est.pop+'人</b>（空闲 <b style="color:'+(ec.freeMan<0?'#ff7b72':'#9be0a8')+';">'+ec.freeMan+'</b>）</div>'
 +'<div style="background:#0e0b07;padding:4px 6px;border:1px solid #2e2618;border-radius:2px;">❤️ '+kLbl.mor+'：<b>'+est.morale+'/100</b>（周'+((ec.morDelta>=0?'+':'')+ec.morDelta)+'）</div>'
-+'<div style="background:#0e0b07;padding:4px 6px;border:1px solid #2e2618;border-radius:2px;">✨ '+kLbl.pro+'：<b>'+kLbl.proV+'</b>'+((est.kind!=='bld'&&est.kind!=='drg')?'（周'+((ec.proDelta>=0?'+':'')+ec.proDelta)+'）':'')+'</div>'
++'<div style="background:#0e0b07;padding:4px 6px;border:1px solid #2e2618;border-radius:2px;">✨ '+kLbl.pro+'：<b>'+kLbl.proV+'</b>'+((est.kind!=='bld'&&est.kind!=='drg'&&est.kind!=='lair')?'（周'+((ec.proDelta>=0?'+':'')+ec.proDelta)+'）':'')+'</div>'
 +((est.kind==='est'||est.kind==='free')?'<div style="background:#0e0b07;padding:4px 6px;border:1px solid #2e2618;border-radius:2px;">🌾 粮储：<b>'+est.food+'KG</b>（产'+ec.foodProd+'/耗'+ec.foodNeed+'KG）</div>':'<div style="background:#0e0b07;padding:4px 6px;border:1px solid #2e2618;border-radius:2px;">📦 公仓存货：<b>'+wh.pub.length+'种</b>｜私仓 <b>'+wh.priv.length+'件</b></div>')+'</div>'
 +((est.kind==='est'||est.kind==='free')&&(est.food<=0||ec.foodNet<0)?'<div style="font-size:9.5px;color:#ff9a8b;background:#2b1212;border:1px solid #7a2b2b;padding:3px 6px;border-radius:2px;margin-bottom:5px;">⚠️ 粮食预警：当前周产粮 '+ec.foodProd+'KG 低于周耗粮 '+ec.foodNeed+'KG，请扩建【良田麦海】(+300KG)或【畜牧牧场】(+120KG)！</div>':'')
 +'<div style="background:#0d1218;border:1px solid #354c66;border-radius:3px;padding:5px 8px;font-size:10px;line-height:1.55;margin-bottom:6px;">'
@@ -1854,7 +1925,7 @@ subBody='<div class="eld-cf-box">'
 +'<div>• 现役守备：<b>'+est.guardN+'/'+ec.barrCap+'人</b>｜基础 Lv.'+est.guardLv+(ec.drillBonus>0?' ➔ <b style="color:#9be0a8;">有效 Lv.'+ec.effGuardLv+'（+'+ec.drillBonus+'阶）</b>':'')+'</div>'
 +'<div style="font-size:9px;color:#8fb8d6;">• 参战军势串：'+esc(ec.battleLegionStr)+'</div></div>'
 +'<div style="background:#0c0a07;border:1px solid #4a3d26;border-radius:3px;padding:6px 8px;font-size:10px;line-height:1.6;">'
-+'<div style="color:#e3c16f;font-weight:bold;margin-bottom:2px;">💰 每周财政明细账本'+(wh.staff&&wh.staff.acct?' <span style="color:#9be0a8;font-size:9px;">['+(est.kind==='sea'?'总舵手':'大账房')+' '+esc(wh.staff.acct)+' +12%]</span>':'')+'</div>'
++'<div style="color:#e3c16f;font-weight:bold;margin-bottom:2px;">💰 每周财政明细账本'+(wh.staff&&wh.staff.acct?' <span style="color:#9be0a8;font-size:9px;">['+(est.kind==='prt'?'港务总管':est.kind==='sea'?'总舵手':est.kind==='lair'?'黑窖军师':'大账房')+' '+esc(wh.staff.acct)+' +'+(est.kind==='prt'?'15':'12')+'%]</span>':'')+'</div>'
 +'<div>• 总收入：<b style="color:#9be0a8;">+'+fmtMoney(ec.grossRev)+'</b>（基础+建筑 × '+kLbl.mor+'/繁荣/法令/委任倍率）</div>'
 +'<div>• 总支出：<b style="color:#ff9a8b;">-'+fmtMoney(ec.grossExp)+'</b>（军饷 '+fmtMoney(ec.guardPay)+' + 维护 '+fmtMoney(ec.maintCost)+' + 上缴 '+fmtMoney(ec.crownTax)+'）</div>'
 +'<div style="border-top:1px dashed #3d3421;margin-top:3px;padding-top:3px;">• 周净收入：<b style="font-size:11.5px;color:'+(ec.netRev>=0?'#ffe680':'#ff7b72')+';">'+(ec.netRev>=0?('+'+fmtMoney(ec.netRev)):('-'+fmtMoney(Math.abs(ec.netRev))))+'</b></div>'+(function(){var _curRS='入'+fmtMoney(ec.grossRev)+'-出'+fmtMoney(ec.grossExp)+'=净'+(ec.netRev>=0?('+'+fmtMoney(ec.netRev)):('-'+fmtMoney(Math.abs(ec.netRev))));return (est.rawRevStr&&est.rawRevStr!==_curRS)?('<div style="margin-top:3px;font-size:9.5px;color:#ffd54f;opacity:.9;">⚡ 状态栏账面：'+esc(est.rawRevStr)+'（因等阶/委任/法令/联营加成变动，点下方【同步本资产指令】即可对齐）</div>'):'';})()+'</div>'+nbrBox+'</div>';
@@ -1891,7 +1962,7 @@ var _bizRep=(st.声望&&st.声望.商界!=null)?Number(st.声望.商界):0;
 subBody='<div class="eld-cf-box" style="border-color:#d4af37;"><div style="font-size:12px;font-weight:bold;color:#ffe082;margin-bottom:4px;">⬆️ '+esc(est.name)+' · 当前阶位：'+esc(_curTU.n)+'</div>'
 +'<div style="font-size:10px;color:#d6c69c;line-height:1.6;">• 当前加成：'+kLbl.pop+'上限 <b>'+_curTU.popMax+'</b> ｜ 设施上限 <b>Lv.'+_curTU.maxFacLv+'</b> ｜ 全局倍率 <b>×'+_curTU.revM.toFixed(2)+'</b>'+(est.kind==='prt'?(' ｜ 最大泊位 <b>'+_curTU.berthMax+'位</b> · 基准周泊 <b>'+_curTU.wkShips+'艘</b> · 基础维护 <b>'+fmtMoney(_curTU.baseMaint)+'</b>'):'')+(est.kind==='sea'?(' ｜ 船体上限 <b>'+_curTU.hullMax+'</b> · 最大炮位 <b>'+_curTU.maxCan+'门</b> · 炮阶上限 <b>'+_curTU.maxCanTier+'</b>'):'')+(_curTU.facDisc&&_curTU.facDisc<1?' ｜ <b style="color:#9be0a8;">全设施造价 -15%</b>':'')+'</div></div>';
 if(!_nxtTU){
-var _WONDER_MAP={est:{n:'🏛️ 白百合星辉大圣堂',cost:3200,fx:'全局收益+20% · 守备+2阶 · 尊号「圣辉柱石」'},free:{n:'👑 万族议会穹顶',cost:3200,fx:'全局收益+20% · 万族招贤 · 尊号「自由王城之主」'},prt:{n:'🗼 太古海神灯塔',cost:2800,fx:'全港免海怪风暴 · 来船+35% · 关税+20%'},drg:{n:'🐉 赤曜星辰龙殿',cost:3800,fx:'龙眠EXP+10% · 魔晶翻倍 · 尊号「双界龙庭之主」'},shp:{n:'⚖️ 金秤圣贸总塔',cost:2600,fx:'跨陆免税 · 全商路+25% · 尊号「金秤大班」'},bld:{n:'🩸 永夜绯月圣殿',cost:2600,fx:'全域血雾遮阳 · 血酒翻倍 · 威望锁满100'},sea:{n:'⛵ 太古星帆核心',cost:2400,fx:'船体+1500 · 炮威+30% · 深海古迹直航'}};
+var _WONDER_MAP={est:{n:'🏛️ 白百合星辉大圣堂',cost:3200,fx:'全局收益+20% · 守备+2阶 · 尊号「圣辉柱石」'},free:{n:'👑 万族议会穹顶',cost:3200,fx:'全局收益+20% · 万族招贤 · 尊号「自由王城之主」'},prt:{n:'🗼 太古海神灯塔',cost:2800,fx:'全港免海怪风暴 · 来船+35% · 关税+20%'},drg:{n:'🐉 赤曜星辰龙殿',cost:3800,fx:'龙眠EXP+10% · 魔晶翻倍 · 尊号「双界龙庭之主」'},lair:{n:'👹 太古魔渊王座',cost:2800,fx:'全局收益+20% · 魔威锁满100 · 巢卫+2阶 · 尊号「万魔之主」'},shp:{n:'⚖️ 金秤圣贸总塔',cost:2600,fx:'跨陆免税 · 全商路+25% · 尊号「金秤大班」'},bld:{n:'🩸 永夜绯月圣殿',cost:2600,fx:'全域血雾遮阳 · 血酒翻倍 · 威望锁满100'},sea:{n:'⛵ 太古星帆核心',cost:2400,fx:'船体+1500 · 炮威+30% · 深海古迹直航'}};
 var _wd=_WONDER_MAP[est.kind]||_WONDER_MAP.est;
 subBody+='<div class="eld-cf-box" style="border-color:#3c7349;background:#101f14;color:#9be0a8;font-size:11px;text-align:center;">'+(est.kind==='free'?'👑 已登顶化外终局【自由王城】，全面对标帝国 ✦圣阶领地（0皇室税·全设施造价-15%）！':'✦ 已达本资产体系最高阶位！')+'</div>'+'<div class="eld-cf-box" style="border-color:#d4af37;background:linear-gradient(180deg,#241b0c,#120e07);">'+'<div style="font-size:11.5px;font-weight:bold;color:#ffe680;margin-bottom:3px;">✨ 满阶终局奇观工程：'+_wd.n+'</div>'+'<div style="font-size:10px;color:#e3d2a4;line-height:1.55;">• 造价：<b>'+_wd.cost+' 金</b>（可用随身+金库合计：<b>'+availGold+' 金</b>）<br>• 永久世界级奇观被动：'+_wd.fx+'</div>'+(function(){var _wBuilt=String(est.rawFull||'').indexOf(_wd.n)!==-1||(_wd.n==='太古海神灯塔'&&String(est.rawFull||'').indexOf('深海珊瑚灯塔')!==-1);return '<button type="button" class="eld-cf-sbtn" data-cf-act="est-wonder" style="margin-top:6px;width:100%;border-color:#f0c960;color:#fff2c2;"'+((_wBuilt||availGold<_wd.cost)?' disabled':'')+'>'+(_wBuilt?('✅ 奇观【'+_wd.n+'】已落成'):(availGold>=_wd.cost?('🏛️ 斥资 '+_wd.cost+' 金兴建【'+_wd.n+'】并生成指令'):('资金尚差 '+(_wd.cost-availGold)+' 金')))+'</button></div>';})();
 }else{
@@ -1899,7 +1970,7 @@ var _reqList=[],_allOk=true;
 var _gOk=(availGold>=_nxtTU.cost);if(!_gOk)_allOk=false;
 _reqList.push({ok:_gOk,t:'💰 金币（随身+金库）：'+availGold+' / '+_nxtTU.cost+' 金'+(_gOk?'':'（缺 '+(_nxtTU.cost-availGold)+' 金）')});
 if(_nxtTU.reqPop>0){var _pOk=(est.pop>=_nxtTU.reqPop);if(!_pOk)_allOk=false;_reqList.push({ok:_pOk,t:'👥 '+kLbl.pop+'人数：'+est.pop+' / '+_nxtTU.reqPop+' 人'+(_pOk?'':'（还差 '+(_nxtTU.reqPop-est.pop)+' 人）')});}
-if(_nxtTU.reqPro>0){var _pv=(est.kind==='drg'||est.kind==='bld'||est.kind==='prt')?est.morale:est.prosp,_prOk=(_pv>=_nxtTU.reqPro);if(!_prOk)_allOk=false;_reqList.push({ok:_prOk,t:'📈 '+(est.kind==='prt'?'港誉':est.kind==='drg'?'龙威':est.kind==='bld'?'威望':est.kind==='shp'?'商脉':'繁荣')+'：'+_pv+' / '+_nxtTU.reqPro});}
+if(_nxtTU.reqPro>0){var _pv=(est.kind==='drg'||est.kind==='bld'||est.kind==='prt'||est.kind==='lair')?est.morale:est.prosp,_prOk=(_pv>=_nxtTU.reqPro);if(!_prOk)_allOk=false;_reqList.push({ok:_prOk,t:'📈 '+(est.kind==='prt'?'港誉':est.kind==='lair'?'魔威':est.kind==='drg'?'龙威':est.kind==='bld'?'威望':est.kind==='shp'?'商脉':'繁荣')+'：'+_pv+' / '+_nxtTU.reqPro});}
 if(_nxtTU.reqGuard>0){var _gdOk=(est.guardN>=_nxtTU.reqGuard);if(!_gdOk)_allOk=false;_reqList.push({ok:_gdOk,t:'🛡️ 守备兵力：'+est.guardN+' / '+_nxtTU.reqGuard+' 人'});}
 if(_nxtTU.reqRep>0){var _rObj=st.声望||{},_maxRep=Math.max(Number(_rObj.人族)||0,Number(_rObj.龙族)||0,Number(_rObj.魔族)||0,Number(_rObj.商界)||0),_rpOk=(_maxRep>=_nxtTU.reqRep);if(!_rpOk)_allOk=false;_reqList.push({ok:_rpOk,t:'🌟 任意一维声望：'+_maxRep+' / '+_nxtTU.reqRep});}
 if(_nxtTU.reqBiz>0){var _bOk=(_bizRep>=_nxtTU.reqBiz);if(!_bOk)_allOk=false;_reqList.push({ok:_bOk,t:'⚖️ 商界声望：'+_bizRep+' / '+_nxtTU.reqBiz});}
@@ -1918,11 +1989,11 @@ var _rowsP=rawEsts.map(function(ax,ai){
 var _aObj=(state.eObj&&state.eObj.name===ax.name)?state.eObj:(state.eDrafts[ax.name]?state.eDrafts[ax.name].eObj:ax);
 var _aw=loadWhData(_aObj.name),_ae=calcAssetEcon(_aObj,_aw);
 _totNet+=_ae.netRev;_totVault+=(_aw.gold||0);_totGuard+=(_aObj.kind==='sea'?_aObj.pop:_aObj.guardN);
-if(/est|free|drg|bld/.test(_aObj.kind))_hasLand=true;
+if(/est|free|drg|bld|lair/.test(_aObj.kind))_hasLand=true;
 if(_aObj.kind==='shp')_hasShp=true;
 if(_aObj.kind==='prt')_hasPrt=true;
 if(_aObj.kind==='sea'){_hasSea=true;_ships.push(_aObj);}
-var _icA=_aObj.kind==='prt'?'🌊':_aObj.kind==='sea'?'⚓':_aObj.kind==='free'?'🏕️':_aObj.kind==='drg'?'🐉':_aObj.kind==='bld'?'🦇':_aObj.kind==='shp'?'⚖️':'🏰';
+var _icA=_aObj.kind==='prt'?'🌊':_aObj.kind==='sea'?'⚓':_aObj.kind==='lair'?'👹':_aObj.kind==='free'?'🏕️':_aObj.kind==='drg'?'🐉':_aObj.kind==='bld'?'🦇':_aObj.kind==='shp'?'⚖️':'🏰';
 return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;margin-bottom:4px;background:#14100a;border:1px solid '+(_aObj.name===est.name?'#d4af37':'#3d3421')+';border-radius:3px;font-size:10px;"><div><b>'+_icA+' '+esc(_aObj.name)+'</b> <span style="color:#a6956c;">['+esc(getTierDef(_aObj.kind,_aObj.assetLv||1).n)+']</span><br><span style="color:#9be0a8;">周净 '+fmtMoney(_ae.netRev)+'</span> ｜ 金库 '+(_aw.gold||0)+'金</div><button type="button" class="eld-cf-sbtn" data-port-sw="'+ai+'" style="font-size:9.5px;padding:2px 7px;">切换管理</button></div>';
 }).join('');
 var _synTags=[];
@@ -1931,7 +2002,7 @@ if(_hasShp&&_hasSea)_synTags.push('✦ 远洋直航联营（商行+舰船：周�
 if(_hasPrt&&_hasShp)_synTags.push('🌊 海陆免税通商（港口+商行：双方周净利各 +15%）');
 if(_hasPrt&&_hasSea)_synTags.push('⚓ 自家舰船靠泊自家港口：0关税 + 半价极速修船 + 免费补给');
 if(_ships.length>=2)_synTags.push('⚓ 远洋舰队已成军（共 '+_ships.length+' 艘舰船，海战可全舰队联合作战）');
-var _mergePeers=rawEsts.filter(function(x){return x.name!==est.name&&x.kind===est.kind&&/est|free|shp|drg|prt/.test(est.kind);});
+var _mergePeers=rawEsts.filter(function(x){return x.name!==est.name&&x.kind===est.kind&&/est|free|shp|drg|prt|lair/.test(est.kind);});
 var _mergeHtml=_mergePeers.length?('<div class="eld-cf-box" style="border-color:#8a621c;"><div style="font-size:10.5px;font-weight:bold;color:#ffe082;margin-bottom:4px;">🤝 同类资产物理合并扩编（并入当前：'+esc(est.name)+'）</div><div style="font-size:9.5px;color:#bfb086;margin-bottom:5px;">将同类副资产的人口、设施、金库金币与公私仓全部并入主资产并移除副资产，省栏位冲高阶！</div>'+_mergePeers.map(function(mp){return '<button type="button" class="eld-cf-sbtn" data-port-merge="'+esc(mp.name)+'" style="margin:2px 4px 2px 0;font-size:9.5px;">🤝 将【'+esc(mp.name)+'】并入【'+esc(est.name)+'】</button>';}).join('')+'</div>'):'';
 var _xferPeers=rawEsts.filter(function(x){return x.name!==est.name;});
 var _xferHtml=(_xferPeers.length&&(wh.gold||0)>=10)?('<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#8ec5eb;margin-bottom:4px;">💸 跨资产金库无损互调（当前金库 '+(wh.gold||0)+' 金）</div>'+_xferPeers.map(function(xp){return '<button type="button" class="eld-cf-sbtn" data-port-xfer="'+esc(xp.name)+'" style="margin:2px 4px 2px 0;font-size:9.5px;">➡️ 调 50金(或全额) ➔ '+esc(xp.name)+'</button>';}).join('')+'</div>'):'';
@@ -1942,7 +2013,7 @@ subBody='<div class="eld-cf-meta"><span class="eld-cf-pill ok">🌐 总资产 '+
 
 else if(state.eSub==='law'){
 var supListUI=getSupList(est.kind),locListUI=getLawCats(est.kind),lawMap=wh.lawDetails||{};
-var lawNoun=(est.kind==='prt')?'港规':(est.kind==='sea')?'船规':(est.kind==='free')?'自治法':(est.kind==='drg')?'巢律':(est.kind==='bld')?'血律':(est.kind==='shp')?'商规':'领地内法';
+var lawNoun=(est.kind==='prt')?'港规':(est.kind==='sea')?'船规':(est.kind==='lair')?'巢规':(est.kind==='free')?'自治法':(est.kind==='drg')?'巢律':(est.kind==='bld')?'血律':(est.kind==='shp')?'商规':'领地内法';
 subBody='<div style="font-size:10px;color:#ff9e9e;font-weight:bold;margin-bottom:3px;">🔒 '+kLbl.lawT+'（全境锁定红线 · 巡查依据：'+kLbl.audit+'）</div>'
 +supListUI.map(function(sl){return '<details class="eld-est-law sup"><summary><span>⚖️ '+sl.n+'</span><span style="font-size:9px;">[强制遵守]</span></summary><div class="eld-est-law-b">'+sl.d+'</div></details>';}).join('')
 +'<div class="eld-cf-box" style="margin:7px 0 5px;border-color:#8a7243;"><div style="font-size:10px;color:#ffe082;font-weight:bold;margin-bottom:4px;">✍️ 自主立法 · 颁布自定义'+lawNoun+'（法律名＋具体条文）</div>'
@@ -1960,7 +2031,7 @@ return '<details class="eld-est-law"'+(on?' style="border-color:#c9a24a;backgrou
 }else{
 var bagArr=(Array.isArray(st.随身物品)?st.随身物品:[]).filter(function(x){return x&&x!=='空'&&x!=='无';});
 var rosterNames=[];['伴侣','队友','仆从'].forEach(function(rk){(Array.isArray(st[rk])?st[rk]:[]).forEach(function(rs){var nm=String(rs).split('{')[0].trim();if(nm&&rosterNames.indexOf(nm)===-1)rosterNames.push(nm);});});
-var _allWhStf=loadWhAll().byAsset||{};var _roleNms=(est.kind==='prt')?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:(est.kind==='sea')?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:{acct:'大账房',stew:'总管家',drill:'守备教头'};
+var _allWhStf=loadWhAll().byAsset||{};var _roleNms=(est.kind==='prt')?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:(est.kind==='sea')?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:(est.kind==='lair')?{acct:'黑窖军师',stew:'巢穴大萨满',drill:'督战头目'}:{acct:'大账房',stew:'总管家',drill:'守备教头'};
 function findStaffBusy(rn,slotK){
 var sKeys=['acct','stew','drill'];
 for(var i=0;i<sKeys.length;i++){if(sKeys[i]!==slotK&&wh.staff[sKeys[i]]===rn)return '本处·'+_roleNms[sKeys[i]];}
@@ -1976,7 +2047,7 @@ var availBagCnt=bagArr.filter(function(_,bi){return !state.privInDone[bi];}).len
 subBody='<div class="eld-cf-box" style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#ffe082;font-size:10.5px;">📦 公仓 · '+esc(est.name)+'产业存货（零Token）</strong><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-harvest"'+(harvLocked?' disabled':'')+' style="padding:2px 7px;font-size:9.5px;'+(harvLocked?'opacity:.5;cursor:not-allowed;':'')+'">'+(harvLocked?'✅ 本周已入库':'📥 结算本周产出')+'</button></div>'
 +(wh.pub.length?('<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-all" style="padding:1px 6px;font-size:9px;">☑ 全选/取消</button><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-bsell"'+(pubSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">💰批量变现('+pubSelCnt+')</button><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-btake"'+(pubSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒批量支取('+pubSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-pub-bship"'+(pubSelCnt&&hasTradeAsset?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🚢批量调拨('+pubSelCnt+')</button></div>'+wh.pub.map(function(it,idx){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #2e2618;font-size:9.5px;"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;min-width:0;"><input type="checkbox" data-wh-ck="pub:'+idx+'"'+(state.selPub[idx]?' checked':'')+'><span>'+esc(it.n)+' <b style="color:#ffe082;">×'+it.q+'</b> <span style="color:#8f856d;">('+fmtMoney(it.v*it.q)+')</span></span></label><div style="display:flex;gap:2px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-wh-pub="sell:'+idx+'" style="padding:1px 4px;font-size:8.5px;">💰</button><button type="button" class="eld-cf-sbtn" data-wh-pub="take:'+idx+'" style="padding:1px 4px;font-size:8.5px;">🎒</button><button type="button" class="eld-cf-sbtn pri" data-wh-pub="ship:'+idx+'"'+(hasTradeAsset?'':' disabled title="需名下有商行或舰船"')+' style="padding:1px 4px;font-size:8.5px;'+(hasTradeAsset?'':'opacity:.4;')+'">🚢</button></div></div>';}).join('')):'<div style="font-size:9.5px;color:#8a7a55;">公仓暂无未变现货物（每周可点击右上角「结算本周产出」一次！）</div>')+'</div>'
 +'<div class="eld-cf-box" style="margin-bottom:6px;border-color:#8a6d3b;">'
-+'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px;"><strong style="color:#ffe082;font-size:10.5px;">'+(est.kind==='drg'?'🐉 宝窟金库（可直接用于建设龙巢设施）':'💰 资产金库（建房自动优先扣除）')+'</strong><span style="font-size:10.5px;color:#9be0a8;">存金：<b style="color:#ffe082;">'+(wh.gold||0)+' 金</b>｜随身可存：<b>'+walletAvail+' 金</b></span></div>'
++'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px;"><strong style="color:#ffe082;font-size:10.5px;">'+(est.kind==='drg'?'🐉 宝窟金库（可直接用于建设龙巢设施）':est.kind==='lair'?'👹 魔窟黑窖金库（可直接用于扩建魔巢设施）':'💰 资产金库（建房自动优先扣除）')+'</strong><span style="font-size:10.5px;color:#9be0a8;">存金：<b style="color:#ffe082;">'+(wh.gold||0)+' 金</b>｜随身可存：<b>'+walletAvail+' 金</b></span></div>'
 +'<div style="display:flex;flex-wrap:wrap;gap:4px;">'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-in10"'+(walletAvail>=10?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 存10金</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-in50"'+(walletAvail>=50?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 存50金</button>'
@@ -1985,16 +2056,16 @@ subBody='<div class="eld-cf-box" style="margin-bottom:6px;"><div style="display:
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-out50"'+((wh.gold||0)>=50?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 取50金</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-outall"'+((wh.gold||0)>0?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 全部取出</button>'
 +'</div><div style="font-size:8.8px;color:#a89a74;margin-top:3px;">提示：公仓变现所得金币自动直接计入本金库（无需出窗即可立刻用于兴建建筑），兴建建筑时系统优先消耗金库金币，不足再由随身金币补足。</div></div>'
-+'<div class="eld-cf-box" style="margin-bottom:6px;"><div style="color:#a8ebd8;font-weight:bold;font-size:10.5px;margin-bottom:4px;">'+(est.kind==='drg'?'🧳 宝窟珍藏私仓（自由存取装备与奇珍 · 点击[取出]即可拿回行囊）':'🔐 私仓 · 领主私人宝库（支持单件[取出]/[存入]与批量全取）')+'</div>'
++'<div class="eld-cf-box" style="margin-bottom:6px;"><div style="color:#a8ebd8;font-weight:bold;font-size:10.5px;margin-bottom:4px;">'+(est.kind==='drg'?'🧳 宝窟珍藏私仓（自由存取装备与奇珍 · 点击[取出]即可拿回行囊）':est.kind==='lair'?'👹 魔窟密窖私仓（自由存取战利品与珍稀装备 · 点击[取出]拿回行囊）':'🔐 私仓 · 领主私人宝库（支持单件[取出]/[存入]与批量全取）')+'</div>'
 +'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;"><span style="font-size:9.5px;color:#bfb086;">私库存品（'+wh.priv.length+'件）：</span><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-priv-bout"'+(privOutSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒批量取出('+privOutSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-priv-allout"'+(wh.priv.length?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒一键全取</button></div></div>'
 +(wh.priv.length?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">'+wh.priv.map(function(pi,idx){return '<span style="display:inline-flex;align-items:center;gap:3px;background:#141a18;border:1px solid '+(state.selPrivOut[idx]?'#66d1b6':'#2f4740')+';border-radius:2px;padding:2px 5px;font-size:9px;"><label style="display:inline-flex;align-items:center;gap:3px;cursor:pointer;margin:0;"><input type="checkbox" data-wh-ck="pout:'+idx+'"'+(state.selPrivOut[idx]?' checked':'')+'><span>'+esc(pi)+'</span></label><button type="button" class="eld-cf-sbtn" data-wh-priv-out="'+idx+'" style="padding:1px 5px;font-size:8.5px;margin-left:3px;color:#9be0a8;border-color:#3f7a68;">取出</button></span>';}).join('')+'</div>':'<div style="font-size:9px;color:#7a705a;margin-bottom:5px;">私仓空空如也</div>')
 +'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;"><span style="font-size:9.5px;color:#bfb086;">当前行囊（可存'+availBagCnt+'件）：</span><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-priv-bin"'+(privInSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">📥批量存入('+privInSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-priv-allin"'+(availBagCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">📥一键全存</button></div></div>'
 +(bagArr.length?'<div style="display:flex;flex-wrap:wrap;gap:4px;">'+bagArr.map(function(bi,idx){var usedP=!!state.privInDone[idx];return '<span style="display:inline-flex;align-items:center;gap:3px;background:#17130d;border:1px solid '+(usedP?'#332b1c':(state.selPrivIn[idx]?'#c9a24a':'#4a3d26'))+';border-radius:2px;padding:2px 5px;font-size:9px;'+(usedP?'opacity:.4;':'')+'"><label style="display:inline-flex;align-items:center;gap:3px;margin:0;'+(usedP?'':'cursor:pointer;')+'"><input type="checkbox" data-wh-ck="pin:'+idx+'"'+(state.selPrivIn[idx]&&!usedP?' checked':'')+(usedP?' disabled':'')+'><span>'+(usedP?'✓ ':'')+esc(bi)+'</span></label>'+(!usedP?'<button type="button" class="eld-cf-sbtn" data-wh-priv-in="'+idx+'" style="padding:1px 5px;font-size:8.5px;margin-left:3px;color:#ffe082;border-color:#8a6d3b;">存入</button>':'')+'</span>';}).join('')+'</div>':'<div style="font-size:9px;color:#7a705a;">当前行囊为空</div>')+'</div>'
 +'<div class="eld-cf-box"><div style="color:#f3d27a;font-weight:bold;font-size:10.5px;margin-bottom:4px;">👥 留守人事委任槽（大账房+12%收｜总管家+3'+kLbl.mor+'｜守备教头Lv+2）</div>'
 +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:9.5px;">'
-+'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'⚓ 港务总管(+15%关税泊位)':est.kind==='sea'?'🧭 总舵手(+12%利·闪+10%)':'大账房(+12%周收)')+'</div><select class="eld-cf-inp" id="cf-stf-acct" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.acct,'acct')+'</select></div>'
-+'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'🔧 船坞大匠(港建-20%·修+30%)':est.kind==='sea'?'⚓ 水手长(+3士气·水手+2级)':'总管家(+3周'+kLbl.mor+')')+'</div><select class="eld-cf-inp" id="cf-stf-stew" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.stew,'stew')+'</select></div>'
-+'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'🛡️ 缉私水师长(水师Lv+2·禁走私)':est.kind==='sea'?'💣 首席炮长(炮伤+15%·暴15%)':'守备教头(战力Lv+2)')+'</div><select class="eld-cf-inp" id="cf-stf-drill" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.drill,'drill')+'</select></div>'
++'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'⚓ 港务总管(+15%关税泊位)':est.kind==='sea'?'🧭 总舵手(+12%利·闪+10%)':est.kind==='lair'?'🗝️ 黑窖军师(+12%周收)':'大账房(+12%周收)')+'</div><select class="eld-cf-inp" id="cf-stf-acct" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.acct,'acct')+'</select></div>'
++'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'🔧 船坞大匠(港建-20%·修+30%)':est.kind==='sea'?'⚓ 水手长(+3士气·水手+2级)':est.kind==='lair'?'🔥 巢穴大萨满(+3周魔威)':'总管家(+3周'+kLbl.mor+')')+'</div><select class="eld-cf-inp" id="cf-stf-stew" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.stew,'stew')+'</select></div>'
++'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'🛡️ 缉私水师长(水师Lv+2·禁走私)':est.kind==='sea'?'💣 首席炮长(炮伤+15%·暴15%)':est.kind==='lair'?'⚔️ 督战头目(巢卫Lv+2)':'守备教头(战力Lv+2)')+'</div><select class="eld-cf-inp" id="cf-stf-drill" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.drill,'drill')+'</select></div>'
 +'</div></div>';
 }
 var estBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH+''+estSelH+subTabs+subBody
@@ -2371,7 +2442,7 @@ draw();return;
 }
 
 if(act==='est-wonder'&&state.eObj){
-var _wm={est:{n:'白百合星辉大圣堂',cost:3200,fx:'全局收益+20%·守备+2阶·尊号「圣辉柱石」'},free:{n:'万族议会穹顶',cost:3200,fx:'全局收益+20%·万族招贤·尊号「自由王城之主」'},prt:{n:'太古海神灯塔',cost:2800,fx:'全港免风暴海怪·来船+35%·关税+20%'},drg:{n:'赤曜星辰龙殿',cost:3800,fx:'龙眠EXP+10%·魔晶翻倍·尊号「双界龙庭之主」'},shp:{n:'金秤圣贸总塔',cost:2600,fx:'跨陆免税·全商路+25%·尊号「金秤大班」'},bld:{n:'永夜绯月圣殿',cost:2600,fx:'全域血雾遮阳·血酒翻倍·威望锁满100'},sea:{n:'太古星帆核心',cost:2400,fx:'船体+1500·炮威+30%·深海古迹直航'}};
+var _wm={est:{n:'白百合星辉大圣堂',cost:3200,fx:'全局收益+20%·守备+2阶·尊号「圣辉柱石」'},free:{n:'万族议会穹顶',cost:3200,fx:'全局收益+20%·万族招贤·尊号「自由王城之主」'},prt:{n:'太古海神灯塔',cost:2800,fx:'全港免风暴海怪·来船+35%·关税+20%'},drg:{n:'赤曜星辰龙殿',cost:3800,fx:'龙眠EXP+10%·魔晶翻倍·尊号「双界龙庭之主」'},lair:{n:'太古魔渊王座',cost:2800,fx:'全局收益+20%·魔威锁满100·巢卫+2阶·尊号「万魔之主」'},shp:{n:'金秤圣贸总塔',cost:2600,fx:'跨陆免税·全商路+25%·尊号「金秤大班」'},bld:{n:'永夜绯月圣殿',cost:2600,fx:'全域血雾遮阳·血酒翻倍·威望锁满100'},sea:{n:'太古星帆核心',cost:2400,fx:'船体+1500·炮威+30%·深海古迹直航'}};
 var _w0=_wm[state.eObj.kind]||_wm.est;
 if(String(state.eObj.rawFull||'').indexOf(_w0.n)!==-1||(_w0.n==='太古海神灯塔'&&String(state.eObj.rawFull||'').indexOf('深海珊瑚灯塔')!==-1))return;
 var _whW=loadWhData(state.eObj.name),_stW=getLatestStat(),_myGW=(_stW.财富&&_stW.财富.金币!=null)?Number(_stW.财富.金币):0;
@@ -2917,22 +2988,22 @@ if(/^wh-gold-(in|out)/.test(act)&&state.eObj){
 var whG=loadWhData(state.eObj.name),stGG=getLatestStat(),myG0=(stGG.财富&&stGG.财富.金币!=null)?Number(stGG.财富.金币):0,pAv=Math.max(0,myG0-state.eCostG-(state.eVaultNetIn||0));
 if(act.indexOf('wh-gold-in')===0){
 var amtI=act==='wh-gold-inall'?pAv:(act==='wh-gold-in50'?50:10);amtI=Math.min(amtI,pAv);
-if(amtI>0){whG.gold=(whG.gold||0)+amtI;saveWhData(whG,state.eObj.name);state.whDirty=true;state.eVaultNetIn=(state.eVaultNetIn||0)+amtI;state.eChanges.push('存入'+(state.eObj.kind==='drg'?'宝窟':'资产')+'金库 +'+amtI+'金');state.report='';draw();}
+if(amtI>0){whG.gold=(whG.gold||0)+amtI;saveWhData(whG,state.eObj.name);state.whDirty=true;state.eVaultNetIn=(state.eVaultNetIn||0)+amtI;state.eChanges.push('存入'+(state.eObj.kind==='drg'?'宝窟':state.eObj.kind==='lair'?'魔窟':'资产')+'金库 +'+amtI+'金');state.report='';draw();}
 }else{
 var vAv=whG.gold||0,amtO=act==='wh-gold-outall'?vAv:(act==='wh-gold-out50'?50:10);amtO=Math.min(amtO,vAv);
-if(amtO>0){whG.gold=vAv-amtO;saveWhData(whG,state.eObj.name);state.whDirty=true;state.eVaultNetIn=(state.eVaultNetIn||0)-amtO;state.eChanges.push('自'+(state.eObj.kind==='drg'?'宝窟':'资产')+'金库取出 +'+amtO+'金');state.report='';draw();}
+if(amtO>0){whG.gold=vAv-amtO;saveWhData(whG,state.eObj.name);state.whDirty=true;state.eVaultNetIn=(state.eVaultNetIn||0)-amtO;state.eChanges.push('自'+(state.eObj.kind==='drg'?'宝窟':state.eObj.kind==='lair'?'魔窟':'资产')+'金库取出 +'+amtO+'金');state.report='';draw();}
 }
 return;
 }
 if(act==='est-report'&&state.eObj){
 var whR=loadWhData(state.eObj.name),ecR=calcAssetEcon(state.eObj,whR),str10=fmtAsset10(state.eObj,ecR);
-var kTitle=state.eObj.kind==='prt'?'独立海湾与港口政务同步报告':state.eObj.kind==='sea'?'远洋舰船政务与改造同步报告':state.eObj.kind==='free'?'自由自治领政务同步报告（化外无圣法）':state.eObj.kind==='drg'?'真龙龙巢政务与宝窟同步报告':state.eObj.kind==='bld'?'暗夜血堡政务与仓库同步报告':state.eObj.kind==='shp'?'商行经营与仓库同步报告':'领地政务与仓库同步报告';
+var kTitle=state.eObj.kind==='prt'?'独立海湾与港口政务同步报告':state.eObj.kind==='sea'?'远洋舰船政务与改造同步报告':state.eObj.kind==='lair'?'魔巢政务与魔窟双仓同步报告（魔物专属）':state.eObj.kind==='free'?'自由自治领政务同步报告（化外万族自治）':state.eObj.kind==='drg'?'真龙龙巢政务与宝窟同步报告':state.eObj.kind==='bld'?'暗夜血堡政务与仓库同步报告':state.eObj.kind==='shp'?'商行经营与仓库同步报告':'领地政务与仓库同步报告';
 var RL=['【'+kTitle+'】'];
 RL.push('管辖资产：'+state.eObj.name+'（'+state.eObj.zone+'）');
-if(state.eChanges.length)RL.push('本次举措与仓库存取：'+state.eChanges.join('；')+(state.eVaultSpend>0?'（已自本地'+(state.eObj.kind==='drg'?'宝窟':'资产')+'金库直扣 '+state.eVaultSpend+' 金）':''));
+if(state.eChanges.length)RL.push('本次举措与仓库存取：'+state.eChanges.join('；')+(state.eVaultSpend>0?'（已自本地'+(state.eObj.kind==='drg'?'宝窟':state.eObj.kind==='lair'?'魔窟':'资产')+'金库直扣 '+state.eVaultSpend+' 金）':''));
 var _netWallG=-(state.eCostG||0)-(state.eVaultNetIn||0);
 if(_netWallG!==0)RL.push('💰 随身金币净变动（请仅按此汇总执行 1 次 delta /财富/金币，勿重复扣加）：'+(_netWallG>0?('+'+_netWallG):String(_netWallG))+' 金');
-RL.push((state.eObj.kind==='drg'?'宝窟金库结余':'资产金库结余')+'：'+(whR.gold||0)+' 金｜私仓存品：'+(whR.priv.length?whR.priv.length+' 件':'空'));
+RL.push((state.eObj.kind==='drg'?'宝窟金库结余':state.eObj.kind==='lair'?'魔窟金库结余':'资产金库结余')+'：'+(whR.gold||0)+' 金｜私仓存品：'+(whR.priv.length?whR.priv.length+' 件':'空'));
 if(state.eObj.kind==='est'||state.eObj.kind==='free')RL.push('粮储收支：当前 '+state.eObj.food+' KG（周产 '+ecR.foodProd+' KG / 周耗 '+ecR.foodNeed+' KG，净 '+(ecR.foodNet>=0?'+':'')+ecR.foodNet+' KG）');
 if(state.eObj.kind==='sea'){var _seR=getShipEffCan(state.eObj);RL.push('舰船战备：船体 '+state.eObj.hullHp+'/'+state.eObj.hullMax+'｜有效火炮 '+_seR.eff+'/'+_seR.tot+' 门('+state.eObj.cannonTier+')｜船壳 '+state.eObj.hullTier);}
 if(state.eObj.kind==='prt'&&ecR.prtInfo){RL.push('港口运作：泊位 '+Math.min(state.eObj.berthUsed||3,ecR.prtInfo.berthMax)+'/'+ecR.prtInfo.berthMax+'（周吞吐 '+ecR.prtInfo.effShips+' 艘）｜关税 '+ecR.prtInfo.tariff+'%｜周港誉变动 '+(ecR.morDelta>=0?'+':'')+ecR.morDelta);}
@@ -2942,10 +3013,10 @@ var audTip=state.eObj.kind==='est'?'（⚠️ 若触碰圣辉总法红线，周�
 RL.push('自定义法典生效中（供巡查官核验）：'+state.eObj.customLaws.map(function(cn){var cn0=String(cn).replace(/^[《<]+|[》>]+$/g,'').trim();return '《'+cn0+'》'+(ldMap[cn]?('：'+ldMap[cn]):(ldMap[cn0]?('：'+ldMap[cn0]):''));}).join('；')+audTip);
 }
 RL.push('防务战力评定：综合战力 '+ecR.defScore+'｜现役 '+state.eObj.guardN+'/'+ecR.barrCap+'人｜有效 Lv.'+ecR.effGuardLv+'｜可直接入[BattleStart]我方军势：'+ecR.battleLegionStr);
-var _rLbl=(state.eObj.kind==='prt')?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:(state.eObj.kind==='sea')?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:{acct:'大账房',stew:'总管家',drill:'守备教头'};var stfArr=[];if(whR.staff.acct)stfArr.push(_rLbl.acct+':'+whR.staff.acct);if(whR.staff.stew)stfArr.push(_rLbl.stew+':'+whR.staff.stew);if(whR.staff.drill)stfArr.push(_rLbl.drill+':'+whR.staff.drill);
+var _rLbl=(state.eObj.kind==='prt')?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:(state.eObj.kind==='sea')?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:(state.eObj.kind==='lair')?{acct:'黑窖军师',stew:'巢穴大萨满',drill:'督战头目'}:{acct:'大账房',stew:'总管家',drill:'守备教头'};var stfArr=[];if(whR.staff.acct)stfArr.push(_rLbl.acct+':'+whR.staff.acct);if(whR.staff.stew)stfArr.push(_rLbl.stew+':'+whR.staff.stew);if(whR.staff.drill)stfArr.push(_rLbl.drill+':'+whR.staff.drill);
 if(stfArr.length)RL.push('留守人事委任：'+stfArr.join('｜'));
 RL.push('每周精细财政：总收入 +'+fmtMoney(ecR.grossRev)+' ➖ 总支出 -'+fmtMoney(ecR.grossExp)+' ＝ 周净收入 '+(ecR.netRev>=0?('+'+fmtMoney(ecR.netRev)):('-'+fmtMoney(Math.abs(ecR.netRev)))));
-RL.push('最新 /不动资产 '+((state.eObj.kind==='bld'||state.eObj.kind==='drg')?'9':'10')+'段标准值（请 replace 同步）：');
+RL.push('最新 /不动资产 '+((state.eObj.kind==='bld'||state.eObj.kind==='drg'||state.eObj.kind==='lair')?'9':'10')+'段标准值（请 replace 同步）：');
 RL.push(str10);
 RL.push('请承接以上政务、仓库存取与管家回报生动描写运转与对抗剧情，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable> 同步不动资产、财富与行囊变动。');
 state.report=RL.join('\n');draw();return;
@@ -3040,7 +3111,7 @@ else if(t.id==='cf-arch-file'){var _af=t.files&&t.files[0];if(_af){var _fr=new F
 else if(t.id==='cf-prt-tariff'&&state.eObj){var _ntf=Math.max(5,Math.min(25,parseInt(t.value,10)||10));state.eObj.tariff=_ntf;state.eChanges.push('调整港口关税至 '+_ntf+'%');state.report='';draw();}
 else if(t.id==='cf-stf-acct'||t.id==='cf-stf-stew'||t.id==='cf-stf-drill'){if(!state.eObj)return;var whS=loadWhData(state.eObj.name);var sk=t.id.replace('cf-stf-',''),nv=t.value;
 if(nv){var _allS=loadWhAll().byAsset||{},_dup='';['acct','stew','drill'].forEach(function(k0){if(k0!==sk&&whS.staff[k0]===nv)_dup='本处';});Object.keys(_allS).forEach(function(ak){if(ak!==state.eObj.name&&ak!=='_default'&&_allS[ak]&&_allS[ak].staff){['acct','stew','drill'].forEach(function(k0){if(_allS[ak].staff[k0]===nv)_dup=ak;});}});if(_dup){draw();return;}}
-whS.staff[sk]=nv;saveWhData(whS,state.eObj.name);state.whDirty=true;state.eChanges.push('委任'+((state.eObj.kind==='prt'?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:state.eObj.kind==='sea'?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:{acct:'大账房',stew:'总管家',drill:'守备教头'})[sk])+'：'+(nv||'卸任'));draw();}
+whS.staff[sk]=nv;saveWhData(whS,state.eObj.name);state.whDirty=true;state.eChanges.push('委任'+((state.eObj.kind==='prt'?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:state.eObj.kind==='sea'?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:state.eObj.kind==='lair'?{acct:'黑窖军师',stew:'巢穴大萨满',drill:'督战头目'}:{acct:'大账房',stew:'总管家',drill:'守备教头'})[sk])+'：'+(nv||'卸任'));draw();}
 };
 host.oninput=function(ev){
 var t=ev.target;if(!t)return;

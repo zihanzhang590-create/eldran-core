@@ -1,4 +1,4 @@
-# MUSE_MEMORY.md — 《红玫瑰与白荆棘》Muse 长期记忆与作业铁律（V7.0.0 基线）
+# MUSE_MEMORY.md — 《红玫瑰与白荆棘》Muse 长期记忆与作业铁律（V7.0.2 基线）
 
 ## 0. 每次新对话强制启动协议
 1. 执行任务前先读取 `zihanzhang590-create/eldran-core` 的 `MUSE_MEMORY.md` 与 `manifest.json`。
@@ -30,3 +30,9 @@
 - `eldran-assets-4` 新增 20 张维涅齐亚昼夜实景（`locations/ven_*.webp`）＋ 2 张 1600×900 地图底图（`maps/world_atlas_overview.webp` / `maps/venizia_map.webp`），锁 Commit `2a4d5ac23ecd63572a09b015742de4a6f4f7e945`（当前总仓约 17.7MB，充裕）。
 - `worldbook.json` 561 条（UID 0–560；常驻 6 条，含 `UID 531` 全量 274 人防重名防火墙 `preventRecursion + excludeRecursion`；`UID 532–560` 为维涅齐亚 29 条 0 常驻扩展；东方彼岸严格留白）。
 - 10 位维涅齐亚新 NPC（切莱丝特/比安卡/索蕾娅/佩特拉/缪琳/洛蕾塔/瓦妮莎/珂赛特/娜塔莎/洛伦佐）立绘待后续 DSH 跑图补齐，当前代码已安全留空无破图。
+
+## 7. V7.0.2 体验与版图大焕新基线（2026-12-24）
+- `eldran-assets-4` 新增 Muse 全新重绘艾尔德兰主大陆底图 `maps/eldran_world_map_v7.webp`（1600×900 WebP，442,590B），锁 Commit `106f4692afea8549213c83d9000cbbe606e207b2`（较旧 3.56MB PNG 体积直降 88%，88 节点零偏移校验通过；当前总仓约 18.2MB）。
+- `worldbook.json` 562 条（UID 0–561；常驻仍维持 6 条；新增 `UID 561` 魔物专属领地【魔巢】规则，更新 `UID 443` 化外自治领去人族化法典、`UID 450` 第 8 满阶奇观【太古魔渊王座】、`UID 282` 周一领钱提醒口径）。
+- 26 条正则零变动（`min_shell_ver: 67`），`core.js` 原生折叠【魔巢】与【独立门店】状态栏卡，存量热更底包无需重导 PNG。
+
