@@ -1,12 +1,12 @@
 function ensureCfCss(){var SID='eld-craft-studio-style';var oldCf=doc.getElementById(SID);if(oldCf&&oldCf.getAttribute('data-v')==='6720')return;if(oldCf)oldCf.remove();var stEl=doc.createElement('style');stEl.id=SID;stEl.setAttribute('data-v','6720');stEl.textContent='.eld-cf-wrap,.eld-cf-wrap *{box-sizing:border-box !important}.eld-cf-wrap{width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#17130c 0%,#0b0906 100%);border:1px solid #8a7243;border-radius:5px;padding:10px;font-family:Georgia,"Songti SC",serif;color:#d6c69c;font-size:11px;box-shadow:0 5px 18px rgba(0,0,0,.65);user-select:none;contain:layout style}.eld-cf-hd{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #3d3421}.eld-cf-tt{font-size:13px;font-weight:bold;color:#f3e7c6;letter-spacing:1.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eld-cf-x{flex-shrink:0;cursor:pointer;color:#f3e7c6;border:1px solid #8a7243;background:#2b1e12;border-radius:3px;padding:4px 10px;font-size:11.5px;font-family:inherit;line-height:1.2;touch-action:manipulation}.eld-cf-x:active{background:#4a321a;color:#fff}.eld-cf-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-right:1px}.eld-cf-foot{flex-shrink:0;padding-top:7px;margin-top:6px;border-top:1px solid #3d3421}.eld-cf-foot-btn{width:100%;cursor:pointer;padding:7px;background:#261e12;border:1px solid #8a7243;border-radius:3px;color:#f0e4c3;font-family:inherit;font-size:11.5px;letter-spacing:2px;touch-action:manipulation}.eld-cf-foot-btn:active{background:#3d2f1a;color:#fff}.eld-cf-meta{display:flex;flex-wrap:wrap;gap:4px;font-size:9.5px;margin-bottom:6px}.eld-cf-pill{padding:1px 6px;border-radius:2px;background:#1e1810;border:1px solid #4a3d26;color:#d9b56c}.eld-cf-pill.ok{border-color:#3c7349;background:#122417;color:#9be0a8}.eld-cf-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:6px}.eld-est-subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}.eld-est-law{margin:3px 0;background:#100d08;border:1px solid #3a2f1d;border-radius:3px;padding:4px 6px}.eld-est-law summary{cursor:pointer;font-size:10.5px;color:#f0e4c3;display:flex;justify-content:space-between;align-items:center;list-style:none}.eld-est-law.sup{border-color:#7a2b2b;background:#1a0d0d}.eld-est-law.sup summary{color:#ffb3b3}.eld-est-law-b{margin-top:4px;padding-top:4px;border-top:1px dashed #2e2618;font-size:9.5px;color:#bfb086;line-height:1.45}.eld-est-bcard{background:#120f09;border:1px solid #332a1a;border-radius:3px;padding:5px 7px;margin-bottom:4px;font-size:10px}.eld-mini-pm{cursor:pointer;padding:1px 7px;border-radius:2px;border:1px solid #7a6238;background:#241c0e;color:#ffe699;font-size:11px;font-weight:bold}.eld-mini-pm:disabled{opacity:.35;cursor:not-allowed}.eld-cf-tab{cursor:pointer;text-align:center;font-size:10.5px;padding:5px 2px;background:#1a150e;border:1px solid #3d3421;border-radius:2px;color:#a89164;touch-action:manipulation}.eld-cf-tab.act{border-color:#c9a24a;background:#2b2111;color:#fff2c2;font-weight:bold}.eld-cf-list{max-height:175px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:5px;margin-bottom:6px;padding-right:2px}.eld-cf-item{cursor:pointer;background:#130f0a;border:1px solid #332b1c;border-radius:3px;padding:6px 8px;touch-action:manipulation}.eld-cf-item.sel{border-color:#d4af37;background:#211a0f}.eld-cf-item.lock{opacity:.52}.eld-cf-itop{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px}.eld-cf-inm{font-weight:bold;color:#f0e4c3;font-size:11px}.eld-cf-itag{font-size:9px;padding:0 5px;border-radius:2px;background:#211a0f;border:1px solid #5c4b2e;color:#e3c16f;white-space:nowrap}.eld-cf-imats{font-size:9.5px;color:#a6956c;line-height:1.4}.eld-cf-imats .ok{color:#8ad69a}.eld-cf-imats .no{color:#e0867c}.eld-cf-box{background:#120e09;border:1px solid #4a3d26;border-radius:3px;padding:7px 8px;margin-bottom:5px}.eld-cf-rate{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;flex-wrap:wrap;gap:4px}.eld-cf-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:10px;color:#c9b98f}.eld-cf-opts label{display:inline-flex;align-items:center;gap:3px;cursor:pointer}.eld-cf-btn{width:100%;cursor:pointer;padding:7px;border-radius:3px;font-family:inherit;font-size:12px;letter-spacing:1.5px;font-weight:bold;border:1px solid #c9a24a;background:#362712;color:#fff2c2;touch-action:manipulation}.eld-cf-btn:disabled{opacity:.42;cursor:not-allowed}.eld-cf-rep{background:#0e0b07;border:1px solid #5c4b2e;border-radius:3px;padding:7px;margin-top:6px}.eld-cf-rep pre{margin:4px 0 6px;white-space:pre-wrap;font-family:inherit;font-size:10px;line-height:1.45;color:#d6c69c;max-height:130px;overflow-y:auto}.eld-cf-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eld-cf-sbtn{cursor:pointer;padding:6px;border-radius:2px;font-family:inherit;font-size:11px;border:1px solid #8a7243;background:#261e12;color:#f0e4c3;touch-action:manipulation}.eld-cf-sbtn.pri{background:#3b2b14;border-color:#c9a24a;color:#fff;font-weight:bold}.eld-cf-inp{width:100%;background:#0d0b08;border:1px solid #453822;border-radius:2px;color:#e3d6ae;font-family:inherit;font-size:11px;padding:4px 6px;margin-top:3px}#eld-cf-modal{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100% !important;height:100% !important;height:100dvh !important;margin:0 !important;z-index:2147483001 !important;background:rgba(6,5,3,.82) !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:54px 10px 20px !important;box-sizing:border-box !important;touch-action:manipulation}#eld-cf-modal .eld-cf-host{width:100%;max-width:420px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;margin:0}#eld-cf-modal .eld-cf-wrap{margin:0;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.85)}body.eld-pc-mode .eld-cf-wrap,body.eld-pc-mode #eld-cf-modal .eld-cf-host{max-width:580px !important;font-size:12.5px !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body.eld-pc-mode .eld-cf-tt{font-size:15px}body.eld-pc-mode .eld-cf-tab{font-size:12px;padding:6px 4px}body.eld-pc-mode .eld-cf-inm,body.eld-pc-mode .eld-cf-inp,body.eld-pc-mode .eld-cf-sbtn{font-size:12.5px}body.eld-pc-mode .eld-cf-imats,body.eld-pc-mode .eld-cf-meta,body.eld-pc-mode .eld-est-bcard{font-size:11.5px}body.eld-pc-mode .eld-cf-btn{font-size:13.5px;padding:8px}body.eld-skin-frost .eld-cf-wrap{background:linear-gradient(180deg,#111b27 0%,#080d14 100%);border-color:#78a8cf;color:#d6e6f5;}body.eld-skin-frost .eld-cf-tt{color:#f0f7ff;}body.eld-skin-frost .eld-cf-box,body.eld-skin-frost .eld-est-bcard,body.eld-skin-frost .eld-cf-item{background:#0c141f;border-color:#355675;}body.eld-skin-frost .eld-cf-tab{background:#101a26;border-color:#2d4a66;color:#93b8d6;}body.eld-skin-frost .eld-cf-tab.act{background:#1b2f45;border-color:#d4bc7c;color:#fff6d6;}body.eld-skin-frost .eld-cf-btn,body.eld-skin-frost .eld-cf-sbtn.pri{background:#1b324a;border-color:#98c4e8;color:#f5fbff;}body.eld-skin-crimson .eld-cf-wrap{background:linear-gradient(180deg,#1d0e14 0%,#0d0609 100%);border-color:#a8465a;color:#e8ccd4;}body.eld-skin-crimson .eld-cf-tt{color:#ffe4ec;}body.eld-skin-crimson .eld-cf-box,body.eld-skin-crimson .eld-est-bcard,body.eld-skin-crimson .eld-cf-item{background:#14090d;border-color:#592230;}body.eld-skin-crimson .eld-cf-tab{background:#1a0c11;border-color:#4d1e2a;color:#c991a0;}body.eld-skin-crimson .eld-cf-tab.act{background:#33121d;border-color:#e06c85;color:#fff0f5;}body.eld-skin-crimson .eld-cf-btn,body.eld-skin-crimson .eld-cf-sbtn.pri{background:#3d1522;border-color:#e06c85;color:#fff0f5;}.eld-est-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:168px;border-radius:4px;overflow:hidden;margin-bottom:6px;border:1px solid rgba(207,162,76,.62);background:#0c0a07;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.55);touch-action:manipulation;}.eld-est-banner img{width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;display:block !important;margin:0 !important;padding:0 !important;border:none !important;border-radius:0 !important;}.eld-est-bgrad{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 5px;background:linear-gradient(180deg,transparent 0%,rgba(8,6,4,.48) 42%,rgba(8,6,4,.92) 100%);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;}.eld-est-bzoom{position:absolute;right:5px;top:5px;padding:1px 6px;border-radius:9px;background:rgba(10,9,7,.76);border:1px solid rgba(212,175,55,.55);color:#ffe49e;font-size:9px;pointer-events:none;}body.eld-skin-frost .eld-est-banner{border-color:rgba(114,164,204,.65);}body.eld-skin-frost .eld-est-bzoom{border-color:rgba(114,164,204,.65);color:#d6ecff;}body.eld-skin-crimson .eld-est-banner{border-color:rgba(184,72,96,.68);}body.eld-skin-crimson .eld-est-bzoom{border-color:rgba(184,72,96,.68);color:#ffd0de;}.eld-cf-tabs{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:4px !important;margin-bottom:5px !important;}.eld-cf-grp{padding:6px 4px !important;font-size:11px !important;font-weight:bold;border-radius:5px;border:1px solid #6b5836;background:linear-gradient(180deg,#1f190f,#120e08);color:#d9c79b;text-align:center;cursor:pointer;user-select:none;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.eld-cf-grp.act{border-color:#f0cf78;background:linear-gradient(180deg,#4c3817,#2b1f0c);color:#fff6d6;box-shadow:0 0 8px rgba(240,207,120,.28);}.eld-cf-subtabs{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 7px;padding:4px;background:rgba(12,10,7,.82);border:1px solid #3c311f;border-radius:5px;}.eld-cf-subtabs .eld-cf-tab{flex:1 1 auto;min-width:58px;padding:4px 5px;font-size:10px;text-align:center;}.eld-wiki-card{background:#120f0a;border:1px solid #453823;border-radius:5px;padding:7px 9px;margin-bottom:6px;font-size:10px;line-height:1.6;color:#dfd2b0;}.eld-wiki-card b{color:#ffe291;}body.eld-skin-frost .eld-cf-grp{border-color:#446e91;background:#101d2c;color:#c2ddf2;}body.eld-skin-frost .eld-cf-grp.act{border-color:#8cc8f5;background:#1c3652;color:#fff;}body.eld-skin-crimson .eld-cf-grp{border-color:#782d40;background:#210c14;color:#f0c2d0;}body.eld-skin-crimson .eld-cf-grp.act{border-color:#eb738f;background:#4a1728;color:#fff;}';doc.head.appendChild(stEl);}
 var CRAFTS=[
 {k:'forge',t:'⚒️ 锻造',kw:/锻造|铁匠/,holy:/铁砧堡|龙脊王城|夜宴王都|暗影炼金|苍风圣原|风泉|鞍铠|腐骨|地火|熔炉|熔岩锻炉|栖龙峰|秘窟龙堡|龙巢|铁匠/,boost:'矮人淬火油'},
-{k:'alchemy',t:'🧪 炼金',kw:/炼金|药剂/,holy:/奥蕾莉亚|夜宴王都|暗影炼金|血法书斋|荧光花谷|霜花暖穹|极光温巢|龙巢|界隙天坠湖|无源星湖|裂穹之镜|天坠湖|盘蛇温泉谷|草药岩棚|炼金|蒸馏|药香村/,boost:'星辉稳定剂'},
-{k:'enchant',t:'✨ 附魔',kw:/附魔|铭文/,holy:/阿卡迪亚|夜宴王都|暗影炼金|黑曜蕈城|暗月|树根集市|银叶工坊|血法书斋|极光温巢|星辉龙眠|界隙天坠湖|无源星湖|裂穹之镜|天坠湖|星陨悬庭|观星书库|星母圣殿|铭文|魔导塔|星辉秘塔/,boost:'星辉稳定剂'},
-{k:'tech',t:'⚙️ 技师',kw:/技师|魔导匠|魔导大师|魔导宗师/,holy:/科洛诺斯|锈钥匙|黑市|夜宴王都|沉没星辉|齿轮|船坞|技师/,boost:'发条校准仪'},
+{k:'alchemy',t:'🧪 炼金',kw:/炼金|药剂/,holy:/奥蕾莉亚|夜宴王都|暗影炼金|血法书斋|荧光花谷|霜花暖穹|极光温巢|龙巢|界隙天坠湖|无源星湖|裂穹之镜|天坠湖|盘蛇温泉谷|草药岩棚|炼金|蒸馏|药香村|炽窑星琉璃|星琉璃岛|维涅齐亚/,boost:'星辉稳定剂'},
+{k:'enchant',t:'✨ 附魔',kw:/附魔|铭文/,holy:/阿卡迪亚|夜宴王都|暗影炼金|黑曜蕈城|暗月|树根集市|银叶工坊|血法书斋|极光温巢|星辉龙眠|界隙天坠湖|无源星湖|裂穹之镜|天坠湖|星陨悬庭|观星书库|星母圣殿|铭文|魔导塔|星辉秘塔|炽窑星琉璃|星琉璃岛|维涅齐亚/,boost:'星辉稳定剂'},
+{k:'tech',t:'⚙️ 技师',kw:/技师|魔导匠|魔导大师|魔导宗师/,holy:/科洛诺斯|锈钥匙|黑市|夜宴王都|沉没星辉|齿轮|船坞|技师|炽窑星琉璃|星琉璃岛|维涅齐亚/,boost:'发条校准仪'},
 {k:'tailor',t:'🧵 裁缝',kw:/裁缝|制革/,holy:/维尔薇特|纺都|蛛网|黑曜蕈城|暗月|苍风圣原|风泉|鞍铠|裁缝/,boost:'月光防裂丝蜡'},
 {k:'cook',t:'🍖 料理',kw:/料理|厨/,holy:/蔚蓝港|渔火村|夜昙|紫雾幻谷|血堡|绯月|美食|酒馆|灶台/,boost:'蔚蓝秘制高汤底'},
-{k:'custom',t:'📐 自创',kw:null,holy:/铁砧堡|奥蕾莉亚|阿卡迪亚|科洛诺斯|蔚蓝港|维尔薇特/,boost:'星辉稳定剂'},
+{k:'custom',t:'📐 自创',kw:null,holy:/铁砧堡|奥蕾莉亚|阿卡迪亚|科洛诺斯|蔚蓝港|维尔薇特|炽窑星琉璃|维涅齐亚/,boost:'星辉稳定剂'},
 {k:'fish',t:'🎣 垂钓',kw:null,holy:/月钩岬|蔚蓝港|鲜鳞湾|银锚湾|潮风港|碎星海湾|界隙天坠湖|无源星湖|裂穹之镜|天坠湖/,boost:''},
 {k:'auth',t:'✦ 觉醒',kw:null,holy:/协会|大圣堂|圣坛|星盘/,boost:''},
 {k:'estate',t:'🏛️ 领地',kw:null,holy:/领|庄园|堡/,boost:''}
@@ -191,7 +191,9 @@ alchemy:[
 {n:'【浓缩以太秘药】',tier:4,mp:50,min:300,mats:[['高纯度魔晶结晶',4,1],['太古龙心/泰坦炉心/星陨矿核',1,1],['精灵圣泉水/生命泉水',1,1]],out:'限Lv.45以下·全生限3瓶｜常规升1级，高倍职按1倍10×Lv²结算'},
 {n:'🌸【绯铃花蜜通明露】',tier:1,mp:10,min:40,mats:[['绯铃花蜜',1,0],['晨露草/止血草/薄荷叶',1,0]],out:'回45MP并附3回合【五感通明】(闪避+12%·暴击+12%·易识破陷阱密道)'},
 {n:'❄️【雪兔冰心回春酿】',tier:2,mp:16,min:55,mats:[['雪兔酿',1,0],['冰霜水晶/极地冰晶/完整魔晶',1,1]],out:'回60%HP/MP，且令【重伤休养】伙伴额外缩减1天不可出战期'},
-{n:'🧚【妖精晶泪秘药（希露稀释版）】',tier:2,mp:18,min:60,mats:[['森林妖精之泪/妖精之泪',1,1],['精灵圣泉水/生命泉水/大圣堂圣水',1,0]],out:'去除燥热副作用：外敷止血生肌，内服稳回420HP+160MP并解常规毒'}
+{n:'🧚【妖精晶泪秘药（希露稀释版）】',tier:2,mp:18,min:60,mats:[['森林妖精之泪/妖精之泪',1,1],['精灵圣泉水/生命泉水/大圣堂圣水',1,0]],out:'去除燥热副作用：外敷止血生肌，内服稳回420HP+160MP并解常规毒'},
+{n:'🔮【星纹留影琉璃珠】',tier:1,mp:12,min:45,mats:[['星陨礁砂/星纹琉璃胚',1,0],['月光粉尘/发光浆果/魔导墨水',1,0]],out:'维涅齐亚独家：永久封存30秒动态画面与情话，赠礼大幅加好感或跨洋卖18–35金'},
+{n:'🫧【海月微光琉璃灯】',tier:2,mp:16,min:60,mats:[['发光星藻/发光苔藓',2,0],['星纹琉璃胚/完整魔晶',1,0]],out:'水陆两用永明提灯：潜入潮汐沉城或深海地牢自动驱暗并缓回魔力'}
 ],
 enchant:[
 {n:'品阶升阶：【凡铁】→【精铸】',tier:1,mp:16,min:120,mats:[['完整魔晶',1,1],['魔导墨水',1,0]],out:'目标装备升阶为【精铸】并解锁1附魔槽'},
@@ -211,7 +213,8 @@ enchant:[
 {n:'武器铭文：【汲蓝】（击杀回蓝+10%）',tier:2,mp:22,min:180,mats:[['高纯度魔晶结晶',1,1],['星液蒸馏纯露/月露花瓣',1,0]],out:'战斗中亲手击杀敌人回复 10% 最大魔力（V3.12.2实算）'},
 {n:'被动铭文：【聚财】（搜刮金币+15%）',tier:2,mp:20,min:150,mats:[['完整魔晶',1,1],['黄玉/琥珀',1,1]],out:'战后搜刮战利品金币额外 +15%（V3.12.2实算）'},
 {n:'浮空铭文：【反重力星纹】（闪避+6%免摔）',tier:2,mp:24,min:180,mats:[['反重力星辉碎片/反重力晶石/星辉钻',1,1],['古代残缺符文',1,1]],out:'浮空岛独门防具/饰品铭文：闪避+6%且免疫常规坠落伤'},
-{n:'被动铭文：【以太自愈】（永不磨损）',tier:3,mp:30,min:240,mats:[['高纯度魔晶结晶',1,1],['古代残缺符文',1,1]],out:'永久免疫装备耐久磨损'}
+{n:'被动铭文：【以太自愈】（永不磨损）',tier:3,mp:30,min:240,mats:[['高纯度魔晶结晶',1,1],['古代残缺符文',1,1]],out:'永久免疫装备耐久磨损'},
+{n:'🪞【破幻星镜佩饰】',tier:2,mp:22,min:150,mats:[['星纹琉璃胚/星陨礁砂',1,0],['星辉秘银粉/完整魔晶',1,1],['蓝宝石/紫水晶/月长石',1,0]],out:'维涅齐亚独家饰品：识破常规幻术与迷雾，抗魅惑+25%并微升法术/暴击命中'}
 ],
 tech:[
 {n:'【发条捕兽夹】/【便携魔导照明灯】',tier:0,mp:6,min:40,mats:[['精铁碎料/精铁矿',1,0],['魔兽碎晶/基础弹簧',1,0]],out:'基础陷阱或持久照明灯'},
@@ -227,7 +230,8 @@ tech:[
 {n:'【稀有】恒温魔导营帐',tier:2,mp:18,min:150,mats:[['厚实雪熊皮',1,0],['熔岩核/极地冰晶',1,1],['完整魔晶',1,1]],out:'雪山/极北/荒漠野外过夜彻底免除严寒或灼热环境掉血'},
 {n:'【稀有】便携星辉滑翔翼',tier:2,mp:20,min:180,mats:[['暗影蛛丝',2,1],['狮鹫羽',2,1],['魔导齿轮',2,0]],out:'无飞行坐骑旅者的悬崖急降神器，滑翔免疫高空坠落伤'},
 {n:'【稀有】重型魔导舰炮弹',tier:2,mp:16,min:100,mats:[['火药粉',3,0],['完整魔晶',2,1],['精铁矿',2,0]],out:'远洋海战与守城军势重型爆发炮弹'},
-{n:'【魔导】微型防卫魔导偶（Lv.8队友）',tier:3,mp:32,min:360,mats:[['古代合金外壳',2,1],['魔导齿轮',4,0],['高纯度魔晶结晶',1,1]],out:'可写入 /队友 栏的Lv.8炼金傀儡伙伴'}
+{n:'【魔导】微型防卫魔导偶（Lv.8队友）',tier:3,mp:32,min:360,mats:[['古代合金外壳',2,1],['魔导齿轮',4,0],['高纯度魔晶结晶',1,1]],out:'可写入 /队友 栏的Lv.8炼金傀儡伙伴'},
+{n:'🧭【星隙星象六分仪】',tier:2,mp:20,min:150,mats:[['星纹琉璃胚/完整魔晶',1,1],['魔导齿轮',2,0]],out:'跨洋航海神器：穿越极东星蚀雾带100%免迷航，风暴损船风险减半'}
 ],
 tailor:[
 {n:'轻甲法袍修缮（恢复+40%耐久）',tier:0,mp:5,min:30,mats:[['荒野魔兽毛皮/霜鬃狼皮/麻线',1,0]],out:'选定轻甲/法袍恢复 +40% 耐久（无失败风险）',repair:true},
@@ -1210,6 +1214,11 @@ var _cartBarH=_cartNow.length?('<div class="eld-cf-box" style="border-color:#c9a
 if(state.tab==='journal'){
 if(state.jSub==='wiki'){
 var _WIKI_DATA={
+venizia:{t:'🪞 维涅齐亚指南',items:[
+{h:'双轨跨海往返（零门槛自由度）',b:'<b>轨道A·定期星隙客船</b>：每周一/四自银锚湾或断锚岛发船至【维涅齐亚·银雾西港】，15金/人、2.5日直达；亦可在捏人面板选 Lv.1 维涅齐亚假面旅者原生开局。<br><b>轨道B·自驾舰船 / 太古星帆</b>：自家舰船免票跨海（配【星隙六分仪】免迷航）；满阶【太古星帆核心】仅需 <b>1日无伤免税直达</b>！'},
+{h:'昼夜双面秩序 × 假面豁免法',b:'花 <b>2金</b> 领【公证假面】即可享「只认面具、不问艾大陆出身与通缉令」豁免权！<br>☀️ <b>白昼</b>：白镜总督议会、跨洋大拍卖行（艾大陆特产溢价 ×1.8–2.5）、炽窑星琉璃工坊（+10%炼金/附魔/技师）。<br>🌙 <b>21:00 暮钟入夜</b>：发光水母浮满运河，锈铃水巷【沉潮暗阁】黑市盲拍、东南【黑天鹅号】午夜赌船与【潮汐沉城】潜海秘境全开！'},
+{h:'运河水阁私产 × 三大独家节日',b:'<b>运河水阁</b>：12金/周租住玫瑰水阁，或 380金购永久白石地契（一层跨洋货栈周净 25–45 金，二层私邸可留守伴侣）。<br><b>三大节日</b>：二月【千面狂欢周】百人假面猜真身｜五月【海婚大典】投戒唤醒沉城深层大退潮｜九月【星藻漂灯夜】无月浪漫约会与黑市密谈。'}
+]},
 exp:{t:'📊 升级与血蓝公式',items:[
 {h:'经验公式（×Lv²）',b:'常规职业 <b>10×Lv²</b>｜双血脉真龙/龙之子 <b>25×Lv²</b>｜圣职/圣·龙骑/堕落魔龙 <b>30×Lv²</b>｜深渊双脉圣·龙之子 <b>40×Lv²</b>。'},
 {h:'生命 / 魔力上限（Lv.1初 / 每级成长）',b:'未认证(100,15 / +20,+5)｜战士(150,30 / +35,+10)｜游侠(120,45 / +25,+15)｜刺客(115,50 / +25,+15)｜法师(90,90 / +18,+35)｜咒术(95,85 / +20,+32)｜祭司(110,80 / +22,+30)｜龙骑(190,70 / +44,+22)｜圣战(220,50 / +50,+16)｜圣游(175,70 / +38,+22)｜圣刺(165,75 / +36,+24)｜圣法(135,135 / +28,+50)｜圣咒(140,125 / +30,+46)｜圣祭(160,120 / +34,+45)｜圣龙骑(240,95 / +56,+30)｜龙之子(197,76 / +45,+24)｜圣·龙之子(244,102 / +58,+32)。'},
@@ -1265,6 +1274,17 @@ else _pgIn.push({nm:nmR,role:rf[0],ic:rf[1]});
 var _pgEsts=(Array.isArray(st.不动资产)?st.不动资产:[]).map(parseAssetObj).filter(Boolean);
 var _pgShops=getMergedShops(st).list;
 var pBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
++(function(){
+var _domCur='all';try{_domCur=topWin.localStorage.getItem('eld_wb_domain')||'all';}catch(e){}
+return '<div class="eld-cf-box" style="border-color:#4dd0e1;background:#0a1820;">'
++'<div style="font-size:11px;font-weight:bold;color:#8be9f5;margin-bottom:5px;">🌐 活跃大陆世界书域切换（V7.0 零串台防爆 Token 引擎）</div>'
++'<div style="font-size:9.5px;color:#c9e8f0;line-height:1.55;margin-bottom:6px;">跨海游玩时可一键休眠另一大陆的纯本地地标条目（<b>始终保留全部常驻规则、UID 531 防重名墙、全局系统、伴侣随行、UID 121、≥9000 与 [自建] 条目</b>），随时 0.2 秒无损切换！</div>'
++'<div style="display:flex;gap:5px;flex-wrap:wrap;">'
++'<button type="button" class="eld-cf-sbtn'+(_domCur==='all'?' pri':'')+'" data-cf-act="wb-dom-set" data-dom="all">🌍 全域双开</button>'
++'<button type="button" class="eld-cf-sbtn'+(_domCur==='eldran'?' pri':'')+'" data-cf-act="wb-dom-set" data-dom="eldran">🏰 专注艾尔德兰（休眠维涅齐亚）</button>'
++'<button type="button" class="eld-cf-sbtn'+(_domCur==='venizia'?' pri':'')+'" data-cf-act="wb-dom-set" data-dom="venizia" style="border-color:#4dd0e1;">🪞 专注维涅齐亚（休眠艾大陆纯地标）</button>'
++'</div><div id="cf-dom-msg" style="font-size:9.5px;color:#9be0a8;margin-top:5px;">当前模式：<b>'+(_domCur==='eldran'?'🏰 专注艾尔德兰':(_domCur==='venizia'?'🪞 专注维涅齐亚':'🌍 全域双开'))+'</b></div></div>';
+})()
 +'<div class="eld-cf-box" style="border-color:#c9a24a;background:#161108;">'
 +'<div style="font-size:11px;font-weight:bold;color:#ffe082;margin-bottom:4px;">🕊️ 驿鸽来信 & 领地邸报（让留守爱人与产业真正活起来 · 联动 UID 530）</div>'
 +'<div style="font-size:10px;color:#d6c69c;line-height:1.6;margin-bottom:6px;">旅途在外或周一休整时，一键查收由风铃雀/白鸽送来的留守伴侣短家书、名下庄园/商行/港口/门店近况邸报与远方旧友邀约（0 常驻开销，点击才触发 UID 530）。</div>'
@@ -1285,13 +1305,13 @@ var _sfxOn=true,_autoBgmOn=false,_offCheckOn=true;
 try{_sfxOn=topWin.localStorage.getItem('eld_sfx_on')!=='0';_autoBgmOn=topWin.localStorage.getItem('eld_auto_bgm')==='1';_offCheckOn=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v6.7.2'):'V6.7.2（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v7.0.0'):'V7.0.0（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
 +'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
 +'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
-+'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 69 · 战斗 V3.12.2 · 531条世界书）<br>'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 70 · 战斗 V3.12.2 · 561条世界书 · 含 UID 531 防重名防火墙）<br>'
 +'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
 +'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
 +'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
@@ -1428,7 +1448,7 @@ return '<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;co
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="cdn-toggle" style="padding:2px 6px;">官方图床：'+(_cdnOn?'✅开':'⚪关')+'</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="arr-toggle" style="padding:2px 6px;">抵达名片：'+(_arrOn?'✅开':'⚪关')+'</button>'
 +'</div></div>'
-+'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 361 张实景横幅（353 全昼夜地标建筑私产门店奇观庄园 + 8 岁时庆典盛景 · 四仓全锁 40 位 commit 防 403 · 四线 CDN）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
++'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 381 张实景横幅（含维涅齐亚 20 张水城昼夜实景 + 8 岁时庆典 · 四仓全锁 40 位 commit 防 403 · 四线 CDN）；V7.0 维涅齐亚 10 位新 NPC 立绘筹备中（已安全留空无破图）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
 +'<div style="display:grid;grid-template-columns:90px 1fr;gap:4px;margin-bottom:4px;">'
 +'<input id="cf-npc-nm" class="eld-cf-inp" placeholder="NPC名(如科莱特)">'
 +'<input id="cf-npc-url" class="eld-cf-inp" placeholder="图片直链 https://...（留空点保存则清除）"></div>'
@@ -2467,6 +2487,62 @@ return;
 if(act==='off-chk-toggle'){
 try{var _oc=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';topWin.localStorage.setItem('eld_off_ver_chk',_oc?'0':'1');}catch(e){}
 draw();return;
+}
+if(act==='wb-dom-set'){
+var _dm=t.getAttribute('data-dom')||'all';
+var _dmsg=host.querySelector('#cf-dom-msg');
+var _th=(topWin.TavernHelper||topWin);
+if(typeof _th.getCharWorldbookNames!=='function'||typeof _th.updateWorldbookWith!=='function'){
+  if(_dmsg)_dmsg.textContent='⚠️ 当前环境未检测到酒馆助手 v4 世界书接口（离线预览不受影响）。';
+  return;
+}
+try{
+  var _wbMeta=_th.getCharWorldbookNames('current');
+  var _wbNm=(_wbMeta&&_wbMeta.primary)||'';
+  if(!_wbNm){if(_dmsg)_dmsg.textContent='⚠️ 当前角色卡未绑定主世界书。';return;}
+  if(_dmsg)_dmsg.textContent='⏳ 正在无损切换活跃大陆世界书域...';
+  var _partyStr='';
+  try{var _stD=(typeof topWin.__eldGetStat==='function')?topWin.__eldGetStat():{};['伴侣','队友','仆从','奴隶','坐骑'].forEach(function(k){if(Array.isArray(_stD[k]))_partyStr+=' '+_stD[k].join(' ');});}catch(e){}
+  var _prevSlept=[];try{_prevSlept=JSON.parse(topWin.localStorage.getItem('eld_wb_slept_uids')||'[]');if(!Array.isArray(_prevSlept))_prevSlept=[];}catch(e){}
+  var _prevMap={};_prevSlept.forEach(function(u){_prevMap[Number(u)]=1;});
+  var _newSlept=[], _cntS=0, _cntW=0;
+  _th.updateWorldbookWith(_wbNm, function(entries){
+    if(!Array.isArray(entries))return entries;
+    for(var i=0;i<entries.length;i++){
+      var e=entries[i];if(!e)continue;
+      var u=Number(e.uid), cm=String(e.name||e.comment||'');
+      if(e.constant || u===121 || u===6 || u>=9000 || cm.indexOf('[自建]')!==-1) continue;
+      if(u>=532 && u<=560){
+        if(_dm==='eldran'){ if(!e.disabled && !e.disable){ e.disabled=true; e.disable=true; _cntS++; } }
+        else { if(e.disabled || e.disable){ e.disabled=false; e.disable=false; _cntW++; } }
+      } else if(u<531){
+        if(_dm==='venizia'){
+          var isLocalLoc=/^\[(?:地标|城邦|区域|酒馆|风物|节庆)/.test(cm);
+          if(isLocalLoc && !(e.disabled||e.disable)){
+            var keepP=false;
+            if(_partyStr){var kws=Array.isArray(e.keys)?e.keys:(Array.isArray(e.key)?e.key:[]);for(var ki=0;ki<kws.length;ki++){if(kws[ki]&&kws[ki].length>=2&&_partyStr.indexOf(kws[ki])!==-1){keepP=true;break;}}}
+            if(!keepP){ e.disabled=true; e.disable=true; _newSlept.push(u); _cntS++; }
+          }
+        } else {
+          if(_prevMap[u]){ e.disabled=false; e.disable=false; _cntW++; }
+        }
+      }
+    }
+    return entries;
+  }).then(function(){
+    try{
+      topWin.localStorage.setItem('eld_wb_domain', _dm);
+      topWin.localStorage.setItem('eld_wb_slept_uids', JSON.stringify(_dm==='venizia'?_newSlept:[]));
+    }catch(e){}
+    if(topWin.__eldSfx)topWin.__eldSfx.play('ui');
+    draw();
+    var _dm2=host.querySelector('#cf-dom-msg');
+    if(_dm2)_dm2.innerHTML='✅ 切换完成：已休眠 <b>'+_cntS+'</b> 条、唤醒 <b>'+_cntW+'</b> 条（全部常驻/规则/伴侣/UID 121/自建条目 100% 完好）。';
+  }).catch(function(err){
+    if(_dmsg)_dmsg.textContent='❌ 切换失败：'+err;
+  });
+}catch(e){if(_dmsg)_dmsg.textContent='❌ 切换异常：'+e;}
+return;
 }
 if(act==='rumor-ask'){
 fillBox('步入当地酒馆或查阅协会布告栏，向酒保与过往行商打听当地与大陆近期最新【风闻】、商情异动与时局动向。',false);

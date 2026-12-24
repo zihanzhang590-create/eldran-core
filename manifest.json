@@ -2,25 +2,26 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "6.7.2",
-  "tag": "v6.7.2",
+  "version": "7.0.0",
+  "tag": "v7.0.0",
   "updated_at": "2026-12-24",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 69,
-    "data_v": "6720",
-    "prose_v": "6720",
+    "core_ver": 70,
+    "data_v": "7000",
+    "prose_v": "7000",
     "battle_ver": "3.12.2",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V6.7.2完整版",
-    "worldbook_entries": 531,
-    "worldbook_max_uid": 530,
-    "total_location_images": 361,
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.0.0完整版",
+    "worldbook_entries": 561,
+    "worldbook_max_uid": 560,
+    "total_location_images": 381,
     "preserve_user_uids": [
       121
     ],
     "preserve_user_min_uid": 9000,
     "total_portrait_chars": 264,
-    "total_portrait_images": 1087
+    "total_portrait_images": 1087,
+    "total_venizia_npcs_pending_portraits": 10
   },
   "cdn_order": [
     "https://testingcf.jsdelivr.net/gh/",
@@ -31,24 +32,24 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "6.7.2",
+      "ver": "7.0.0",
       "auto_update": true,
-      "size": 755399,
-      "sha256": "de87d9ba483a6a0fd5fe5b6e5654370d91912c8a8489f8de9aa04c66d679c36f"
+      "size": 774760,
+      "sha256": "5c0ff54a00bce0b3402a719c7076ca6cc436f7451b38834036ccf8ca8ffba486"
     },
     "hb": {
       "file": "hb.js",
-      "ver": "6.7.2",
+      "ver": "7.0.0",
       "auto_update": true,
-      "size": 164726,
-      "sha256": "81eeef4048cb8bc0fd6a603cb101be1906f978e7fb3c874b0343b6b1542399f4"
+      "size": 191779,
+      "sha256": "3070ada878892880447714a43d5921f5a23921ded85f9e6cbe130922a4ccd760"
     },
     "st": {
       "file": "st.js",
-      "ver": "6.7.2",
+      "ver": "7.0.0",
       "auto_update": true,
-      "size": 383466,
-      "sha256": "a7a2be0fc10e0dfd31975c845f8923c855cd5c4c7ef9751fe5be16a60b955325"
+      "size": 390711,
+      "sha256": "b82ef510a5d48d29f9334fbf92a514dced496203290da479d0c6a2c8c00dbea2"
     },
     "bt": {
       "file": "bt.js",
@@ -59,10 +60,10 @@
     },
     "cc": {
       "file": "cc.js",
-      "ver": "6.7.2",
+      "ver": "7.0.0",
       "auto_update": true,
-      "size": 333321,
-      "sha256": "7491b10caf62a3c5a6f63ef16969c10c7d3ec5e493e87e2e4d298e6103513014"
+      "size": 337477,
+      "sha256": "47bb368b6f1046cfb5bf2bf23d8b496f46715d7ed811c331acda47e584ceb96b"
     },
     "cc_css": {
       "file": "cc.css",
@@ -73,11 +74,11 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "6.7.2",
+      "ver": "7.0.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1983983,
-      "sha256": "b8a57d610deb2967dd812473c6fccf85688fc697de51d2db5286285d52f762e7"
+      "size": 2063200,
+      "sha256": "8977ae69a2ba43403f971594399bb9ae9ddf069611ec5b2fc5f8557191b85830"
     }
   },
   "asset_repos": {
@@ -118,12 +119,24 @@
         "batch_c": "686ff846",
         "batch_d": "07eaee69",
         "batch_e": "a662a004",
-        "portraits_v672_12chars_60": "4624aed046c16ec7846411c0cb83fcb8b638ff0b"
+        "portraits_v672_12chars_60": "4624aed046c16ec7846411c0cb83fcb8b638ff0b",
+        "venizia_locations_20_and_maps_2": "2a4d5ac23ecd63572a09b015742de4a6f4f7e945"
       },
-      "notes": "含 139 张 960x540 实景 WebP（a662a004...）＋ V6.7.2 新增 12 位新 NPC 全三画风 60 张 640x936 立绘 WebP（4624aed0...，风A24/风B24/经典12，单张≤90KB），直链全验 200。"
+      "notes": "含 139 张艾大陆实景 WebP（a662a004...）＋ V6.7.2 新增 12 位 NPC 60 张立绘 WebP（4624aed0...）＋ V7.0.0 镜海白城·维涅齐亚 20 张昼夜实景 + 2 张 1600×900 地图底图（2a4d5ac2...），全验 HTTP 200。"
     }
   },
   "changelog": [
+    {
+      "version": "7.0.0",
+      "date": "2026-12-24",
+      "title": "镜海白城维涅齐亚跨海过渡带 · 三级世界海图 · 全量防重名防火墙（0正则变动无痛热更）",
+      "highlights": [
+        "🪞 全新跨洋过渡带【镜海白城 · 维涅齐亚（Venizia）】：中立西幻威尼斯昼夜双面水城，含 4 大首发异域族群（羽蛇裔/月光蛾裔/白玉石像鬼裔/琉璃水母裔＋秘银发条偶）、10 位严格公式校准新 NPC（立绘留空安全降级待补图）、三大独家节庆与双轨跨海自由度（15金星隙客船或自驾舰船/太古星帆免税直航，另增 Lv.1 水城原生剧本）；东方彼岸严格留白。",
+        "🌐 舆图升级为三级钻取式世界海图：100% 保留艾尔德兰原底图与 88 节点，新增世界大洋总览海图与维涅齐亚 12 水陆节点高清运河图（锁 eldran-assets-4@2a4d5ac2...），并实装 20 张水城昼夜实景（全卡 381 张实景）与跨大陆自动分段寻路。",
+        "🛡️ 方案 A 全量 NPC 防重名防火墙（UID 531 · 0 二次触发）：常驻植入正向路人造名法则＋全卡 274 位具名 NPC 保留名录，开启 preventRecursion + excludeRecursion 双锁绝不误触发世界书。",
+        "⚡ 跨海世界书一键域热切＋星纹琉璃工艺＋运河水阁私产：手账新增活跃大陆世界书一键休眠/唤醒开关（永不爆 Token），百工坊新增 4 门星纹琉璃独家配方与维涅齐亚 0T 指南。"
+      ]
+    },
     {
       "version": "6.7.2",
       "date": "2026-12-24",
