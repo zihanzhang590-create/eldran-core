@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.0.0",
-  "tag": "v7.0.0",
+  "version": "7.0.1",
+  "tag": "v7.0.1",
   "updated_at": "2026-12-24",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 70,
+    "core_ver": 71,
     "data_v": "7000",
     "prose_v": "7000",
     "battle_ver": "3.12.2",
@@ -32,10 +32,10 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.0.0",
+      "ver": "7.0.1",
       "auto_update": true,
       "size": 774760,
-      "sha256": "5c0ff54a00bce0b3402a719c7076ca6cc436f7451b38834036ccf8ca8ffba486"
+      "sha256": "10427e20184800585baa4d68111ca854407f55c0b3dc9d0e5a017743440bbc60"
     },
     "hb": {
       "file": "hb.js",
@@ -46,10 +46,10 @@
     },
     "st": {
       "file": "st.js",
-      "ver": "7.0.0",
+      "ver": "7.0.1",
       "auto_update": true,
       "size": 390711,
-      "sha256": "b82ef510a5d48d29f9334fbf92a514dced496203290da479d0c6a2c8c00dbea2"
+      "sha256": "8bdf8597d98ef094974be4f2ecbbba0ae7438122643e88ee5a42f9b5ac834f06"
     },
     "bt": {
       "file": "bt.js",
@@ -60,10 +60,10 @@
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.0.0",
+      "ver": "7.0.1",
       "auto_update": true,
-      "size": 337477,
-      "sha256": "47bb368b6f1046cfb5bf2bf23d8b496f46715d7ed811c331acda47e584ceb96b"
+      "size": 338017,
+      "sha256": "be7850ad14986204505eb6627e5df476a3bad4faa3644960b12c30e73de09ca3"
     },
     "cc_css": {
       "file": "cc.css",
@@ -126,6 +126,14 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.0.1",
+      "date": "2026-12-24",
+      "title": "极速热修复：修复创角面板 HL_MAP 数组格式导致的解压报错",
+      "highlights": [
+        "🔧 修复 cc.js 新增 5 项维涅齐亚异域种族本族秘境配置（HL_MAP）误用对象字面量导致的 `x[0].test` 解压启动报错，已全部改为标准 7 元组并跑通完整 DOM 启动与本族秘境实测。"
+      ]
+    },
     {
       "version": "7.0.0",
       "date": "2026-12-24",
