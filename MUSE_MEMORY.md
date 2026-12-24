@@ -1,4 +1,4 @@
-# MUSE_MEMORY.md — 《红玫瑰与白荆棘》Muse 长期记忆与作业铁律（V6.7.0 基线）
+# MUSE_MEMORY.md — 《红玫瑰与白荆棘》Muse 长期记忆与作业铁律（V6.7.1 基线）
 
 ## 0. 每次新对话强制启动协议
 1. 执行任务前先读取 `zihanzhang590-create/eldran-core` 的 `MUSE_MEMORY.md` 与 `manifest.json`。
@@ -17,3 +17,6 @@
 
 ## 3. 待办参考（后续可按需排期）
 - 新角色立绘（dsh 侧）：露西尔、克里斯汀、空条馄饨、莎拉、娜娜、尼希尔、蜜铃、铃薇、雪糯、米霜、青芽、铃露。
+
+## 4. `manifest.json` 创作者注释自动同步规范（V6.7.1 起）
+- 每次发版更新 `manifest.json` 时，务必在 `changelog[0]` 写清 `version`、`date`、`title` 与 `highlights` 数组；玩家端 `core.js` 会自动按此字段把带版本号的更新说明无损追加到本地角色卡的「创作者注释」最顶部并更新版本号。

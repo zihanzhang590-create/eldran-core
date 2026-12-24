@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "6.7.0",
-  "tag": "v6.7.0",
+  "version": "6.7.1",
+  "tag": "v6.7.1",
   "updated_at": "2026-12-24",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 67,
+    "core_ver": 68,
     "data_v": "6700",
     "prose_v": "6700",
     "battle_ver": "3.12.2",
@@ -29,12 +29,12 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "6.7.0",
+      "ver": "6.7.1",
       "auto_update": true
     },
     "hb": {
       "file": "hb.js",
-      "ver": "6.7.0",
+      "ver": "6.7.1",
       "auto_update": true
     },
     "st": {
@@ -107,6 +107,15 @@
     }
   },
   "changelog": [
+    {
+      "version": "6.7.1",
+      "date": "2026-12-24",
+      "title": "云端创作者注释与版本号自动无损同步",
+      "highlights": [
+        "新增云端热更自动同步：每次拉取新版本后，自动将带版本号的更新日志无损追加至角色卡「创作者注释」最顶部，并同步刷新 character_version（按版本号防重，绝不覆盖旧日志与玩家备注）。",
+        "支持跨版本自动补齐遗漏的中间更新说明，采用酒馆助手 updateCharacterWith ＋ SillyTavern 原生 merge-attributes 双通道持久化兜底，无需重导 PNG。"
+      ]
+    },
     {
       "version": "6.7.0",
       "date": "2026-12-24",

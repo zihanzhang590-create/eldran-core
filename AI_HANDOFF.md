@@ -1,6 +1,6 @@
 # AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（V6.7.0）
 
-- 当前版本：`V6.7.0`（`ver 67` / `data-v 6700` / `pv 6700` / 战斗 `V3.12.2`）
+- 当前版本：`V6.7.1`（`ver 68` / `data-v 6700` / `pv 6700` / 战斗 `V3.12.2`）
 - 世界书：`红玫瑰与白荆棘_世界书_V6.7.0完整版.json`（**524 条**，UID 0–523；仅 5 条常驻：UID 1/5/14/17/154）
 - 全卡实景：**361 张**（含 `eldran-assets-4@a662a00422d26196e0a5b602b60fd18abcf194bb` 全套 139 张 A–E 批）
 - 代码仓文件：`manifest.json`、`core.js`、`hb.js`、`st.js`、`bt.js`、`cc.js`、`cc.css`、`worldbook.json`
@@ -12,3 +12,5 @@
   - `eldran-assets-2`: `626695d8bf0e066b84de960be73967a5d9af6aed`
   - `eldran-assets-3`: 风B `c7ae52fc1e3e6e23a233a8f5985a7657d69fe4ce` / 节庆 `a6161bbb43eb6729bc8ca7a66d96f6396d5f04e9` / 沙海+私产夜 `5cafc9816b6a270855687a82d55bfa83ea582725` / 门店昼夜 `5a960ab1bdcb6423247672e070c66232a6a48a51`
   - `eldran-assets-4`: `a662a00422d26196e0a5b602b60fd18abcf194bb`
+
+- 创作者注释自动同步（V6.7.1 起内置于 `core.js`）：每次发版只需在 `manifest.json` 的 `changelog` 数组最前面新增对象 `{ "version": "X.Y.Z", "date": "YYYY-MM-DD", "title": "简短标题", "highlights": ["...", "..."] }`，玩家拉取新版 `core.js` 后会自动把带版本号的更新日志无损追加至角色卡「创作者注释」顶部并刷新 `character_version`。
