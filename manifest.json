@@ -2,23 +2,25 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "6.7.1",
-  "tag": "v6.7.1",
+  "version": "6.7.2",
+  "tag": "v6.7.2",
   "updated_at": "2026-12-24",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 68,
-    "data_v": "6700",
-    "prose_v": "6700",
+    "core_ver": 69,
+    "data_v": "6720",
+    "prose_v": "6720",
     "battle_ver": "3.12.2",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V6.7.0完整版",
-    "worldbook_entries": 524,
-    "worldbook_max_uid": 523,
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V6.7.2完整版",
+    "worldbook_entries": 531,
+    "worldbook_max_uid": 530,
     "total_location_images": 361,
     "preserve_user_uids": [
       121
     ],
-    "preserve_user_min_uid": 9000
+    "preserve_user_min_uid": 9000,
+    "total_portrait_chars": 264,
+    "total_portrait_images": 1087
   },
   "cdn_order": [
     "https://testingcf.jsdelivr.net/gh/",
@@ -29,39 +31,53 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "6.7.1",
-      "auto_update": true
+      "ver": "6.7.2",
+      "auto_update": true,
+      "size": 755399,
+      "sha256": "de87d9ba483a6a0fd5fe5b6e5654370d91912c8a8489f8de9aa04c66d679c36f"
     },
     "hb": {
       "file": "hb.js",
-      "ver": "6.7.1",
-      "auto_update": true
+      "ver": "6.7.2",
+      "auto_update": true,
+      "size": 164726,
+      "sha256": "81eeef4048cb8bc0fd6a603cb101be1906f978e7fb3c874b0343b6b1542399f4"
     },
     "st": {
       "file": "st.js",
-      "ver": "6.7.0",
-      "auto_update": true
+      "ver": "6.7.2",
+      "auto_update": true,
+      "size": 383466,
+      "sha256": "a7a2be0fc10e0dfd31975c845f8923c855cd5c4c7ef9751fe5be16a60b955325"
     },
     "bt": {
       "file": "bt.js",
       "ver": "3.12.2",
-      "auto_update": true
+      "auto_update": true,
+      "size": 280310,
+      "sha256": "1314832e481c3afdacd512881ae4300a318634bd5ff71f48313b0e6094674cb5"
     },
     "cc": {
       "file": "cc.js",
-      "ver": "6.7.0",
-      "auto_update": true
+      "ver": "6.7.2",
+      "auto_update": true,
+      "size": 333321,
+      "sha256": "7491b10caf62a3c5a6f63ef16969c10c7d3ec5e493e87e2e4d298e6103513014"
     },
     "cc_css": {
       "file": "cc.css",
       "ver": "6.7.0",
-      "auto_update": true
+      "auto_update": true,
+      "size": 13410,
+      "sha256": "ba20a84f50f1d6c9a40e8a44a8239c3dbc500806f3b64a7fd9d053146e143e74"
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "6.7.0",
+      "ver": "6.7.2",
       "auto_update": false,
-      "prompt_user": true
+      "prompt_user": true,
+      "size": 1983983,
+      "sha256": "b8a57d610deb2967dd812473c6fccf85688fc697de51d2db5286285d52f762e7"
     }
   },
   "asset_repos": {
@@ -101,12 +117,25 @@
         "batch_b": "1eb83af6",
         "batch_c": "686ff846",
         "batch_d": "07eaee69",
-        "batch_e": "a662a004"
+        "batch_e": "a662a004",
+        "portraits_v672_12chars_60": "4624aed046c16ec7846411c0cb83fcb8b638ff0b"
       },
-      "notes": "全齐 139 张 960x540 WebP ≤90KB（A30/B26/C42/D13/E28），139 条直链已验 200。"
+      "notes": "含 139 张 960x540 实景 WebP（a662a004...）＋ V6.7.2 新增 12 位新 NPC 全三画风 60 张 640x936 立绘 WebP（4624aed0...，风A24/风B24/经典12，单张≤90KB），直链全验 200。"
     }
   },
   "changelog": [
+    {
+      "version": "6.7.2",
+      "date": "2026-12-24",
+      "title": "12新角色60张满配立绘 · 战斗省70%Token · 工坊四类分组 · 数值体检 · 视听沉浸与终局纵深",
+      "highlights": [
+        "【战斗大条目瘦身直省~11,500字Token】将 UID 13（14,060字）精简为 2,518 字高频主纲，原海战/水下、骑乘/龙化/傀儡/灵体、分支兵器/元素反应/暗夜克制全部零损拆入 UID 524–526 按需触发；常驻世界书仍严格维持 5 条。",
+        "【纵深内容与活态世界（UID 527–530，总计531条）】新增露西尔/克里斯汀双宿主、瑟莉丝×法芙娜、光暗姐妹 50/80/100 纵深心结线；新增四大暗教/五星陨遗兵/七奇观万族峰会终局挑战链；新增三大自然秘裔 6 门工坊配方与季节奇遇；新增「🕊️ 驿鸽来信 / 领地邸报」留守伴侣动态互动。",
+        "【前端降噪与防崩闭环（0正则改动无缝热更）】工坊 15 页签重整为 4 大类二级分组导航；状态栏新增异常才亮的「🩺 数值防崩体检器」、情境动态行动胶囊、新手 Lv.1 前 2 楼轻启程条、在场 NPC 轻量名片与抵达名片纯 CSS 轻天气特效；手账内置「📖 0T规则速查卡」与「☁️ 云端热更中心」。",
+        "【12位新NPC三画风60张满配立绘全实装（264位/1,087张）】接入 eldran-assets-4@4624aed0... 全部 60 张 NAI5Full 立绘（露西尔/克里斯汀/空条馄饨/莎拉/娜娜/尼希尔/蜜铃/铃薇/雪糯/米霜/青芽/铃露，全员风A双图+风B双图+经典槽单人×5满配，四线CDN容灾）。",
+        "【视听沉浸升级 & 完整性校验】内置纯 WebAudio 零外链交互音效（锻造/垂钓/星盘/战斗暴击合体技）与可开关「🎧 场景智能自动切歌」；manifest.json 全模块新增 SHA-256 校验。"
+      ]
+    },
     {
       "version": "6.7.1",
       "date": "2026-12-24",

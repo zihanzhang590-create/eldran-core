@@ -1438,7 +1438,7 @@ if(elTrig&&hasFeat(a,'元素共鸣')&&sk&&sk.mp>0){var refMp=Math.max(1,Math.rou
 var r1RangeCrit=(st.round===1&&st.initPhase==='front'&&isRangerJob(a)&&!isRangedUnit(te))?0.10:0;
 var critRate=0.08+r1RangeCrit+((a.spiritAura&&a.spiritAura.critB>0)?a.spiritAura.critB:((a.posDemon||/灵体恶魔/.test(a.race||''))?0.12:0))+(hasFeat(a,'影隼灵瞳')?0.12:0)+(hasFeat(a,'命运眷顾者')?0.06:0)+(hasFeat(a,'致命要害')?0.15:0)+(sk&&sk.isHighCrit?0.12:0)+(a.accMod?a.accMod.critR:0)+(a.raceSyn?a.raceSyn.critR:0);
 var isCrit=usedBlood||rollChance(a,Math.min(0.85,critRate));
-if(isCrit&&te.lv-a.lv<10){var cMul=(hasFeat(a,'致命要害')?1.85:(usedBlood?1.65:1.5))+(a.accMod?a.accMod.critDmg:0);if(te.accMod&&te.accMod.critDef>0)cMul=1+(cMul-1)*(1-te.accMod.critDef);cMul=+(cMul.toFixed(2));d=Math.round(d*cMul);ex.push('💥暴击×'+cMul);if(a.accMod&&a.accMod.critMp&&a.maxMp>0){var cmg=Math.max(2,Math.round(a.maxMp*0.1));a.mp=Math.min(a.maxMp,a.mp+cmg);ex.push('✨暴回蓝+'+cmg);}}
+if(isCrit&&te.lv-a.lv<10){try{if(topWin.__eldSfx)topWin.__eldSfx.play('crit');}catch(_e){}var cMul=(hasFeat(a,'致命要害')?1.85:(usedBlood?1.65:1.5))+(a.accMod?a.accMod.critDmg:0);if(te.accMod&&te.accMod.critDef>0)cMul=1+(cMul-1)*(1-te.accMod.critDef);cMul=+(cMul.toFixed(2));d=Math.round(d*cMul);ex.push('💥暴击×'+cMul);if(a.accMod&&a.accMod.critMp&&a.maxMp>0){var cmg=Math.max(2,Math.round(a.maxMp*0.1));a.mp=Math.min(a.maxMp,a.mp+cmg);ex.push('✨暴回蓝+'+cmg);}}
 var r=hitUnit(te,d,anti,a,st,logs,{sk:sk});
 if(sm2.tag)ex.push(sm2.tag);
 if(sk&&/龙翼瞬掠突|圣翼瞬掠突/.test(sk.name)){a.evade=1;ex.push('🪽瞬掠闪避');}
@@ -1864,7 +1864,7 @@ p0.mp=Math.max(0,Math.round((p0.origMp||p0.maxMp)*0.5));
 p0.status='alive';p0.puppetCd=true;p0.puppetMode='body';
 st.logs.push('🎭💥 【替身碎裂 · 免死反噬】傀儡生命归零碎裂！真身在安全处惊醒免于死亡，但遭魂丝反噬扣除 50% 生命与 50% 魔力（真身剩余 '+p0.hp+'/'+p0.maxHp+' HP，'+p0.mp+'/'+p0.maxMp+' MP），进入 24 小时虚弱 CD！');
 }
-else{st.outcome='defeat';st.logs.push('💀 主角生命归零，战败重伤！');}
+else{st.outcome='defeat';try{if(topWin.__eldSfx)topWin.__eldSfx.play('alert');window.parent.postMessage({type:'eld_bt_bgm',active:false},'*');}catch(_e){}st.logs.push('💀 主角生命归零，战败重伤！');}
 return true;
 }
 if(st.mode==='endure'&&st.round>st.targetRounds){
@@ -1877,7 +1877,7 @@ st.ended=true;
 if(st.mode==='spar'){st.outcome='spar_win';st.logs.push('🏆 【切磋胜利】点到为止，干净利落赢得本场比武！');return true;}
 if(st.mode==='endure'){st.outcome='endure_win';st.logs.push('🏆 【接招成功】以守代攻稳稳压住攻势，赢得对手由衷赞赏！');return true;}
 var hc=st.enemies.some(function(e){return e.status==='captured';});st.outcome=hc?'capture_win':'win';if(!st.loot)st.loot=genLoot(st);
-st.logs.push(hc?'⛓️ 战斗结束！敌方全灭/被制服俘虏！':'🏆 战斗胜利！已击败所有敌方目标！');
+try{if(topWin.__eldSfx)topWin.__eldSfx.play('epic');window.parent.postMessage({type:'eld_bt_bgm',active:false},'*');}catch(_e){}st.logs.push(hc?'⛓️ 战斗结束！敌方全灭/被制服俘虏！':'🏆 战斗胜利！已击败所有敌方目标！');
 var lt=[];if(st.loot.gold||st.loot.silver)lt.push((st.loot.gold?st.loot.gold+'金':'')+(st.loot.silver?st.loot.silver+'银':''));if(st.loot.items.length)lt.push(st.loot.items.join('、'));
 if(lt.length)st.logs.push('💰 战利品：'+lt.join('；'));return true;
 }
@@ -2462,7 +2462,7 @@ fixLock(st);var bte=st.enemies.find(function(e){return e.id===st.lockId&&e.statu
 var fakeSk={name:_bp.nm,type:'奥义',mp:30,mult:_bp.mult,elem:_bp.elem||'',isAoe:true,isCtrl:true,isOverload:!!_bp.isOverload};
 if(bte){
 var bd1=calcDmg(st,me0,bte,fakeSk,0.9),bd2=calcDmg(st,ba,bte,fakeSk,0.9),totD=bd1+bd2,exNote='';
-if(_bp.tag==='弱点暴击'){totD=Math.round(totD*1.15);bte.marked=true;exNote='·弱点暴击+破绽标记';}
+try{if(topWin.__eldSfx)topWin.__eldSfx.play('epic');}catch(_e){}if(_bp.tag==='弱点暴击'){totD=Math.round(totD*1.15);bte.marked=true;exNote='·弱点暴击+破绽标记';}
 if(st.mode==='lethal'&&st.round===1&&st.initPhase==='ambush'&&st.ambushStrikeReady){st.ambushStrikeReady=false;st.ambushTargetId=bte.id;}
 var br=hitUnit(bte,totD,bte.lv-Math.max(me0.lv,ba.lv)<10,me0,st,st.logs,{sk:fakeSk});
 if(bte.charging&&bte.lv-Math.max(me0.lv,ba.lv)<10){bte.charging=false;if(!(bte.stunCd>0))bte.stun=true;}
@@ -2511,5 +2511,5 @@ if(!rawEl||!rootEl)return;
 var raw=(rawEl.value||rawEl.textContent||'').trim();
 var mesId=-1;
 try{var ctx=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();if(ctx&&Array.isArray(ctx.chat))mesId=ctx.chat.length-1;}catch(e){}
-renderUI(rootEl,'eld_bt_v18_'+mesId+'_'+hash(raw),raw,mesId);
+try{window.parent.postMessage({type:'eld_bt_bgm',active:true},'*');}catch(_e){}renderUI(rootEl,'eld_bt_v18_'+mesId+'_'+hash(raw),raw,mesId);
 })();

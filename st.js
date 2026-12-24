@@ -1,4 +1,4 @@
-function ensureCfCss(){var SID='eld-craft-studio-style';var oldCf=doc.getElementById(SID);if(oldCf&&oldCf.getAttribute('data-v')==='6700')return;if(oldCf)oldCf.remove();var stEl=doc.createElement('style');stEl.id=SID;stEl.setAttribute('data-v','6700');stEl.textContent='.eld-cf-wrap,.eld-cf-wrap *{box-sizing:border-box !important}.eld-cf-wrap{width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#17130c 0%,#0b0906 100%);border:1px solid #8a7243;border-radius:5px;padding:10px;font-family:Georgia,"Songti SC",serif;color:#d6c69c;font-size:11px;box-shadow:0 5px 18px rgba(0,0,0,.65);user-select:none;contain:layout style}.eld-cf-hd{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #3d3421}.eld-cf-tt{font-size:13px;font-weight:bold;color:#f3e7c6;letter-spacing:1.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eld-cf-x{flex-shrink:0;cursor:pointer;color:#f3e7c6;border:1px solid #8a7243;background:#2b1e12;border-radius:3px;padding:4px 10px;font-size:11.5px;font-family:inherit;line-height:1.2;touch-action:manipulation}.eld-cf-x:active{background:#4a321a;color:#fff}.eld-cf-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-right:1px}.eld-cf-foot{flex-shrink:0;padding-top:7px;margin-top:6px;border-top:1px solid #3d3421}.eld-cf-foot-btn{width:100%;cursor:pointer;padding:7px;background:#261e12;border:1px solid #8a7243;border-radius:3px;color:#f0e4c3;font-family:inherit;font-size:11.5px;letter-spacing:2px;touch-action:manipulation}.eld-cf-foot-btn:active{background:#3d2f1a;color:#fff}.eld-cf-meta{display:flex;flex-wrap:wrap;gap:4px;font-size:9.5px;margin-bottom:6px}.eld-cf-pill{padding:1px 6px;border-radius:2px;background:#1e1810;border:1px solid #4a3d26;color:#d9b56c}.eld-cf-pill.ok{border-color:#3c7349;background:#122417;color:#9be0a8}.eld-cf-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:6px}.eld-est-subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}.eld-est-law{margin:3px 0;background:#100d08;border:1px solid #3a2f1d;border-radius:3px;padding:4px 6px}.eld-est-law summary{cursor:pointer;font-size:10.5px;color:#f0e4c3;display:flex;justify-content:space-between;align-items:center;list-style:none}.eld-est-law.sup{border-color:#7a2b2b;background:#1a0d0d}.eld-est-law.sup summary{color:#ffb3b3}.eld-est-law-b{margin-top:4px;padding-top:4px;border-top:1px dashed #2e2618;font-size:9.5px;color:#bfb086;line-height:1.45}.eld-est-bcard{background:#120f09;border:1px solid #332a1a;border-radius:3px;padding:5px 7px;margin-bottom:4px;font-size:10px}.eld-mini-pm{cursor:pointer;padding:1px 7px;border-radius:2px;border:1px solid #7a6238;background:#241c0e;color:#ffe699;font-size:11px;font-weight:bold}.eld-mini-pm:disabled{opacity:.35;cursor:not-allowed}.eld-cf-tab{cursor:pointer;text-align:center;font-size:10.5px;padding:5px 2px;background:#1a150e;border:1px solid #3d3421;border-radius:2px;color:#a89164;touch-action:manipulation}.eld-cf-tab.act{border-color:#c9a24a;background:#2b2111;color:#fff2c2;font-weight:bold}.eld-cf-list{max-height:175px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:5px;margin-bottom:6px;padding-right:2px}.eld-cf-item{cursor:pointer;background:#130f0a;border:1px solid #332b1c;border-radius:3px;padding:6px 8px;touch-action:manipulation}.eld-cf-item.sel{border-color:#d4af37;background:#211a0f}.eld-cf-item.lock{opacity:.52}.eld-cf-itop{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px}.eld-cf-inm{font-weight:bold;color:#f0e4c3;font-size:11px}.eld-cf-itag{font-size:9px;padding:0 5px;border-radius:2px;background:#211a0f;border:1px solid #5c4b2e;color:#e3c16f;white-space:nowrap}.eld-cf-imats{font-size:9.5px;color:#a6956c;line-height:1.4}.eld-cf-imats .ok{color:#8ad69a}.eld-cf-imats .no{color:#e0867c}.eld-cf-box{background:#120e09;border:1px solid #4a3d26;border-radius:3px;padding:7px 8px;margin-bottom:5px}.eld-cf-rate{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;flex-wrap:wrap;gap:4px}.eld-cf-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:10px;color:#c9b98f}.eld-cf-opts label{display:inline-flex;align-items:center;gap:3px;cursor:pointer}.eld-cf-btn{width:100%;cursor:pointer;padding:7px;border-radius:3px;font-family:inherit;font-size:12px;letter-spacing:1.5px;font-weight:bold;border:1px solid #c9a24a;background:#362712;color:#fff2c2;touch-action:manipulation}.eld-cf-btn:disabled{opacity:.42;cursor:not-allowed}.eld-cf-rep{background:#0e0b07;border:1px solid #5c4b2e;border-radius:3px;padding:7px;margin-top:6px}.eld-cf-rep pre{margin:4px 0 6px;white-space:pre-wrap;font-family:inherit;font-size:10px;line-height:1.45;color:#d6c69c;max-height:130px;overflow-y:auto}.eld-cf-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eld-cf-sbtn{cursor:pointer;padding:6px;border-radius:2px;font-family:inherit;font-size:11px;border:1px solid #8a7243;background:#261e12;color:#f0e4c3;touch-action:manipulation}.eld-cf-sbtn.pri{background:#3b2b14;border-color:#c9a24a;color:#fff;font-weight:bold}.eld-cf-inp{width:100%;background:#0d0b08;border:1px solid #453822;border-radius:2px;color:#e3d6ae;font-family:inherit;font-size:11px;padding:4px 6px;margin-top:3px}#eld-cf-modal{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100% !important;height:100% !important;height:100dvh !important;margin:0 !important;z-index:2147483001 !important;background:rgba(6,5,3,.82) !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:54px 10px 20px !important;box-sizing:border-box !important;touch-action:manipulation}#eld-cf-modal .eld-cf-host{width:100%;max-width:420px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;margin:0}#eld-cf-modal .eld-cf-wrap{margin:0;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.85)}body.eld-pc-mode .eld-cf-wrap,body.eld-pc-mode #eld-cf-modal .eld-cf-host{max-width:580px !important;font-size:12.5px !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body.eld-pc-mode .eld-cf-tt{font-size:15px}body.eld-pc-mode .eld-cf-tab{font-size:12px;padding:6px 4px}body.eld-pc-mode .eld-cf-inm,body.eld-pc-mode .eld-cf-inp,body.eld-pc-mode .eld-cf-sbtn{font-size:12.5px}body.eld-pc-mode .eld-cf-imats,body.eld-pc-mode .eld-cf-meta,body.eld-pc-mode .eld-est-bcard{font-size:11.5px}body.eld-pc-mode .eld-cf-btn{font-size:13.5px;padding:8px}body.eld-skin-frost .eld-cf-wrap{background:linear-gradient(180deg,#111b27 0%,#080d14 100%);border-color:#78a8cf;color:#d6e6f5;}body.eld-skin-frost .eld-cf-tt{color:#f0f7ff;}body.eld-skin-frost .eld-cf-box,body.eld-skin-frost .eld-est-bcard,body.eld-skin-frost .eld-cf-item{background:#0c141f;border-color:#355675;}body.eld-skin-frost .eld-cf-tab{background:#101a26;border-color:#2d4a66;color:#93b8d6;}body.eld-skin-frost .eld-cf-tab.act{background:#1b2f45;border-color:#d4bc7c;color:#fff6d6;}body.eld-skin-frost .eld-cf-btn,body.eld-skin-frost .eld-cf-sbtn.pri{background:#1b324a;border-color:#98c4e8;color:#f5fbff;}body.eld-skin-crimson .eld-cf-wrap{background:linear-gradient(180deg,#1d0e14 0%,#0d0609 100%);border-color:#a8465a;color:#e8ccd4;}body.eld-skin-crimson .eld-cf-tt{color:#ffe4ec;}body.eld-skin-crimson .eld-cf-box,body.eld-skin-crimson .eld-est-bcard,body.eld-skin-crimson .eld-cf-item{background:#14090d;border-color:#592230;}body.eld-skin-crimson .eld-cf-tab{background:#1a0c11;border-color:#4d1e2a;color:#c991a0;}body.eld-skin-crimson .eld-cf-tab.act{background:#33121d;border-color:#e06c85;color:#fff0f5;}body.eld-skin-crimson .eld-cf-btn,body.eld-skin-crimson .eld-cf-sbtn.pri{background:#3d1522;border-color:#e06c85;color:#fff0f5;}.eld-est-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:168px;border-radius:4px;overflow:hidden;margin-bottom:6px;border:1px solid rgba(207,162,76,.62);background:#0c0a07;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.55);touch-action:manipulation;}.eld-est-banner img{width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;display:block !important;margin:0 !important;padding:0 !important;border:none !important;border-radius:0 !important;}.eld-est-bgrad{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 5px;background:linear-gradient(180deg,transparent 0%,rgba(8,6,4,.48) 42%,rgba(8,6,4,.92) 100%);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;}.eld-est-bzoom{position:absolute;right:5px;top:5px;padding:1px 6px;border-radius:9px;background:rgba(10,9,7,.76);border:1px solid rgba(212,175,55,.55);color:#ffe49e;font-size:9px;pointer-events:none;}body.eld-skin-frost .eld-est-banner{border-color:rgba(114,164,204,.65);}body.eld-skin-frost .eld-est-bzoom{border-color:rgba(114,164,204,.65);color:#d6ecff;}body.eld-skin-crimson .eld-est-banner{border-color:rgba(184,72,96,.68);}body.eld-skin-crimson .eld-est-bzoom{border-color:rgba(184,72,96,.68);color:#ffd0de;}';doc.head.appendChild(stEl);}
+function ensureCfCss(){var SID='eld-craft-studio-style';var oldCf=doc.getElementById(SID);if(oldCf&&oldCf.getAttribute('data-v')==='6720')return;if(oldCf)oldCf.remove();var stEl=doc.createElement('style');stEl.id=SID;stEl.setAttribute('data-v','6720');stEl.textContent='.eld-cf-wrap,.eld-cf-wrap *{box-sizing:border-box !important}.eld-cf-wrap{width:100%;max-width:420px;margin:10px auto;background:linear-gradient(180deg,#17130c 0%,#0b0906 100%);border:1px solid #8a7243;border-radius:5px;padding:10px;font-family:Georgia,"Songti SC",serif;color:#d6c69c;font-size:11px;box-shadow:0 5px 18px rgba(0,0,0,.65);user-select:none;contain:layout style}.eld-cf-hd{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid #3d3421}.eld-cf-tt{font-size:13px;font-weight:bold;color:#f3e7c6;letter-spacing:1.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.eld-cf-x{flex-shrink:0;cursor:pointer;color:#f3e7c6;border:1px solid #8a7243;background:#2b1e12;border-radius:3px;padding:4px 10px;font-size:11.5px;font-family:inherit;line-height:1.2;touch-action:manipulation}.eld-cf-x:active{background:#4a321a;color:#fff}.eld-cf-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding-right:1px}.eld-cf-foot{flex-shrink:0;padding-top:7px;margin-top:6px;border-top:1px solid #3d3421}.eld-cf-foot-btn{width:100%;cursor:pointer;padding:7px;background:#261e12;border:1px solid #8a7243;border-radius:3px;color:#f0e4c3;font-family:inherit;font-size:11.5px;letter-spacing:2px;touch-action:manipulation}.eld-cf-foot-btn:active{background:#3d2f1a;color:#fff}.eld-cf-meta{display:flex;flex-wrap:wrap;gap:4px;font-size:9.5px;margin-bottom:6px}.eld-cf-pill{padding:1px 6px;border-radius:2px;background:#1e1810;border:1px solid #4a3d26;color:#d9b56c}.eld-cf-pill.ok{border-color:#3c7349;background:#122417;color:#9be0a8}.eld-cf-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:6px}.eld-est-subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}.eld-est-law{margin:3px 0;background:#100d08;border:1px solid #3a2f1d;border-radius:3px;padding:4px 6px}.eld-est-law summary{cursor:pointer;font-size:10.5px;color:#f0e4c3;display:flex;justify-content:space-between;align-items:center;list-style:none}.eld-est-law.sup{border-color:#7a2b2b;background:#1a0d0d}.eld-est-law.sup summary{color:#ffb3b3}.eld-est-law-b{margin-top:4px;padding-top:4px;border-top:1px dashed #2e2618;font-size:9.5px;color:#bfb086;line-height:1.45}.eld-est-bcard{background:#120f09;border:1px solid #332a1a;border-radius:3px;padding:5px 7px;margin-bottom:4px;font-size:10px}.eld-mini-pm{cursor:pointer;padding:1px 7px;border-radius:2px;border:1px solid #7a6238;background:#241c0e;color:#ffe699;font-size:11px;font-weight:bold}.eld-mini-pm:disabled{opacity:.35;cursor:not-allowed}.eld-cf-tab{cursor:pointer;text-align:center;font-size:10.5px;padding:5px 2px;background:#1a150e;border:1px solid #3d3421;border-radius:2px;color:#a89164;touch-action:manipulation}.eld-cf-tab.act{border-color:#c9a24a;background:#2b2111;color:#fff2c2;font-weight:bold}.eld-cf-list{max-height:175px;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:5px;margin-bottom:6px;padding-right:2px}.eld-cf-item{cursor:pointer;background:#130f0a;border:1px solid #332b1c;border-radius:3px;padding:6px 8px;touch-action:manipulation}.eld-cf-item.sel{border-color:#d4af37;background:#211a0f}.eld-cf-item.lock{opacity:.52}.eld-cf-itop{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px}.eld-cf-inm{font-weight:bold;color:#f0e4c3;font-size:11px}.eld-cf-itag{font-size:9px;padding:0 5px;border-radius:2px;background:#211a0f;border:1px solid #5c4b2e;color:#e3c16f;white-space:nowrap}.eld-cf-imats{font-size:9.5px;color:#a6956c;line-height:1.4}.eld-cf-imats .ok{color:#8ad69a}.eld-cf-imats .no{color:#e0867c}.eld-cf-box{background:#120e09;border:1px solid #4a3d26;border-radius:3px;padding:7px 8px;margin-bottom:5px}.eld-cf-rate{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:5px;flex-wrap:wrap;gap:4px}.eld-cf-opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:10px;color:#c9b98f}.eld-cf-opts label{display:inline-flex;align-items:center;gap:3px;cursor:pointer}.eld-cf-btn{width:100%;cursor:pointer;padding:7px;border-radius:3px;font-family:inherit;font-size:12px;letter-spacing:1.5px;font-weight:bold;border:1px solid #c9a24a;background:#362712;color:#fff2c2;touch-action:manipulation}.eld-cf-btn:disabled{opacity:.42;cursor:not-allowed}.eld-cf-rep{background:#0e0b07;border:1px solid #5c4b2e;border-radius:3px;padding:7px;margin-top:6px}.eld-cf-rep pre{margin:4px 0 6px;white-space:pre-wrap;font-family:inherit;font-size:10px;line-height:1.45;color:#d6c69c;max-height:130px;overflow-y:auto}.eld-cf-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eld-cf-sbtn{cursor:pointer;padding:6px;border-radius:2px;font-family:inherit;font-size:11px;border:1px solid #8a7243;background:#261e12;color:#f0e4c3;touch-action:manipulation}.eld-cf-sbtn.pri{background:#3b2b14;border-color:#c9a24a;color:#fff;font-weight:bold}.eld-cf-inp{width:100%;background:#0d0b08;border:1px solid #453822;border-radius:2px;color:#e3d6ae;font-family:inherit;font-size:11px;padding:4px 6px;margin-top:3px}#eld-cf-modal{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100% !important;height:100% !important;height:100dvh !important;margin:0 !important;z-index:2147483001 !important;background:rgba(6,5,3,.82) !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:54px 10px 20px !important;box-sizing:border-box !important;touch-action:manipulation}#eld-cf-modal .eld-cf-host{width:100%;max-width:420px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;margin:0}#eld-cf-modal .eld-cf-wrap{margin:0;width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.85)}body.eld-pc-mode .eld-cf-wrap,body.eld-pc-mode #eld-cf-modal .eld-cf-host{max-width:580px !important;font-size:12.5px !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body.eld-pc-mode .eld-cf-tt{font-size:15px}body.eld-pc-mode .eld-cf-tab{font-size:12px;padding:6px 4px}body.eld-pc-mode .eld-cf-inm,body.eld-pc-mode .eld-cf-inp,body.eld-pc-mode .eld-cf-sbtn{font-size:12.5px}body.eld-pc-mode .eld-cf-imats,body.eld-pc-mode .eld-cf-meta,body.eld-pc-mode .eld-est-bcard{font-size:11.5px}body.eld-pc-mode .eld-cf-btn{font-size:13.5px;padding:8px}body.eld-skin-frost .eld-cf-wrap{background:linear-gradient(180deg,#111b27 0%,#080d14 100%);border-color:#78a8cf;color:#d6e6f5;}body.eld-skin-frost .eld-cf-tt{color:#f0f7ff;}body.eld-skin-frost .eld-cf-box,body.eld-skin-frost .eld-est-bcard,body.eld-skin-frost .eld-cf-item{background:#0c141f;border-color:#355675;}body.eld-skin-frost .eld-cf-tab{background:#101a26;border-color:#2d4a66;color:#93b8d6;}body.eld-skin-frost .eld-cf-tab.act{background:#1b2f45;border-color:#d4bc7c;color:#fff6d6;}body.eld-skin-frost .eld-cf-btn,body.eld-skin-frost .eld-cf-sbtn.pri{background:#1b324a;border-color:#98c4e8;color:#f5fbff;}body.eld-skin-crimson .eld-cf-wrap{background:linear-gradient(180deg,#1d0e14 0%,#0d0609 100%);border-color:#a8465a;color:#e8ccd4;}body.eld-skin-crimson .eld-cf-tt{color:#ffe4ec;}body.eld-skin-crimson .eld-cf-box,body.eld-skin-crimson .eld-est-bcard,body.eld-skin-crimson .eld-cf-item{background:#14090d;border-color:#592230;}body.eld-skin-crimson .eld-cf-tab{background:#1a0c11;border-color:#4d1e2a;color:#c991a0;}body.eld-skin-crimson .eld-cf-tab.act{background:#33121d;border-color:#e06c85;color:#fff0f5;}body.eld-skin-crimson .eld-cf-btn,body.eld-skin-crimson .eld-cf-sbtn.pri{background:#3d1522;border-color:#e06c85;color:#fff0f5;}.eld-est-banner{position:relative;width:100%;aspect-ratio:16/9;max-height:168px;border-radius:4px;overflow:hidden;margin-bottom:6px;border:1px solid rgba(207,162,76,.62);background:#0c0a07;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.55);touch-action:manipulation;}.eld-est-banner img{width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;display:block !important;margin:0 !important;padding:0 !important;border:none !important;border-radius:0 !important;}.eld-est-bgrad{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 5px;background:linear-gradient(180deg,transparent 0%,rgba(8,6,4,.48) 42%,rgba(8,6,4,.92) 100%);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;}.eld-est-bzoom{position:absolute;right:5px;top:5px;padding:1px 6px;border-radius:9px;background:rgba(10,9,7,.76);border:1px solid rgba(212,175,55,.55);color:#ffe49e;font-size:9px;pointer-events:none;}body.eld-skin-frost .eld-est-banner{border-color:rgba(114,164,204,.65);}body.eld-skin-frost .eld-est-bzoom{border-color:rgba(114,164,204,.65);color:#d6ecff;}body.eld-skin-crimson .eld-est-banner{border-color:rgba(184,72,96,.68);}body.eld-skin-crimson .eld-est-bzoom{border-color:rgba(184,72,96,.68);color:#ffd0de;}.eld-cf-tabs{display:grid !important;grid-template-columns:repeat(4,1fr) !important;gap:4px !important;margin-bottom:5px !important;}.eld-cf-grp{padding:6px 4px !important;font-size:11px !important;font-weight:bold;border-radius:5px;border:1px solid #6b5836;background:linear-gradient(180deg,#1f190f,#120e08);color:#d9c79b;text-align:center;cursor:pointer;user-select:none;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.eld-cf-grp.act{border-color:#f0cf78;background:linear-gradient(180deg,#4c3817,#2b1f0c);color:#fff6d6;box-shadow:0 0 8px rgba(240,207,120,.28);}.eld-cf-subtabs{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 7px;padding:4px;background:rgba(12,10,7,.82);border:1px solid #3c311f;border-radius:5px;}.eld-cf-subtabs .eld-cf-tab{flex:1 1 auto;min-width:58px;padding:4px 5px;font-size:10px;text-align:center;}.eld-wiki-card{background:#120f0a;border:1px solid #453823;border-radius:5px;padding:7px 9px;margin-bottom:6px;font-size:10px;line-height:1.6;color:#dfd2b0;}.eld-wiki-card b{color:#ffe291;}body.eld-skin-frost .eld-cf-grp{border-color:#446e91;background:#101d2c;color:#c2ddf2;}body.eld-skin-frost .eld-cf-grp.act{border-color:#8cc8f5;background:#1c3652;color:#fff;}body.eld-skin-crimson .eld-cf-grp{border-color:#782d40;background:#210c14;color:#f0c2d0;}body.eld-skin-crimson .eld-cf-grp.act{border-color:#eb738f;background:#4a1728;color:#fff;}';doc.head.appendChild(stEl);}
 var CRAFTS=[
 {k:'forge',t:'⚒️ 锻造',kw:/锻造|铁匠/,holy:/铁砧堡|龙脊王城|夜宴王都|暗影炼金|苍风圣原|风泉|鞍铠|腐骨|地火|熔炉|熔岩锻炉|栖龙峰|秘窟龙堡|龙巢|铁匠/,boost:'矮人淬火油'},
 {k:'alchemy',t:'🧪 炼金',kw:/炼金|药剂/,holy:/奥蕾莉亚|夜宴王都|暗影炼金|血法书斋|荧光花谷|霜花暖穹|极光温巢|龙巢|界隙天坠湖|无源星湖|裂穹之镜|天坠湖|盘蛇温泉谷|草药岩棚|炼金|蒸馏|药香村/,boost:'星辉稳定剂'},
@@ -180,15 +180,18 @@ alchemy:[
 {n:'中级魔力药水',tier:2,mp:16,min:60,mats:[['月露花瓣',2,0],['完整魔晶',1,1]],out:'立即恢复 200 魔力'},
 {n:'水下呼吸魔药',tier:1,mp:10,min:40,mats:[['月露花瓣/发光浆果',1,0],['海藻杂物袋/深海鱼肉/银鳞沙丁鱼',1,0],['魔兽碎晶',1,0]],out:'4小时自由水下呼吸，可下潜深海沉船与人鱼宫殿'},
 {n:'山茶木护角油 / 绯砂玫瑰香露',tier:1,mp:8,min:35,mats:[['发光浆果/月露花瓣',2,0],['树胶/止血草',1,0]],out:'精致香露/护角油，赠予鹿裔/狐裔/贵族大幅加好感'},
-{n:'铁皮硬化药剂',tier:2,mp:16,min:55,mats:[['亚龙鳞片/厚实雪熊皮',1,1],['完整魔晶',1,1]],out:'战中饮用立即获 25% 最大生命厚盾（战斗V3.12.1实算）'},
-{n:'圣光解咒露',tier:2,mp:18,min:60,mats:[['大圣堂圣水/圣水',1,0],['安神草',2,0],['完整魔晶',1,1]],out:'战中回40HP并一键清除毒/血/燃/寒/晕/抑愈（V3.12.1实算）'},
+{n:'铁皮硬化药剂',tier:2,mp:16,min:55,mats:[['亚龙鳞片/厚实雪熊皮',1,1],['完整魔晶',1,1]],out:'战中饮用立即获 25% 最大生命厚盾（战斗V3.12.2实算）'},
+{n:'圣光解咒露',tier:2,mp:18,min:60,mats:[['大圣堂圣水/圣水',1,0],['安神草',2,0],['完整魔晶',1,1]],out:'战中回40HP并一键清除毒/血/燃/寒/晕/抑愈（V3.12.2实算）'},
 {n:'【低级经验药水】',tier:2,mp:24,min:120,mats:[['高纯度魔晶结晶',1,1],['精英魔兽精血/星液蒸馏纯露',1,1],['月露花瓣',2,0]],out:'限Lv.1–14｜获20%EXP(封顶300)｜饮后锁7日以太饱和CD'},
 {n:'【圣水破魔银油】',tier:2,mp:16,min:60,mats:[['大圣堂圣水/圣水',1,0],['星辉秘银粉/秘银粉',1,0]],out:'1战对不死/魔族+30%伤压再生'},
 {n:'【炽昼圣焰闪光弹】',tier:2,mp:18,min:60,mats:[['磷光魔晶粉',1,0],['星辉秘银粉',1,0],['完整魔晶',1,1]],out:'全体致盲1回合+强挂血族2回合烈日灼烧'},
 {n:'高级生命/魔力药水',tier:3,mp:26,min:90,mats:[['生命泉水/高阶红草精华/星光花露',1,1],['高纯度魔晶结晶',1,1]],out:'恢复 800 HP 或 600 MP'},
-{n:'龙息抗性合剂',tier:3,mp:24,min:90,mats:[['亚龙鳞片',1,1],['熔岩核/极地冰晶',1,1],['高纯度魔晶结晶',1,1]],out:'整场战斗对龙息/巨龙吐息减伤 25%（战斗V3.12.1实算）'},
+{n:'龙息抗性合剂',tier:3,mp:24,min:90,mats:[['亚龙鳞片',1,1],['熔岩核/极地冰晶',1,1],['高纯度魔晶结晶',1,1]],out:'整场战斗对龙息/巨龙吐息减伤 25%（战斗V3.12.2实算）'},
 {n:'【中级经验药水】',tier:3,mp:34,min:180,mats:[['高纯度魔晶结晶',2,1],['古代残缺符文/古代符文粉',2,1],['亚龙血晶/地牢核心/霸主级魔兽核心',1,1]],out:'限Lv.15–29｜获35%EXP(封顶1800)｜饮后锁7日以太饱和CD'},
-{n:'【浓缩以太秘药】',tier:4,mp:50,min:300,mats:[['高纯度魔晶结晶',4,1],['太古龙心/泰坦炉心/星陨矿核',1,1],['精灵圣泉水/生命泉水',1,1]],out:'限Lv.45以下·全生限3瓶｜常规升1级，高倍职按1倍10×Lv²结算'}
+{n:'【浓缩以太秘药】',tier:4,mp:50,min:300,mats:[['高纯度魔晶结晶',4,1],['太古龙心/泰坦炉心/星陨矿核',1,1],['精灵圣泉水/生命泉水',1,1]],out:'限Lv.45以下·全生限3瓶｜常规升1级，高倍职按1倍10×Lv²结算'},
+{n:'🌸【绯铃花蜜通明露】',tier:1,mp:10,min:40,mats:[['绯铃花蜜',1,0],['晨露草/止血草/薄荷叶',1,0]],out:'回45MP并附3回合【五感通明】(闪避+12%·暴击+12%·易识破陷阱密道)'},
+{n:'❄️【雪兔冰心回春酿】',tier:2,mp:16,min:55,mats:[['雪兔酿',1,0],['冰霜水晶/极地冰晶/完整魔晶',1,1]],out:'回60%HP/MP，且令【重伤休养】伙伴额外缩减1天不可出战期'},
+{n:'🧚【妖精晶泪秘药（希露稀释版）】',tier:2,mp:18,min:60,mats:[['森林妖精之泪/妖精之泪',1,1],['精灵圣泉水/生命泉水/大圣堂圣水',1,0]],out:'去除燥热副作用：外敷止血生肌，内服稳回420HP+160MP并解常规毒'}
 ],
 enchant:[
 {n:'品阶升阶：【凡铁】→【精铸】',tier:1,mp:16,min:120,mats:[['完整魔晶',1,1],['魔导墨水',1,0]],out:'目标装备升阶为【精铸】并解锁1附魔槽'},
@@ -203,10 +206,10 @@ enchant:[
 {n:'钓竿铭文：【诱鳞秘纹Ⅱ】',tier:2,mp:22,min:180,mats:[['高纯度魔晶结晶',1,1],['荧光鱼鳞粉/发光浆果',2,0]],out:'贵重鱼类咬钩率 +1.6%（总率封顶10%）'},
 {n:'钓竿铭文：【诱鳞秘纹Ⅲ】',tier:3,mp:30,min:240,mats:[['高纯度魔晶结晶',2,1],['古代残缺符文',1,1],['荧光鱼鳞粉/深海星光珍珠',1,0]],out:'贵重鱼类咬钩率 +2.5%（总率封顶10%）'},
 {n:'钓竿铭文：【静水凝神】',tier:2,mp:20,min:150,mats:[['完整魔晶',1,1],['安神草',2,0]],out:'单竿耗时-20%且每竿耐力消耗由10降至8'},
-{n:'💎 饰品宝石镶嵌 / 无损换珠（红/蓝/绿/紫/黄/月/黑/星辉钻）',tier:0,mp:6,min:30,mats:[['红宝石/蓝宝石/绿宝石/紫水晶/黄玉/琥珀/月长石/黑曜石/星辉钻',1,0]],out:'将选定宝石镶入精铸(1槽)/魔导(2槽)/史诗(3槽)金属饰品，战斗V3.12.1实时生效',gemSocket:true},
-{n:'防具铭文：【轻盈】（重甲潜行减罚）',tier:1,mp:16,min:120,mats:[['完整魔晶',1,1],['狮鹫羽',1,1]],out:'重甲潜行偷袭惩罚由 -25% 降至 -5%（战斗V3.12.1实算）'},
-{n:'武器铭文：【汲蓝】（击杀回蓝+10%）',tier:2,mp:22,min:180,mats:[['高纯度魔晶结晶',1,1],['星液蒸馏纯露/月露花瓣',1,0]],out:'战斗中亲手击杀敌人回复 10% 最大魔力（V3.12.1实算）'},
-{n:'被动铭文：【聚财】（搜刮金币+15%）',tier:2,mp:20,min:150,mats:[['完整魔晶',1,1],['黄玉/琥珀',1,1]],out:'战后搜刮战利品金币额外 +15%（V3.12.1实算）'},
+{n:'💎 饰品宝石镶嵌 / 无损换珠（红/蓝/绿/紫/黄/月/黑/星辉钻）',tier:0,mp:6,min:30,mats:[['红宝石/蓝宝石/绿宝石/紫水晶/黄玉/琥珀/月长石/黑曜石/星辉钻',1,0]],out:'将选定宝石镶入精铸(1槽)/魔导(2槽)/史诗(3槽)金属饰品，战斗V3.12.2实时生效',gemSocket:true},
+{n:'防具铭文：【轻盈】（重甲潜行减罚）',tier:1,mp:16,min:120,mats:[['完整魔晶',1,1],['狮鹫羽',1,1]],out:'重甲潜行偷袭惩罚由 -25% 降至 -5%（战斗V3.12.2实算）'},
+{n:'武器铭文：【汲蓝】（击杀回蓝+10%）',tier:2,mp:22,min:180,mats:[['高纯度魔晶结晶',1,1],['星液蒸馏纯露/月露花瓣',1,0]],out:'战斗中亲手击杀敌人回复 10% 最大魔力（V3.12.2实算）'},
+{n:'被动铭文：【聚财】（搜刮金币+15%）',tier:2,mp:20,min:150,mats:[['完整魔晶',1,1],['黄玉/琥珀',1,1]],out:'战后搜刮战利品金币额外 +15%（V3.12.2实算）'},
 {n:'浮空铭文：【反重力星纹】（闪避+6%免摔）',tier:2,mp:24,min:180,mats:[['反重力星辉碎片/反重力晶石/星辉钻',1,1],['古代残缺符文',1,1]],out:'浮空岛独门防具/饰品铭文：闪避+6%且免疫常规坠落伤'},
 {n:'被动铭文：【以太自愈】（永不磨损）',tier:3,mp:30,min:240,mats:[['高纯度魔晶结晶',1,1],['古代残缺符文',1,1]],out:'永久免疫装备耐久磨损'}
 ],
@@ -219,7 +222,7 @@ tech:[
 {n:'【精铸】发条连发手弩',tier:1,mp:18,min:180,mats:[['魔导齿轮',2,0],['完整魔晶',1,1]],out:'精铸单手连弩（附【武器】发条三连射）'},
 {n:'【雷霆震荡地雷】',tier:2,mp:18,min:120,mats:[['完整魔晶',1,1],['魔导齿轮',1,0],['古代合金片/古代合金外壳',1,1]],out:'投掷全体150破甲伤+麻痹'},
 {n:'【精良】魔导自动渔轮',tier:1,mp:12,min:90,mats:[['魔导齿轮',2,0],['完整魔晶',1,1]],out:'常备行囊自动生效：交互垂钓单竿耗时额外 -15%'},
-{n:'【精良】发条侦察雀',tier:1,mp:12,min:90,mats:[['魔导齿轮',1,0],['狮鹫羽',1,1],['低纯度魔石',1,0]],out:'开战前侦察敌阵，死斗潜行先手成功率 +10%（V3.12.1实算）'},
+{n:'【精良】发条侦察雀',tier:1,mp:12,min:90,mats:[['魔导齿轮',1,0],['狮鹫羽',1,1],['低纯度魔石',1,0]],out:'开战前侦察敌阵，死斗潜行先手成功率 +10%（V3.12.2实算）'},
 {n:'【稀有】避水呼吸面罩',tier:2,mp:18,min:150,mats:[['古代合金片/百炼冷钢',1,0],['魔导齿轮',2,0],['完整魔晶',1,1]],out:'永久免药自由水下呼吸，畅游沉船坟场与海底人鱼宫殿'},
 {n:'【稀有】恒温魔导营帐',tier:2,mp:18,min:150,mats:[['厚实雪熊皮',1,0],['熔岩核/极地冰晶',1,1],['完整魔晶',1,1]],out:'雪山/极北/荒漠野外过夜彻底免除严寒或灼热环境掉血'},
 {n:'【稀有】便携星辉滑翔翼',tier:2,mp:20,min:180,mats:[['暗影蛛丝',2,1],['狮鹫羽',2,1],['魔导齿轮',2,0]],out:'无飞行坐骑旅者的悬崖急降神器，滑翔免疫高空坠落伤'},
@@ -239,11 +242,12 @@ tailor:[
 {n:'【魔导】苍原誓约织锦鞍',tier:2,mp:24,min:240,mats:[['暗影蛛丝/精灵月光锦',3,1],['高纯度魔晶结晶',1,1],['狮鹫羽',1,1]],out:'人马定情尊享战鞍（免伤+18%·闪避+14%·人马合击+25%·不损尊严）'},
 {n:'【精良】雪狐绒极寒斗篷',tier:1,mp:12,min:110,mats:[['厚实雪熊皮',1,0],['霜鬃狼皮',1,0]],out:'免除雪山与极北日常严寒掉血侵蚀'},
 {n:'【精良】赤狐清凉防沙纱衣',tier:1,mp:12,min:110,mats:[['精灵月光锦/优质亚麻',2,0],['寒霜薄荷',1,0]],out:'免除赤沙大荒漠白昼烈日灼热侵蚀'},
-{n:'【精良】鹿皮消音猎靴',tier:1,mp:12,min:100,mats:[['荒野魔兽毛皮',2,0],['安神草',1,0]],out:'步履轻盈无声，潜行偷袭成功率 +10%（V3.12.1实算）'},
+{n:'【精良】鹿皮消音猎靴',tier:1,mp:12,min:100,mats:[['荒野魔兽毛皮',2,0],['安神草',1,0]],out:'步履轻盈无声，潜行偷袭成功率 +10%（V3.12.2实算）'},
 {n:'【精良】暗夜蕾丝遮阳披肩',tier:1,mp:14,min:120,mats:[['暗影蛛丝',1,1],['精灵月光锦/月光锦',1,0]],out:'血族白昼平替遮阳伞，解放双手免烈日灼烧掉血'},
 {n:'【精良】特制魔导箭袋 / 药囊',tier:1,mp:12,min:100,mats:[['霜鬃狼皮',1,0],['完整魔晶',1,1]],out:'优化随身箭矢与药剂收纳，远行补给更轻便'},
 {n:'【魔导】浮空星羽礼披',tier:2,mp:22,min:210,mats:[['暗影蛛丝/高阶魔导丝绸',2,1],['反重力星辉碎片/反重力晶石/狮鹫羽',1,1],['高纯度魔晶结晶',1,1]],out:'仿星裔轻盈礼披（闪避+6%且减缓坠落冲击）'},
-{n:'【史诗】星辉银叶王袍/永夜魅影礼裙',tier:3,mp:34,min:360,mats:[['高阶魔导丝绸',4,1],['霸主级魔兽核心/霸主核心',1,1],['高纯度魔晶结晶',2,1]],out:'史诗顶配礼装（减伤75%）'}
+{n:'【史诗】星辉银叶王袍/永夜魅影礼裙',tier:3,mp:34,min:360,mats:[['高阶魔导丝绸',4,1],['霸主级魔兽核心/霸主核心',1,1],['高纯度魔晶结晶',2,1]],out:'史诗顶配礼装（减伤75%）'},
+{n:'🔔【双生铃风纱发带】',tier:2,mp:18,min:120,mats:[['暗影蛛丝/精灵月光锦/魔蚕丝',1,1],['绯铃花蜜',1,0]],out:'轻灵饰品发带：提升野外敏锐度与自然秘裔阵营初见好感'}
 ],
 cook:[
 {n:'【炭烤野猪排】',tier:0,mp:3,min:30,mats:[['腐牙野猪肉',1,0]],out:'恢复 40 生命，消疲劳'},
@@ -259,7 +263,9 @@ cook:[
 {n:'【极光冰鳍鲑生脍】',tier:2,mp:12,min:45,mats:[['极光冰鳍鲑/星纹海鲈',1,0],['寒霜薄荷',1,0]],out:'回160HP+140MP，4h【星海澄明】暴击与法伤微增'},
 {n:'【界隙星液星尘布丁】',tier:2,mp:14,min:50,mats:[['星液蒸馏纯露',1,1],['洁净史莱姆核心/史莱姆核心',1,0],['发光浆果',1,0]],out:'回280魔力，3h脱战冥想回蓝翻倍'},
 {n:'【月钩岬豪华百鱼宴】',tier:3,mp:22,min:80,mats:[['极光冰鳍鲑/碎星人鱼泪鱼/深海鱼肉',2,0],['蔚蓝秘制高汤底',1,0]],out:'全队回70%血蓝，6h全队物/法伤 +15%'},
-{n:'【红莲熔岩亚龙炙烤】',tier:3,mp:20,min:75,mats:[['双足飞龙嫩肉/地行龙嫩肉',1,1]],out:'4人全队回60%血蓝，6h【龙血沸腾全伤+20%】'}
+{n:'【红莲熔岩亚龙炙烤】',tier:3,mp:20,min:75,mats:[['双足飞龙嫩肉/地行龙嫩肉',1,1]],out:'4人全队回60%血蓝，6h【龙血沸腾全伤+20%】'},
+{n:'🌸【绯铃花蜜玫瑰盐酥】',tier:1,mp:6,min:35,mats:[['绯铃花蜜',1,0],['玫瑰岩盐',1,0]],out:'甜咸高原名点：全队12h精力充沛探险耐力消耗减半，门店茶肆溢价招牌'},
+{n:'❄️【雪兔微醺冰米冻】',tier:1,mp:6,min:35,mats:[['雪兔酿',1,0],['霜雪灵米/发光浆果',1,0]],out:'极北冰甜名品：驱除酷暑焦躁，赠换毛期雪兔裔或极北角色好感+8'}
 ]
 };
 var CUSTOM_TEMPLATES=[
@@ -1133,7 +1139,7 @@ return est.name+'{'+[est.zone,est.castle,'领民:'+est.pop+'人','民心:'+est.m
 
 function renderStudio(host,initTab,facHint,isModal){
 ensureCfCss();
-var _ei=parseInt(facHint,10);var state={tab:initTab||'forge',selIdx:0,ignoreBag:false,useBoost:false,useCharm:false,fac:facHint||'',cName:'',cType:'forge',cTier:1,cDesc:'',report:'',_comboBonus:0,_mpCut:1,_poisonBonus:false,fBait:'none',fRodOverride:-1,fPool:'auto',fLogs:[],fCasts:0,fMin:0,fExp:0,fVal:0,fUsedBaits:{},fCatches:[],fAuto:false,fTimer:null,galOpen:false,galQ:'',galFac:'all',aJob:'战士',aBr:'',aTarget:'player_main',aMode:'',aInitDone:false,eSub:'ov',eIdx:(isNaN(_ei)||_ei<0?0:_ei),eTargetName:(isNaN(_ei)&&facHint?String(facHint):''),eDrafts:{},eObj:null,eOrigBlds:null,eCostG:0,eVaultNetIn:0,eVaultSpend:0,eChanges:[],eCustLaw:'',eCustLawDesc:'',giftTo:'',whSnap:null,privInDone:{},whDirty:false,whSubmitted:false,selPub:{},selPrivOut:{},selPrivIn:{},trSel:'silk',trCap:50,dgId:'dg_mossmine',dgLight:true,dgScout:false,voyRt:'near',voyLeg:1,cartOpen:false};function autoPickDungeon(){try{var _locD=String((getLatestStat()||{}).所在地||'');var _dMap=[['dg_mossmine',/苔石|狼嗥|荒草狼穴|灰岩狼穴/],['dg_sluice',/潮蚀|沉钟旧|水闸|断塔毒蛛/],['dg_sunspire',/炽沙|灼沙|太阳碑廊/],['dg_frostlair',/冰脊|龙眠寒窟|冰脊寒窟/],['dg_starabyss',/太古星辉|星辉裂隙|星辉神殿/],['holy_crypt',/古墓穴|旧城排水道|封魔井/],['wreck_sea',/沉船坟场|迷雾沉船/]];for(var _di=0;_di<_dMap.length;_di++){if(_dMap[_di][1].test(_locD)){state.dgId=_dMap[_di][0];break;}}}catch(e){}}if(state.tab==='dungeon')autoPickDungeon();if(isModal){topWin.__eldCfBeforeClose=function(){if(state.whDirty&&!state.whSubmitted&&state.whSnap){try{saveWhAll(JSON.parse(state.whSnap));}catch(e){}}};}
+var _ei=parseInt(facHint,10);var state={tab:initTab||'forge',selIdx:0,ignoreBag:false,useBoost:false,useCharm:false,fac:facHint||'',cName:'',cType:'forge',cTier:1,cDesc:'',report:'',_comboBonus:0,_mpCut:1,_poisonBonus:false,fBait:'none',fRodOverride:-1,fPool:'auto',fLogs:[],fCasts:0,fMin:0,fExp:0,fVal:0,fUsedBaits:{},fCatches:[],fAuto:false,fTimer:null,galOpen:false,galQ:'',galFac:'all',aJob:'战士',aBr:'',aTarget:'player_main',aMode:'',aInitDone:false,eSub:'ov',eIdx:(isNaN(_ei)||_ei<0?0:_ei),eTargetName:(isNaN(_ei)&&facHint?String(facHint):''),eDrafts:{},eObj:null,eOrigBlds:null,eCostG:0,eVaultNetIn:0,eVaultSpend:0,eChanges:[],eCustLaw:'',eCustLawDesc:'',giftTo:'',whSnap:null,privInDone:{},whDirty:false,whSubmitted:false,selPub:{},selPrivOut:{},selPrivIn:{},trSel:'silk',trCap:50,dgId:'dg_mossmine',dgLight:true,dgScout:false,voyRt:'near',voyLeg:1,cartOpen:false,jSub:(initTab==='cloud'?'cloud':(initTab==='wiki'?'wiki':(initTab==='pigeon'?'pigeon':'ov'))),wikiCat:'exp',wikiQ:'',pigeonNote:'',grpMem:{craft:'forge',biz:'estate',adv:'fish',journal:'journal'}};if(state.tab==='cloud'||state.tab==='wiki'||state.tab==='pigeon'){state.jSub=state.tab;state.tab='journal';}function autoPickDungeon(){try{var _locD=String((getLatestStat()||{}).所在地||'');var _dMap=[['dg_mossmine',/苔石|狼嗥|荒草狼穴|灰岩狼穴/],['dg_sluice',/潮蚀|沉钟旧|水闸|断塔毒蛛/],['dg_sunspire',/炽沙|灼沙|太阳碑廊/],['dg_frostlair',/冰脊|龙眠寒窟|冰脊寒窟/],['dg_starabyss',/太古星辉|星辉裂隙|星辉神殿/],['holy_crypt',/古墓穴|旧城排水道|封魔井/],['wreck_sea',/沉船坟场|迷雾沉船/]];for(var _di=0;_di<_dMap.length;_di++){if(_dMap[_di][1].test(_locD)){state.dgId=_dMap[_di][0];break;}}}catch(e){}}if(state.tab==='dungeon')autoPickDungeon();if(isModal){topWin.__eldCfBeforeClose=function(){if(state.whDirty&&!state.whSubmitted&&state.whSnap){try{saveWhAll(JSON.parse(state.whSnap));}catch(e){}}};}
 function getActiveRec(){
 if(state.tab==='custom'){
 var tp=CUSTOM_TEMPLATES[state.cTier]||CUSTOM_TEMPLATES[1];
@@ -1176,11 +1182,140 @@ var preRec=getActiveRec(),preOd=calcOdds(preRec,myTier,hasHoly);
 if((preOd&&preOd.base>=95)||(boostCnt<=0&&!state.ignoreBag))state.useBoost=false;
 if(charmCnt<=0&&!state.ignoreBag)state.useCharm=false;
 var _cartNow=getCart();
-var _extraTabsH='<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:0 0 6px;">'+V62_EXTRA_TABS.map(function(c){return '<div class="eld-cf-tab'+(c.k===state.tab?' act':'')+'" data-cf-tab="'+c.k+'" style="border-color:#4c6e85;color:#b8dcf2;">'+c.t+'</div>';}).join('')+'</div>';
+var _NAV_GROUPS=[
+{g:'craft',t:'⚒️ 百工造物',subs:['forge','alchemy','enchant','tech','tailor','cook','custom']},
+{g:'biz',t:'🏛️ 产业政务',subs:['estate','shop','trade']},
+{g:'adv',t:'🧭 冒险探索',subs:['fish','dungeon','voyage','auth']},
+{g:'journal',t:'📒 手账·工具',subs:['journal']}
+];
+var _ALL_TAB_META={};
+CRAFTS.forEach(function(c){_ALL_TAB_META[c.k]=c.t;});
+V62_EXTRA_TABS.forEach(function(c){_ALL_TAB_META[c.k]=c.t;});
+var _curGrp='craft';
+for(var _gi=0;_gi<_NAV_GROUPS.length;_gi++){if(_NAV_GROUPS[_gi].subs.indexOf(state.tab)!==-1){_curGrp=_NAV_GROUPS[_gi].g;state.grpMem[_curGrp]=state.tab;break;}}
+var tabsH=_NAV_GROUPS.map(function(gr){
+var dot=(gr.g==='journal'&&topWin.__eldCloudNotice)?' <span style="color:#ff8080;">●</span>':'';
+return '<div class="eld-cf-grp'+(gr.g===_curGrp?' act':'')+'" data-cf-grp="'+gr.g+'">'+gr.t+dot+'</div>';
+}).join('');
+var _curGrpObj=_NAV_GROUPS.find(function(x){return x.g===_curGrp;})||_NAV_GROUPS[0];
+var _extraTabsH='';
+if(_curGrp==='journal'){
+var _jSubs=[['ov','🧭 总览与羁绊'],['wiki','📖 规则速查(0T)'],['pigeon','🕊️ 驿鸽来信'],['cloud','☁️ 热更与视听']];
+_extraTabsH='<div class="eld-cf-subtabs">'+_jSubs.map(function(js){return '<div class="eld-cf-tab'+(state.jSub===js[0]?' act':'')+'" data-cf-jsub="'+js[0]+'" style="border-color:#4c6e85;color:#cde8fa;">'+js[1]+'</div>';}).join('')+'</div>';
+}else{
+_extraTabsH='<div class="eld-cf-subtabs">'+_curGrpObj.subs.map(function(sk){return '<div class="eld-cf-tab'+(sk===state.tab?' act':'')+'" data-cf-tab="'+sk+'">'+(_ALL_TAB_META[sk]||sk)+'</div>';}).join('')+'</div>';
+}
 var _cartBarH=_cartNow.length?('<div class="eld-cf-box" style="border-color:#c9a24a;background:#1a150b;margin-top:6px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;"><span style="font-size:10.5px;font-weight:bold;color:#ffe680;">🧺 本轮行动暂存单（已暂存 '+_cartNow.length+' 项 · 合并单轮发给AI）</span><div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="eld-cf-sbtn" data-cf-act="cart-toggle" style="padding:2px 6px;font-size:9.5px;">'+(state.cartOpen?'收起明细':'展开明细')+'</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="cart-fill" style="padding:2px 7px;font-size:9.5px;">📋 合并填入</button><button type="button" class="eld-cf-sbtn" data-cf-act="cart-send" style="padding:2px 7px;font-size:9.5px;">⚡ 合并发送</button><button type="button" class="eld-cf-sbtn" data-cf-act="cart-clear" style="padding:2px 6px;font-size:9.5px;color:#ff9e9e;">清空</button></div></div>'+(state.cartOpen?('<div style="margin-top:5px;border-top:1px dashed #4a3d26;padding-top:4px;font-size:9.5px;color:#d6c69c;max-height:110px;overflow:auto;">'+_cartNow.map(function(ci,idxC){return '<div style="padding:2px 0;"><b>'+(idxC+1)+'. ['+esc(ci.tag)+']</b> '+esc(ci.text.split('\n')[0].slice(0,55))+'</div>';}).join('')+'</div>'):'')+'</div>'):'';
-var tabsH=CRAFTS.map(function(c){return '<div class="eld-cf-tab'+(c.k===state.tab?' act':'')+'" data-cf-tab="'+c.k+'">'+c.t+'</div>';}).join('');
 
 if(state.tab==='journal'){
+if(state.jSub==='wiki'){
+var _WIKI_DATA={
+exp:{t:'📊 升级与血蓝公式',items:[
+{h:'经验公式（×Lv²）',b:'常规职业 <b>10×Lv²</b>｜双血脉真龙/龙之子 <b>25×Lv²</b>｜圣职/圣·龙骑/堕落魔龙 <b>30×Lv²</b>｜深渊双脉圣·龙之子 <b>40×Lv²</b>。'},
+{h:'生命 / 魔力上限（Lv.1初 / 每级成长）',b:'未认证(100,15 / +20,+5)｜战士(150,30 / +35,+10)｜游侠(120,45 / +25,+15)｜刺客(115,50 / +25,+15)｜法师(90,90 / +18,+35)｜咒术(95,85 / +20,+32)｜祭司(110,80 / +22,+30)｜龙骑(190,70 / +44,+22)｜圣战(220,50 / +50,+16)｜圣游(175,70 / +38,+22)｜圣刺(165,75 / +36,+24)｜圣法(135,135 / +28,+50)｜圣咒(140,125 / +30,+46)｜圣祭(160,120 / +34,+45)｜圣龙骑(240,95 / +56,+30)｜龙之子(197,76 / +45,+24)｜圣·龙之子(244,102 / +58,+32)。'},
+{h:'位阶刻度与觉醒门槛',b:'Lv.1–4 新手｜5–14 精锐（Lv.5 择职业分支）｜15–29 区域强者｜30–49 霸主巅峰｜50–69 传说史诗｜70–100 神话绝巅。纯血常规人族于星盘认证享固定 <b>3.0%</b> 圣职觉醒概率。'}
+]},
+craft:{t:'⚒️ 副职门槛与 15 联合徽章',items:[
+{h:'六艺认证门槛',b:'<b>民生三艺</b>（锻造/裁缝/料理）：Lv.3+，认证费 1.5–2.5 金。<br><b>高精秘法三艺</b>：技师 Lv.5+（5金）｜炼金 Lv.5+ 且魔力≥80（6金）｜附魔 Lv.5+ 且魔力≥120 + 魔力感知（8金）。'},
+{h:'成功率与越阶炸炉',b:'降阶 98%｜同阶 75%｜跨+1阶 35%（掷骰≥86炸炉，可备宗师保底护符防炸）｜跨≥2阶禁止。工艺圣地/自家工坊 +15%，辅助触媒 +15%，相合徽章 +8%。'},
+{h:'15 大联合徽章（任意两门达二阶·匠师点亮）',b:'淬毒秘银匠(炼+锻)｜熔炉铁板大师(料+锻)｜神兵铸魔师(附+锻·耗蓝-20%)｜复合兵甲宗匠(锻+裁·修缮+60%)｜构装锻造师(锻+技)｜秘药食圣(炼+料)｜以太秘药学者(炼+附)｜药浸织甲师(炼+裁)｜爆裂炼金炮手(炼+技)｜灵泉飨宴师(料+附)｜星纹织命师(附+裁)｜星轨魔导匠(附+技)｜远航炊械师(料+技)｜机巧行囊大师(裁+技)｜丰饶生活家(料+裁)。'}
+]},
+gear:{t:'💎 品阶、八宝石与元素反应',items:[
+{h:'武器倍率 / 防具减伤',b:'空手 ×0.8 / 无甲 0%｜凡铁·幼爪 ×1.0 / 25%｜精铸·钢爪 ×1.25 / 45%｜魔导·魔爪 ×1.5 / 60%｜史诗·古爪 ×1.8 / 75%｜禁忌 ×1.9｜准圣遗 ×2.1 / 79%｜圣遗·太古龙鳞 ×2.2 / 82%。跨职强持非本职兵器压至 ×0.65 且禁武器技！'},
+{h:'饰品八大宝石实算（战斗 V3.12.2）',b:'红宝石(物/火+8%)｜蓝宝石(法/冰水+8%·回蓝3%)｜绿宝石(受疗+15%·50%抗毒血)｜紫水晶(暴击+6%·控+10%)｜黄玉(闪避+6%·搜刮+15%)｜月长石(护盾+12%·减半血族倦怠)｜黑曜石(穿甲+10%·抗敌暴/蓄力-20%)｜星辉钻(全伤+10%·每战免死锁1HP)。'},
+{h:'五象克制与元素反应',b:'火➔冰/木➔风➔岩➔雷➔水➔火（克+25%/被克-20%）。冰+火=<b>融化(+25%)</b>｜水+雷=<b>感电(溅射35%)</b>｜风+元素=<b>扩散(群+25%穿甲)</b>｜岩+元素=<b>结晶(10%HP盾)</b>。'}
+]},
+fest:{t:'🎉 八大岁时节庆日历',items:[
+{h:'春夏四节',b:'<b>1/15–17 极光龙祭</b>(龙脊王城·露丝卡)｜<b>3/15 & 4/12–14 白百合圣咏节/春巡礼</b>(圣都/树根集市·薇奥拉)｜<b>6/21 狮心建国祭比武</b>(圣都演武场)｜<b>7/20–22 东海噬星大潮</b>(月钩岬/碎星海湾·汐琳·垂钓奇物翻倍)。'},
+{h:'秋冬四节',b:'<b>9/28 丰收金穗节&酿酒祭</b>(晚风谷/晨钟城)｜<b>10/31–11/2 绯月假面夜宴</b>(夜宴王都/绯月古堡·瑟兰)｜<b>11/12 鲜鳞湾千舟渔火祭</b>(鲜鳞湾/蔚蓝港·百鱼宴)｜<b>12/24–25 白荆棘圣诞节</b>(人族全境·诺艾尔·夜市8折/商行+15%/民心+3/赠礼好感×1.5)。'}
+]},
+kin:{t:'🌸 三大秘裔与灵体共鸣速览',items:[
+{h:'三大纯女自然秘裔（V6.7）',b:'<b>绯铃角魔</b>(开局可选·绯铃花海·玫瑰岩盐换绯铃花蜜·双生铃巫术)｜<b>极北雪兔裔</b>(寒镜雪洼·换毛期消暑按摩换雪兔酿·3年陈酿减1天重伤休养)｜<b>森林妖精</b>(铃兰荫林·低空至树顶飞行·怪力·过头治愈之泪外敷内服)。'},
+{h:'机械天使 / 灵体恶魔（上限 4 灵体）',b:'未附身 0 攻/72h 离体倒计时；附身后继承宿主面板（Lv.10+ 投影，Lv.30+ 身侧常驻显形且每战替挡 1 次致死伤 50%）。同系按 100%/50%/25%/15% 递减共鸣，混居 ×0.80 内耗，好感 60/80/100 解锁武器自适应【灵体合体技】。'}
+]}
+};
+var _wkC=_WIKI_DATA[state.wikiCat]||_WIKI_DATA.exp;
+var _wkQ=String(state.wikiQ||'').trim().toLowerCase();
+var _wkCards=[];
+if(_wkQ){
+Object.keys(_WIKI_DATA).forEach(function(k){_WIKI_DATA[k].items.forEach(function(it){if((it.h+it.b).toLowerCase().indexOf(_wkQ)!==-1)_wkCards.push('<div class="eld-wiki-card"><div style="font-weight:bold;color:#ffe680;margin-bottom:2px;">'+_WIKI_DATA[k].t.split(' ')[0]+' '+it.h+'</div><div>'+it.b+'</div></div>');});});
+}else{
+_wkCards=_wkC.items.map(function(it){return '<div class="eld-wiki-card"><div style="font-weight:bold;color:#ffe680;margin-bottom:2px;">✦ '+it.h+'</div><div>'+it.b+'</div></div>';});
+}
+var wBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
++'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0d1520;">'
++'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">📖 0 Token 随身规则速查卡（免问 AI 省轮次）</div>'
++'<input id="cf-wiki-q" class="eld-cf-inp" placeholder="输入关键词跨类检索（如：圣职 / 宝石 / 炸炉 / 圣诞 / 雪兔 / 灵体）" value="'+esc(state.wikiQ||'')+'" style="margin-bottom:6px;">'
++'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">'+Object.keys(_WIKI_DATA).map(function(k){return '<button type="button" class="eld-cf-sbtn" data-cf-act="wiki-cat" data-wk="'+k+'" style="padding:2px 7px;font-size:9.5px;'+(state.wikiCat===k&&!_wkQ?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+_WIKI_DATA[k].t+'</button>';}).join('')+'</div>'
++(_wkCards.length?_wkCards.join(''):'<div style="font-size:10px;color:#8a7a55;padding:6px;">未检索到匹配词条，可换更简短关键词。</div>')
++'</div>'+_cartBarH;
+_renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span>📒 冒险手账 · 随身规则速查</span>'+(isModal?'<button type="button" class="eld-cf-close" data-cf-act="close">✕</button>':'')+'</div><div class="eld-cf-scroll">'+wBody+'</div></div>');
+return;
+}
+if(state.jSub==='pigeon'){
+var _pgAway=[],_pgIn=[];
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️']].forEach(function(rf){
+(Array.isArray(st[rf[0]])?st[rf[0]]:[]).forEach(function(raw){
+var sR=String(raw||'').trim(),nmR=sR.split('{')[0].trim();if(!nmR||nmR==='无')return;
+var awM=sR.match(/不在场\s*[（(]([^）)]+)[）)]/);
+if(awM||/不在场/.test(sR))_pgAway.push({nm:nmR,role:rf[0],ic:rf[1],loc:awM?awM[1]:'留守据点'});
+else _pgIn.push({nm:nmR,role:rf[0],ic:rf[1]});
+});
+});
+var _pgEsts=(Array.isArray(st.不动资产)?st.不动资产:[]).map(parseAssetObj).filter(Boolean);
+var _pgShops=getMergedShops(st).list;
+var pBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
++'<div class="eld-cf-box" style="border-color:#c9a24a;background:#161108;">'
++'<div style="font-size:11px;font-weight:bold;color:#ffe082;margin-bottom:4px;">🕊️ 驿鸽来信 & 领地邸报（让留守爱人与产业真正活起来 · 联动 UID 530）</div>'
++'<div style="font-size:10px;color:#d6c69c;line-height:1.6;margin-bottom:6px;">旅途在外或周一休整时，一键查收由风铃雀/白鸽送来的留守伴侣短家书、名下庄园/商行/港口/门店近况邸报与远方旧友邀约（0 常驻开销，点击才触发 UID 530）。</div>'
++'<div style="font-size:10px;color:#b8d8f0;margin-bottom:4px;">• 检测到留守人员（'+_pgAway.length+'人）：'+(_pgAway.length?_pgAway.map(function(x){return x.ic+' <b>'+esc(x.nm)+'</b>('+esc(x.loc)+')';}).join(' ｜ '):'<span style="color:#8a7a55;">暂无留守人员（也可查收远方高好感旧友来信）</span>')+'</div>'
++'<div style="font-size:10px;color:#b8d8f0;margin-bottom:6px;">• 名下产业/门店（'+(_pgEsts.length+_pgShops.length)+'处）：'+((_pgEsts.length||_pgShops.length)?_pgEsts.map(function(e){return '🏰 '+esc(e.name);}).concat(_pgShops.map(function(s){return '🏪 '+esc(s.name);})).join('、'):'<span style="color:#8a7a55;">暂无产业</span>')+'</div>'
++'<input id="cf-pigeon-note" class="eld-cf-inp" placeholder="可选：想特别寄信给谁 / 打听哪处领地或哪位旧友近况（留空由AI自动挑最鲜活的对象）" value="'+esc(state.pigeonNote||'')+'" style="margin-bottom:6px;">'
++'<div style="display:flex;gap:5px;flex-wrap:wrap;">'
++'<button type="button" class="eld-cf-sbtn pri" data-cf-act="pigeon-fill">🕊️ 填入查收驿鸽来信</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="pigeon-cart">🧺 加入行动暂存单</button>'
++'</div></div>'+_cartBarH;
+_renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span>🕊️ 驿鸽来信与领地邸报</span>'+(isModal?'<button type="button" class="eld-cf-close" data-cf-act="close">✕</button>':'')+'</div><div class="eld-cf-scroll">'+pBody+'</div></div>');
+return;
+}
+if(state.jSub==='cloud'){
+var _hs=topWin.__eldHotUpdateState||null;
+var _isHot=!!(_hs&&_hs.repo);
+var _sfxOn=true,_autoBgmOn=false,_offCheckOn=true;
+try{_sfxOn=topWin.localStorage.getItem('eld_sfx_on')!=='0';_autoBgmOn=topWin.localStorage.getItem('eld_auto_bgm')==='1';_offCheckOn=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';}catch(e){}
+var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
+var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v6.7.2'):'V6.7.2（完整离线版）';
+var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
+var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
++'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
++'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
++'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 69 · 战斗 V3.12.2 · 531条世界书）<br>'
++'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
++'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
++'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
++'</div>'
++'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;">'
++(_isHot
+?('<button type="button" class="eld-cf-sbtn pri" data-cf-act="hot-check-wb">📚 核对 / 无损升级世界书</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="hot-sync-cn">📝 同步创作者注释</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="hot-clear-reload" style="border-color:#d47a5a;color:#ffd0be;">🧹 清模块缓存强制重拉</button>')
+:('<button type="button" class="eld-cf-sbtn pri" data-cf-act="off-check-ver">🔍 检查云端最新版本（只读）</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="off-chk-toggle">每周静默提醒：'+(_offCheckOn?'✅开':'⚪关')+'</button>'))
++'</div><div id="cf-cloud-msg" style="font-size:9.5px;color:#9be0a8;margin-top:5px;"></div></div>'
++'<div class="eld-cf-box" style="border-color:#c9a24a;background:#161108;">'
++'<div style="font-size:11px;font-weight:bold;color:#ffe082;margin-bottom:5px;">🎵 视听沉浸感开关（V6.7.2 新增 · 0 外链开销）</div>'
++'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:5px;">'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="sfx-toggle" style="border-color:'+(_sfxOn?'#7be094':'#555')+';">🔊 WebAudio 交互音效：'+(_sfxOn?'✅开启':'⚪静音')+'</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="sfx-test">🔔 试听史诗音效</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="autobgm-toggle" style="border-color:'+(_autoBgmOn?'#ffe082':'#555')+';">🎧 场景智能自动切歌：'+(_autoBgmOn?'✅开启':'⚪手动')+'</button>'
++'</div>'
++'<div style="font-size:9.5px;color:#c9b98f;line-height:1.55;">• <b>WebAudio 交互音效</b>：锻造出货/大成功、垂钓上钩、3.0% 圣职星盘金光、战斗暴击与合体技均触发纯本地合成音效（0 KB 素材）。<br>• <b>场景智能自动切歌</b>：开启且 BGM 播放中时，进入战斗、圣都/酒馆、极北龙域、永夜魔境或海域自动柔和切至对应氛围曲目。</div></div>'
++_cartBarH;
+_renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span>☁️ 云端热更中心与视听设置</span>'+(isModal?'<button type="button" class="eld-cf-close" data-cf-act="close">✕</button>':'')+'</div><div class="eld-cf-scroll">'+cBody+'</div></div>');
+return;
+}
 var _estsJ=(Array.isArray(st.不动资产)?st.不动资产:[]).map(parseAssetObj).filter(Boolean);
 var _jTotNet=0,_jTotVault=0,_jTotGuard=0;
 var _jShops=getMergedShops(st).list,_jShopNet=0,_jShopRows=_jShops.map(function(sh){var se=calcShopEcon(sh,st);_jShopNet+=se.net;return '<div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px dashed #2e2618;"><span><b>'+se.tp.ic+' '+esc(sh.name)+'</b> <span style="color:#a6956c;">('+esc(se.tp.n)+'·'+(sh.owned?'自有':'租赁')+'·'+sh.lv+'阶·★'+Number(sh.rep||3).toFixed(1)+')</span></span><span style="color:'+(se.net>=0?'#9be0a8':'#ff9a8b')+';">周净 '+(se.net>=0?'+':'-')+Math.abs(se.net)+'金｜'+esc(sh.mgr.slice(0,8))+'</span></div>';}).join('');
@@ -1254,7 +1389,7 @@ var _rumArr=[];try{var _cxR=topWin.SillyTavern&&topWin.SillyTavern.getContext&&t
 var _rumH=_rumArr.length?_rumArr.slice(-8).reverse().map(function(it){return '<div style="font-size:9.5px;padding:2px 0;border-bottom:1px dashed #2e2618;color:#e6d9b8;"><span style="color:#a6956c;">['+esc(it.t||'近期')+']</span> '+esc(it.e)+'</div>';}).join(''):'<div style="font-size:9.5px;color:#8a7a55;">暂无归档风闻；在酒馆或布告栏打听时自动收录【风闻/号外/传闻/通缉/商情异动】。</div>';
 var _pmap={};try{_pmap=JSON.parse(topWin.localStorage.getItem('eld_npc_portraits')||'{}')||{};}catch(e){}
 var _pKeys=Object.keys(_pmap);
-var _vnOn=true,_stOn=true,_cdnOn=true,_arrOn=true,_vnStyle='nai5b',_vnPins={};try{_vnOn=topWin.localStorage.getItem('eld_vn_dlg')!=='0';_stOn=topWin.localStorage.getItem('eld_vn_stage')!=='0';_cdnOn=topWin.localStorage.getItem('eld_vn_cdn')!=='0';_arrOn=topWin.localStorage.getItem('eld_loc_card')!=='0';_vnStyle=(typeof topWin.__eldGetVnStyle==='function')?topWin.__eldGetVnStyle():'nai5b';_vnPins=(typeof topWin.__eldGetVnPins==='function')?topWin.__eldGetVnPins():{};}catch(e){}var _pinCnt=Object.keys(_vnPins).length;var _mfInfo=topWin.__eldNai5Mf||null,_mfInfoB=topWin.__eldNai5bMf||null;var _n5aTot=(_mfInfo&&_mfInfo.totalFiles)?_mfInfo.totalFiles:330;var _n5bTot=(_mfInfoB&&_mfInfoB.totalFiles)?_mfInfoB.totalFiles:445;var _allPicTot=((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+_n5aTot+_n5bTot;var _mfStatTxt=(_mfInfo&&_mfInfo.totalFiles&&_mfInfoB&&_mfInfoB.totalFiles)?('双索引就绪：风A '+_mfInfo.multiCount+'双/'+_mfInfo.totalFiles+'张 · 风B '+_mfInfoB.multiCount+'双/'+_mfInfoB.totalFiles+'张'):((_mfInfo&&_mfInfo.totalFiles)?('风A已就绪('+_mfInfo.multiCount+'双) · 风B按需加载'):((_mfInfoB&&_mfInfoB.totalFiles)?('风B已就绪('+_mfInfoB.multiCount+'双) · 风A按需加载'):'双索引按需加载（未就绪时仅拉主图零404）'));
+var _vnOn=true,_stOn=true,_cdnOn=true,_arrOn=true,_vnStyle='nai5b',_vnPins={};try{_vnOn=topWin.localStorage.getItem('eld_vn_dlg')!=='0';_stOn=topWin.localStorage.getItem('eld_vn_stage')!=='0';_cdnOn=topWin.localStorage.getItem('eld_vn_cdn')!=='0';_arrOn=topWin.localStorage.getItem('eld_loc_card')!=='0';_vnStyle=(typeof topWin.__eldGetVnStyle==='function')?topWin.__eldGetVnStyle():'nai5b';_vnPins=(typeof topWin.__eldGetVnPins==='function')?topWin.__eldGetVnPins():{};}catch(e){}var _pinCnt=Object.keys(_vnPins).length;var _mfInfo=topWin.__eldNai5Mf||null,_mfInfoB=topWin.__eldNai5bMf||null;var _p4Cnt=topWin.__eldPortrait4Set?Object.keys(topWin.__eldPortrait4Set).length:0;var _n5aTot=((_mfInfo&&_mfInfo.totalFiles)?_mfInfo.totalFiles:330)+(_p4Cnt*2);var _n5bTot=((_mfInfoB&&_mfInfoB.totalFiles)?_mfInfoB.totalFiles:445)+(_p4Cnt*2);var _allPicTot=((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||264)+_n5aTot+_n5bTot;var _mfStatTxt=(_mfInfo&&_mfInfo.totalFiles&&_mfInfoB&&_mfInfoB.totalFiles)?('双索引就绪：风A '+(_mfInfo.multiCount+_p4Cnt)+'双/'+_n5aTot+'张 · 风B '+(_mfInfoB.multiCount+_p4Cnt)+'双/'+_n5bTot+'张'):((_mfInfo&&_mfInfo.totalFiles)?('风A已就绪('+_mfInfo.multiCount+'双) · 风B按需加载'):((_mfInfoB&&_mfInfoB.totalFiles)?('风B已就绪('+_mfInfoB.multiCount+'双) · 风A按需加载'):'双索引按需加载（未就绪时仅拉主图零404）'));
 function _buildGalGridHtml(qStr,facK){
 var all=(Array.isArray(topWin.__eldPortraitSet)?topWin.__eldPortraitSet:[]),fm=topWin.__eldNpcFac||{},ft=topWin.__eldFacTheme||{};
 var q=String(qStr||'').trim().toLowerCase();
@@ -1267,14 +1402,14 @@ return true;
 if(!list.length)return '<div style="font-size:9px;color:#8a7a55;padding:4px;">未匹配到对应立绘。</div>';
 return '<div style="display:flex;flex-wrap:wrap;gap:3px;max-height:140px;overflow-y:auto;padding-top:4px;">'+list.map(function(nm){
 var fc=fm[nm]||'n',th=ft[fc]||{ic:'👤',ac:'#9ad6ff'};
-var _cA=(topWin.__eldNai5Multi&&topWin.__eldNai5Multi[nm]&&topWin.__eldNai5Multi[nm].length)||1,_cB=(topWin.__eldNai5bMulti&&topWin.__eldNai5bMulti[nm]&&topWin.__eldNai5bMulti[nm].length)||1,_cAll=1+_cA+_cB,_mA=' <span style="color:'+(_cAll>=5?'#ffca7a':(_cAll>=4?'#ffe082':'#9bc4e2'))+';font-size:8px;">×'+_cAll+'</span>';return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-view" data-gal-nm="'+esc(nm)+'" data-gal-fac="'+esc(fc)+'" style="padding:2px 5px;font-size:9px;border-color:'+th.ac+';color:#f0e8d4;">'+th.ic+' '+esc(nm)+_mA+'</button>';
+var _isP4=!!(topWin.__eldPortrait4Set&&topWin.__eldPortrait4Set[nm]);var _cA=_isP4?2:((topWin.__eldNai5Multi&&topWin.__eldNai5Multi[nm]&&topWin.__eldNai5Multi[nm].length)||1),_cB=_isP4?2:((topWin.__eldNai5bMulti&&topWin.__eldNai5bMulti[nm]&&topWin.__eldNai5bMulti[nm].length)||1),_cAll=1+_cA+_cB,_mA=' <span style="color:'+(_cAll>=5?'#ffca7a':(_cAll>=4?'#ffe082':'#9bc4e2'))+';font-size:8px;">×'+_cAll+'</span>';return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-view" data-gal-nm="'+esc(nm)+'" data-gal-fac="'+esc(fc)+'" style="padding:2px 5px;font-size:9px;border-color:'+th.ac+';color:#f0e8d4;">'+th.ic+' '+esc(nm)+_mA+'</button>';
 }).join('')+'</div>';
 }
 var _custListH=_pKeys.length?('<div style="margin-top:5px;border-top:1px dashed #2e455c;padding-top:4px;display:flex;flex-direction:column;gap:3px;">'+_pKeys.map(function(pk){
 return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:9.5px;background:#0a121a;padding:2px 5px;border-radius:3px;border:1px solid #263d54;"><span style="color:#d6ecff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>'+esc(pk)+'</b> <span style="color:#7895ad;">'+esc(String(_pmap[pk]).slice(0,28))+'</span></span><span style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-cf-act="npc-prev" data-npc-nm="'+esc(pk)+'" style="padding:1px 5px;font-size:8.5px;">🔍</button><button type="button" class="eld-cf-sbtn" data-cf-act="npc-del" data-npc-nm="'+esc(pk)+'" style="padding:1px 5px;font-size:8.5px;border-color:#a84444;color:#ffb4b4;">✕</button></span></div>';
 }).join('')+'</div>'):'';
 return '<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#ffb8cc;margin-bottom:4px;">💞 羁绊关系墙（'+_bonds.length+'位核心人物）</div>'+(_bonds.length?'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;">'+_bonds.join('')+'</div>':'<div style="font-size:9.5px;color:#8a7a55;">结识伴侣、队友或随侍后自动生成羁绊好感墙。</div>')+'</div>'
-+'<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#ffe680;margin-bottom:4px;">🏅 艾尔德兰传奇里程碑（已点亮 '+_achLit+'/10）</div>'+_achH+'</div>'
++'<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#ffe680;margin-bottom:4px;">🏅 艾尔德兰传奇里程碑（已点亮 '+_achLit+'/10）</div>'+_achH+'</div>'+(function(){var _bagAll=String((st.武器||'')+' '+(st.防具||'')+' '+(Array.isArray(st.随身物品)?st.随身物品.join(' '):''));var _relList=['黎明断誓','蚀月银牙','逐星之羽','星陨残卷','裂穹残脊'];var _relGot=_relList.filter(function(r){return _bagAll.indexOf(r)!==-1;});var _estRaw=(Array.isArray(st.不动资产)?st.不动资产.join(' '):'');var _wList=['白百合星辉大圣堂','万族议会穹顶','太古海神灯塔','赤曜星辰龙殿','金秤圣贸总塔','太古星帆','永夜绯月圣殿'];var _wGot=_wList.filter(function(w){return _estRaw.indexOf(w)!==-1;});var _chTxt=(_chArr||[]).map(function(x){return x.e||'';}).join(' ')+_bagAll;var _cultList=['猩红渴肉','永黯虚空','灰烬灾疫','阿斯特拉'];var _cultHit=_cultList.filter(function(c){return _chTxt.indexOf(c)!==-1;});return '<div class="eld-cf-box" style="border-color:#9b7ad6;background:#130e1c;"><div style="font-size:10.5px;font-weight:bold;color:#e0c6ff;margin-bottom:4px;">🌌 终局三大长线挑战链（Lv.35–100 · 联动 UID 528）</div><div style="font-size:9.5px;color:#d6c8eb;line-height:1.65;">• 🕯️ <b>四大暗教与星陨大贤者围剿</b>：已涉足/追踪 <b>'+_cultHit.length+'/4</b>'+(_cultHit.length?'（'+_cultHit.join('·')+'）':'（Lv.25+ 酒馆/大圣堂可追查三大暗教与残星幕后）')+'<br>• ⚔️ <b>五大太古星辉遗兵共鸣</b>：已收集 <b>'+_relGot.length+'/5</b>'+(_relGot.length?'（'+_relGot.join('·')+'）':'（黎明断誓/蚀月银牙/逐星之羽/星陨残卷/裂穹残脊）')+'<br>• 🏛️ <b>七大满阶大陆奇观与万族峰会</b>：已落成 <b>'+_wGot.length+'/7</b>'+(_wGot.length?'（'+_wGot.join('·')+'）':'（任一满阶资产建成奇观即触发万族使节盛典）')+'</div></div>';})()
 +'<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;color:#a8ebd8;margin-bottom:4px;">📖 旅者编年史时间轴（近 '+Math.min(12,_chArr.length)+' 条）</div>'+_chH+'</div>'
 +'<div class="eld-cf-box" style="border-color:#8a7243;background:#141008;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:4px;"><strong style="font-size:10.5px;color:#ffd98a;">📰 大陆风闻录（自动收录近 '+_rumArr.length+' 条）</strong><button type="button" class="eld-cf-sbtn" data-cf-act="rumor-ask" style="padding:2px 6px;font-size:9px;">🍺 填入打听风闻</button></div>'+_rumH+'</div>'
 +'<div class="eld-cf-box" style="border-color:#c9a24a;background:#161108;">'
@@ -1293,7 +1428,7 @@ return '<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;co
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="cdn-toggle" style="padding:2px 6px;">官方图床：'+(_cdnOn?'✅开':'⚪关')+'</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="arr-toggle" style="padding:2px 6px;">抵达名片：'+(_arrOn?'✅开':'⚪关')+'</button>'
 +'</div></div>'
-+'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 361 张实景横幅（353 全昼夜地标建筑私产门店奇观庄园 + 8 岁时庆典盛景 · 三仓全锁 commit 防 403 · 四线 CDN）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
++'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 361 张实景横幅（353 全昼夜地标建筑私产门店奇观庄园 + 8 岁时庆典盛景 · 四仓全锁 40 位 commit 防 403 · 四线 CDN）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
 +'<div style="display:grid;grid-template-columns:90px 1fr;gap:4px;margin-bottom:4px;">'
 +'<input id="cf-npc-nm" class="eld-cf-inp" placeholder="NPC名(如科莱特)">'
 +'<input id="cf-npc-url" class="eld-cf-inp" placeholder="图片直链 https://...（留空点保存则清除）"></div>'
@@ -2048,8 +2183,12 @@ state.eObj.laws.push(ln);state.eChanges.push('颁布【'+ln+'】');state.report=
 }
 return;
 }
+var grpEl=t.closest&&t.closest('[data-cf-grp]');
+if(grpEl){stopAutoFish();var _gk=grpEl.getAttribute('data-cf-grp');state.tab=(state.grpMem&&state.grpMem[_gk])||(_gk==='biz'?'estate':(_gk==='adv'?'fish':(_gk==='journal'?'journal':'forge')));state.selIdx=0;state.report='';if(state.tab==='dungeon')autoPickDungeon();if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
+var jsubEl=t.closest&&t.closest('[data-cf-jsub]');
+if(jsubEl){state.jSub=jsubEl.getAttribute('data-cf-jsub')||'ov';if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
 var tabEl=t.closest&&t.closest('[data-cf-tab]');
-if(tabEl){stopAutoFish();state.tab=tabEl.getAttribute('data-cf-tab');state.selIdx=0;state.report='';if(state.tab==='dungeon')autoPickDungeon();draw();return;}
+if(tabEl){stopAutoFish();state.tab=tabEl.getAttribute('data-cf-tab');state.selIdx=0;state.report='';if(state.tab==='dungeon')autoPickDungeon();if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
 var idxEl=t.closest&&t.closest('[data-cf-idx]');
 if(idxEl){state.selIdx=parseInt(idxEl.getAttribute('data-cf-idx'),10)||0;state.report='';draw();return;}
 var _facUpgEl=t.closest&&t.closest('[data-efac-upg]');
@@ -2191,7 +2330,7 @@ state.report=['【🔔 门店开门营业 · 接待熟客与店面经营】','�
 }else if(act==='shop-restock'){
 var _rstCost=Math.max(4,Math.round(_seA.cogs*0.6));
 state.report=['【📦 门店联动商行补货 / 跨区特产调货】','门店：'+_shA.name+'（'+_seA.tp.n+'）｜供货模式：'+(_shA.srcMode==='cross'?'跨区稀缺特产直调（×1.72 溢价）':(_shA.srcMode==='guild'?'商行大宗直供（45% 进货价）':(_shA.srcMode==='craft'?'自家手作精品上架（零进货本）':'本地散批补货'))),'联营商行：'+(_shA.guildName||'本地行商')+'｜预估补货支出：'+(_shA.srcMode==='craft'?'0 金（消耗行囊成品 '+(_shA.craftItem||'自造精品')+'）':('-'+_rstCost+' 金')),'请演绎商行货车/掌柜前来交接货单、清点稀缺特产或摆放手作招牌的剧情，同步库存充足状态与资产变动。'].join('\n');
-}else if(act==='shop-settle'){
+}else if(act==='shop-settle'){if(topWin.__eldSfx)topWin.__eldSfx.play('coin');
 _shA.rep=Math.min(5.0,Math.max(1.0,+((Number(_shA.rep)||3)+(_seA.pr.repD||0)+(/亲自/.test(_shA.mgr)?0.1:0)).toFixed(1)));
 saveShopData(_dbA);
 state.report=['【💰 独立门店周营业结账同步指令】','门店：'+_shA.name+'（'+_seA.tp.n+' · '+_shA.lv+'阶 · 店长：'+_shA.mgr+'）','周流水明细：毛营收 +'+_seA.gross+' 金 ｜ 进货成本('+_seA.cogsPct+'%) -'+_seA.cogs+' 金 ｜ 房租 -'+_seA.rent+' 金 ｜ 商税 -'+_seA.tax+' 金 ｜ 店长薪资 -'+_seA.wage+' 金','👉 本周纯利：'+(_seA.net>=0?'+':'-')+Math.abs(_seA.net)+' 金（最新口碑：★'+_shA.rep.toFixed(1)+'）','请演绎掌柜呈报周账本与分红交割，/财富/金币 结算 '+(_seA.net>=0?'+':'-')+Math.abs(_seA.net)+' 金，并更新 /不动资产：',_statLine].join('\n');
@@ -2281,6 +2420,54 @@ try{var _curA=topWin.localStorage.getItem('eld_loc_card')!=='0';topWin.localStor
 if(typeof topWin.__eldRefreshArrivals==='function')topWin.__eldRefreshArrivals();
 draw();return;
 }
+if(act==='wiki-cat'){state.wikiCat=actEl.getAttribute('data-wk')||'exp';state.wikiQ='';draw();return;}
+if(act==='pigeon-fill'||act==='pigeon-cart'){
+var _pSt=getLatestStat(),_pAw=[],_pEs=(Array.isArray(_pSt.不动资产)?_pSt.不动资产:[]).map(function(x){return String(x).split('{')[0].trim();}).filter(Boolean);
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️']].forEach(function(rf){(Array.isArray(_pSt[rf[0]])?_pSt[rf[0]]:[]).forEach(function(raw){var sR=String(raw||'').trim(),nm=sR.split('{')[0].trim(),mA=sR.match(/不在场\s*[（(]([^）)]+)[）)]/);if(nm&&(mA||/不在场/.test(sR)))_pAw.push(nm+(mA?'('+mA[1]+')':''));});});
+var _pInEl=host.querySelector('#cf-pigeon-note');var _pNote=(_pInEl?_pInEl.value.trim():'')||(state.pigeonNote||'');
+var _pTxt='【🕊️ 查收驿鸽来信与领地邸报】\n在当前驻地休整片刻，取下刚落窗沿的驿鸽/风铃雀信筒，展开来自远方的留守伴侣短家书与产业近况邸报。'
++(_pAw.length?('\n留守人员参考：'+_pAw.join('、')):'')
++(_pEs.length?('\n名下资产参考：'+_pEs.join('、')):'')
++(_pNote?('\n特别关注对象/事项：'+_pNote):'')
++'\n（请结合各角色性格与近况写出鲜活短家书与2–3条领地/商行/旧友动态钩子，不强塞强制任务。）';
+if(topWin.__eldSfx)topWin.__eldSfx.play('coin');
+if(act==='pigeon-cart'){addCartItem('🕊️ 驿鸽来信',_pTxt);draw();return;}
+fillBox(_pTxt,false);if(isModal)closeModal();return;
+}
+if(act==='sfx-toggle'){
+var _sfOn=true;try{_sfOn=topWin.localStorage.getItem('eld_sfx_on')!=='0';topWin.localStorage.setItem('eld_sfx_on',_sfOn?'0':'1');}catch(e){}
+if(!_sfOn&&topWin.__eldSfx)topWin.__eldSfx.play('click');
+draw();return;
+}
+if(act==='sfx-test'){if(topWin.__eldSfx)topWin.__eldSfx.play('epic',true);return;}
+if(act==='autobgm-toggle'){
+var _abOn=false;try{_abOn=topWin.localStorage.getItem('eld_auto_bgm')==='1';topWin.localStorage.setItem('eld_auto_bgm',_abOn?'0':'1');}catch(e){}
+if(topWin.__eldBgm&&typeof topWin.__eldBgm.syncScene==='function')topWin.__eldBgm.syncScene();
+draw();return;
+}
+if(act==='hot-check-wb'){
+var _cm1=host.querySelector('#cf-cloud-msg');
+if(typeof topWin.__eldCheckWbUpdate==='function'){if(_cm1)_cm1.textContent='⏳ 正在核对当前绑定世界书与云端最新条目...';topWin.__eldCheckWbUpdate(true).then(function(shown){if(_cm1)_cm1.textContent=shown?'✅ 已在页面顶部弹出世界书无损更新窗口！':'✅ 当前世界书已是最新版本！';}).catch(function(e){if(_cm1)_cm1.textContent='❌ 核对失败：'+e;});}
+return;
+}
+if(act==='hot-sync-cn'){
+var _cm2=host.querySelector('#cf-cloud-msg');
+if(typeof topWin.__eldSyncCreatorNotes==='function'){if(_cm2)_cm2.textContent='⏳ 正在检查并同步创作者注释与版本号...';topWin.__eldSyncCreatorNotes();setTimeout(function(){if(_cm2)_cm2.textContent='✅ 已触发创作者注释与版本号同步校验。';},800);}
+return;
+}
+if(act==='hot-clear-reload'){
+try{['eld_hot_ver','eld_hot_mod_core','eld_hot_mod_bt','eld_hot_mod_cc','eld_hot_mod_cc_css','eld_hot_mod_hb','eld_hot_mod_st'].forEach(function(k){topWin.localStorage.removeItem(k);});}catch(e){}
+topWin.location.reload();return;
+}
+if(act==='off-check-ver'){
+var _cm3=host.querySelector('#cf-cloud-msg');if(_cm3)_cm3.textContent='⏳ 正在只读探测云端 manifest.json...';
+if(typeof topWin.__eldCheckCloudVer==='function'){topWin.__eldCheckCloudVer(true).then(function(res){var _cv=host.querySelector('#cf-cloud-ver');if(_cv&&res&&res.version)_cv.textContent='V'+res.version+(res.hasNew?'（发现新版！）':'（已是最新）');if(_cm3)_cm3.textContent=res&&res.ok?(res.hasNew?('✨ 云端已发布 V'+res.version+'，可前往社区换取新版或切用云端热更正式底包！'):'✅ 当前完整离线版已是最新 V'+res.version+'！'):'⚠️ 网络未连通或探测超时，离线游玩不受影响。';});}
+return;
+}
+if(act==='off-chk-toggle'){
+try{var _oc=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';topWin.localStorage.setItem('eld_off_ver_chk',_oc?'0':'1');}catch(e){}
+draw();return;
+}
 if(act==='rumor-ask'){
 fillBox('步入当地酒馆或查阅协会布告栏，向酒保与过往行商打听当地与大陆近期最新【风闻】、商情异动与时局动向。',false);
 if(isModal)closeModal();return;
@@ -2298,7 +2485,7 @@ return;
 }
 if(act==='fest-gal'){if(typeof topWin.__eldOpenFestGallery==='function')topWin.__eldOpenFestGallery();return;}
 if(act==='gal-toggle'){state.galOpen=!state.galOpen;draw();return;}
-if(act==='gal-fac'){state.galFac=t.getAttribute('data-gal-fac')||'all';host.querySelectorAll('[data-cf-act="gal-fac"]').forEach(function(b){var on=(b.getAttribute('data-gal-fac')===state.galFac);b.style.borderColor=on?'#ffe082':'';b.style.color=on?'#ffe082':'';b.style.background=on?'#261f10':'';});var _ggF=host.querySelector('#cf-gal-grid');if(_ggF){var _allF=(Array.isArray(topWin.__eldPortraitSet)?topWin.__eldPortraitSet:[]),_fmF=topWin.__eldNpcFac||{},_ftF=topWin.__eldFacTheme||{};var _qF=String(state.galQ||'').trim().toLowerCase(),_fkF=state.galFac||'all';var _lstF=_allF.filter(function(nm){var fc=_fmF[nm]||'n';if(_fkF!=='all'&&fc!==_fkF)return false;if(_qF&&nm.toLowerCase().indexOf(_qF)===-1)return false;return true;});_ggF.innerHTML=_lstF.length?('<div style="display:flex;flex-wrap:wrap;gap:3px;max-height:140px;overflow-y:auto;padding-top:4px;">'+_lstF.map(function(nm){var fc=_fmF[nm]||'n',th=_ftF[fc]||{ic:'👤',ac:'#9ad6ff'};var _cA=(topWin.__eldNai5Multi&&topWin.__eldNai5Multi[nm]&&topWin.__eldNai5Multi[nm].length)||1,_cB=(topWin.__eldNai5bMulti&&topWin.__eldNai5bMulti[nm]&&topWin.__eldNai5bMulti[nm].length)||1,_cAll=1+_cA+_cB,_mA=' <span style="color:'+(_cAll>=5?'#ffca7a':(_cAll>=4?'#ffe082':'#9bc4e2'))+';font-size:8px;">×'+_cAll+'</span>';return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-view" data-gal-nm="'+esc(nm)+'" data-gal-fac="'+esc(fc)+'" style="padding:2px 5px;font-size:9px;border-color:'+th.ac+';color:#f0e8d4;">'+th.ic+' '+esc(nm)+_mA+'</button>';}).join('')+'</div>'):'<div style="font-size:9px;color:#8a7a55;padding:4px;">未匹配到对应立绘。</div>';}return;}
+if(act==='gal-fac'){state.galFac=t.getAttribute('data-gal-fac')||'all';host.querySelectorAll('[data-cf-act="gal-fac"]').forEach(function(b){var on=(b.getAttribute('data-gal-fac')===state.galFac);b.style.borderColor=on?'#ffe082':'';b.style.color=on?'#ffe082':'';b.style.background=on?'#261f10':'';});var _ggF=host.querySelector('#cf-gal-grid');if(_ggF){var _allF=(Array.isArray(topWin.__eldPortraitSet)?topWin.__eldPortraitSet:[]),_fmF=topWin.__eldNpcFac||{},_ftF=topWin.__eldFacTheme||{};var _qF=String(state.galQ||'').trim().toLowerCase(),_fkF=state.galFac||'all';var _lstF=_allF.filter(function(nm){var fc=_fmF[nm]||'n';if(_fkF!=='all'&&fc!==_fkF)return false;if(_qF&&nm.toLowerCase().indexOf(_qF)===-1)return false;return true;});_ggF.innerHTML=_lstF.length?('<div style="display:flex;flex-wrap:wrap;gap:3px;max-height:140px;overflow-y:auto;padding-top:4px;">'+_lstF.map(function(nm){var fc=_fmF[nm]||'n',th=_ftF[fc]||{ic:'👤',ac:'#9ad6ff'};var _isP4=!!(topWin.__eldPortrait4Set&&topWin.__eldPortrait4Set[nm]);var _cA=_isP4?2:((topWin.__eldNai5Multi&&topWin.__eldNai5Multi[nm]&&topWin.__eldNai5Multi[nm].length)||1),_cB=_isP4?2:((topWin.__eldNai5bMulti&&topWin.__eldNai5bMulti[nm]&&topWin.__eldNai5bMulti[nm].length)||1),_cAll=1+_cA+_cB,_mA=' <span style="color:'+(_cAll>=5?'#ffca7a':(_cAll>=4?'#ffe082':'#9bc4e2'))+';font-size:8px;">×'+_cAll+'</span>';return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-view" data-gal-nm="'+esc(nm)+'" data-gal-fac="'+esc(fc)+'" style="padding:2px 5px;font-size:9px;border-color:'+th.ac+';color:#f0e8d4;">'+th.ic+' '+esc(nm)+_mA+'</button>';}).join('')+'</div>'):'<div style="font-size:9px;color:#8a7a55;padding:4px;">未匹配到对应立绘。</div>';}return;}
 if(act==='est-view-img'){var _eu=actEl.getAttribute('data-est-url')||'';if(_eu&&typeof topWin.__eldOpenPortraitLightbox==='function')topWin.__eldOpenPortraitLightbox(actEl.getAttribute('data-est-nm')||'',actEl.getAttribute('data-est-fac')||'h',_eu,actEl.getAttribute('data-est-fb')||'',actEl.getAttribute('data-est-sub')||'');return;}
 if(act==='gal-view'){
 var _gn=t.getAttribute('data-gal-nm')||'',_gf=t.getAttribute('data-gal-fac')||'n';
@@ -2476,7 +2663,7 @@ _rL.push('请严格承接以上锁骰结果描写遗迹探索分镜（遇敌按�
 state.report=_rL.join('\n');draw();return;
 }
 
-if(act==='fish-cast'){doOneFishCast();return;}
+if(act==='fish-cast'){if(topWin.__eldSfx)topWin.__eldSfx.play('fish');doOneFishCast();return;}
 if(act==='fish-auto'){if(state.fAuto){stopAutoFish();draw();}else{state.fAuto=true;if(doOneFishCast()){state.fTimer=setInterval(function(){if(!state.fAuto||!host.isConnected){stopAutoFish();return;}if(!doOneFishCast())stopAutoFish();},480);}draw();}return;}
 if(act==='fish-finish'){stopAutoFish();buildFishReport();return;}
 if(act==='drg-awake'){
@@ -2523,6 +2710,7 @@ var rep=[
 isPlA?(isHoly?'【圣裔天命】：/爵位 同步 replace 为「圣裔尊位（凌驾世俗百爵）」，冲天金光将迅速惊动教廷与审问庭前来接引受封（大圣堂登册当日发放圣赐庄园+50金+随侍管家）！':(/黑曜|幽影|黑市|暗影星盘|残碑|图腾|晶簇|星陨悬庭|星辉白玉城|星母圣殿|七浮岩/.test(state.fac||stA.所在地||'')||/魔裔|魅魔|血族|吸血鬼|血奴|魔狼|暗精灵|梦魇|哥布林|史莱姆|不死|冥裔|食尸鬼|怨灵|幽魂|豺狼人|食人魔|狗头人|拉弥亚|阿剌克涅|火灵|冰元素|亚龙|魔兽|海怪|星裔|星民|云羊/.test(curR)?'【暗夜/原初职业觉醒】：已通过本族/暗影契约完成职业认证（无需人类协会铁牌），正式获准按本职业准入持械与施放职业技能。':'【合法持械】：免费获颁【协会·F级黑铁牌】入 /随身物品，正式获准按本职业准入佩戴兵器。')):('【伙伴折叠卡同步】：请同步更新 '+uA.field+' 中 ['+uA.name+'] 的职业、生命/魔力上限、升级所需经验与伴生技能。'),
 '请承接以上星盘精确判定生动描写觉醒仪式，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable> 同步变动。'
 ].join('\n');
+if(topWin.__eldSfx)topWin.__eldSfx.play(isHoly?'epic':'craft');
 saveAuthRecFor(uA.id,{roll:roll,isHoly:isHoly,finalJob:finJob,report:rep});
 state.report=rep;draw();return;
 }
@@ -2699,7 +2887,7 @@ var rMpCost=Math.max(1,Math.round(rec.mp*((rCombo&&rCombo.indexOf('神兵铸魔�
 var rPoisonEx=(rCombo&&rCombo.indexOf('淬毒秘银匠')!==-1&&/涂油|银油|爆裂弹|秘银散弹|闪光弹|震荡地雷|毒雾|毒箭/.test(rec.n));
 var od=calcOdds(rec,myTier,hasHoly);if(od.blocked)return;
 if(rec.gemSocket){
-state.report=['【工艺工坊 · 💎 饰品宝石镶嵌/换珠结算 · ✅ 完成】','工艺类型：'+cMeta.t+'｜项目：'+rec.n,'消耗魔力：-'+rMpCost+' MP｜推进耗时：约 '+rec.min+' 分钟','宝石变动：从 /随身物品 扣除本次镶入的 1 颗对应宝石'+(state.ignoreBag?'（如现场采买请同步扣对应金币）':'')+'（若为无损换珠，请将拆下的旧宝石返还至 /随身物品）','饰品同步：请更新目标金属饰品括号内的 `（镶:宝石1·宝石2）`（精铸1槽/魔导2槽/史诗3槽；若已佩戴则 replace `/饰品`，未佩戴则更新 `/随身物品` 对应饰品名）','成长结算：+0 EXP｜熟练度 +0（战斗面板 V3.12.1 自动实算全部宝石属性）','请承接以上结果简短描写镶嵌打磨过程，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable> 同步时间、魔力、宝石与饰品变动。'].join('\n');
+state.report=['【工艺工坊 · 💎 饰品宝石镶嵌/换珠结算 · ✅ 完成】','工艺类型：'+cMeta.t+'｜项目：'+rec.n,'消耗魔力：-'+rMpCost+' MP｜推进耗时：约 '+rec.min+' 分钟','宝石变动：从 /随身物品 扣除本次镶入的 1 颗对应宝石'+(state.ignoreBag?'（如现场采买请同步扣对应金币）':'')+'（若为无损换珠，请将拆下的旧宝石返还至 /随身物品）','饰品同步：请更新目标金属饰品括号内的 `（镶:宝石1·宝石2）`（精铸1槽/魔导2槽/史诗3槽；若已佩戴则 replace `/饰品`，未佩戴则更新 `/随身物品` 对应饰品名）','成长结算：+0 EXP｜熟练度 +0（战斗面板 V3.12.2 自动实算全部宝石属性）','请承接以上结果简短描写镶嵌打磨过程，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable> 同步时间、魔力、宝石与饰品变动。'].join('\n');
 draw();return;
 }
 if(rec.repair){
@@ -2742,6 +2930,7 @@ lines.push('副产物：获得 1 件【残次品·'+rec.n.replace(/【[^】]+】
 }
 if(rec.isCustom)lines.push('【自创造物红线】：成品命名须带标准【品阶】前缀，数值严格对齐同阶基准与底材等价原则。');
 lines.push('请承接以上精确掷骰结果生动描写手作过程，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable> 同步时间、魔力、材料、成品、经验与副职熟练度变化。');
+if(topWin.__eldSfx)topWin.__eldSfx.play((isCrit||rec.tier>=3)?'epic':(isOk?'craft':'alert'));
 state.report=lines.join('\n');
 draw();
 }
@@ -2779,6 +2968,8 @@ whS.staff[sk]=nv;saveWhData(whS,state.eObj.name);state.whDirty=true;state.eChang
 };
 host.oninput=function(ev){
 var t=ev.target;if(!t)return;
+if(t.id==='cf-wiki-q'){state.wikiQ=t.value||'';draw();setTimeout(function(){var wi=host.querySelector('#cf-wiki-q');if(wi){wi.focus();wi.selectionStart=wi.selectionEnd=wi.value.length;}},0);return;}
+if(t.id==='cf-pigeon-note'){state.pigeonNote=t.value||'';return;}
 if(t.id==='cf-gal-q'){
 state.galQ=t.value||'';
 var _gg=host.querySelector('#cf-gal-grid');
@@ -2786,7 +2977,7 @@ if(_gg){
 var _allG=(Array.isArray(topWin.__eldPortraitSet)?topWin.__eldPortraitSet:[]),_fmG=topWin.__eldNpcFac||{},_ftG=topWin.__eldFacTheme||{};
 var _qG=state.galQ.trim().toLowerCase(),_fkG=state.galFac||'all';
 var _lstG=_allG.filter(function(nm){var fc=_fmG[nm]||'n';if(_fkG!=='all'&&fc!==_fkG)return false;if(_qG&&nm.toLowerCase().indexOf(_qG)===-1)return false;return true;});
-_gg.innerHTML=_lstG.length?'<div style="display:flex;flex-wrap:wrap;gap:3px;max-height:140px;overflow-y:auto;padding-top:4px;">'+_lstG.map(function(nm){var fc=_fmG[nm]||'n',th=_ftG[fc]||{ic:'👤',ac:'#9ad6ff'};var _cA=(topWin.__eldNai5Multi&&topWin.__eldNai5Multi[nm]&&topWin.__eldNai5Multi[nm].length)||1,_cB=(topWin.__eldNai5bMulti&&topWin.__eldNai5bMulti[nm]&&topWin.__eldNai5bMulti[nm].length)||1,_cAll=1+_cA+_cB,_mA=' <span style="color:'+(_cAll>=5?'#ffca7a':(_cAll>=4?'#ffe082':'#9bc4e2'))+';font-size:8px;">×'+_cAll+'</span>';return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-view" data-gal-nm="'+esc(nm)+'" data-gal-fac="'+esc(fc)+'" style="padding:2px 5px;font-size:9px;border-color:'+th.ac+';color:#f0e8d4;">'+th.ic+' '+esc(nm)+_mA+'</button>';}).join('')+'</div>':'<div style="font-size:9px;color:#8a7a55;padding:4px;">未匹配到对应立绘。</div>';
+_gg.innerHTML=_lstG.length?'<div style="display:flex;flex-wrap:wrap;gap:3px;max-height:140px;overflow-y:auto;padding-top:4px;">'+_lstG.map(function(nm){var fc=_fmG[nm]||'n',th=_ftG[fc]||{ic:'👤',ac:'#9ad6ff'};var _isP4=!!(topWin.__eldPortrait4Set&&topWin.__eldPortrait4Set[nm]);var _cA=_isP4?2:((topWin.__eldNai5Multi&&topWin.__eldNai5Multi[nm]&&topWin.__eldNai5Multi[nm].length)||1),_cB=_isP4?2:((topWin.__eldNai5bMulti&&topWin.__eldNai5bMulti[nm]&&topWin.__eldNai5bMulti[nm].length)||1),_cAll=1+_cA+_cB,_mA=' <span style="color:'+(_cAll>=5?'#ffca7a':(_cAll>=4?'#ffe082':'#9bc4e2'))+';font-size:8px;">×'+_cAll+'</span>';return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-view" data-gal-nm="'+esc(nm)+'" data-gal-fac="'+esc(fc)+'" style="padding:2px 5px;font-size:9px;border-color:'+th.ac+';color:#f0e8d4;">'+th.ic+' '+esc(nm)+_mA+'</button>';}).join('')+'</div>':'<div style="font-size:9px;color:#8a7a55;padding:4px;">未匹配到对应立绘。</div>';
 }
 return;
 }
