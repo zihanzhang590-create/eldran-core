@@ -141,7 +141,7 @@ var tHeavy=!tDrg&&/重甲|重战甲|板甲|全身铠|重铠|半身甲|重胸甲|
 var tLight=!tDrg&&!tHeavy&&tb!=='盾剑壁垒'&&(/无甲|粗布|轻甲|皮甲|法袍|礼裙|舞衣|长风衣|斗篷/.test(String(t.armor||''))||aMit(t.armor)<=0.45);
 var tMage=!tDrg&&/法师|咒术师|祭司/.test(baseJob(t.job));
 var tBeast=/魔兽|亚龙|飞龙|地行龙|野兽|恶狼|雪熊|狮鹫|巨虫|海怪/.test((t.race||'')+' '+(t.name||''))||t.roleTag==='骑';
-var isOutdoor=(a.dkFormT>0)||!/室内|酒馆|大殿|船舱|地下|排水道|墓穴|地穴|矿洞|矿窟|水闸|碑廊|寒窟|溶洞|牢/.test(st.env||'');
+var isOutdoor=(a.dkFormT>0)||!/室内|酒馆|大殿|船舱|地下|排水道|墓穴|地穴|矿洞|矿窟|水闸|碑廊|寒窟|溶洞|牢|血狱|沉骨回廊|太阳王陵|黄金王陵/.test(st.env||'');
 if(ab==='盾剑壁垒'&&(tb==='灵巧轻刃'||tb==='决斗剑舞'||tb==='苍穹狙击'||tb==='荒野驯猎')){m*=1.15;tg.push('🛡️盾剑克轻+15%');}
 if(ab==='重刃破甲'&&(tb==='盾剑壁垒'||tHeavy)){m*=1.2;if(!sk||/基础|战技|武器/.test(sk.type))ep+=0.2;tg.push('🪓重刃破甲+20%');}
 if((ab==='长柄控距'||ab==='长柄冲锋')&&(tb==='重刃破甲'||tBeast)){m*=1.15;if(ab==='长柄冲锋'&&isOutdoor)m*=1.1;tg.push('🔱长柄压制+'+(ab==='长柄冲锋'&&isOutdoor?'26%':'15%'));}
@@ -865,10 +865,10 @@ function getTerrainMod(s,ps){
 var probe=String((s&&s.所在地)||'')+' '+String((s&&s.时间)||'')+' '+String((ps&&ps.env)||'');
 if((!ps||ps.zone!=='underwater')&&/(?:涨潮|浅水涉行|(?:水闸|旧闸|潮蚀)[^。！？\n]{0,16}(?:浅水|涉水)|(?:浅水|涉水)[^。！？\n]{0,16}(?:水闸|旧闸|涨潮))/.test(probe)&&!/退潮|干爽/.test(probe))return {k:'wade',lbl:'🌊 涨潮浅水涉行(闪-10%/火-20%/雷+25%)',th:1.25,wa:1.12,fi:0.80,ic:1.0,dk:1.0,hl:1.0,evPen:0.10};
 if(/雷雨|暴雨|雷暴|雷鸣|风暴|暗雷/.test(probe))return {k:'storm',lbl:'⛈️ 雷雨风暴(雷+15%/水+10%/火-12%)',th:1.15,wa:1.10,fi:0.88,ic:1.0,dk:1.0,hl:1.0,evPen:0};
-if(/血月|绯月|永夜|暗夜|黑曜魔宫|夜宴|深渊|堕落龙渊|黑曜蕈城|幽暗地渊|绯雾|苍月|紫雾|黑暗森林/.test(probe))return {k:'abyss',lbl:'🌙 血月暗夜(暗+12%/圣对暗+10%)',th:1.0,wa:1.0,fi:1.0,ic:1.0,dk:1.12,hl:1.10,evPen:0};
+if(/血月|绯月|永夜|暗夜|黑曜魔宫|夜宴|深渊|堕落龙渊|黑曜蕈城|幽暗地渊|绯雾|苍月|紫雾|黑暗森林|猩红灾厄血狱|血狱|沉骨回廊|苍穹星蚀|裁决圣殿/.test(probe))return {k:'abyss',lbl:'🌙 血月暗夜(暗+12%/圣对暗+10%)',th:1.0,wa:1.0,fi:1.0,ic:1.0,dk:1.12,hl:1.10,evPen:0};
 if(/雪山|冰晶|霜花|银霜|雪线|冰原|冻原|飞雪|暴雪|凛冬|极光|寒冰|冰脊|寒窟|龙眠寒窟/.test(probe))return {k:'frost',lbl:'❄️ 极寒霜境(冰+15%/火-10%)',th:1.0,wa:1.0,fi:0.90,ic:1.15,dk:1.0,hl:1.0,evPen:0};
-if(/赤沙|沙海|荒漠|熔岩|火山|赤焰|烈阳|酷暑|灼热|熔窟|炽沙|太阳碑廊/.test(probe))return {k:'heat',lbl:'🔥 炽热沙海(火+15%/冰-10%)',th:1.0,wa:1.0,fi:1.15,ic:0.90,dk:1.0,hl:1.0,evPen:0};
-if(/港|海湾|东海|碎星|潮歌|黑礁|断锚|海上|沉船|大雨|微雨|海雾|浓雾|潮蚀|旧水闸/.test(probe))return {k:'sea',lbl:'🌊 临海潮湿(水+12%/雷+10%)',th:1.10,wa:1.12,fi:1.0,ic:1.0,dk:1.0,hl:1.0,evPen:0};
+if(/赤沙|沙海|荒漠|熔岩|火山|赤焰|烈阳|酷暑|灼热|熔窟|炽沙|太阳碑廊|太阳王陵|黄金王陵/.test(probe))return {k:'heat',lbl:'🔥 炽热沙海(火+15%/冰-10%)',th:1.0,wa:1.0,fi:1.15,ic:0.90,dk:1.0,hl:1.0,evPen:0};
+if(/港|海湾|东海|碎星|潮歌|黑礁|断锚|海上|沉船|大雨|微雨|海雾|浓雾|潮蚀|旧水闸|海渊归墟|沉没古神殿|归墟海眼/.test(probe))return {k:'sea',lbl:'🌊 临海潮湿(水+12%/雷+10%)',th:1.10,wa:1.12,fi:1.0,ic:1.0,dk:1.0,hl:1.0,evPen:0};
 return null;
 }
 function getBondComboProfile(me0,ba,isPartner){
@@ -895,7 +895,7 @@ return {ic:isPartner?'🌹':'✨',nm:isPartner?'誓约连携终结':'羁绊连�
 
 function getTimePhase(timeStr,locStr,envStr){
 var place=(locStr||'')+' '+(envStr||'');
-if(/魔境|黑曜|夜宴|绯月|苍月|紫雾|排水道|墓穴|地穴|溶洞|地下|矿洞|矿窟|水闸|碑廊|寒窟|地牢|深渊|夜|暗渠|裂梦|室内|酒馆|大殿|船舱|暗市|沙龙|堡内|暖廊|宫殿|书库|工坊/.test(place))return 'night';
+if(/魔境|黑曜|夜宴|绯月|苍月|紫雾|排水道|墓穴|地穴|溶洞|地下|矿洞|矿窟|水闸|碑廊|寒窟|地牢|深渊|血狱|王陵|归墟|夜|暗渠|裂梦|室内|酒馆|大殿|船舱|暗市|沙龙|堡内|暖廊|宫殿|书库|工坊/.test(place))return 'night';
 var hm=String(timeStr||'').match(/(\d{1,2}):\d{2}/);
 if(!hm)return 'normal';
 var h=parseInt(hm[1],10);

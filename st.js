@@ -71,6 +71,10 @@ var DUNGEON_PRESETS=[
 {id:'dg_sunspire',n:'三阶·炽沙日轮太阳碑廊（Lv.10–16）',lv:14,env:'赤沙大荒漠东北缘·🔥炽热沙窟(需炎抗/黄铜日晷三镜)',loots:['赤沙烈焰晶核','星辉秘银×2','古代残缺符文','【魔导】升阶主材']},
 {id:'dg_frostlair',n:'四阶·冰脊古龙眠寒窟（Lv.18–26）',lv:23,env:'凛冬圣脊银霜镇西北·❄️绝对极寒冰窟(需御寒/冰棱震落/融龙棺)',loots:['北境寒铁×3','极地冰晶×2','亚龙鳞片','高纯度魔晶结晶']},
 {id:'dg_starabyss',n:'五阶·太古星辉裂隙深渊（Lv.28–45+）',lv:36,env:'沉没星辉神殿底层·🌙重力以太轮换深渊(残星三碑/军势团本)',loots:['太古圣遗铭片','霸主核心','【史诗】神兵图纸','星辉铭契终极养料']},
+{id:'dg_bloodcrypt',n:'六阶·猩红灾厄血狱（Lv.45–56）',lv:52,env:'永夜魔境沉骨裂谷·🩸血雾噬疗(非血族疗-25%/破三赤月血印碑)',loots:['真祖凝血魔晶','【史诗】暗夜神兵胚材','高阶暗教秘卷','40–90金血库']},
+{id:'dg_goldtomb',n:'七阶·沉沙黄金太阳王陵（Lv.58–70）',lv:64,env:'赤沙枯骨沙峡流沙核心·☀️永昼炙阳(无高阶炎抗每幕-12%HP/十二星官沙漏)',loots:['【传说】太阳金精','星陨遗兵升阶核心','太古太阳铭文','120–240金古王库']},
+{id:'dg_abyssal_trench',n:'八阶·海渊归墟古神殿（Lv.72–82）',lv:76,env:'东海星陨环礁海眼·🌊万米水压(水下独立战区/舰炮+潜海双线协同)',loots:['【神话】海渊神鳞','传奇舰船主炮核','深海星泪神石','220–400金海渊藏']},
+{id:'dg_celestial_vault',n:'九阶·苍穹星蚀裁决圣殿（Lv.85–95+ 终局团本）',lv:90,env:'高空星蚀裂隙核心·🌌星蚀律法(单回合禁复技/同步破四象石碑)',loots:['【神话】创世星核','全属性突破圣印','终局史诗尊号','400–800金太古天库']},
 {id:'holy_crypt',n:'圣都旧城区古墓穴 · 封魔井（Lv.2–15）',lv:8,env:'圣都地下·阴冷死灵墓道',loots:['尸毒腺体','怨灵魂火碎屑','古代银币袋','【精铸】旧纪元佩剑']},
 {id:'wreck_sea',n:'迷雾沉船坟场（Lv.15–30）',lv:20,env:'东海外海·水下沉船群',loots:['沉船古银币箱','魔导舰炮残件','深海珍珠×3','【魔导】航海星盘']},
 {id:'atoll_abyss',n:'星陨环礁深渊（Lv.30–50）',lv:36,env:'东海极东·太古深渊秘塔',loots:['深海星泪×2','太古星陨金属','【史诗】海渊遗珍','专长残卷']},
@@ -1212,7 +1216,7 @@ return est.name+'{'+[est.zone,est.castle,'领民:'+est.pop+'人','民心:'+est.m
 
 function renderStudio(host,initTab,facHint,isModal){
 ensureCfCss();
-var _ei=parseInt(facHint,10);var state={tab:initTab||'forge',selIdx:0,ignoreBag:false,useBoost:false,useCharm:false,fac:facHint||'',cName:'',cType:'forge',cTier:1,cDesc:'',report:'',_comboBonus:0,_mpCut:1,_poisonBonus:false,fBait:'none',fRodOverride:-1,fPool:'auto',fLogs:[],fCasts:0,fMin:0,fExp:0,fVal:0,fUsedBaits:{},fCatches:[],fAuto:false,fTimer:null,galOpen:false,galQ:'',galFac:'all',aJob:'战士',aBr:'',aTarget:'player_main',aMode:'',aInitDone:false,eSub:'ov',eIdx:(isNaN(_ei)||_ei<0?0:_ei),eTargetName:(isNaN(_ei)&&facHint?String(facHint):''),eDrafts:{},eObj:null,eOrigBlds:null,eCostG:0,eVaultNetIn:0,eVaultSpend:0,eChanges:[],eCustLaw:'',eCustLawDesc:'',giftTo:'',whSnap:null,privInDone:{},whDirty:false,whSubmitted:false,selPub:{},selPrivOut:{},selPrivIn:{},trSel:'silk',trCap:50,dgId:'dg_mossmine',dgLight:true,dgScout:false,voyRt:'near',voyLeg:1,cartOpen:false,jSub:(initTab==='cloud'?'cloud':(initTab==='wiki'?'wiki':(initTab==='pigeon'?'pigeon':'ov'))),wikiCat:'exp',wikiQ:'',pigeonNote:'',grpMem:{craft:'forge',biz:'estate',adv:'fish',journal:'journal'}};if(state.tab==='cloud'||state.tab==='wiki'||state.tab==='pigeon'){state.jSub=state.tab;state.tab='journal';}function autoPickDungeon(){try{var _locD=String((getLatestStat()||{}).所在地||'');var _dMap=[['dg_mossmine',/苔石|狼嗥|荒草狼穴|灰岩狼穴/],['dg_sluice',/潮蚀|沉钟旧|水闸|断塔毒蛛/],['dg_sunspire',/炽沙|灼沙|太阳碑廊/],['dg_frostlair',/冰脊|龙眠寒窟|冰脊寒窟/],['dg_starabyss',/太古星辉|星辉裂隙|星辉神殿/],['holy_crypt',/古墓穴|旧城排水道|封魔井/],['wreck_sea',/沉船坟场|迷雾沉船/]];for(var _di=0;_di<_dMap.length;_di++){if(_dMap[_di][1].test(_locD)){state.dgId=_dMap[_di][0];break;}}}catch(e){}}if(state.tab==='dungeon')autoPickDungeon();if(isModal){topWin.__eldCfBeforeClose=function(){if(state.whDirty&&!state.whSubmitted&&state.whSnap){try{saveWhAll(JSON.parse(state.whSnap));}catch(e){}}};}
+var _ei=parseInt(facHint,10);var state={tab:initTab||'forge',selIdx:0,ignoreBag:false,useBoost:false,useCharm:false,fac:facHint||'',cName:'',cType:'forge',cTier:1,cDesc:'',report:'',_comboBonus:0,_mpCut:1,_poisonBonus:false,fBait:'none',fRodOverride:-1,fPool:'auto',fLogs:[],fCasts:0,fMin:0,fExp:0,fVal:0,fUsedBaits:{},fCatches:[],fAuto:false,fTimer:null,galOpen:false,galQ:'',galFac:'all',aJob:'战士',aBr:'',aTarget:'player_main',aMode:'',aInitDone:false,eSub:'ov',eIdx:(isNaN(_ei)||_ei<0?0:_ei),eTargetName:(isNaN(_ei)&&facHint?String(facHint):''),eDrafts:{},eObj:null,eOrigBlds:null,eCostG:0,eVaultNetIn:0,eVaultSpend:0,eChanges:[],eCustLaw:'',eCustLawDesc:'',giftTo:'',whSnap:null,privInDone:{},whDirty:false,whSubmitted:false,selPub:{},selPrivOut:{},selPrivIn:{},trSel:'silk',trCap:50,dgId:'dg_mossmine',dgLight:true,dgScout:false,voyRt:'near',voyLeg:1,cartOpen:false,jSub:(initTab==='cloud'?'cloud':(initTab==='wiki'?'wiki':(initTab==='pigeon'?'pigeon':'ov'))),wikiCat:'exp',wikiQ:'',pigeonNote:'',grpMem:{craft:'forge',biz:'estate',adv:'fish',journal:'journal'}};if(state.tab==='cloud'||state.tab==='wiki'||state.tab==='pigeon'){state.jSub=state.tab;state.tab='journal';}function autoPickDungeon(){try{var _locD=String((getLatestStat()||{}).所在地||'');var _dMap=[['dg_mossmine',/苔石|狼嗥|荒草狼穴|灰岩狼穴/],['dg_sluice',/潮蚀|沉钟旧|水闸|断塔毒蛛/],['dg_sunspire',/炽沙|灼沙|太阳碑廊/],['dg_frostlair',/冰脊|龙眠寒窟|冰脊寒窟/],['dg_starabyss',/太古星辉|星辉裂隙|星辉神殿/],['dg_bloodcrypt',/猩红.*血狱|沉骨回廊/],['dg_goldtomb',/太阳王陵|黄金王陵/],['dg_abyssal_trench',/海渊归墟|沉没古神殿|归墟海眼/],['dg_celestial_vault',/苍穹星蚀|裁决圣殿/],['holy_crypt',/古墓穴|旧城排水道|封魔井/],['wreck_sea',/沉船坟场|迷雾沉船/]];for(var _di=0;_di<_dMap.length;_di++){if(_dMap[_di][1].test(_locD)){state.dgId=_dMap[_di][0];break;}}}catch(e){}}if(state.tab==='dungeon')autoPickDungeon();if(isModal){topWin.__eldCfBeforeClose=function(){if(state.whDirty&&!state.whSubmitted&&state.whSnap){try{saveWhAll(JSON.parse(state.whSnap));}catch(e){}}};}
 function getActiveRec(){
 if(state.tab==='custom'){
 var tp=CUSTOM_TEMPLATES[state.cTier]||CUSTOM_TEMPLATES[1];
@@ -1374,13 +1378,13 @@ var _sfxOn=true,_autoBgmOn=false,_offCheckOn=true;
 try{_sfxOn=topWin.localStorage.getItem('eld_sfx_on')!=='0';_autoBgmOn=topWin.localStorage.getItem('eld_auto_bgm')==='1';_offCheckOn=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v7.0.2'):'V7.0.2（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v7.1.0'):'V7.1.0（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
 +'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
 +'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
-+'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 72 · 战斗 V3.12.2 · 562条世界书 · 含魔巢/门店/UID 531 防重名墙）<br>'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 73 · 战斗 V3.12.2 · 562条世界书 · 含魔巢/门店/UID 531 防重名墙）<br>'
 +'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
 +'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
 +'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
@@ -1478,7 +1482,7 @@ var _rumArr=[];try{var _cxR=topWin.SillyTavern&&topWin.SillyTavern.getContext&&t
 var _rumH=_rumArr.length?_rumArr.slice(-8).reverse().map(function(it){return '<div style="font-size:9.5px;padding:2px 0;border-bottom:1px dashed #2e2618;color:#e6d9b8;"><span style="color:#a6956c;">['+esc(it.t||'近期')+']</span> '+esc(it.e)+'</div>';}).join(''):'<div style="font-size:9.5px;color:#8a7a55;">暂无归档风闻；在酒馆或布告栏打听时自动收录【风闻/号外/传闻/通缉/商情异动】。</div>';
 var _pmap={};try{_pmap=JSON.parse(topWin.localStorage.getItem('eld_npc_portraits')||'{}')||{};}catch(e){}
 var _pKeys=Object.keys(_pmap);
-var _vnOn=true,_stOn=true,_cdnOn=true,_arrOn=true,_vnStyle='nai5b',_vnPins={};try{_vnOn=topWin.localStorage.getItem('eld_vn_dlg')!=='0';_stOn=topWin.localStorage.getItem('eld_vn_stage')!=='0';_cdnOn=topWin.localStorage.getItem('eld_vn_cdn')!=='0';_arrOn=topWin.localStorage.getItem('eld_loc_card')!=='0';_vnStyle=(typeof topWin.__eldGetVnStyle==='function')?topWin.__eldGetVnStyle():'nai5b';_vnPins=(typeof topWin.__eldGetVnPins==='function')?topWin.__eldGetVnPins():{};}catch(e){}var _pinCnt=Object.keys(_vnPins).length;var _mfInfo=topWin.__eldNai5Mf||null,_mfInfoB=topWin.__eldNai5bMf||null;var _p4Cnt=topWin.__eldPortrait4Set?Object.keys(topWin.__eldPortrait4Set).length:0;var _n5aTot=((_mfInfo&&_mfInfo.totalFiles)?_mfInfo.totalFiles:330)+(_p4Cnt*2);var _n5bTot=((_mfInfoB&&_mfInfoB.totalFiles)?_mfInfoB.totalFiles:445)+(_p4Cnt*2);var _allPicTot=((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||264)+_n5aTot+_n5bTot;var _mfStatTxt=(_mfInfo&&_mfInfo.totalFiles&&_mfInfoB&&_mfInfoB.totalFiles)?('双索引就绪：风A '+(_mfInfo.multiCount+_p4Cnt)+'双/'+_n5aTot+'张 · 风B '+(_mfInfoB.multiCount+_p4Cnt)+'双/'+_n5bTot+'张'):((_mfInfo&&_mfInfo.totalFiles)?('风A已就绪('+_mfInfo.multiCount+'双) · 风B按需加载'):((_mfInfoB&&_mfInfoB.totalFiles)?('风B已就绪('+_mfInfoB.multiCount+'双) · 风A按需加载'):'双索引按需加载（未就绪时仅拉主图零404）'));
+var _vnOn=true,_stOn=true,_cdnOn=true,_arrOn=true,_vnStyle='nai5b',_vnPins={};try{_vnOn=topWin.localStorage.getItem('eld_vn_dlg')!=='0';_stOn=topWin.localStorage.getItem('eld_vn_stage')!=='0';_cdnOn=topWin.localStorage.getItem('eld_vn_cdn')!=='0';_arrOn=topWin.localStorage.getItem('eld_loc_card')!=='0';_vnStyle=(typeof topWin.__eldGetVnStyle==='function')?topWin.__eldGetVnStyle():'nai5b';_vnPins=(typeof topWin.__eldGetVnPins==='function')?topWin.__eldGetVnPins():{};}catch(e){}var _pinCnt=Object.keys(_vnPins).length;var _mfInfo=topWin.__eldNai5Mf||null,_mfInfoB=topWin.__eldNai5bMf||null;var _p4Cnt=topWin.__eldPortrait4Set?Object.keys(topWin.__eldPortrait4Set).length:0;var _n5aTot=((_mfInfo&&_mfInfo.totalFiles)?_mfInfo.totalFiles:330)+(_p4Cnt*2);var _n5bTot=((_mfInfoB&&_mfInfoB.totalFiles)?_mfInfoB.totalFiles:445)+(_p4Cnt*2);var _allPicTot=((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||286)+_n5aTot+_n5bTot;var _mfStatTxt=(_mfInfo&&_mfInfo.totalFiles&&_mfInfoB&&_mfInfoB.totalFiles)?('双索引就绪：风A '+(_mfInfo.multiCount+_p4Cnt)+'双/'+_n5aTot+'张 · 风B '+(_mfInfoB.multiCount+_p4Cnt)+'双/'+_n5bTot+'张'):((_mfInfo&&_mfInfo.totalFiles)?('风A已就绪('+_mfInfo.multiCount+'双) · 风B按需加载'):((_mfInfoB&&_mfInfoB.totalFiles)?('风B已就绪('+_mfInfoB.multiCount+'双) · 风A按需加载'):'双索引按需加载（未就绪时仅拉主图零404）'));
 function _buildGalGridHtml(qStr,facK){
 var all=(Array.isArray(topWin.__eldPortraitSet)?topWin.__eldPortraitSet:[]),fm=topWin.__eldNpcFac||{},ft=topWin.__eldFacTheme||{};
 var q=String(qStr||'').trim().toLowerCase();
@@ -1517,19 +1521,19 @@ return '<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;co
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="cdn-toggle" style="padding:2px 6px;">官方图床：'+(_cdnOn?'✅开':'⚪关')+'</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="arr-toggle" style="padding:2px 6px;">抵达名片：'+(_arrOn?'✅开':'⚪关')+'</button>'
 +'</div></div>'
-+'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 381 张实景横幅（含维涅齐亚 20 张水城昼夜实景 + 8 岁时庆典 · 四仓全锁 40 位 commit 防 403 · 四线 CDN）；V7.0 维涅齐亚 10 位新 NPC 立绘筹备中（已安全留空无破图）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
++'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||286)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 419 张实景横幅 ＋ 15 张岁时庆典大景 ＋ 3 张高清重绘舆图（四仓全锁 40 位 commit 防 403 · 四线 CDN · 全卡 286 位具名 NPC 立绘 100% 满配无留空！）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
 +'<div style="display:grid;grid-template-columns:90px 1fr;gap:4px;margin-bottom:4px;">'
 +'<input id="cf-npc-nm" class="eld-cf-inp" placeholder="NPC名(如科莱特)">'
 +'<input id="cf-npc-url" class="eld-cf-inp" placeholder="图片直链 https://...（留空点保存则清除）"></div>'
 +'<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="npc-save" style="border-color:#72a4cc;color:#d6ecff;">💾 保存立绘直链</button>'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="gal-toggle" style="border-color:#c9a24a;color:#ffe699;">'+(state.galOpen?'▾ 收起内置图鉴':'▸ 检索 '+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||252)+' 位内置图鉴')+'</button>'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="fest-gal" style="border-color:#f0cf78;color:#fff2c2;background:#2b200e;">🎉 8大庆典画廊</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="gal-toggle" style="border-color:#c9a24a;color:#ffe699;">'+(state.galOpen?'▾ 收起内置图鉴':'▸ 检索 '+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||286)+' 位内置图鉴')+'</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="fest-gal" style="border-color:#f0cf78;color:#fff2c2;background:#2b200e;">🎉 15大庆典画廊</button>'
 +'<span style="font-size:9px;color:#8fb8d6;">已自定义 '+_pKeys.length+' 位</span></div>'
 +_custListH
 +(state.galOpen?('<div style="margin-top:6px;padding-top:5px;border-top:1px dashed #2e455c;">'
 +'<input id="cf-gal-q" class="eld-cf-inp" placeholder="输入人名检索（按需点选才加载大图，平时 0 内存）" value="'+esc(state.galQ||'')+'" style="margin-bottom:4px;">'
-+'<div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:2px;">'+[['all','全部'],['h','⚜️帝国'],['d','🐉龙族'],['m','🦇魔族'],['e','🌿精灵'],['s','🌊海洋'],['c','✨星域/云羊'],['n','⚖️中立']].map(function(fp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-fac" data-gal-fac="'+fp[0]+'" style="padding:1px 5px;font-size:8.5px;'+(state.galFac===fp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+fp[1]+'</button>';}).join('')+'</div>'
++'<div style="display:flex;gap:3px;flex-wrap:wrap;margin-bottom:2px;">'+[['all','全部'],['h','⚜️帝国'],['d','🐉龙族'],['m','🦇魔族'],['e','🌿精灵'],['s','🌊海洋'],['c','✨星域/云羊'],['v','🪞镜海'],['n','⚖️中立']].map(function(fp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="gal-fac" data-gal-fac="'+fp[0]+'" style="padding:1px 5px;font-size:8.5px;'+(state.galFac===fp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+fp[1]+'</button>';}).join('')+'</div>'
 +'<div id="cf-gal-grid">'+_buildGalGridHtml(state.galQ,state.galFac)+'</div></div>'):'')
 +'</div>';
 })();
@@ -1872,7 +1876,55 @@ _prtTariffBox='<div style="background:#0c1c24;border:1px solid #3ea0b5;border-ra
 }
 var buffStrip='<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;">'+ec.buffs.map(function(bf){return '<span style="font-size:9px;padding:1px 5px;border-radius:2px;background:#14100a;border:1px solid '+bf.c+';color:'+bf.c+';">'+esc(bf.t)+'</span>';}).join('')+'</div>';
 var nbrArr=(Array.isArray(st.邻领)?st.邻领:[]);
-var nbrBox=nbrArr.length?('<div style="background:#0d0e17;border:1px solid #485085;border-radius:3px;padding:6px 8px;margin-top:6px;font-size:10px;"><div style="color:#b8c7ff;font-weight:bold;margin-bottom:4px;">🗺️ 周边邻领外交速览（'+nbrArr.length+'位可交互邻主）</div>'+nbrArr.map(function(ns,ni){var nNm=String(ns).split('{')[0].trim(),nIn=String(ns).slice(String(ns).indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);var ld=nIn[1]||'',rl=nIn[2]||'';return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #252947;"><div style="min-width:0;"><strong style="color:#dce2ff;">'+esc(nNm)+'</strong> <span style="color:#9da8e0;font-size:9px;">'+esc(ld)+' · '+esc(rl)+'</span></div><div style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-nbr-act="trade:'+ni+'" style="padding:1px 5px;font-size:9px;">🤝通商</button><button type="button" class="eld-cf-sbtn" data-nbr-act="ally:'+ni+'" style="padding:1px 5px;font-size:9px;">🛡️联防</button></div></div>';}).join('')+'</div>'):'';
+var _eldEstDom=function(e){
+var ez=String((e&&e.name||'')+' '+(e&&e.zone||'')+' '+(e&&e.castle||''));
+if(e.kind==='drg')return 'drg';
+if(e.kind==='bld')return 'bld';
+if(e.kind==='lair')return 'lair';
+if(e.kind==='prt'||e.kind==='sea')return 'sea';
+if(/维涅齐亚|镜海|运河/.test(ez))return 'ven';
+if(/荒漠|赤沙|绯砂|沙棘|盐泉|红岩狮|枯骨/.test(ez))return 'des';
+if(e.kind==='free')return /极北|雪山/.test(ez)?'drg':(/永夜|魔境|黑暗/.test(ez)?'bld':'free');
+if(e.kind==='shp')return /跨区|跨陆/.test(ez)?'shp_cross':'man';
+return 'man';
+};
+var _eldNbrDom=function(ns){
+var s=String(ns||'');
+if(/龙庭|龙巢|龙脊|赤焰|极北|雪线|冰脊|霜花|霜焰|白龙|红龙|黑龙|法芙娜|阿斯塔莉亚|银霜/.test(s))return 'drg';
+if(/绯月|苍月|暗影|永夜|魔宫|血堡|血雾|紫雾|暗精灵|黑曜|蕾蒂西亚|卡蜜拉|莫甘娜/.test(s))return 'bld';
+if(/魔窟|魔巢|腐骨|灰岩|哥布林|豺狼|黑暗森林|盘蛇|骸骨荒原|暮色峡谷|魔物/.test(s))return 'lair';
+if(/维涅齐亚|镜海|大运河|总督府|黑天鹅|海月/.test(s))return 'ven';
+if(/荒漠|赤沙|绯砂|绿洲|沙棘|盐泉|红岩狮|枯骨|赤蝎|绯夜/.test(s))return 'des';
+if(/东海|银锚|潮风|月钩|蔚蓝|碎星|人鱼|黑礁|断锚|潮歌|风帆|海湾|海港|岛/.test(s))return 'sea';
+if(/白露|铁橡|银桥|晨风|金穗|黑荆棘|白狮|静铃|黑礁海崖|月影|白石天平|月光晚风|琉璃泉|曜金星辉|帝国|圣都|圣庄|男爵|子爵|伯爵|侯爵|公爵|圣赐|内环|中环|西境|橡木|晨钟|奥蕾莉亚|赛西莉亚|薇薇安|奥古斯都|洛兰|加雷斯|克蕾雅/.test(s))return 'man';
+if(/罗布尔|化外|灰风|自由领|自由寨|边境/.test(s))return 'free';
+return 'unk';
+};
+var _myDom=_eldEstDom(est),_matchedNbrs=[],_hiddenNbrN=0;
+nbrArr.forEach(function(ns,ni){
+var _s=String(ns||'');
+var _ownM=_s.match(/(?:所属|属|邻接|关联)[：:@]\s*([^|｜}\]]+)/);
+var _ok=false;
+if(_ownM){
+var _ow=_ownM[1].trim();
+_ok=(est.name.indexOf(_ow)!==-1||_ow.indexOf(est.name)!==-1);
+}else{
+var _nd=_eldNbrDom(_s);
+if(_myDom==='drg')_ok=(_nd==='drg');
+else if(_myDom==='bld')_ok=(_nd==='bld'||_nd==='lair');
+else if(_myDom==='lair')_ok=(_nd==='lair'||_nd==='free'||_nd==='bld');
+else if(_myDom==='sea')_ok=(_nd==='sea'||_nd==='ven');
+else if(_myDom==='ven')_ok=(_nd==='ven'||_nd==='sea');
+else if(_myDom==='des')_ok=(_nd==='des'||_nd==='free');
+else if(_myDom==='free')_ok=(_nd==='free'||_nd==='man'||_nd==='lair'||_nd==='des');
+else if(_myDom==='shp_cross')_ok=(_nd==='man'||_nd==='free'||_nd==='des'||_nd==='sea');
+else _ok=(_nd==='man'||_nd==='free'||(_nd==='drg'&&est.isHoly&&/龙堡|霜铁|北线/.test(est.name+est.zone))||(_nd==='unk'&&ests.length<=1));
+}
+if(_ok)_matchedNbrs.push({ns:_s,ni:ni});else _hiddenNbrN++;
+});
+var _dipLbl1=_myDom==='drg'?'🐉龙域互市':(_myDom==='bld'?'🩸血庭互市':(_myDom==='lair'?'👹黑窖交易':(_myDom==='sea'?'⚓通航互市':'🤝通商')));
+var _dipLbl2=_myDom==='drg'?'🛡️龙庭联防':(_myDom==='bld'?'🦇暗夜盟约':(_myDom==='lair'?'⚔️巢域结盟':(_myDom==='sea'?'🛡️海路护航':'🛡️联防')));
+var nbrBox=(_matchedNbrs.length||_hiddenNbrN)?('<div style="background:#0d0e17;border:1px solid #485085;border-radius:3px;padding:6px 8px;margin-top:6px;font-size:10px;"><div style="color:#b8c7ff;font-weight:bold;margin-bottom:4px;">🗺️ 【'+esc(est.name)+'】同域邻领外交速览（'+_matchedNbrs.length+'位可交互'+(_hiddenNbrN?' · 已隔离 '+_hiddenNbrN+' 处跨区邻领':'')+'）</div>'+(_matchedNbrs.length?_matchedNbrs.map(function(it){var ns=it.ns,ni=it.ni,nNm=ns.split('{')[0].trim(),nIn=ns.slice(ns.indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);var ld=nIn[1]||'',rl=nIn[2]||'';return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #252947;"><div style="min-width:0;"><strong style="color:#dce2ff;">'+esc(nNm)+'</strong> <span style="color:#9da8e0;font-size:9px;">'+esc(ld)+' · '+esc(rl)+'</span></div><div style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-nbr-act="trade:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl1+'</button><button type="button" class="eld-cf-sbtn" data-nbr-act="ally:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl2+'</button></div></div>';}).join(''):'<div style="color:#8f96b8;font-size:9.5px;padding:2px 0;">当前资产所在域（'+esc(est.zone)+'）暂无直接相邻的邻领；其余 '+_hiddenNbrN+' 处邻领归属名下其他领地，已自动隔离防串台。</div>')+'</div>'):'';
 var _estBanH='';
 (function(){
 if(typeof topWin.__eldGetLocBannerUrls!=='function')return;
@@ -1897,7 +1949,7 @@ else if(est.kind==='sea'){_eCid=(est.assetLv||1)>=2?'est_ship_brig':'est_ship_sl
 else if(est.kind==='shp'){_eCid=(est.assetLv||1)>=2?'est_guild_cross':'est_shop_mid';_eFac='n';}
 else if(est.kind==='bld'){_eCid='est_blood_manor';_eFac='m';}
 else if(est.kind==='drg'){_eCid=(est.assetLv||1)>=2?'est_drg_keep':'est_drg_cliff';_eFac='d';}
-else if(est.kind==='lair'){_eCid=/史莱姆|溶洞|凝胶/.test(_en)?'slime_cavern':(/冥府|白骨|骸骨|亡灵|不死|幽魂|怨灵/.test(_en)?'bone_wastes':(/梦魇|裂梦/.test(_en)?'dream_abyss':(/腐骨|灰岩/.test(_en)?'rotbone_hills':(/蛛|阿剌克涅|黑暗森林/.test(_en)?'dark_forest':((est.assetLv||1)>=4?'abyss_canyon':'rotbone_hills')))));_eFac='m';}
+else if(est.kind==='lair'){_eCid=(topWin.__eldV710LocReady?((est.assetLv||1)>=3?'est_lair_citadel':'est_lair_cave'):(/史莱姆|溶洞|凝胶/.test(_en)?'slime_cavern':(/冥府|白骨|骸骨|亡灵|不死|幽魂|怨灵/.test(_en)?'bone_wastes':(/梦魇|裂梦/.test(_en)?'dream_abyss':(/腐骨|灰岩/.test(_en)?'rotbone_hills':(/蛛|阿剌克涅|黑暗森林/.test(_en)?'dark_forest':((est.assetLv||1)>=4?'abyss_canyon':'rotbone_hills')))))));_eFac='m';}
 else if(est.kind==='free'){_eCid='est_freehold';_eFac='n';}
 else{_eCid=est.isHoly?(/龙/.test(_en)?'est_holydk_fort':'est_holy_grant'):((est.assetLv||1)>=4?'est_count_inner':((est.assetLv||1)>=3?'est_viscount_mid':'est_baron_west'));_eFac='h';}
 var _eWantNt=!!(typeof topWin.__eldIsNightTime==='function'&&topWin.__eldIsNightTime(st.时间||'')&&topWin.__eldNightSet&&topWin.__eldNightSet[_eCid]);
@@ -2186,7 +2238,13 @@ var nbrActEl=t.closest&&t.closest('[data-nbr-act]');
 if(nbrActEl&&state.eObj){
 var nPs=nbrActEl.getAttribute('data-nbr-act').split(':'),nKind=nPs[0],nIdx=parseInt(nPs[1],10);
 var stN=getLatestStat(),nRaw=(Array.isArray(stN.邻领)?stN.邻领:[])[nIdx];
-if(nRaw){var nNm=String(nRaw).split('{')[0].trim();state.eChanges.push('向邻领【'+nNm+(nKind==='trade'?'】派使商议通商互市与余粮换货':'】派使提议双边联防协定'));state.report='';draw();}
+if(nRaw){
+var nNm=String(nRaw).split('{')[0].trim(),_eN=state.eObj.name,_eK=state.eObj.kind;
+var _tAct=_eK==='drg'?'遣眷属商议龙域互市与魔晶易货':(_eK==='bld'?'遣血使商议暗夜血庭互市':(_eK==='lair'?'遣头目商议黑窖易货与掠道分账':(_eK==='prt'||_eK==='sea'?'派船队商议通航互市与免税泊位':'派使商议通商互市与余粮换货')));
+var _aAct=_eK==='drg'?'提议龙域守望与雪线联防协定':(_eK==='bld'?'提议永夜暗影互助盟约':(_eK==='lair'?'提议荒野巢域互不侵犯协定':(_eK==='prt'||_eK==='sea'?'提议东海航路联合护航协定':'派使提议双边联防协定')));
+state.eChanges.push('由【'+_eN+'】向同域邻领【'+nNm+'】'+(nKind==='trade'?_tAct:_aAct));
+state.report='';draw();
+}
 return;
 }
 var delClEl=t.closest&&t.closest('[data-del-claw]');

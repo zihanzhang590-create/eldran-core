@@ -2,26 +2,27 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.0.2",
-  "tag": "v7.0.2",
-  "updated_at": "2026-12-24",
+  "version": "7.1.0",
+  "tag": "v7.1.0",
+  "updated_at": "2026-12-25",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 72,
-    "data_v": "7020",
-    "prose_v": "7020",
+    "core_ver": 73,
+    "data_v": "7100",
+    "prose_v": "7100",
     "battle_ver": "3.12.2",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.0.2完整版",
-    "worldbook_entries": 562,
-    "worldbook_max_uid": 561,
-    "total_location_images": 381,
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.1.0完整版",
+    "worldbook_entries": 576,
+    "worldbook_max_uid": 575,
+    "total_location_images": 419,
     "preserve_user_uids": [
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 264,
-    "total_portrait_images": 1087,
-    "total_venizia_npcs_pending_portraits": 10
+    "total_portrait_chars": 286,
+    "total_portrait_images": 1197,
+    "total_venizia_npcs_pending_portraits": 0,
+    "total_festival_images": 15
   },
   "cdn_order": [
     "https://testingcf.jsdelivr.net/gh/",
@@ -32,38 +33,38 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.0.2",
+      "ver": "7.1.0",
       "auto_update": true,
-      "size": 793250,
-      "sha256": "0301367f105d1a0828b5220cf25543c459a82ff5b1ff1d3df19fc11f0aa073fa"
+      "size": 816526,
+      "sha256": "3c5681af17098bff7a9ee860d9d9b260b7aefb782f15e77e0b5f036c44c8f48f"
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.0.2",
+      "ver": "7.1.0",
       "auto_update": true,
-      "size": 194305,
-      "sha256": "40f51d925aa9a741aae3634997c75b3bb9f253554d03d84282efc4f8d48742c7"
+      "size": 202179,
+      "sha256": "8b92ea4992615c5657eaae6404abbdc14f9ebb8c033c49ea5cca5802e9c13fb9"
     },
     "st": {
       "file": "st.js",
-      "ver": "7.0.2",
+      "ver": "7.1.0",
       "auto_update": true,
-      "size": 403919,
-      "sha256": "9fbd95d3431186a637f275ddb38322caf9091c6ad148fe5abe0abd6013e5d394"
+      "size": 409417,
+      "sha256": "6ca17fdcff8b0bb50f5f5556f39b8963d36d57eb87c5ab4ee9e11308d5d3e4e9"
     },
     "bt": {
       "file": "bt.js",
       "ver": "3.12.2",
       "auto_update": true,
-      "size": 280310,
-      "sha256": "1314832e481c3afdacd512881ae4300a318634bd5ff71f48313b0e6094674cb5"
+      "size": 280510,
+      "sha256": "19ad8550206eb39fb6b9d8a5190c057eeda64061d661deda98f294328614c7ea"
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.0.2",
+      "ver": "7.1.0",
       "auto_update": true,
-      "size": 351268,
-      "sha256": "64eb25676b13150a178065f9c8313713481b90fb6d88304c7db4a13cd8ce3d2e"
+      "size": 354643,
+      "sha256": "c68bfe85a6d74123be512fb00095ea061f781b9e789a10fd9b0e588a65d9fc99"
     },
     "cc_css": {
       "file": "cc.css",
@@ -74,11 +75,11 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.0.2",
+      "ver": "7.1.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2068733,
-      "sha256": "9a5741286434ab4be937dc51ca2568239d83ff4c2e48a5aabeb9cd5df4f526ed"
+      "size": 2114002,
+      "sha256": "cadda5cca4758294aeb4700334ad79734b9921700e42ed51dfc8fa153c21cefd"
     }
   },
   "asset_repos": {
@@ -121,12 +122,26 @@
         "batch_e": "a662a004",
         "portraits_v672_12chars_60": "4624aed046c16ec7846411c0cb83fcb8b638ff0b",
         "venizia_locations_20_and_maps_2": "2a4d5ac23ecd63572a09b015742de4a6f4f7e945",
-        "eldran_world_map_v7": "106f4692afea8549213c83d9000cbbe606e207b2"
+        "eldran_world_map_v7": "106f4692afea8549213c83d9000cbbe606e207b2",
+        "v710_locations_38_and_fest_7": "cdd703f58eddc1ed4c628d6ab652cbe2c939c0ea",
+        "portraits_v710_all_34chars_170": "e2a7a7f3ebb9b0be7bb8ff5bab207381621c76a1"
       },
-      "notes": "含 139 张艾大陆实景 WebP（a662a004...）＋ V6.7.2 12位NPC 60张立绘（4624aed0...）＋ V7.0.0 维涅齐亚20张实景与2张地图（2a4d5ac2...）＋ V7.0.2 Muse全新重绘1600×900艾尔德兰主大陆高清版图（106f4692...），全验 HTTP 200。"
+      "notes": "含 139 张艾大陆实景（a662a004...）＋ 维涅齐亚 20 实景+2 图（2a4d5ac2...）＋ 艾大陆重绘版图（106f4692...）＋ V7.1.0 新增 38 张实景与 7 张节庆大景（cdd703f5...）＋ 全量 34 位 NPC（原12+维涅齐亚10+V7.1.0东海沙漠王陵12）170 张三画风满配立绘（e2a7a7f3...），全验 HTTP 200。"
     }
   },
   "changelog": [
+    {
+      "version": "7.1.0",
+      "date": "2026-12-25",
+      "title": "东海六妹舰队 · 赤沙五村与跑商剧本 · 六至九阶终局地牢 · 全卡286位1197张立绘0留空大圆满 · 419实景与15大庆典",
+      "highlights": [
+        "🖼️ 全卡 286 位具名 NPC 立绘 100% 满配大圆满（新增 22 位 × 5 = 110 张 WebP，总计 1,197 张，0 留空！）：一次性实装 V7.1.0 新增 12 位（东海 6 妹＋沙漠 5 妹＋黄金王陵圣女）与 V7.0.0 维涅齐亚 10 位全员三画风满配立绘（锁 eldran-assets-4@e2a7a7f3...），手账图鉴同步新增「🪞镜海」筛选与 15 大庆典画廊。",
+        "🌄 新增 45 张全境实景与庆典大景（锁 eldran-assets-4@cdd703f5...，全卡 419 实景 + 15 庆典）：补齐世界总览 4 大宏观昼夜景、维涅齐亚 2 外岛昼夜、7 大新节庆、4 座高阶地牢＋第 8 奇观【太古魔渊王座】、沙漠 4 标志建筑、苍穹东海 4 专属景与魔巢 2 阶私产横幅。",
+        "⚓ 东海航海扩充（6 位可招募女船员）：新增芙萝伦丝（总舵手）、玛蒂尔达（首席炮长）、斯卡蕾特（黑帆猫裔女船长）、佩拉（珊瑚打捞人鱼妹）、科琳娜（垂耳兔蒸汽船匠）、奈丽雅（浪涛海风女祭司），覆盖东海六港彻底告别开船缺妹。",
+        "🐪 黄金剧本新增「鎏金沙海 · 荒漠商队大亨」＋ 沙漠五村民俗大丰富（世界书 576 条 · UID 531 扩至 286 人）：一键沙棘驿随雅斯敏启程跑商，深度扩充星月古井（阿米拉）、红岩狮垒（塔玛拉）、琥珀盐泉（迦娜）、枯骨沙峡（娜迪亚）活动特产，新增【5/22–24 星井月泉沐盐节】与【8/18–20 赤沙流火节】。",
+        "🗝️ 新增 4 座高等级终局地牢（Lv.45–95+ · 九大地牢）＋ 两大核心体验修复（0 正则变动）：新增 6 阶猩红灾厄血狱、7 阶沉沙黄金太阳王陵（守墓圣女妮菲塔丽）、8 阶海渊归墟古神殿、9 阶苍穹星蚀裁决圣殿；彻底修复多资产（龙巢＋庄园）邻领外交串台与魔巢/门店折叠卡双列网格排版。"
+      ]
+    },
     {
       "version": "7.0.2",
       "date": "2026-12-24",
