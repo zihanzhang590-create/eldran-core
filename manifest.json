@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.4.1",
-  "tag": "v7.4.1",
+  "version": "7.4.2",
+  "tag": "v7.4.2",
   "updated_at": "2026-12-26",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 80,
-    "data_v": "7410",
-    "prose_v": "7410",
-    "battle_ver": "3.13.2",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.4.1完整版",
+    "core_ver": 81,
+    "data_v": "7420",
+    "prose_v": "7420",
+    "battle_ver": "3.13.3",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.4.2完整版",
     "worldbook_entries": 638,
     "worldbook_max_uid": 637,
     "total_location_images": 461,
@@ -37,60 +37,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.4.1",
+      "ver": "7.4.2",
       "auto_update": true,
-      "size": 835911,
-      "sha256": "5553f449b32d53c80dc49012861f9b85cf2423c89354e4a8bef764e75e33e660",
-      "bytes": 906338
+      "size": 909752,
+      "sha256": "67ac8c9c82467c9fc4e2d12eb46b5ff317a764dec0e5ea312cb9ca81a2718d2c",
+      "bytes": 909752
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.4.1",
+      "ver": "7.4.2",
       "auto_update": true,
-      "size": 216193,
-      "sha256": "628211ffb705b05a163a3d85fee49523dcac71d078e1b8c4e5e369e89c1e8ef5",
-      "bytes": 247713
+      "size": 251026,
+      "sha256": "a4193249ed530d2b3373d166559d3be2d0124a000ded8e74ec59a4969ac64083",
+      "bytes": 251026
     },
     "st": {
       "file": "st.js",
-      "ver": "7.4.1",
+      "ver": "7.4.2",
       "auto_update": true,
-      "size": 416890,
-      "sha256": "91bf77d85d0eb968145a8bf6bb4fef6bc3d42560ef2497059ae32ddc672e903c",
-      "bytes": 419983
+      "size": 421384,
+      "sha256": "b7ecbf29188ab313450673f0be6d94e06df2e42849158c3455427dc5ca2dd835",
+      "bytes": 421384
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.13.2",
+      "ver": "3.13.3",
       "auto_update": true,
-      "size": 292652,
-      "sha256": "407b793c366b1c7cffa4265f96552567022bb8c2e3ea7f7b15e12594742ad4d2",
-      "bytes": 298546
+      "size": 298707,
+      "sha256": "f2f653649c5146636a561c97e5fc4e5f0cb8e33e92c3da552f61dac8df8e1ed9",
+      "bytes": 298707
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.4.1",
+      "ver": "7.4.2",
       "auto_update": true,
-      "size": 364015,
-      "sha256": "d9243be2fb11366766d5e721e212150fb242a050353b1a4121937747cca74a47",
-      "bytes": 379643
+      "size": 380046,
+      "sha256": "dfd4abd63a898b246b7ca84c8dd95557b03ba146a2d6c1e162ee29e7af7175e8",
+      "bytes": 380046
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.4.1",
+      "ver": "7.4.2",
       "auto_update": true,
-      "size": 13410,
-      "sha256": "8919690d827da588bd5af376866b0c3ea8aaecc65e2c91b9ead04f716c99cf8f",
+      "size": 13506,
+      "sha256": "77d3812c0c02e95d37fad0a9b60a5b264d570629f0da5c46fe31dbc944e6cbbb",
       "bytes": 13506
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.4.1",
+      "ver": "7.4.2",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2205082,
-      "sha256": "545108036496a6a0e1ada584bd29950d6d3696e27b1f83703ffa416c345aaeb2",
-      "bytes": 2315566
+      "size": 2318880,
+      "sha256": "67d9dd5da18cba403b7bc387cedac282b4cbdbe3c9d7e0ce67cb6e5b0b46ce8e",
+      "bytes": 2318880
     }
   },
   "asset_repos": {
@@ -157,6 +157,16 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.4.2",
+      "date": "2026-12-26",
+      "title": "【白百合庄园面板BUG根治 · 全脚本防崩修复 · 世界书全面校对润色】资产容错解析 · 战斗V3.13.3 · 炼狱压迫徽章 · 七圣与绝恶红颜标准专长",
+      "highlights": [
+        "🏰 根治「白百合圣赐庄园」等帝国领地无法打开政务与双仓面板的 BUG（st.js + core.js + hb.js）：新增花括号深度感知资产切分器，放宽 AI 写简版字段（如 `人口:120` 替代 `领民:120人` 或省略末段）时的领地识别容错并收紧魔巢误判；同步修复单领地崩溃（`rawEsts.length`）、`人口:N` 顶栏双列折叠布局、`马厩` 设施识别、繁简/简称目标直达及手札地图门店/魔巢/化外角标。",
+        "⚔️ 战斗 V3.13.3（bt.js）与全脚本隐蔽崩溃全面排雷：修复祭司治疗 `applyH` 引用未定义变量 `u` 崩溃、军团生成 `mkLeg` 引用未定义 `race` 崩溃，全链路补传 `race` 以真实结算【曜角太古真魔】与【炼狱四族】血脉数值并清除 `KMP` 重复键；修复状态栏（core.js）炽渊炼狱压迫徽章误调不存在 `gV(...)` 导致的静默失效并补齐默认五维声望（炼狱 0）与魔巢主栏按钮归属；修复捏人面板（cc.js）快捷剧本 `q_free`（化外荒岭）/`q_port`（独立海湾港）开局领地闭包隔离、纯灵体降级 `writeArchEntry` 作用域报错及 `_spBadge` 禁用竖线；权柄页签（st.js）新增【曜角太古真魔】独立血脉卡。",
+        "📚 世界书全量校对、去重与润色（worldbook.json · 638 条）：补齐 UID 6 初始骨架 `声望.炼狱: 0`；同步 UID 5 状态栏铁律（曜角真魔与炼狱四族经验/血蓝公式、8 类资产+独立门店、白百合圣赐庄园 10 段完整范例）；全库清零过时旧计数与旧版本号（四维→五维声望、七类/七奇观→八类/八奇观、五大地牢→九大地牢、战斗统一 V3.13.3）；清洗 UID 479/15/335 及多位 NPC 括号内禁用竖线（`｜`→`·`）；无损去重精简 UID 223 资产总纲；为帝都七圣·龙之子（UID 607–613）与 12 位 Lv.18+ 绝恶红颜（UID 626–637）补齐标准 UID 326 `【资质】`与`【专长】`。"
+      ]
+    },
     {
       "version": "7.4.1",
       "date": "2026-12-26",
