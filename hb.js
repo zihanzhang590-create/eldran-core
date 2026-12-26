@@ -243,13 +243,13 @@ var MAP_NODES = [
 {id:'anvil',n:'铁砧堡',x:52.8,y:26.8,l:'main',f:'中立',lv:'Lv.8–24',hub:'⚒️ 锻造之都(正轨)',npcs:'芙兰卡、布伦达、巴尔克',goods:'矮人淬火油、百炼冷钢、北境寒铁',note:'中立山岭矮人铸铁圣地，内藏奇观【地心天砧】。',kw:/铁砧堡|锻造之都|地心天砧|铁砧/},
 {id:'frostiron',n:'霜铁要塞',x:60.6,y:25.4,l:'main',f:'人族',lv:'Lv.14–38',hub:'北线长城·龙骑高塔',npcs:'希尔达、克蕾雅、霜翼',goods:'北境寒铁打火石、飞龙皮护腕',note:'帝国北线钢铁雄关与驯龙高塔，正式龙骑士考核点。',kw:/霜铁要塞|北线长城|驯龙高塔|白狮曙光|霜铁镇北|龙骑停机坪|飞龙高塔|北境防线|霜铁/},
 {id:'cloud_keep',n:'断云赤棘空堡',x:77.6,y:20.4,l:'main',f:'人族',lv:'Lv.40–86',hub:'圣·龙骑士传奇秘堡',npcs:'维蕾娜·圣罗兰、银龙露米娜',goods:'雪顶赤棘茶、星穹龙鳞',note:'圣都西北千尺裂云绝崖孤堡，传奇圣龙骑与社恐银龙隐居地。',kw:/断云赤棘空堡|断云空堡|赤棘空堡|裂云峰/},
-{id:'est_sdc_red',n:'赤焰圣冠庄园',x:83.6,y:26.8,l:'main',f:'人族',lv:'Lv.32',hub:'帝都圣龙庄园·单脉炽焰红',npcs:'赫斯缇亚（亦常偶遇于圣银演武场/晨曦广场）',goods:'红枫战马、焰纹淬火油、崖蜜红茶',note:'圣都东门外5公里东崖岬角（骑马20分钟），单脉炽焰红·圣·龙之子赫斯缇亚圣赐庄园。',k:/赤焰圣冠庄园|东崖岬角|赫斯缇亚/},
-{id:'est_sdc_white',n:'寒晶白鸽圣庄',x:80.5,y:24.4,l:'main',f:'人族',lv:'Lv.28',hub:'帝都圣龙庄园·单脉霜雪白',npcs:'克莉丝塔（亦常偶遇于圣都施疗院/大圣堂）',goods:'极北圣药、冰晶保鲜窖藏、霜丝织物',note:'圣都北门外7公里北麓雪松高坪（骑马25分钟），单脉霜雪白·圣·龙之子克莉丝塔圣赐庄园。',k:/寒晶白鸽圣庄|北麓高坪|克莉丝塔/},
-{id:'est_sdc_black',n:'雷曜黑石圣庄',x:75.8,y:26.2,l:'main',f:'人族',lv:'Lv.34',hub:'帝都圣龙庄园·单脉暗雷黑',npcs:'雷欧妮（亦常偶遇于审判庭驻所/星盘母殿）',goods:'雷纹附魔铁锭、防邪警哨阵盘',note:'圣都西北门外9公里玄岩长丘（骑马30分钟），单脉暗雷黑·圣·龙之子雷欧妮圣赐庄园。',k:/雷曜黑石圣庄|西北玄岩丘|雷欧妮/},
-{id:'est_sdc_frostfire',n:'辉金霜焰圣苑',x:83.4,y:22.8,l:'main',f:'人族',lv:'Lv.42',hub:'帝都圣龙庄园·双脉辉金霜焰',npcs:'阿芙罗拉（亦常偶遇于金鸢尾贵族区/圣火湾大剧场）',goods:'冰火双泉沙龙商脉、皇室高定丝绸、高纯魔晶',note:'圣都东北11公里白玉半岛岬顶（马车35分钟），双脉辉金霜焰·圣·龙之子阿芙罗拉圣赐圣苑。',k:/辉金霜焰圣苑|白玉半岛|阿芙罗拉/},
-{id:'est_sdc_thunderfire',n:'熔穹圣雷堡庄',x:84.4,y:30.8,l:'main',f:'人族',lv:'Lv.44',hub:'帝都圣龙庄园·双脉雷炎熔穹',npcs:'伊格妮丝（亦常偶遇于万国金秤大道/东海圣火港）',goods:'雷炎矿材冶炼、魔导武器坯料、海崖雷炮',note:'圣都东东南9公里白垩海蚀绝壁顶（骑马30分钟），双脉雷炎熔穹·圣·龙之子伊格妮丝圣赐堡庄。',k:/熔穹圣雷堡庄|白垩海崖|伊格妮丝/},
-{id:'est_sdc_frostbolt',n:'极夜冰雷圣邸',x:76.0,y:29.8,l:'main',f:'人族',lv:'Lv.40',hub:'帝都圣龙庄园·双脉极夜冰雷',npcs:'西尔维娜（亦常偶遇于皇家大图书馆/学者巷）',goods:'高阶魔导古卷、符文墨水、星象仪',note:'圣都西南8公里星辉松桦林坡（骑马30分钟），双脉极夜冰雷·圣·龙之子西尔维娜圣赐圣邸。',k:/极夜冰雷圣邸|星辉林坡|西尔维娜/},
-{id:'est_sdc_abyss',n:'圣渊黑玫庄园',x:81.2,y:32.8,l:'main',f:'人族',lv:'Lv.48',hub:'帝都圣龙庄园·深渊魔龙',npcs:'索拉娅（亦常偶遇于沉钟暗市/晚风谷南坡）',goods:'黑玫秘酒、抗暗蚀药剂、隐秘暗线情报',note:'圣都正南10公里黑岩幽谷断崖畔（骑马35分钟），深渊魔龙·圣·龙之子索拉娅（圣渊悖论）特赐庄园。',k:/圣渊黑玫庄园|黑岩幽谷|索拉娅/},
+{id:'est_sdc_red',n:'赤焰圣冠庄园',x:83.6,y:26.8,l:'main',f:'人族',lv:'Lv.32',hub:'帝都圣龙庄园·单脉炽焰红',npcs:'赫斯缇亚（亦常偶遇于圣银演武场/晨曦广场）',goods:'红枫战马、焰纹淬火油、崖蜜红茶',note:'圣都东门外5公里东崖岬角（骑马20分钟），单脉炽焰红·圣·龙之子赫斯缇亚圣赐庄园。',kw:/赤焰圣冠庄园|东崖岬角|赫斯缇亚/},
+{id:'est_sdc_white',n:'寒晶白鸽圣庄',x:80.5,y:24.4,l:'main',f:'人族',lv:'Lv.28',hub:'帝都圣龙庄园·单脉霜雪白',npcs:'克莉丝塔（亦常偶遇于圣都施疗院/大圣堂）',goods:'极北圣药、冰晶保鲜窖藏、霜丝织物',note:'圣都北门外7公里北麓雪松高坪（骑马25分钟），单脉霜雪白·圣·龙之子克莉丝塔圣赐庄园。',kw:/寒晶白鸽圣庄|北麓高坪|克莉丝塔/},
+{id:'est_sdc_black',n:'雷曜黑石圣庄',x:75.8,y:26.2,l:'main',f:'人族',lv:'Lv.34',hub:'帝都圣龙庄园·单脉暗雷黑',npcs:'雷欧妮（亦常偶遇于审判庭驻所/星盘母殿）',goods:'雷纹附魔铁锭、防邪警哨阵盘',note:'圣都西北门外9公里玄岩长丘（骑马30分钟），单脉暗雷黑·圣·龙之子雷欧妮圣赐庄园。',kw:/雷曜黑石圣庄|西北玄岩丘|雷欧妮/},
+{id:'est_sdc_frostfire',n:'辉金霜焰圣苑',x:83.4,y:22.8,l:'main',f:'人族',lv:'Lv.42',hub:'帝都圣龙庄园·双脉辉金霜焰',npcs:'阿芙罗拉（亦常偶遇于金鸢尾贵族区/圣火湾大剧场）',goods:'冰火双泉沙龙商脉、皇室高定丝绸、高纯魔晶',note:'圣都东北11公里白玉半岛岬顶（马车35分钟），双脉辉金霜焰·圣·龙之子阿芙罗拉圣赐圣苑。',kw:/辉金霜焰圣苑|白玉半岛|阿芙罗拉/},
+{id:'est_sdc_thunderfire',n:'熔穹圣雷堡庄',x:84.4,y:30.8,l:'main',f:'人族',lv:'Lv.44',hub:'帝都圣龙庄园·双脉雷炎熔穹',npcs:'伊格妮丝（亦常偶遇于万国金秤大道/东海圣火港）',goods:'雷炎矿材冶炼、魔导武器坯料、海崖雷炮',note:'圣都东东南9公里白垩海蚀绝壁顶（骑马30分钟），双脉雷炎熔穹·圣·龙之子伊格妮丝圣赐堡庄。',kw:/熔穹圣雷堡庄|白垩海崖|伊格妮丝/},
+{id:'est_sdc_frostbolt',n:'极夜冰雷圣邸',x:76.0,y:29.8,l:'main',f:'人族',lv:'Lv.40',hub:'帝都圣龙庄园·双脉极夜冰雷',npcs:'西尔维娜（亦常偶遇于皇家大图书馆/学者巷）',goods:'高阶魔导古卷、符文墨水、星象仪',note:'圣都西南8公里星辉松桦林坡（骑马30分钟），双脉极夜冰雷·圣·龙之子西尔维娜圣赐圣邸。',kw:/极夜冰雷圣邸|星辉林坡|西尔维娜/},
+{id:'est_sdc_abyss',n:'圣渊黑玫庄园',x:81.2,y:32.8,l:'main',f:'人族',lv:'Lv.48',hub:'帝都圣龙庄园·深渊魔龙',npcs:'索拉娅（亦常偶遇于沉钟暗市/晚风谷南坡）',goods:'黑玫秘酒、抗暗蚀药剂、隐秘暗线情报',note:'圣都正南10公里黑岩幽谷断崖畔（骑马35分钟），深渊魔龙·圣·龙之子索拉娅（圣渊悖论）特赐庄园。',kw:/圣渊黑玫庄园|黑岩幽谷|索拉娅/},
 {id:'holy_cap',n:'圣都·圣辉城',x:79.8,y:28.3,l:'main',f:'人族',lv:'Lv.1–95',hub:'帝国中枢/白石女仆公馆/晨露契约所',npcs:'伊莎贝拉、奥菲莉亚、艾莉希亚、赛西莉亚、薇薇安、罗莎琳德、莱拉、贝拉、玛格丽特、克莱尔、安洁、佩妮等',goods:'全大陆奇珍、大拍卖行、专属女仆、合法自愿契约',note:'白石三叠悬崖山城，顶悬白荆棘光环；中城设白石专属女仆公馆，外环设晨露自愿契约所（严禁非自愿虐待）。',kw:/圣都|圣辉城|圣城|白石之都|圣辉皇宫|蔷薇御花园|大圣堂|圣母寝殿|白百合禁区|白百合|圣银骑士团|白荆棘圣殿|圣银演武场|圣裔|内寝殿|晨曦广场|青铜钟楼|红瓦平民坊|钟声里|圣火港|圣火湾|晨露集市|晨露百货|金鸢尾|学者巷|常春藤|白石市政厅|高等法院|白石女仆公馆|白石专属女仆公馆|女仆公馆|白石执事行会|执事行会|晨露契约所|晨露自愿契约所|施疗院|救济院|收容所|慈幼|审判庭|督查院|巡查司|银铃旅店|白石工坊街|铁棘塔|金秤大道|皇家商会|铸币局|大拍卖行|皇家魔导|魔导学院|魔导塔|大图书馆|绯红丝绒|假面沙龙|官署|检控司|度支司|典仪院|审计署|黑礁海崖|黑礁庄园|白石天平|黑荆棘|月影白鸽|静铃符文|圣银蔷薇|圣枪白石|协会总署|星盘母殿|审判石碑|圣都内城|圣都中城|圣都下城|圣都外环/},
 {id:'aurelia',n:'奥蕾莉亚',x:73.2,y:30.2,l:'main',f:'人族',lv:'Lv.5–25',hub:'🧪 炼金之都/琉璃药香女仆馆',npcs:'艾薇琳、索菲亚、菲莉丝',goods:'星辉稳定剂、高纯魔药、药香草',note:'琉璃泉城，圣都西线门户与炼金公会总部。',kw:/奥蕾莉亚|琉璃泉城|琉璃泉|百草谷|琉璃药香|药香女仆|炼金公会|炼金之都|琉璃庄园|琉璃堡|曜金星辉|曜金庄园/},
 {id:'bell_city',n:'晨钟城·晚风谷',x:75.5,y:34.5,l:'main',f:'人族',lv:'Lv.4–22',hub:'内环粮仓与酿酒乡',npcs:'格温多琳、艾莉诺、赛西莉亚',goods:'晚风谷红酒、甜麦酒、金穗麦',note:'内环波浪麦海与白石葡萄梯田，毗邻白露溪圣泉修道院。',kw:/晨钟城|金穗原|晚风谷|琥珀酿酒|金穗庄园|金穗白玉|金穗堡|公爵堡|月光晚风|月光葡萄|紫薇晴坡|伯爵堡|内环腹地/},
@@ -452,10 +452,16 @@ return{path:path,hours:dist[toId]};
 }
 var MAP_LAYER_PARENT={
 sky_court:'centaur_plain',sky_sat:'centaur_plain',sky_fall:'centaur_plain',sky_thermal:'dragon_city',sky_keep:'cloud_keep',sky_halo:'holy_cap',sky_rift:'rift_lake',
-sea_anchor:'silveranchor',sea_tidewind:'tidewind',sea_moon:'moonhook',sea_crimson:'silveranchor',sea_wreck:'silveranchor',sea_atoll:'silveranchor',sea_azure:'azure_port',sea_starbay:'starbay_main',sea_mermaid:'starbay_main',sea_fogreef:'silveranchor',sea_brokenanchor:'silveranchor',sea_tidewhisper:'starbay_main',sea_sailbay:'silveranchor',
+sea_anchor:'silveranchor',sea_tidewind:'tidewind',sea_moon:'moonhook',sea_crimson:'silveranchor',sea_wreck:'silveranchor',sea_atoll:'silveranchor',sea_azure:'azure_port',sea_starbay:'starbay_main',sea_mermaid:'starbay_main',sea_fogreef:'silveranchor',sea_brokenanchor:'silveranchor',sea_tidewhisper:'starbay_main',sea_sailbay:'azure_port',
 und_drow:'world_tree',und_crack:'dark_forest',und_sewer:'holy_cap',und_prison:'holy_cap',und_temple:'centaur_plain',und_blood:'blood_castle',
-dg_mossmine:'robul',dg_sluice:'tidewind',dg_sunspire:'crimson_desert',dg_frostlair:'silverfrost',dg_starabyss:'centaur_plain',dg_bloodcrypt:'blood_castle',dg_goldtomb:'bone_gorge',dg_abyssal_trench:'silveranchor',dg_celestial_vault:'rift_lake',dg_bloodcrypt:'blood_castle',dg_goldtomb:'bone_gorge',dg_abyssal_trench:'silveranchor',dg_celestial_vault:'rift_lake'
+dg_mossmine:'robul',dg_sluice:'tidewind',dg_sunspire:'crimson_desert',dg_frostlair:'silverfrost',dg_starabyss:'centaur_plain',dg_bloodcrypt:'blood_castle',dg_goldtomb:'bone_gorge',dg_abyssal_trench:'silveranchor',dg_celestial_vault:'rift_lake'
 };
+var MAP_SEA_COASTAL={sea_anchor:1,sea_tidewind:1,sea_moon:1,sea_azure:1,sea_starbay:1,sea_sailbay:1};
+var MAP_SEA_OFFSHORE={sea_crimson:1,sea_wreck:1,sea_atoll:1,sea_fogreef:1,sea_brokenanchor:1,sea_tidewhisper:1};
+var MAP_SEA_DEEP={sea_wreck:1,sea_atoll:1,sea_brokenanchor:1};
+var MAP_COAST_PORTS={silveranchor:1,tidewind:1,moonhook:1,azure_port:1,starbay_main:1,freshscale:1,sea_anchor:1,sea_tidewind:1,sea_moon:1,sea_azure:1,sea_starbay:1,sea_sailbay:1};
+var MAP_OCEAN_HUBS={silveranchor:1,sea_anchor:1,sea_brokenanchor:1};
+var MAP_SKY_ISLES={sky_court:1,sky_sat:1,sky_fall:1};
 function eldMapDetectLoc(locStr,layerK){
 var s=String(locStr||'').trim();if(!s)return null;
 var cands=MAP_NODES.filter(function(nd){return !layerK||nd.l===layerK;});
@@ -469,102 +475,415 @@ if(sc>bestScore){bestScore=sc;best=nd;}
 }
 return best;
 }
-function eldMapDetectForLayer(locStr,layerK){
-var hit=eldMapDetectLoc(locStr,layerK);
-if(hit)return hit;
-var any=eldMapDetectLoc(locStr,'');
-if(!any)return null;
-if(layerK==='main'&&MAP_LAYER_PARENT[any.id]){
-return MAP_NODES.find(function(x){return x.id===MAP_LAYER_PARENT[any.id];})||null;
+function eldMapDetectTrueLoc(locStr){
+var s=String(locStr||'').trim();
+if(!s)return{node:null,plane:'eldran',layer:'main'};
+var infHit=eldMapDetectLoc(s,'inferno');
+if(infHit||/炽渊炼狱|赤狱|猩红悬宫|赤曜黑曜王庭|灰烬熔炉大城|焦铜皇都|千炉铁坊|炭渊赤泉|焦骨炙酒坊|灰烬黑曜公馆|暗砂渡口|魂灯镇|往生账房|静默灯馆|绯伞菌都|暗红孢林|灰烬枯菌谷|黑曜星门回廊|焦铁要塞|玄武岩熔柱|炭骨矿场|古星陨焦土|熔岩暗海|焦铁浮岛|无尽血契暗市|暗炉地下街/.test(s)){
+return{node:infHit||MAP_NODES.find(function(x){return x.id==='inf_ash_citadel';}),plane:'inferno',layer:'inferno'};
 }
-if(layerK&&layerK!=='main'&&layerK!=='dungeon'){
-var sub=MAP_NODES.find(function(x){return x.l===layerK&&MAP_LAYER_PARENT[x.id]===any.id;});
-if(sub)return sub;
+var venHit=eldMapDetectLoc(s,'venizia');
+if(venHit||/维涅齐亚|镜海白城|镜海自由群岛|黄金拱桥|圣星钟楼|星镜跨洋|假面大歌剧院|运河水阁|锈铃水巷|沉潮暗阁|银雾西港|炽窑星琉璃|望彼岸|黑天鹅暗礁|黑天鹅号|海月珊瑚|潮汐沉城/.test(s)){
+return{node:venHit||MAP_NODES.find(function(x){return x.id==='ven_grand_canal';}),plane:'venizia',layer:'venizia'};
+}
+var skyHit=eldMapDetectLoc(s,'sky');
+if(skyHit&&(skyHit.id!=='sky_keep'||/空坪/.test(s))){
+return{node:skyHit,plane:'eldran',layer:'sky'};
+}
+var seaHit=eldMapDetectLoc(s,'sea');
+if(seaHit&&(seaHit.id==='sea_mermaid'||MAP_SEA_OFFSHORE[seaHit.id]||seaHit.id==='sea_sailbay')){
+return{node:seaHit,plane:'eldran',layer:'sea'};
+}
+var undHit=eldMapDetectLoc(s,'under');
+if(undHit)return{node:undHit,plane:'eldran',layer:'under'};
+var dgHit=eldMapDetectLoc(s,'dungeon');
+if(dgHit)return{node:dgHit,plane:'eldran',layer:'dungeon'};
+var mainHit=eldMapDetectLoc(s,'main');
+return{node:mainHit,plane:'eldran',layer:'main'};
+}
+function eldMapDetectForLayer(locStr,layerK){
+var tl=eldMapDetectTrueLoc(locStr);
+if(layerK==='inferno')return tl.plane==='inferno'?tl.node:null;
+if(layerK==='venizia')return tl.plane==='venizia'?tl.node:null;
+if(layerK==='world'){
+if(tl.plane==='inferno')return null;
+return MAP_NODES.find(function(x){return x.id===(tl.plane==='venizia'?'w_venizia':'w_eldran');})||null;
+}
+if(tl.plane!=='eldran')return null;
+if(tl.node&&tl.layer===layerK)return tl.node;
+if(layerK==='main'&&tl.node&&MAP_LAYER_PARENT[tl.node.id]){
+return MAP_NODES.find(function(x){return x.id===MAP_LAYER_PARENT[tl.node.id];})||null;
+}
+if(layerK==='sea'&&tl.node&&tl.layer==='main'){
+var sMatch=MAP_NODES.find(function(x){return x.l==='sea'&&MAP_SEA_COASTAL[x.id]&&MAP_LAYER_PARENT[x.id]===tl.node.id;});
+if(sMatch)return sMatch;
 }
 return null;
 }
-function eldMapTravelInfo(st,baseH,isSeaOrSky,tgtId,useRelay){
-var race=String((st&&st.种族)||''),acc=String((st&&st.饰品)||''),wth=(String((st&&st.时间)||'').split(/\s*[·•]\s*/)[2]||'晴');
-var mts=Array.isArray(st&&st.坐骑)?st.坐骑:[],ptns=Array.isArray(st&&st.伴侣)?st.伴侣:[],asts=Array.isArray(st&&st.不动资产)?st.不动资产:[],bagS=(Array.isArray(st&&st.随身物品)?st.随身物品:[]).join(' ');
+function eldMapGetCaps(st){
+var race=String((st&&st.种族)||''),acc=String((st&&st.饰品)||'');
+var mts=Array.isArray(st&&st.坐骑)?st.坐骑:[],ptns=Array.isArray(st&&st.伴侣)?st.伴侣:[],allys=Array.isArray(st&&st.队友)?st.队友:[],servs=Array.isArray(st&&st.仆从)?st.仆从:[];
+var asts=Array.isArray(st&&st.不动资产)?st.不动资产:[],bagS=(Array.isArray(st&&st.随身物品)?st.随身物品:[]).join(' ');
+var actParty=ptns.concat(allys,servs).filter(function(x){return x&&String(x).trim()!=='无'&&!/不在场|留守|重伤休养/.test(String(x));});
+var actMounts=mts.filter(function(x){return x&&String(x).trim()!=='无'&&!/不在场|留守|重伤休养/.test(String(x));});
 var isDrgChild=/龙之子|半龙人/.test(race);
-var hasTrueDrg=(/龙/.test(race)&&!/亚龙|飞龙|地行龙|龙之子|半龙人/.test(race))||ptns.some(function(x){return /真龙|红龙|白龙|黑龙|银龙|霜焰|雷炎|冰雷/.test(String(x))&&!/龙之子|半龙人|不在场/.test(String(x));});
-var hasWyv=mts.some(function(x){return /飞龙|亚龙|狮鹫/.test(String(x))&&!/不在场/.test(String(x));})||/哈比|羽翼|星裔|星民|亚龙|飞龙/.test(race);
-var hasShip=asts.some(function(x){return /船员[：:]|周航运利[：:]/.test(String(x));});
-var hasHorse=mts.some(function(x){return !/不在场/.test(String(x));});
-var hasMagSaddle=mts.some(function(x){return /【(?:魔导|史诗)】[^|｜}]*鞍/.test(String(x));});
-var isMer=/人鱼|海妖/.test(race)||/潮汐珍珠|深海星泪|水下呼吸/.test(bagS+' '+acc);
+var isTrueDrgSelf=/龙/.test(race)&&!/亚龙|飞龙|地行龙|龙之子|半龙人|蜥|龙血/.test(race);
+var hasTrueDrg=isTrueDrgSelf||actParty.some(function(x){return /真龙|红龙|白龙|黑龙|银龙|霜焰|雷炎|冰雷|堕落魔龙/.test(String(x))&&!/龙之子|半龙人|亚龙|飞龙|地行龙/.test(String(x));});
+var hasFlyMount=actMounts.some(function(x){return /飞龙|狮鹫|翼马|天马|龙鹰|真龙|红龙|白龙|黑龙|银龙/.test(String(x))&&!/地行龙|陆行|未系马鞍/.test(String(x));});
+var hasWingRace=/哈比|星裔|星民|飞龙|羽蛇|天翼/.test(race);
+var canFly=!!(hasTrueDrg||hasFlyMount||hasWingRace);
+var astS=asts.join(' ');
+var hasStarSail=/太古星帆/.test(astS+' '+bagS);
+var hasShip=hasStarSail||asts.some(function(x){return /船员[：:]|周航运利[：:]|舰船|快船|商船|旗舰|战船/.test(String(x));});
+var hasHorse=actMounts.some(function(x){return !/未系马鞍/.test(String(x));});
+var hasMagSaddle=actMounts.some(function(x){return /【(?:魔导|史诗)】[^|｜}]*鞍/.test(String(x));});
+var isMer=/人鱼|海妖|水母|塞壬/.test(race)||actParty.some(function(x){return /人鱼|海妖|琉璃水母/.test(String(x));})||/避水呼吸面罩|避水秘药|避水药|水下呼吸|潮汐珍珠|深海星泪|避水祝福/.test(bagS+' '+acc);
 var isCen=/人马/.test(race),hasWindAnk=/苍风银铃脚链/.test(acc);
+return{race:race,isDrgChild:isDrgChild,hasTrueDrg:hasTrueDrg,hasFlyMount:hasFlyMount,hasWingRace:hasWingRace,canFly:canFly,hasShip:hasShip,hasStarSail:hasStarSail,hasHorse:hasHorse,hasMagSaddle:hasMagSaddle,isMer:isMer,isCen:isCen,hasWindAnk:hasWindAnk};
+}
+function eldMapTravelInfo(st,baseH,isSeaOrSky,tgtId,useRelay){
+var c=eldMapGetCaps(st);
+var wth=(String((st&&st.时间)||'').split(/\s*[·•]\s*/)[2]||'晴');
 var mode='步行',mult=1.0,tags=[];
-if(isSeaOrSky==='under'){mode='🕳️ 地渊潜行 / 暗渠穿行';mult=1.0;tags.push('地下通道禁高空直飞');}
-else if(tgtId==='sea_mermaid'){mode=isMer?'🧜 潮汐潜游 / 避水下潜':'🤿 寻引渡或避水秘药下潜';mult=isMer?0.65:1.15;tags.push('五百米深海结界');}
-else if(hasTrueDrg){mode='🐉 真龙振翼 / 托翼之礼';mult=0.08;tags.push('高空升流跨洲直飞');}
-else if(hasWyv){mode='🪽 飞行亚龙 / 羽翼空行';mult=0.14;tags.push('跨山空行');}
-else if(isDrgChild&&isSeaOrSky!=='sky'&&isSeaOrSky!=='sea'){mode='🪽 半龙翼低空掠行';mult=0.22;tags.push('低空越崖免摔·不可直登3000米浮空岛');}
-else if(isSeaOrSky==='sea'){mode=hasShip?'⚓ 自家远洋舰船':'⛵ 雇乘商船航行';mult=hasShip?0.24:0.32;tags.push('海船日夜兼程');}
+if(isSeaOrSky==='inferno'){
+  if(tgtId==='inf_magma_sea'&&!c.canFly){mode='🌋 焦铁浮舟渡熔海';mult=0.65;tags.push('耐热黑铁浮舟航行');}
+  else if(c.hasTrueDrg){mode='🐉 真龙振翼 / 托翼之礼';mult=0.20;tags.push('炼狱低空掠飞');}
+  else if(c.hasFlyMount||c.hasWingRace){mode='🪽 飞行坐骑 / 羽翼空行';mult=0.32;tags.push('炼狱空行');}
+  else if(c.isDrgChild){mode='🪽 半龙翼低空掠行';mult=0.45;tags.push('低空越崖免摔');}
+  else if(c.isCen){mode='🐎 人马风裔疾驰';mult=0.50;tags.push('疾驰穿行');}
+  else if(c.hasHorse){mode='🏇 跨乘战马/坐骑';mult=0.55;if(c.hasMagSaddle){mult*=0.80;tags.push('魔导/史诗马鞍-20%');}}
+  else{mode='🔥 炼狱徒步跋涉';mult=1.0;tags.push('里世界无官道驿马');}
+}else if(isSeaOrSky==='venizia'){
+  var isVenLag=/^(?:ven_glass_island|ven_jelly_atoll|ven_blackswan_reef|ven_sunken_ruins)$/.test(tgtId||'');
+  if(c.hasTrueDrg){mode='🐉 真龙振翼 / 托翼之礼';mult=0.30;tags.push('礁湖高空直飞');}
+  else if(c.hasFlyMount||c.hasWingRace){mode='🪽 飞行坐骑 / 羽翼空行';mult=0.45;tags.push('水城空行');}
+  else if(isVenLag){mode='⛵ 维涅齐亚礁湖渡船';mult=0.85;tags.push('群岛内海短途渡船');}
+  else{mode='🚣 流金贡多拉 / 水巷步行';mult=1.0;tags.push('水城运河网');}
+}else if(isSeaOrSky==='under'){mode='🕳️ 地渊潜行 / 暗渠穿行';mult=1.0;tags.push('地下通道禁高空直飞');}
+else if(tgtId==='sea_mermaid'){mode=c.isMer?'🧜 潮汐潜游 / 避水下潜':'🤿 寻引渡或避水秘药下潜';mult=c.isMer?0.65:1.15;tags.push('五百米深海结界');}
+else if(c.hasTrueDrg){mode='🐉 真龙振翼 / 托翼之礼';mult=0.08;tags.push('高空升流跨洲直飞');}
+else if(c.hasFlyMount||c.hasWingRace){mode='🪽 飞行亚龙 / 羽翼空行';mult=0.14;tags.push('跨山空行');}
+else if(c.isDrgChild&&isSeaOrSky!=='sky'&&isSeaOrSky!=='sea'){mode='🪽 半龙翼低空掠行';mult=0.22;tags.push('低空越崖免摔·不可直登3000米浮空岛');}
+else if(isSeaOrSky==='sea'){mode=c.hasShip?'⚓ 自家远洋舰船':'⛵ 雇乘商船航行';mult=c.hasShip?0.24:0.32;tags.push('海船日夜兼程');}
 else if(useRelay){mode='🐎 官道驿站快马换乘';mult=0.35;tags.push('付费换马提速2.8倍');}
-else if(isCen){mode='🐎 人马风裔疾驰';mult=0.40;tags.push('草原风裔极速');}
-else if(hasHorse){mode='🏇 跨乘战马/坐骑';mult=0.42;if(hasMagSaddle){mult*=0.80;tags.push('魔导/史诗马鞍-20%');}}
-if(hasWindAnk&&isSeaOrSky!=='sea'){mult*=0.85;tags.push('苍风银铃脚链-15%');}
-if(isSeaOrSky!=='under'&&/暴雨|暴雪|沙暴|雷暴/.test(wth)){mult*=1.35;tags.push(wth+'恶劣天气+35%');}
+else if(c.isCen){mode='🐎 人马风裔疾驰';mult=0.40;tags.push('草原风裔极速');}
+else if(c.hasHorse){mode='🏇 跨乘战马/坐骑';mult=0.42;if(c.hasMagSaddle){mult*=0.80;tags.push('魔导/史诗马鞍-20%');}}
+if(c.hasWindAnk&&isSeaOrSky!=='sea'&&isSeaOrSky!=='inferno'){mult*=0.85;tags.push('苍风银铃脚链-15%');}
+if(isSeaOrSky!=='under'&&isSeaOrSky!=='inferno'&&/暴雨|暴雪|沙暴|雷暴/.test(wth)){mult*=1.35;tags.push(wth+'恶劣天气+35%');}
 var h=Math.max(0.5,Math.round(baseH*mult*2)/2);
-return{mode:mode,hours:h,tags:tags,wth:wth,canFly:(hasTrueDrg||hasWyv)};
+return{mode:mode,hours:h,tags:tags,wth:wth,canFly:c.canFly};
 }
 function eldMapCalcRoute(st,selNode,lyr,useRelay){
+var locStr=String((st&&st.所在地)||'').trim();
+var tl=eldMapDetectTrueLoc(locStr),c=eldMapGetCaps(st);
+var wthNow=(String((st&&st.时间)||'').split(/\s*[·•]\s*/)[2]||'晴');
+function mkBlock(title,reason,focusBtns){return{curNode:null,routeRes:null,blocked:true,blockTitle:title,blockReason:reason,focusBtns:focusBtns||[],est:null};}
+function nName(id){var x=MAP_NODES.find(function(n){return n.id===id;});return x?x.n:id;}
+if(!selNode)return{curNode:null,routeRes:null,est:null};
+
+/* 1. Plane Barrier: Surface <-> Inferno (Strict No Walk / No Fly / No Sail!) */
+if(tl.plane==='inferno'&&lyr!=='inferno'){
+  return mkBlock(
+    '🚫 《赤狱禁离令》跨位面封锁',
+    '你当前身处【炽渊炼狱】里世界，无法直接赶路或飞行返回表界！须先前往【黑曜星门回廊（焦铁要塞）】核验赤曜离境通行印（或强闯），或至【无尽血契暗市】寻鸦瞳打听偷渡暗线。',
+    [{id:'inf_obsidian_gate',lbl:'⛓️ 定位【黑曜星门回廊】'},{id:'inf_blood_bazaar',lbl:'🎭 定位【无尽血契暗市】'}]
+  );
+}
+if(tl.plane!=='inferno'&&lyr==='inferno'){
+  return mkBlock(
+    '🚫 跨位面绝对阻隔（无法赶路/直飞入狱）',
+    '【炽渊炼狱】为独立红黑里世界，即便拥有真龙、飞龙或远洋舰船也无法从表界直接启程！全大陆仅可通过【六阶·猩红灾厄血狱】终幕古星门（7天冷却）、双大师工坊自建【黑曜星门】或表界战死坠狱进入。',
+    [{id:'dg_bloodcrypt',lbl:'🗝️ 定位【六阶·猩红灾厄血狱】古星门'}]
+  );
+}
+
+/* 2. Same-plane Inferno internal travel */
+if(tl.plane==='inferno'&&lyr==='inferno'){
+  var curInf=tl.node;
+  var infRt=(curInf&&curInf.id!==selNode.id)?eldMapFindPath(curInf.id,selNode.id):null;
+  var infH=infRt?infRt.hours:2;
+  return{curNode:curInf,routeRes:infRt,est:eldMapTravelInfo(st,infH,'inferno',selNode.id,false)};
+}
+
+/* 3. World Overview Layer */
 if(lyr==='world'){
-  var _isVenNow=/维涅齐亚|镜海|星琉璃|望彼岸|银雾西港|锈铃水巷|黑天鹅暗礁|海月珊瑚|潮汐沉城/.test(String((st&&st.所在地)||''));
-  var _wCur=MAP_NODES.find(function(x){return x.id===(_isVenNow?'w_venizia':'w_eldran');});
-  var _wRt=(_wCur&&selNode&&_wCur.id!==selNode.id)?eldMapFindPath(_wCur.id,selNode.id):null;
-  var _hasStar=/太古星帆/.test((Array.isArray(st&&st.不动资产)?st.不动资产:[]).join(' '));
-  var _hasShp=/船员[：:]|周航运利[：:]/.test((Array.isArray(st&&st.不动资产)?st.不动资产:[]).join(' '));
-  var _wH=_wRt?_wRt.hours:60;
-  if(_hasStar)_wH=Math.max(12,Math.round(_wH*0.4));
-  else if(_hasShp)_wH=Math.max(24,Math.round(_wH*0.8));
-  return{curNode:_wCur,routeRes:_wRt,crossOcean:true,est:{mode:_hasStar?'⛵ 太古星帆核心直航（免税高速）':(_hasShp?'⚓ 自驾远洋舰船穿雾':'⛵ 定期「星隙客船」（15金/人 · 零门槛）'),hours:_wH,tags:_hasStar?['星帆免迷航·1日跨洋']:(_hasShp?['自驾免票·带六分仪免迷航']:['每周一/四自银锚湾·断锚岛发船']),wth:(String((st&&st.时间)||'').split(/\s*[·•]\s*/)[2]||'晴'),canFly:false}};
-}
-var locAll=eldMapDetectLoc((st&&st.所在地)||'','');
-var curIsVen=!!((locAll&&locAll.l==='venizia')||/维涅齐亚|镜海白城|银雾西港|望彼岸|炽窑星琉璃|锈铃水巷|黑天鹅暗礁|海月珊瑚|潮汐沉城/.test(String((st&&st.所在地)||'')));
-var tgtIsVen=(lyr==='venizia');
-if(selNode && curIsVen !== tgtIsVen){
-  var _astsS=(Array.isArray(st&&st.不动资产)?st.不动资产:[]).join(' ');
-  var _hasStarX=/太古星帆/.test(_astsS), _hasShpX=/船员[：:]|周航运利[：:]/.test(_astsS);
-  var _oceanH=_hasStarX?24:(_hasShpX?48:60);
-  var _extraH=0, _wps=[];
-  if(!curIsVen && tgtIsVen){
-    var _cEld=eldMapDetectForLayer((st&&st.所在地)||'','main');
-    var _toPort=(_cEld&&_cEld.id!=='silveranchor')?eldMapFindPath(_cEld.id,'silveranchor'):null;
-    if(_toPort)_extraH+=Math.round(_toPort.hours*0.4);
-    var _fromHarb=(selNode.id!=='ven_silver_harbor')?eldMapFindPath('ven_silver_harbor',selNode.id):null;
-    if(_fromHarb){_extraH+=_fromHarb.hours;_wps=_fromHarb.path;} else _wps=[selNode.id];
-  } else {
-    var _cVen=eldMapDetectLoc((st&&st.所在地)||'','venizia');
-    var _toHarb=(_cVen&&_cVen.id!=='ven_silver_harbor')?eldMapFindPath(_cVen.id,'ven_silver_harbor'):null;
-    if(_toHarb)_extraH+=_toHarb.hours;
-    var _fromPort=(selNode.id!=='silveranchor'&&lyr==='main')?eldMapFindPath('silveranchor',selNode.id):null;
-    if(_fromPort){_extraH+=Math.round(_fromPort.hours*0.4);_wps=_fromPort.path;} else _wps=[selNode.id];
+  var _wCur=MAP_NODES.find(function(x){return x.id===(tl.plane==='venizia'?'w_venizia':'w_eldran');});
+  var _wRt=(_wCur&&_wCur.id!==selNode.id)?eldMapFindPath(_wCur.id,selNode.id):null;
+  if(selNode.id==='w_fogbelt'){
+    var _atOceanOut=(tl.plane==='venizia')?(tl.node&&tl.node.id==='ven_silver_harbor'):(tl.node&&(MAP_OCEAN_HUBS[tl.node.id]||(c.hasShip&&(tl.layer==='sea'||MAP_COAST_PORTS[tl.node.id]))));
+    if(!c.hasTrueDrg&&!_atOceanOut){
+      return mkBlock(
+        '🚫 未抵达跨洋发船港口',
+        tl.plane==='venizia'
+          ?'当前不在【维涅齐亚·银雾西港】且无真龙破雾直飞，无法直接驶入星蚀绝雾航道！请先前往银雾西港登船。'
+          :'当前身处内陆且无真龙破雾直飞，无法直接飘洋过海进入星蚀绝雾航道！请先沿陆路前往【银锚湾】搭乘星隙客船或自驾舰船出航。',
+        [{id:(tl.plane==='venizia'?'ven_silver_harbor':'silveranchor'),lbl:(tl.plane==='venizia'?'⚓ 定位【银雾西港】':'⚓ 定位【银锚湾】')}]
+      );
+    }
   }
-  return{curNode:null,routeRes:{path:_wps,hours:_oceanH+_extraH,cross:true,crossOcean:true},crossOcean:true,est:{mode:_hasStarX?'⛵ 太古星帆核心跨洋直航':(_hasShpX?'⚓ 自驾远洋舰船跨海':'⛵ 定期「星隙客船」（15金/人 · 零门槛）'),hours:_oceanH+_extraH,tags:['跨大陆航线：银锚湾 ⇄ 星隙航道 ⇄ 维涅齐亚·银雾西港'],wth:(String((st&&st.时间)||'').split(/\s*[·•]\s*/)[2]||'晴'),canFly:false}};
+  var _wH=_wRt?_wRt.hours:60;
+  if(c.hasTrueDrg)_wH=Math.max(8,Math.round(_wH*0.25));
+  else if(c.hasStarSail)_wH=Math.max(12,Math.round(_wH*0.4));
+  else if(c.hasShip)_wH=Math.max(24,Math.round(_wH*0.8));
+  var _wMode=c.hasTrueDrg?'🐉 真龙高空破雾直飞':(c.hasStarSail?'⛵ 太古星帆核心直航（免税高速）':(c.hasShip?'⚓ 自驾远洋舰船穿雾':'⛵ 定期「星隙客船」（15金/人 · 零门槛）'));
+  return{curNode:_wCur,routeRes:_wRt,crossOcean:true,est:{mode:_wMode,hours:_wH,tags:[c.hasTrueDrg?'纯血真龙穿雾跨洋':(c.hasStarSail?'星帆免迷航·1日跨洋':(c.hasShip?'自驾免票·带六分仪免迷航':'每周一/四自银锚湾·断锚岛发船'))],wth:wthNow,canFly:c.canFly}};
 }
-var curSame=eldMapDetectForLayer((st&&st.所在地)||'',lyr);
-var routeRes=(curSame&&selNode&&curSame.id!==selNode.id)?eldMapFindPath(curSame.id,selNode.id):null;
-if(!routeRes&&selNode&&lyr==='dungeon'){
-var curMainD=eldMapDetectForLayer((st&&st.所在地)||'','main'),tgtAnchor=MAP_LAYER_PARENT[selNode.id]||'robul';
-var mrD=(curMainD&&curMainD.id!==tgtAnchor)?eldMapFindPath(curMainD.id,tgtAnchor):null;
-var baseHD=mrD?(mrD.hours+2):(curMainD&&curMainD.id===tgtAnchor?2:12);
-routeRes={path:[selNode.id],hours:baseHD,cross:true};
-}else if(!routeRes&&selNode&&lyr!=='main'){
-var hubId=lyr==='sky'?'sky_halo':(lyr==='sea'?'sea_anchor':'und_sewer');
-if(selNode.id!==hubId){var hr=eldMapFindPath(hubId,selNode.id);if(hr)routeRes={path:hr.path,hours:hr.hours+(lyr==='sky'?3:4),cross:true};}
-else routeRes={path:[hubId],hours:(lyr==='sky'?3:4),cross:true};
+
+/* 4. Cross-Ocean Eldran <-> Venizia */
+var tgtIsVen=(lyr==='venizia');
+if((tl.plane==='venizia')!==tgtIsVen){
+  if(tl.plane==='eldran'&&tgtIsVen){
+    if(tl.layer==='under'){
+      var uOutV=tl.node&&MAP_LAYER_PARENT[tl.node.id]||'holy_cap';
+      return mkBlock('🚫 身处地底无法跨洋','你当前位于地渊/地下暗渠，无法直接飘洋过海前往维涅齐亚！请先返回地表再赴东海港口。',[{id:uOutV,lbl:'🪜 定位地表出口【'+nName(uOutV)+'】'}]);
+    }
+    if(tl.layer==='sky'&&!c.canFly){
+      return mkBlock('🚫 悬空受阻无法跨洋','你当前身处三千米高空浮空岛且无飞行能力，无法自行离岛跨洋！',[]);
+    }
+    var curIdE=tl.node?tl.node.id:'';
+    var canDepartVen=c.hasTrueDrg||!!MAP_OCEAN_HUBS[curIdE]||(c.hasShip&&(tl.layer==='sea'||!!MAP_COAST_PORTS[curIdE]));
+    if(!canDepartVen){
+      return mkBlock(
+        '🚫 无法从内陆直接飘洋过海',
+        '镜海白城·维涅齐亚远隔万里【星蚀绝雾航道】，你当前既不在跨洋母港（银锚湾 / 断锚流放岛），也不具备纯血真龙破雾直飞能力，无法一键飘洋过海！请先沿陆路前往【银锚湾】搭乘定期星隙客船（15金/人）或驾驶自家远洋舰船出航。',
+        [{id:'silveranchor',lbl:'⚓ 定位【银锚湾】陆路前往'}]
+      );
+    }
+    var _oH=c.hasTrueDrg?14:(c.hasStarSail?24:(c.hasShip?48:60));
+    var _fH=(selNode.id!=='ven_silver_harbor')?eldMapFindPath('ven_silver_harbor',selNode.id):null;
+    var _exH=_fH?_fH.hours:0,_wps=_fH?_fH.path:[selNode.id];
+    var _mX=c.hasTrueDrg?'🐉 真龙高空破雾跨洋直飞':(c.hasStarSail?'⛵ 太古星帆核心跨洋直航':(c.hasShip?'⚓ 自驾远洋舰船跨海':'⛵ 定期「星隙客船」（15金/人 · 银锚湾发船）'));
+    return{curNode:null,routeRes:{path:_wps,hours:_oH+_exH,cross:true,crossOcean:true},crossOcean:true,est:{mode:_mX,hours:_oH+_exH,tags:['跨大陆航线：银锚湾 ⇄ 星隙航道 ⇄ 维涅齐亚·银雾西港'],wth:wthNow,canFly:c.canFly}};
+  }
+  if(tl.plane==='venizia'&&!tgtIsVen){
+    var curIdV=tl.node?tl.node.id:'';
+    var canReturnEld=c.hasTrueDrg||(curIdV==='ven_silver_harbor')||c.hasShip;
+    if(!canReturnEld){
+      return mkBlock(
+        '🚫 未抵达维涅齐亚返航西港',
+        '你当前位于【'+(tl.node?tl.node.n:'维涅齐亚城内')+'】，既无自家远洋舰船也无纯血真龙跨洋直飞，无法直接飞回艾尔德兰！请先乘贡多拉前往【维涅齐亚·银雾西港】搭乘定期返程星隙客船（15金/人）。',
+        [{id:'ven_silver_harbor',lbl:'⚓ 定位【维涅齐亚·银雾西港】'}]
+      );
+    }
+    if(lyr==='sky'&&!c.canFly)return mkBlock('🚫 缺乏高空飞行能力','抵达艾尔德兰后亦需真龙/飞龙/羽翼方可登临苍穹空域，无法直接从维涅齐亚飞抵！',[]);
+    if(lyr==='under')return mkBlock('🚫 地底入口隔绝','无法从海外直接跨洋钻入艾尔德兰地渊暗渠！请先返航登岸艾尔德兰。',[{id:'silveranchor',lbl:'⚓ 定位【银锚湾】登岸'}]);
+    if(selNode.id==='sea_mermaid'||selNode.id==='dg_abyssal_trench')return mkBlock('🚫 深海隔绝','目标位于深海海底，请先返航艾尔德兰港口并备齐避水装备后再潜海。',[{id:'starbay_main',lbl:'📍 定位【碎星海湾】'}]);
+    if(selNode.id==='dg_celestial_vault'&&!c.canFly)return mkBlock('🚫 万米云海天堑','【九阶·苍穹星蚀裁决圣殿】高悬万米云海，缺乏高空飞行能力无法抵达！',[]);
+    var _oH2=c.hasTrueDrg?14:(c.hasStarSail?24:(c.hasShip?48:60));
+    var _toH=(curIdV&&curIdV!=='ven_silver_harbor')?eldMapFindPath(curIdV,'ven_silver_harbor'):null;
+    var _exH2=_toH?_toH.hours:0,_wps2=[selNode.id];
+    var _landTgt=(lyr==='main')?selNode.id:(MAP_LAYER_PARENT[selNode.id]||'silveranchor');
+    var _fp2=(_landTgt!=='silveranchor')?eldMapFindPath('silveranchor',_landTgt):null;
+    if(_fp2){_exH2+=Math.round(_fp2.hours*0.4);if(lyr==='main')_wps2=_fp2.path;}
+    var _mX2=c.hasTrueDrg?'🐉 真龙高空破雾跨洋直飞':(c.hasStarSail?'⛵ 太古星帆核心跨洋直航':(c.hasShip?'⚓ 自驾远洋舰船跨海':'⛵ 定期「星隙客船」（15金/人 · 银雾西港发船）'));
+    return{curNode:null,routeRes:{path:_wps2,hours:_oH2+_exH2,cross:true,crossOcean:true},crossOcean:true,est:{mode:_mX2,hours:_oH2+_exH2,tags:['跨大陆航线：维涅齐亚·银雾西港 ⇄ 星隙航道 ⇄ 银锚湾'],wth:wthNow,canFly:c.canFly}};
+  }
 }
-var rawH=routeRes?routeRes.hours:(lyr==='sky'?8:(lyr==='sea'?14:(lyr==='under'?10:12)));
-return{curNode:curSame,routeRes:routeRes,est:eldMapTravelInfo(st,rawH,lyr,selNode?selNode.id:'',useRelay)};
+
+/* 5. Same-plane Venizia internal travel */
+if(tl.plane==='venizia'&&lyr==='venizia'){
+  var curV=tl.node;
+  var vRt=(curV&&curV.id!==selNode.id)?eldMapFindPath(curV.id,selNode.id):null;
+  var vH=vRt?vRt.hours:1;
+  return{curNode:curV,routeRes:vRt,est:eldMapTravelInfo(st,vH,'venizia',selNode.id,false)};
+}
+
+/* 6. Eldran 5-Layer Reachability Matrix (main / sky / sea / under / dungeon) */
+var curId=tl.node?tl.node.id:'';
+
+/* 6a. Currently stranded on Sky floating islands without flight */
+if(tl.layer==='sky'&&!c.canFly){
+  if(lyr==='sky'&&MAP_SKY_ISLES[curId]&&MAP_SKY_ISLES[selNode.id]){
+    var isRt=eldMapFindPath(curId,selNode.id);
+    return{curNode:tl.node,routeRes:isRt,est:{mode:'☁️ 云端星桥漫步',hours:isRt?Math.max(0.5,Math.round(isRt.hours*0.5*2)/2):1,tags:['浮空群岛同层通行'],wth:wthNow,canFly:false}};
+  }
+  return mkBlock(
+    '🚫 三千米高空悬空受阻',
+    '你当前身处【'+(tl.node?tl.node.n:'苍穹浮空岛')+'】且缺乏独立高空飞行能力，无法自行离岛飞往地表或其他远方空域！请邀请星裔、真龙或飞行坐骑同伴护送降落。',
+    []
+  );
+}
+
+/* 6b. Currently underground (under) -> restrict exiting only at matching surface parent or traveling within under */
+if(tl.layer==='under'&&lyr!=='under'){
+  var exitMain=MAP_LAYER_PARENT[curId]||'holy_cap';
+  if(lyr==='main'&&selNode.id===exitMain){
+    return{curNode:null,routeRes:{path:[selNode.id],hours:0.5,cross:true},est:{mode:'🪜 沿地底出口返回地表',hours:0.5,tags:['离开地下暗渠/地渊'],wth:wthNow,canFly:c.canFly}};
+  }
+  return mkBlock(
+    '🚫 身处地底通道，无法直接穿墙启程',
+    '你当前身处地下层【'+(tl.node?tl.node.n:'地渊/暗渠')+'】，只能先沿同层地下通道穿行，或先返回对应地表出口【'+nName(exitMain)+'】后再沿地表赶路！',
+    [{id:exitMain,lbl:'🪜 定位地表出口【'+nName(exitMain)+'】'}]
+  );
+}
+
+/* 6c. Currently underwater at Mermaid Palace -> must surface to Starbay first unless going to nearby sea */
+if(curId==='sea_mermaid'&&lyr!=='sea'){
+  if(lyr==='main'&&selNode.id==='starbay_main'){
+    return{curNode:null,routeRes:{path:['starbay_main'],hours:1,cross:true},est:{mode:'🫧 上浮返回碎星海湾浅滩',hours:1,tags:['脱离五百米深海结界'],wth:wthNow,canFly:c.canFly}};
+  }
+  return mkBlock(
+    '🚫 身处五百米深海，须先上浮登岸',
+    '你当前位于【海底人鱼宫殿】，无法从深海直接赶路至陆地内陆或高空！请先上浮返回【碎星海湾】浅滩登岸。',
+    [{id:'starbay_main',lbl:'🫧 定位【碎星海湾】上浮登岸'}]
+  );
+}
+
+/* 6d. Currently stranded on deep offshore reef/wreck without ship and without flight */
+if(tl.layer==='sea'&&(curId==='sea_wreck'||curId==='sea_atoll')&&!c.hasShip&&!c.canFly&&!(lyr==='sea'&&selNode.id===curId)){
+  return mkBlock(
+    '🚫 孤悬外海深域，无船无翼无法启程',
+    '你当前身处无商业航线的外海绝境【'+tl.node.n+'】，且既无自家远洋舰船也无高空飞行能力，无法自行跨海离开！',
+    []
+  );
+}
+
+/* 6e. Target is Sky layer -> MUST have true flight (canFly)! */
+if(lyr==='sky'){
+  if(!c.canFly){
+    var skyBtns=(selNode.id==='sky_keep')?[{id:'cloud_keep',lbl:'🏔️ 切至主大陆【断云赤棘空堡】陆路'}]:[];
+    return mkBlock(
+      '🚫 缺乏高空飞行能力，无法飞天启程',
+      '目标【'+selNode.n+'】位于高空苍穹层（星陨悬庭高悬三千米并覆有云幕星障），你当前既无在场真龙托翼、飞行坐骑（飞龙/狮鹫），也不具备高空羽翼（龙之子半龙翼仅限低空掠行），无法一键飞天前往！',
+      skyBtns
+    );
+  }
+  var curSky=eldMapDetectForLayer(locStr,'sky');
+  var sRt=(curSky&&curSky.id!==selNode.id)?eldMapFindPath(curSky.id,selNode.id):null;
+  if(!sRt){
+    var sHub=selNode.id==='sky_keep'?'sky_keep':(selNode.id==='sky_halo'?'sky_halo':'sky_court');
+    var shRt=(sHub!==selNode.id)?eldMapFindPath(sHub,selNode.id):null;
+    var curM4Sky=tl.layer==='main'?tl.node:(tl.node&&MAP_LAYER_PARENT[tl.node.id]?MAP_NODES.find(function(x){return x.id===MAP_LAYER_PARENT[tl.node.id];}):null);
+    var ancSky=MAP_LAYER_PARENT[selNode.id]||'centaur_plain';
+    var mSkyRt=(curM4Sky&&curM4Sky.id!==ancSky)?eldMapFindPath(curM4Sky.id,ancSky):null;
+    var skyBaseH=(mSkyRt?mSkyRt.hours:0)+(shRt?shRt.hours:0)+12;
+    sRt={path:shRt?shRt.path:[selNode.id],hours:skyBaseH,cross:true};
+  }
+  return{curNode:curSky,routeRes:sRt,est:eldMapTravelInfo(st,sRt.hours,'sky',selNode.id,false)};
+}
+
+/* 6f. Target is Underground layer -> MUST already be in under OR at its exact surface entrance! */
+if(lyr==='under'){
+  if(tl.layer==='under'){
+    var uRt=(curId&&curId!==selNode.id)?eldMapFindPath(curId,selNode.id):null;
+    return{curNode:tl.node,routeRes:uRt,est:eldMapTravelInfo(st,uRt?uRt.hours:10,'under',selNode.id,false)};
+  }
+  var needEnt=MAP_LAYER_PARENT[selNode.id]||'holy_cap';
+  var altEnt=(selNode.id==='und_temple')?'rift_lake':((selNode.id==='und_drow')?'dark_forest':'');
+  if(tl.layer==='main'&&curId&&(curId===needEnt||(altEnt&&curId===altEnt))){
+    return{curNode:null,routeRes:{path:[selNode.id],hours:1,cross:true},est:{mode:'🕳️ 经地表入口潜入地下通道',hours:1,tags:['已抵达入口 · 地下禁高空直飞'],wth:wthNow,canFly:c.canFly}};
+  }
+  return mkBlock(
+    '🚫 未抵达地下入口，不可隔空钻地',
+    '目标【'+selNode.n+'】位于地渊/地下暗渠层，无法从当前地表【'+(tl.node?tl.node.n:(locStr||'当前位置'))+'】直接启程！请先前往其地表入口【'+nName(needEnt)+'】'+(altEnt?('（或【'+nName(altEnt)+'】）'):'')+'后再潜入地下层。',
+    [{id:needEnt,lbl:'📍 定位地表入口【'+nName(needEnt)+'】'}]
+  );
+}
+
+/* 6g. Target is Sea / Underwater layer */
+if(lyr==='sea'){
+  /* Special: 500m Underwater Mermaid Palace */
+  if(selNode.id==='sea_mermaid'){
+    var nearMer=(curId==='starbay_main'||curId==='sea_starbay'||curId==='sea_tidewhisper'||tl.layer==='sea');
+    if(!nearMer){
+      return mkBlock(
+        '🚫 深海隔绝，请先抵达碎星海湾',
+        '【海底人鱼宫殿】沉于五百米深海珊瑚谷，即便会飞也无法从内陆直飞海底！请先沿陆路前往【碎星海湾】浅湾入口，并备齐避水装备或人鱼引渡后再下潜。',
+        [{id:'starbay_main',lbl:'📍 定位【碎星海湾】陆路前往'}]
+      );
+    }
+    if(!c.isMer){
+      return mkBlock(
+        '🚫 缺乏深海避水潜游条件',
+        '你当前既非人鱼/水生血脉，随身亦未携带【避水呼吸面罩 / 避水秘药 / 潮汐珍珠 / 深海星泪】，且无在场人鱼同伴引渡，无法下潜五百米深海！请先于工坊/商铺备齐避水道具或在碎星海湾寻求人鱼引渡。',
+        []
+      );
+    }
+    var mRt=(curId==='sea_starbay'||curId==='sea_tidewhisper')?eldMapFindPath(curId,'sea_mermaid'):null;
+    return{curNode:(tl.layer==='sea'?tl.node:null),routeRes:mRt||{path:['sea_mermaid'],hours:2,cross:true},est:eldMapTravelInfo(st,mRt?mRt.hours:2,'sea','sea_mermaid',false)};
+  }
+  /* Coastal ports on Sea tab: if inland on main without flight, route OVERLAND to the corresponding main coastal city! */
+  if(MAP_SEA_COASTAL[selNode.id]){
+    var mainPortId=MAP_LAYER_PARENT[selNode.id]||'silveranchor';
+    if(tl.layer==='main'&&!MAP_COAST_PORTS[curId]){
+      var landRt=(curId&&curId!==mainPortId)?eldMapFindPath(curId,mainPortId):null;
+      return{curNode:null,routeRes:{path:[selNode.id],hours:landRt?landRt.hours:12,cross:true},est:eldMapTravelInfo(st,landRt?landRt.hours:12,'main',mainPortId,useRelay)};
+    }
+    var curSeaC=eldMapDetectForLayer(locStr,'sea');
+    var scRt=(curSeaC&&curSeaC.id!==selNode.id)?eldMapFindPath(curSeaC.id,selNode.id):null;
+    return{curNode:curSeaC,routeRes:scRt,est:eldMapTravelInfo(st,scRt?scRt.hours:10,'sea',selNode.id,false)};
+  }
+  /* Offshore islands / reefs (MUST have flight OR be at a coastal port / on sea!) */
+  var atPortOrSea=(tl.layer==='sea'||!!MAP_COAST_PORTS[curId]);
+  if(!c.canFly&&!atPortOrSea){
+    var recPort=(selNode.id==='sea_tidewhisper')?'starbay_main':'silveranchor';
+    return mkBlock(
+      '🚫 无法从内陆直接漂洋过海',
+      '目标【'+selNode.n+'】位于东海外海孤岛/暗礁，你当前身处内陆【'+(tl.node?tl.node.n:(locStr||'当前所在'))+'】且无高空飞行能力（真龙/飞龙/高空羽翼），无法一键跨海！请先沿陆路抵达海港【'+nName(recPort)+'】登船或购置舰船。',
+      [{id:recPort,lbl:'⚓ 定位海港【'+nName(recPort)+'】陆路前往'}]
+    );
+  }
+  /* Deep uncharted outlaw / wreck zones require own ship, flight, or sailing from outlaw harbor */
+  if(MAP_SEA_DEEP[selNode.id]&&!c.canFly&&!c.hasShip&&curId!=='sea_crimson'&&curId!=='sea_fogreef'&&curId!=='sea_brokenanchor'){
+    return mkBlock(
+      '🚫 危险深海无常规商船航线',
+      '目标【'+selNode.n+'】为高危外海禁域/法外绝岛，普通商船绝不肯接载！须拥有自家【远洋舰船】、具备【高空飞行能力】，或先乘船抵达法外港【赤礁自由港】另雇黑船前往。',
+      [{id:'sea_crimson',lbl:'🏴‍☠️ 定位【赤礁自由港】'}]
+    );
+  }
+  var curSeaO=eldMapDetectForLayer(locStr,'sea');
+  var soRt=(curSeaO&&curSeaO.id!==selNode.id)?eldMapFindPath(curSeaO.id,selNode.id):null;
+  if(!soRt){
+    var sHubO=selNode.id==='sea_tidewhisper'?'sea_starbay':'sea_anchor';
+    var shoRt=(sHubO!==selNode.id)?eldMapFindPath(sHubO,selNode.id):null;
+    soRt={path:shoRt?shoRt.path:[selNode.id],hours:(shoRt?shoRt.hours:14)+4,cross:true};
+  }
+  return{curNode:curSeaO,routeRes:soRt,est:eldMapTravelInfo(st,soRt.hours,'sea',selNode.id,false)};
+}
+
+/* 6h. Target is Dungeon layer (9 tiered dungeons) */
+if(lyr==='dungeon'){
+  if(selNode.id==='dg_celestial_vault'&&!c.canFly){
+    return mkBlock(
+      '🚫 万米云海天堑，无翼无法登临',
+      '【九阶·苍穹星蚀裁决圣殿】高悬极北万米星蚀云海，你当前缺乏高空飞行能力（真龙托翼 / 飞行亚龙狮鹫 / 高空羽翼），无法一键飞天启程！',
+      []
+    );
+  }
+  if(selNode.id==='dg_abyssal_trench'){
+    var atSeaPortD=(tl.layer==='sea'||!!MAP_COAST_PORTS[curId]);
+    var okSeaReach=c.canFly||(c.hasShip&&atSeaPortD);
+    if(!okSeaReach||!c.isMer){
+      var miss=[];
+      if(!c.canFly&&!c.hasShip)miss.push('自家【远洋舰船】或【高空飞行能力】');
+      else if(!c.canFly&&!atSeaPortD)miss.push('先抵达东海港口（如【银锚湾】）登船出海');
+      if(!c.isMer)miss.push('水下呼吸能力（人鱼血脉/人鱼同伴/避水呼吸面罩/避水秘药）');
+      return mkBlock(
+        '🚫 万米深海禁域条件不足',
+        '【八阶·海渊归墟古神殿】位于东海星陨环礁外海万米海眼，必须同时满足出海与深潜条件！当前缺少：'+miss.join(' ＋ ')+'。',
+        (!c.canFly&&!atSeaPortD)?[{id:'silveranchor',lbl:'⚓ 定位【银锚湾】出航'}]:[]
+      );
+    }
+  }
+  var curMainD=eldMapDetectForLayer(locStr,'main'),tgtAncD=MAP_LAYER_PARENT[selNode.id]||'robul';
+  var mrD=(curMainD&&curMainD.id!==tgtAncD)?eldMapFindPath(curMainD.id,tgtAncD):null;
+  var baseHD=mrD?(mrD.hours+2):(curMainD&&curMainD.id===tgtAncD?2:12);
+  var dRt={path:[selNode.id],hours:baseHD,cross:true};
+  return{curNode:(tl.layer==='dungeon'?tl.node:null),routeRes:dRt,est:eldMapTravelInfo(st,baseHD,(selNode.id==='dg_celestial_vault'?'sky':(selNode.id==='dg_abyssal_trench'?'sea':'main')),selNode.id,useRelay)};
+}
+
+/* 6i. Target is Main Eldran Surface */
+var curSame=eldMapDetectForLayer(locStr,'main');
+var routeRes=(curSame&&curSame.id!==selNode.id)?eldMapFindPath(curSame.id,selNode.id):null;
+var rawH=routeRes?routeRes.hours:12;
+return{curNode:curSame,routeRes:routeRes,est:eldMapTravelInfo(st,rawH,'main',selNode.id,useRelay)};
 }
 var HB_TABS = [
 {k:'atlas',t:'🗺️ 交互舆图',html:''},
 {
 k: 'map', t: '📜 V7.0新志',
 html:
-'<div class="hb-sec"><div class="hb-h">V7.2.1 世界书全量触发词精修热更（解除24条AND双锁 · 补全镜海/东海/沙漠/炼狱小地标直触发 · ver 75）</div><div class="hb-li">• <b>🔧 彻底解除 24 条新角色/高阶地牢 AND 次级词双锁死锁</b>：清空 <code>UID 562–573</code>（东海6妹/沙漠5妹/王陵圣女）、<code>UID 575</code>（6–9阶地牢）与 <code>UID 595–605</code>（炼狱11位女NPC）的 <code>keysecondary</code> 误锁并将各自专属小地标并入主词，彻底解决初见进店不触发与带出门同行失忆问题！</div><div class="hb-li">• <b>🎯 全面重构小地标＋自然口语触发词（42/42 实景模拟 100% 命中 · 0 误触）</b>：为维涅齐亚 10 位 NPC（<code>UID 549–558</code>）补齐专属小地标触发，并把炼狱 <code>UID 576–594</code> 全部冷门书生词升级为「灰烬城/红泉馆/千炉铁坊/血契暗市/造星门/离开地狱/狱装备」等高频小地标与自然口语，同时验证罗布尔日常闲聊 0 误触！</div></div><div class="hb-sec"><div class="hb-h">V7.2.0 全新里世界位面【炽渊炼狱 / 赤狱下界】· 红黑灰暗32图 · 曜角太古真魔(1.8×) · 【狱】超阶六职神兵 · 死亡坠狱与黑曜星门（世界书 606条 · 战斗 V3.13.0 · ver 74）</div><div class="hb-li">• <b>🔥 全新红黑灰暗里世界【炽渊炼狱】（118 节点 · 447 实景 + 18 庆典 + 4 张高清舆图）</b>：实装 Muse 全新红黑灰暗 1600×900 炼狱舆图、28 张炽潮/晦冥双态实景与 3 大炼狱节庆（锁 <code>eldran-assets-4@c8964200...</code>）；手账新增 <b>🔥 炼狱域（UID 576–605）一键休眠/唤醒</b>，表界游玩 0 额外 Token！</div><div class="hb-li">• <b>👑 赤曜王庭与 11 位首发红黑女性 NPC（UID 531 扩至 297 人）</b>：至高女王<b>赫卡蒂娅（Lv.84 · 曜角太古真魔 · 完璧之身 · 强强逆推攻略）</b>领衔 5 大原创下界种族（曜角太古真魔 / 烬火贵裔 / 冥灯烛裔 / 夜光菌灵 / 冥门三尾狱犬裔），完整打造灰烬熔炉大城、炭渊赤泉炙酒坊、赤血斗技剧场、熔岩暗海垂钓、灰烬黑曜公馆置业与第 12 套黄金剧本！</div><div class="hb-li">• <b>⛓️ 唯三入口 × 只进难出 × 7 天冷却</b>：死斗 0 HP 阵亡新增「🔥 残魂坠入炽渊炼狱」（2A+4A 装备随魂、终生真契灵体随行）；全大陆唯一野生古星门藏于<b>六阶·猩红灾厄血狱（Lv.45–56）</b>终幕；工坊自建黑曜星门需 Lv.30+、双三阶大师（附魔+锻造/技师）与五大极稀材；离境须获极难签发的<b>赤曜离境通行印</b>或强闯遭通缉！</div><div class="hb-li">• <b>⚔️ 独立超阶【狱】前缀六职神兵（×2.15 / 80%）× 位面虚弱免疫 × 血脉压制与渎圣克制</b>：表界全种族入狱承受虚弱（-25%伤/+25%易伤/回蓝减半），唯穿地狱独占【狱】防具 100% 免疫；六职【狱】武器各具炸裂专属 Buff 且全族通用；下界五族显性体征遭人族（除罗布尔）见而诛之、对大陆魔族血脉压制（+35%/+50%+畏惧-20%）、生来狠克圣裔（免疫破魔/碎盾+50%/蚀愈-35%至-45%/渎圣+22%至+28%）；五维声望新增独立<b>🔥 炼狱声望</b>！</div></div><div class="hb-sec"><div class="hb-h">V7.1.0 东海六妹舰队 · 赤沙五村与跑商剧本 · 六至九阶终局地牢 · 45张全境昼夜实景（世界书 576条 · 战斗 V3.12.2 · ver 73）</div><div class="hb-li">• <b>⚓ 东海航海扩充（6 位可招募上船女船员）</b>：新增<b>芙萝伦丝</b>（总舵手）、<b>玛蒂尔达</b>（首席炮长）、<b>斯卡蕾特</b>（黑帆猫裔女船长）、<b>佩拉</b>（珊瑚打捞人鱼妹）、<b>科琳娜</b>（垂耳兔蒸汽船坞大匠）与<b>奈丽雅</b>（浪涛海风女祭司），覆盖银锚湾/潮风港/风帆荒湾/断锚岛/潮歌浮市/月钩岬，彻底告别开船缺妹！</div><div class="hb-li">• <b>🐪 黄金剧本新增「鎏金沙海·荒漠商队大亨」＋ 沙漠五村大丰富</b>：创角一键速开直降沙棘驿驼铃镇随领队<b>雅斯敏</b>启程跑商；深度扩充星月古井驿（<b>阿米拉</b>）、红岩狮垒（<b>塔玛拉</b>）、琥珀盐泉村（<b>迦娜</b>）、枯骨沙峡（<b>娜迪亚</b>）民俗活动与特产，新增<b>5/22–24 星井月泉沐盐节</b>与<b>8/18–20 赤沙流火节</b>！</div><div class="hb-li">• <b>🗝️ 新增 4 座高等级终局地牢（Lv.45–95+ · 九大地牢）</b>：舆图与工坊三幕锁骰同步实装<b>六阶·猩红灾厄血狱(Lv.45–56)</b>、<b>七阶·沉沙黄金太阳王陵(Lv.58–70 · 守墓圣女妮菲塔丽)</b>、<b>八阶·海渊归墟古神殿(Lv.72–82)</b>、<b>九阶·苍穹星蚀裁决圣殿(Lv.85–95+)</b>。</div><div class="hb-li">• <b>🛠️ 两大体验精修（0 正则变动）</b>：彻底修复多资产（龙巢＋庄园）邻领外交串台问题，按资产所属域自动隔离同域邻领；重做状态栏【魔巢】与【独立门店】折叠卡双列网格排版，视觉与庄园卡 100% 统一；全量实装 Muse 新绘 45 张实景（世界总览 4×2 / 维涅齐亚 2 外岛×2 / 7 大新节庆 / 4 座高阶地牢 + 第 8 奇观太古魔渊王座 / 沙漠 4 标志建筑 + 苍穹东海 4 专属 + 魔巢 2 阶私产，全卡跃升至 <b>419 实景 + 15 庆典</b>）与 DSH 全新 22 位 NPC 110 张三画风满配立绘（V7.1.0 新 12 位 + V7.0 维涅齐亚 10 位全员 ×5，全卡 <b>286/286 具名 NPC · 1,197 张立绘 0 留空大圆满</b>！）。</div></div>'+'<div class="hb-sec"><div class="hb-h">V7.0.2 艾大陆重绘版图 · GAL对话框修复 · 魔巢领地 · 化外法典去人族化 · 栏D商店与周一领钱提醒（世界书 562条 · 战斗 V3.12.2 · ver 72）</div><div class="hb-li">• <b>🗺️ 艾尔德兰主大陆高清版图重绘升级</b>：全面换装全新精绘 1600×900 WebP 艾大陆羊皮纸版图（<code>eldran-assets-4@106f4692...</code> · 仅 442KB 体积暴降 88% · 88 处大陆/苍穹/海域/地牢节点零偏移精准锁位），与世界海图及维涅齐亚运河图画风完全统一！</div><div class="hb-li">• <b>💬 GAL 立绘对话框正则扩容修复</b>：彻底修复「同人名较长括号神态/动作描述（&gt;18字）漏触发立绘美化框」顽疾，神态括号上限扩至 <b>64 字</b>，并兼容加粗人名、长句台词与冒号后英文双引号，且弹窗头部支持自动折行不挤压。</div><div class="hb-li">• <b>🔔 旅者状态栏「周一结算拿钱提醒」</b>：名下持有任意资产（领地/自由领/商行/港口/血堡/龙巢/魔巢）、独立门店或帝国官职周俸时，周一全天在状态栏顶部亮起醒目金边结算条，支持<b>一键直达资产结算 / 门店结账 / 官职领俸</b>或「✓ 已领」静默收起（无产新手完全零干扰）。</div><div class="hb-li">• <b>👹 第 8 类魔物专属领地【魔巢】（UID 561 · 0 正则变动）</b>：面向全魔物/半魔物/纯兽种族开放 Lv.1–Lv.4【荒野魔窟 ➔ 暗影巢堡 ➔ 魔物王穴 ➔ 深渊魔城】专属政务面板，配 7 大魔巢设施、3 岗人事（黑窖军师/巢穴大萨满/督战头目）、专属魔巢巢律、0 皇室税与满阶奇观<b>👹【太古魔渊王座】</b>，开局创角按种族自动匹配 11 种专属巢穴名与地貌！</div><div class="hb-li">• <b>🏕️ 化外自治领法律全面去人族化 ＋ 创角新增「栏D · 商店资产」</b>：为化外自治领重写 4 大万族边疆法典类别并自动兼容迁移老存档旧法条；开局捏人新增独立<b>「栏D · 独立商店资产」</b>（6 大业态自有免周租开局，与栏B商行组合自动升级「商行直供」），状态栏零正则改动原生直出魔巢与独立门店折叠卡！</div></div>'+'<div class="hb-sec"><div class="hb-h">V7.0.0 跨海资料片 · 镜海白城维涅齐亚 · 三级世界海图 · 全量防重名防火墙（世界书 561条 · 战斗 V3.12.2 · ver 70）</div><div class="hb-li">• <b>🪞 全新跨洋过渡带【镜海白城 · 维涅齐亚（Venizia）】</b>：位于艾尔德兰极东星蚀雾带东侧暖流礁湖的中立西幻威尼斯水城（白昼优雅商都 × 入夜假面暗流双面循环），含 <b>4 大首发异域族群</b>（羽蛇裔/月光蛾裔/白玉石像鬼裔/琉璃水母裔＋秘银发条偶）、<b>10 位严格公式校准新 NPC</b>（切莱丝特/比安卡/索蕾娅/佩特拉/缪琳/洛蕾塔/瓦妮莎/珂赛特/娜塔莎/洛伦佐）、<b>三大独家威尼斯节庆</b>（千面狂欢周/海婚大典/星藻漂灯夜）与<b>双轨跨海自由度</b>（15金定期星隙客船或自驾舰船/太古星帆免税直航，另增 Lv.1 维涅齐亚假面旅者开局剧本）；东方彼岸严格留白供未来扩展！</div><div class="hb-li">• <b>🌐 舆图升级为「三级钻取式世界海图」</b>：100% 原封不动保留艾尔德兰原版底图与 88 节点，顶栏新增 <b>[🌐 世界海图] / [🏰 艾尔德兰] / [🪞 维涅齐亚]</b> 三级切换、维涅齐亚 12 水陆节点与 20 张昼夜实景槽位，并打通跨大陆自动分段寻路！</div><div class="hb-li">• <b>🛡️ 方案 A 全量 NPC 防重名防火墙（UID 531 · 0 二次触发）</b>：常驻植入正向路人造名法则 ＋ 全卡 274 位具名 NPC 专属保留名录，开启 <code>preventRecursion + excludeRecursion</code> 双锁绝不误触发世界书，彻底杜绝原创路人与既有角色撞名串戏！</div><div class="hb-li">• <b>⚡ 跨海世界书一键域热切 ＋ 星纹琉璃工艺 ＋ 运河水阁私产</b>：手账新增「🌐 活跃大陆世界书域切换」可一键休眠另一大陆纯本地地标（永不爆 Token）；百工坊实装 4 门独家【星纹琉璃】配方与维涅齐亚【运河水阁/水上商馆】私产；新 10 位 NPC 立绘槽已做无破图安全留空降级，后续补图即无缝点亮！</div></div>'+'<div class="hb-sec"><div class="hb-h">V6.7.2 体验与架构跃升版 · 战斗省70% Token · 工坊四类分组 · 数值体检 · 视听沉浸 · 驿鸽来信（世界书 531条 · 战斗 V3.12.2 · ver 69）</div><div class="hb-li">• <b>⚡ 战斗大条目精准拆分（单战直省 ~11,500 字 Token）</b>：将 <code>UID 13</code>（14,060字）精简为 2,518 字高频主纲，原海战/水下、骑乘/龙化/傀儡/灵体、分支兵器/元素反应/暗夜克制全部零损拆入 <code>UID 524–526</code> 按需触发；常驻世界书仍严格维持 <b>5 条</b>。</div><div class="hb-li">• <b>🌹 纵深内容大补齐（UID 527–530 · 0 常驻 Token）</b>：新增露西尔/克里斯汀双宿主、瑟莉丝×法芙娜、光暗姐妹 50/80/100 心结线；新增四大暗教/五星陨遗兵/七奇观万族峰会终局挑战链；新增三大自然秘裔 6 门工坊配方与季节奇遇；新增<b>🕊️ 驿鸽来信 / 领地邸报</b>留守伴侣动态互动！</div><div class="hb-li">• <b>🎛️ 前端降噪与防崩闭环</b>：工坊 15 页签重整为 <b>4 大类二级分组导航</b>（手机端巨幅减负）；状态栏新增异常才亮的 <b>🩺 数值防崩体检器</b>、<b>情境快捷行动胶囊</b>、<b>新手前 2 楼轻启程条</b>、<b>在场 NPC 轻量人物名片</b>与抵达名片 <b>纯 CSS 轻天气微特效</b>；手账内置 <b>📖 0T 规则速查卡</b> 与 <b>☁️ 云端热更中心</b>。</div><div class="hb-li">• <b>🎵 视听沉浸升级（0 外链）</b>：新增纯 WebAudio 本地交互音效引擎（锻造/垂钓/星盘金光/战斗暴击与合体技）与可开关<b>🎧 场景智能自动切歌</b>；<b>🖼️ 12 位新 NPC 三画风满配立绘全实装（60 张 640×936 WebP · 单人全 5 张 · <code>eldran-assets-4@4624aed0...</code>）</b>：露西尔、克里斯汀、空条馄饨、莎拉、娜娜、尼希尔、蜜铃、铃薇、雪糯、米霜、青芽、铃露全员补齐风A双图＋风B双图＋经典槽，全卡由 252 位/1,027 张跃升至 <b>264 位/1,087 张</b>，0 正则变动无缝热更新！</div></div>'+'<div class="hb-sec"><div class="hb-h">V6.7.1 云端创作者注释自动同步升级（ver 68 · 无需重导 PNG）</div><div class="hb-li">• <b>📝 创作者注释与版本号自动无损同步</b>：每次云端热更新拉取新 Tag 后，<code>core.js</code> 自动读取 <code>manifest.json</code> 更新说明，无损追加带版本号的更新日志到角色卡「创作者注释」最顶部并刷新 <code>character_version</code>（按版本号防重复，绝不覆盖旧日志或玩家备注）。</div><div class="hb-li">• <b>🛡️ 双通道持久化兜底</b>：优先通过酒馆助手 <code>updateCharacterWith</code> 写回并回读校验，自动兼容 SillyTavern 原生 <code>/api/characters/merge-attributes</code> 接口；支持跨多版本补齐漏掉的中间更新日志。</div></div><div class="hb-sec"><div class="hb-h">V6.7.0 终极全大陆 361 实景大圆满 · 三大自然秘裔与 6 新女主 · 尼希尔 · 四角色公式终校（世界书 524条 · 战斗 V3.12.2 · ver 67）</div><div class="hb-li">• <b>🌄 全大陆实景由 222 张飙升至 361 张（新增 <code>eldran-assets-4@a662a004...</code> 全套 139 张 · A–E 五批全齐）</b>：覆盖 <b>A批三大新秘境(30张)</b>、<b>B批旧漏画大地标与秘境(26张)</b>、<b>C批圣都/罗布尔/六大工艺圣地与星母内殿(42张)</b>、<b>D批七大满阶终局奇观(13张)</b>、<b>E批帝国十四名门私人庄园(28张)</b>，全部 960×540 WebP 昼夜同机位锁定，四线 CDN 容灾！</div><div class="hb-li">• <b>🌸 新增三大纯女自然秘裔族群 + 3 处独立舆图秘境 + 6 位差异化具名少女（严格公式×门槛）</b>：<b>【绯铃角魔】</b>（<b>开局可选</b> · <code>绯铃花海 (46.5,69.5)</code> · 蜜铃/铃薇 · 玫瑰岩盐换绯铃花蜜/双生铃巫术/男性无特权仅好奇）、<b>【极北雪兔裔】</b>（<code>寒镜雪洼 (31.2,26.8)</code> · 雪糯/米霜 · 换毛期贴冰散热/消暑按摩换雪兔酿）、<b>【森林妖精】</b>（<code>铃兰荫林 (26.2,54.2)</code> · 青芽/铃露 · 低空至树顶飞行/外敷内服过头治愈之泪+惊人怪力）；现存均走原生古法，生理均兼容异族胎生。</div><div class="hb-li">• <b>⚔️ 新增流浪剑士巫妖【尼希尔】+ 四名定制角色严格公式终校</b>：新增 UID 511<b>【尼希尔】</b>（Lv.30 战士·灵巧轻刃，修正 <code>致命要害</code>）；<b>空条馄饨</b>砍除 Lv.1 未达门槛副职；<b>娜娜(小红)</b>严格按 Lv.7 双脉法师公式校准为 <code>HP 198 / MP 300</code> 并砍除超门槛技；<b>莎拉</b>全项达标保留。</div><div class="hb-li">• <b>🔧 繁体兼容补字 &amp; 热更新模块脱壳就绪</b>：<code>_eldT2S</code> 补齐 <code>窪→洼 / 術→术</code> 等高频缺字，<code>core.js</code> 原生支持云端热更新仓 <code>eldran-core</code> 模块接管与本地离线双模。</div></div><div class="hb-sec"><div class="hb-h">V6.6.8 繁体中文全兼容 · 独立门店经营（12昼夜内景） · 三名定制新角色（222实景 · 世界书 511条 · ver 66）</div><div class="hb-li">• <b>🌏 繁体中文全链路兼容（港澳台玩家专属优化）</b>：核心内置超轻量繁简归一化引擎 <code>__eldT2S</code>（1000+ 繁简/异体字映射），全面打通 <b>NPC 繁体立绘识别、阵营名牌、舞台立绘列、<code>「」『』</code> 对话框、222 张昼夜实景、装备/技能/专长/副职弹窗、交互战斗与资产解析</b>，全程繁体游玩零漏图！</div><div class="hb-li">• <b>🏪 全新独立「门店经营」玩法 + 12 张 960×540 昼夜内景横幅（总计 222 张实景）</b>：工坊新增独立 <code>🏪 门店</code> 页签，涵盖六大细分业态（武器防具工坊/炼金魔药屋/甜点茶肆酒馆/奇珍华服阁/宠兽坐骑驿坊/暗巷黑市典当行），顶部实景横幅随游戏时间自动切昼夜（锁 <code>eldran-assets-3@5a960ab1...</code> 四线 CDN）；支持<b>亲自看店 vs 委托店长</b>、<b>商行直供（45%成本·跨区×1.72溢价）/ 自家手作零成本上架</b>、先租后买、四档定价与每周大客户定制单！</div><div class="hb-li">• <b>✨ 新增 3 名玩家定制具名角色（世界书 507 ➔ 511 条）</b>：黑炉街穿越破局者<b>【圣渊破局者 · 空条馄饨】</b>（Lv.1 深渊圣·龙之子）、暮色峡谷南缘法外战团首领<b>【「赤狼女王」莎拉】</b>（Lv.18 魔狼战士）与罗布尔北郊林地幼年双脉真龙<b>【迷途双脉真龙 · 娜娜（小红）】</b>（Lv.7 雷炎熔穹双脉真龙）。</div></div><div class="hb-sec"><div class="hb-h">V6.6.7 全室外昼夜实景大圆满 · 战斗V3.12.1精修 · 灵体触发双闭环（210张实景 · 世界书 507条）</div><div class="hb-li">• <b>🌄 新增 20 张 960×540 实景横幅（总计 210 张 · 92 处全昼夜双态）</b>：独立实装赤沙大荒漠 4 座新聚落全昼夜 8 张（星月古井驿/红岩狮垒/琥珀盐泉村/枯骨沙峡）与全部 12 处室外玩家私产夜景 12 张，锁 <code>eldran-assets-3@5cafc981...</code> 四线 CDN；领地政务横幅同步支持随游戏时间自动切换夜景！</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.12.1 核心修复</b>：修复灵体合体技伤害倍率平方核爆与无单体目标空耗 MP；修复伙伴/敌人 <code>|灵体:</code> 括号内 <code>｜</code> 被拦腰截断；补全敌方 <code>|灵体:</code> 对称实算；修复光暗混居（2天使+1恶魔等）圣疗净值算法；彻底清理旧版残留 <code>Lv.10实体分身</code> 冲突按钮。</div><div class="hb-li">• <b>🧭 天使/恶魔与完璧女宿主触发双闭环</b>：为露西尔/塞拉菲尔/奥蕾拉/克里斯汀/阿撒托莉/玛尔菲补齐精准复合地标触发词，并在 8 处常驻地标补入轻量引路钩子；同步统一 28 行 <code>[StatusPanel]</code> 口径与纯灵体 <code>0 / 0（待继承·未附身）</code> 规范。</div></div><div class="hb-sec"><div class="hb-h">V6.6.6 灵体共鸣大重做·完璧女宿主·沙海四新聚落（战斗 V3.12.0 · 世界书 V6.6.6 · 507条）</div><div class="hb-li">• <b>⚙️😈 多灵体共鸣与合体技（上限 4 灵体）</b>：未附身 0 攻/不可见/72h 离体倒计时；Lv.10–29 短暂投影、Lv.30+ 宿主身侧常驻显形（全属性继承宿主，好感≥60可心念召唤/召回）；同系 100%/50%/25%/15% 防爆伤递减＋混居×0.80内耗；好感 60/80/100 解锁武器自适应合体技（1次/灵体/战＋1T冷却）；新增全员固定 <code>✨ 灵体</code> 栏（含 NPC 面板）。</div><div class="hb-li">• <b>🌹 双完璧可攻略女宿主 & 双轨收服</b>：新增【圣银守誓者·露西尔(Lv.46)】与【绯烬女爵·克里斯汀(Lv.48)】；支持路线A连宿主带灵体同收，或路线B了结誓愿/复仇和平解约后在 72h 内缔结【终生真契】。</div><div class="hb-li">• <b>🏜️ 赤沙大荒漠四座常驻新聚落</b>：舆图主层新增【星月古井驿】【红岩狮垒·烈阳石村】【琥珀盐泉村】【枯骨沙峡·沙盗黑市营】，贯通南下碎星海湾与鲜鳞湾商路。</div></div><div class="hb-sec"><div class="hb-h">V6.6.4 战牧强化·偷袭等级修复·双索引静态内嵌版（战斗 V3.11.4 · 世界书 V6.6.4）</div><div class="hb-li">• <b>⚡ 双立绘索引静态内嵌（零延迟零请求）</b>：将 NAI 5·风A（78 位双立绘 / 330 张）与 NAI 5·风B（193 位双立绘 / 445 张）两份 <code>manifest.json</code> 直接静态内嵌核心脚本，开箱即刻点亮全员 1,027 张立绘与 <code>×3 / ×4 / ×5</code> 角标，免去首次联网探测。</div><div class="hb-li">• <b>✝️ 战牧惩戒全面加强（交互战斗 V3.11.4 ＋ 世界书同步）</b>：神术惩戒与钝器/圣矛伤害由 +20% 升至 <b>+35%</b> 且附带 <b>15% 破魔穿甲</b>；近战平A/钝击自动以圣力灌注（取物/魔攻高者结算，告别刮痧）；施放治疗神术新增 <b>+15%</b> 战地急救加成，攻守兼备。</div><div class="hb-li">• <b>🐛 修复偷袭怪物误显 Lv.1 致经验为 0 的 Bug</b>：战斗解析器新增三层容错——自动纠偏 AI 偷袭时漏写「阶级」列导致的列偏移、自动扫描整行 <code>Lv.X / X级</code>，并可从战斗文字说明栏反捞真实等级，彻底杜绝等级归 1 与 0 经验。</div><div class="hb-li">• <b>🐉 龙之子诞生法则双途径（世界书 UID 439）</b>：明确龙之子既可由完璧纯血女真龙「无垢凝卵」诞生（现有已登场 NPC 如菲雪/瑟莉丝均保持无垢诞生），亦可由真龙化形后与伴侣正常交合孕育子嗣。</div></div><div class="hb-sec"><div class="hb-h">V6.6.3 全员252位三画风终极立绘版（1027张全身立绘 · 单人3–5张 · 三仓全锁 Commit）</div><div class="hb-li">• <b>🌟 实装第二套 NAI 5·风B 全员 445 张立绘（独立新仓零超限）</b>：全员 252 位 NPC 补齐第二套 NAI 5 画风（<b>59 位单图 + 193 位双立绘 = 445 张 WebP</b>），独立挂载 <code>zihanzhang590-create/eldran-assets-3@c7ae52fc...</code>（四线 CDN 容灾），与 <code>music-links@c9cddd37...</code>（208 老角色 4.5）及 <code>eldran-assets-2@626695d8...</code>（44 新角色 4.5 + 330 张 NAI 5·风A + 20 张建筑夜景）构成三仓分流，彻底规避 jsDelivr 50MB 403。</div><div class="hb-li">• <b>🎨 三画风一键全局切换 × 全员 3–5 张自由切图（共 1,027 张立绘）</b>：冒险手账「立绘管理」升级为四态画风切换（<b>🌟 NAI 5·B</b> / <b>✨ NAI 5·A</b> / <b>🎨 NAI 4.5</b> / <b>🎲 跨画风随机 + ↻ 洗牌</b>，新档默认开箱即用 NAI 5·B）；启动自动并行拉取并按 Commit 缓存两份 <code>manifest.json</code>（零 404 探测），图鉴角标实时显示单人总张数（<code>×3</code> / <code>×4</code> / <code>×5</code>），全屏灯箱底栏 <b>◀ / ▶（← / →）</b> 畅刷 3–5 张立绘并可 <b>📌 设为常用</b> 单人锁定。</div><div class="hb-li">• <b>📂 存档兼容与无缝继承</b>：核心升级至 <code>ver 58 / data-v 6630</code>，旧版 <code>eld_vn_pins</code> 锁定与命途存档冷备 100% 向下兼容；配套世界书保持 V6.6.1 原样（501 条），导入新卡自动热洗楼层，老存档无缝续玩。</div></div><div class="hb-sec"><div class="hb-h">V6.6.2 全员252位双画风立绘实装版（NAI 4.5 × NAI 5 · 多立绘灯箱 · 锁 Commit 防 403）</div><div class="hb-li">• <b>🖼️ 全员 252 位 NPC 立绘全覆（补齐 44 位新角色与市井平民）</b>：原 208 位老角色维持锁定 <code>music-links@c9cddd37...</code>；新增 36 位核心新角色与 8 位 <code>UID 330</code> 平民 NAI 4.5 立绘及 <b>330 张 NAI 5（174 单图 + 78 双立绘）</b>与 20 张建筑夜景统一锁定 <code>eldran-assets-2@626695d8...</code>，四线 CDN 自动复用最快线路并防超 50MB 403。</div><div class="hb-li">• <b>🎨 NAI 5 ⇄ NAI 4.5 双画风一键切换 × 零 404 多立绘灯箱</b>：冒险手账「立绘管理」新增全局画风切换（<b>✨ NAI 5 新版 / 🎨 NAI 4.5 经典 / 🎲 跨画风随机 + ↻ 洗牌</b>，默认开箱即用 NAI 5）；前端自动拉取并缓存 <code>portraits_nai5/manifest.json</code> 精准识别全部双立绘角色，单图角色零多余 404 探测。全屏大图灯箱底栏新增 <b>◀ / ▶ 切图（支持键盘 ← / →）</b> 与 <b>📌 设为常用</b> 单人锁定，切换后实时同步对话框与楼顶舞台。</div><div class="hb-li">• <b>📋 词典补齐与无缝继承</b>：补全 8 位平民阵营与称谓、<code>绯雪圣礼使/圣诞老人/奥莉/莉薇</code> 别名及 8 位新增男性词典；核心升级至 <code>ver 57 / data-v 6620</code>，导入后自动热洗已有楼层。世界书保持 V6.6.1 原样（501 条），老存档 100% 无缝继承。</div></div><div class="hb-sec"><div class="hb-h">V6.6.1 命途存档与跨卡迁移合并版（多档隔离 · 世界书对齐 · 一键全导入）</div><div class="hb-li">• <b>📂 命途存档与档案迁移二合一</b>：将开局「命途存档」与「旅者档案迁移」合并为全站共享的 <code>◆ 命途存档与跨卡迁移中心</code>（降临铭刻与冒险手账双端直连），一套界面搞定开局模板、换卡续玩、导入旧 <code>.jsonl</code> 对齐世界书与跨设备文件冷备。</div><div class="hb-li">• <b>🛡️ 三层独立防串档架构</b>：<code>上次开局[自动模板]</code> 仅创角写入、<code>4个手动固定槽</code> 永久锁定、<code>近期聊天档(最多8档)</code> 按 <code>chatId</code> 独立后台静默留档，彻底杜绝多聊天互覆盖与串档。</div><div class="hb-li">• <b>⚡ 智能一键全导入 ＋ 世界书对齐守护</b>：顶栏实时检测当前世界书挂载人设，换绑新版世界书或切档时一键刷正；在已有对话楼层点击全导入自动锁死楼层仅同步世界书与双仓/编年史，0 号楼空白聊天则一步无缝续玩；新增全量冷备 <code>.json</code> 导出/导入（100% 兼容 V6.4–V6.6 旧导出文件），无惧清理浏览器站点数据或换设备。</div></div><div class="hb-sec"><div class="hb-h">V6.6.0 暗教·天使恶魔·命途本地存档·全私产父子切图大扩展版</div><div class="hb-li">• <b>🕯️ 三大新黑暗宗教反派 ＋ 6 位具名首领</b>：新增【猩红渴肉教团】（玛尔戈斯/伊芙蕾）、【永黯虚空圣会】（克洛维斯/维斯塔）、【灰烬灾疫密教】（墨尔维斯/卡拉），与残星教团构成四大跨陆暗敌。</div><div class="hb-li">• <b>⚙️ 机械天使 × 😈 灵体恶魔纯对立体系与双可选种族</b>：新增 4 位对立 NPC（塞拉菲尔/奥蕾拉/阿撒托莉/玛尔菲）及可选种族 <code>机械天使[伪附身]</code>、<code>灵体恶魔[伪附身]</code>；终生唯一宿主同生共死、MVU 直接呈加成后宿主面板并挂附身状态徽章；战斗 <b>V3.11.3</b> 实算双态 Buff/恶魔圣光痛击 +30% Debuff 及 <b>Lv.10+ 实体分身</b>主动技。</div><div class="hb-li">• <b>🩸 血奴上限全面放宽 & 🍺 四维声望酒馆风评系统</b>：血奴限额放宽至 新裔5/男爵15/子爵30/伯爵60/侯爵以上无上限；四维声望高/低将在各大酒馆自然触发赞美歌颂或诋毁造谣风评，MVU 顶栏同步亮出风评胶囊。</div><div class="hb-li">• <b>🏛️ 舆图醒目可点建筑画廊 ＋ 全 13 处玩家私产父子切图 ＋ MVU 协会等级修复</b>：勾选「建筑」后节点亮起醒目可点金边 <code>🏛️N</code> 胶囊，直开建筑与庄园大图画廊并连灯箱赏大图；全部 13 处玩家庄园/商行/舰船（含白百合圣赐庄园）接入正文楼顶父子切图与舆图；修复 MVU 协会 F–S 徽章漏显；统一星璃/米露/阿丽亚归入 <code>✨ 星辉/天穹</code>。</div><div class="hb-li">• <b>📂 降临铭刻「命途存档抽屉」</b>：新增跨聊天本地存档抽屉（含 <code>上次开局 [自动]</code> ＋ 4 个自定义用户保存槽位），一键读写全部捏人表单。</div></div><div class="hb-sec"><div class="hb-h">V6.5.4 182全昼夜实景升级版 · 20城内建筑夜景双仓路由 · 舆图可勾选建筑栏 · 正文父子地标切图</div><div class="hb-li">• <b>🌙 20 座城内单体建筑夜景全实装（182 张总实景 · 76 处昼夜双态）</b>：新增 <code>eldran-assets-2@main/locations/</code> 独立四线 CDN 路由专载全部 20 张 <code>bld_*_night.webp</code>（圣都10/罗布尔3/夜宴王都2/潮风港/银溪渡/绯月古堡/世界神树/赤焰王庭），原 162 张继续锁定 <code>music-links@c9cddd37...</code>，四线失败自动回退白天原图零 404。</div><div class="hb-li">• <b>🏛️ 舆图顶栏新增可勾选「建筑」复选框（默认不勾选）</b>：平日保持极简舆图界面；勾选后立即在 8 座主城亮起 <code>🏛️</code> 建筑角标、展开底部详情卡的城内建筑昼夜实景栏，并在无建筑节点提供 8 城 20 建筑直达入口。</div><div class="hb-li">• <b>🌄 正文顶部抵达名片新增「父子地标双向切图 ＋ 主城下属建筑浏览」</b>：身处子建筑可一键切看 <code>🌄 主城全景</code> 或切回 <code>🏛️ 当前建筑</code>；身处 8 座含建筑主城亦可直接展开 <code>🏛️ 城内建筑(N) ▾</code> 自由预览全部下属建筑实景，全程自动联动 19:00–05:59 夜景与全屏赏大图。</div></div><div class="hb-sec"><div class="hb-h">V6.5.3 终校全通精修版 · 162全昼夜地标防截胡 · 战斗 V3.11.2 · 491条世界书双向闭环</div><div class="hb-li">• <b>🗺️ 抵达名片防截胡全修</b>：收紧圣都跨城宽泛词（修复<code>黑曜堡垒·演武场</code>、<code>龙脊王城演武场</code>、<code>星辉白玉城外环</code>误弹圣都）；调优<code>霜花暖穹</code>、<code>暗影集市酒廊</code>与<code>断云赤棘空堡</code>匹配次序；悬浮 BGM 播放器补齐 <code>testingcf</code> 国内高速首跳。</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.11.2 全技能入库</b>：26 位新 NPC 的 24 门专属技能全量补录至战斗核心 <code>KMP</code> 与群攻/控场/毒刃判定表，彻底消除默认耗蓝或错类结算。</div><div class="hb-li">• <b>📚 491 条世界书地标反向引路闭环</b>：银溪渡、夜宴王都、白露溪修道院、白石关、凛冬圣脊雪山、寒松堡、冰晶峡谷、圣都下城钟声里、蔚蓝港、鲜鳞湾、黑炉街、五大地下城图鉴与苍风圣原全部补齐新 NPC 常驻引路钩子，并统一全书战斗与版本口径至 <b>V6.5.3 / V3.11.2</b>。</div></div><div class="hb-sec"><div class="hb-h">V6.5.2 终极故事大扩展版 · 26 位鲜活 NPC(491条世界书) · 162张全大陆昼夜地标与建筑实景(56室外全昼夜) · 节日盛装联动</div><div class="hb-li">• <b>🎭 新增 26 位强故事线 NPC（0 常驻 Token · 全带地标触发）</b>：含 5 位岁时节日限定盛装奇人（女圣诞老人<b>诺艾尔</b>、极光冰雕匠<b>露丝卡</b>、盲眼花灵琴师<b>薇奥拉</b>、深海拾遗巫女<b>汐琳</b>、千面梦魇女爵<b>瑟兰</b>，状态栏日历倒计时/节期当天自动括号播报出没地点）；高阶孤僻女龙之子<b>瑟莉丝</b>(Lv.38)×隐情太古龙母<b>法芙娜</b>(Lv.62)母女宿命线；5 位鲜活酒馆灵魂人物（断矛端酒娘<b>莫妮卡</b>、银铃猫裔打杂丫头<b>温妮</b>、断锚独眼老板娘<b>格蕾塔</b>、银溪渡算盘账房<b>艾米雅</b>、夜宴暗影侍酒娘<b>丝黛拉</b>）；出逃烤肉战牧修女<b>布兰琪</b>与逃家翡翠二公主<b>奥莉薇亚</b>；以及圣剑姬<b>伊索尔德</b>、血猎×血族姐妹<b>凯瑟琳/尤菲</b>、森/暗双生精灵<b>希尔瓦娜/卡西娅</b>、水闸船医<b>海伦娜</b>、坠星歌姬<b>星汐</b>、失忆日轮遗偶<b>阿丽亚</b>、病弱谋士<b>维罗妮卡</b>、怕深海人鱼<b>米洛拉</b>、寻父女铁匠<b>艾尔莎</b>与断矛人马女骑<b>伊莲娜</b>。</div><div class="hb-li">• <b>🛠️ 前端 4 项体验精修</b>：手账内置图鉴切阵营/检索改局部刷新彻底零回顶；<b>塞勒涅/星岚/璃月/星遥/星璃</b>全部迁回 <code>✨ 星辉/天穹</code> 阵营；状态栏 <code>👥 在场</code> 升级为迷你可折叠芯片，彻底杜绝完整伙伴卡在场被切碎刷屏；日历行自动括号提醒节日盛装 NPC 实时位置。</div></div><div class="hb-sec"><div class="hb-h">V6.5.1 精校完全版 · 白荆棘圣诞节 · 五大地下城(73地标) · 副职重平衡</div><div class="hb-li">• <b>🔧 V6.5.1 全量精校修复</b>：修复五大地牢图层主城反向误判；补全战斗 V3.11.1 五大地牢地下暗处（血族防白昼误晒）、室内长柄与涨潮浅水涉行实算；接入 12/24–25 圣诞商行 +15% / 领地民心 +3 唯一数据源实算；探险页签按所在地自动选地牢、远洋避险委任排重、开局副职门槛即时提醒与世界书 4 处口径统一。</div><div class="hb-li">• <b>🎄 人族圣诞盛典【白荆棘圣诞节】（12/24–25）</b>：嵌入冬月圣火守夜周高潮，圣都与人族诸城立起冬青银松圣树、办红冬青圣诞夜市与壁炉拆礼约会；状态栏日历自动倒计时提醒，节期旅店/酒馆/夜市 8 折、帝国领地民心 +3、商行周收 +15%、圣诞双日赠礼好感 ×1.5。</div><div class="hb-li">• <b>🗝️ 交互舆图第 5 图层【五大地牢】× 73 张专属地标横幅</b>：精准标绘【一阶·苔石狼嗥古矿窟】【二阶·潮蚀沉钟旧水闸】【三阶·炽沙日轮太阳碑廊】【四阶·冰脊古龙眠寒窟】【五阶·太古星辉裂隙深渊】坐标与三幕机关机制，全套接入 <code>dg_*.webp</code> 抵达转场名片、大陆直算耗时与工坊遗迹三幕锁骰。</div><div class="hb-li">• <b>⚒️ 副职高门槛重塑 × 委托收益防倒挂</b>：六艺拆为【民生三艺（Lv.3+·1.5–2.5金）】与【高精秘法三艺（技师5金/炼金6金·魔力≥80/附魔8金·魔力≥120+魔力感知）】，取消街边 15 银拿证；工艺委托纯代工费封顶在同阶冒险悬赏 35%–45%，普通商铺按 65%–75% 回收，珍宝阁寄售限 3–5 件/周。</div></div><div class="hb-sec"><div class="hb-h">V6.5.0 差分胶囊 · 68地标转场 · 情绪滤镜 · 留守实算 · 风闻录 · 开局技能自动补全</div><div class="hb-li">• <b>🗺️ 新增极北地标【深渊峡谷 · 堕落龙渊】</b>：独立拆离诺克蒂娅隐世禁地（<code>abyss_canyon.webp</code>），接入 68 张地标四线 CDN，舆图角标同步新增 <code>🌊</code> 港口与 <code>👥</code> 驻守伙伴显示。</div><div class="hb-li">• <b>✨ 0 Token 前端全面进化</b>：状态栏新增数值变动差分胶囊（HP/MP/EXP/财富/声望/好感）；跨城换地自动弹可折叠 16:9 抵达风景名片；立绘支持情绪/重伤/高好感纯 CSS 滤镜，手账新增 208 位按需检索图鉴与逐条删直链。</div><div class="hb-li">• <b>🏛️ 留守岗位实算 × 羁绊四阶刻度 × 大陆风闻录</b>：留守伙伴按职业/副职/种族自动折算收益（上限 +20%），羁绊墙标注 40/60/80/100 里程碑刻度，手账自动归档近 15 楼【风闻/号外/传闻】。</div><div class="hb-li">• <b>⚔️ 战斗 V3.11.0 × 降临铭刻硬锁</b>：双人连携按双方职业/元素特化招式名与反应（含光暗终焉共鸣/炽霜融爆/双龙耀世等）＋5大地域/天气元素词条；开局高等级自动配齐里程碑技能，等级 1–100 / 金币 0–100,000 / 银币 0–99 / 声望 ±100 全硬钳制。</div></div><div class="hb-sec"><div class="hb-h">V6.4.5 208位立绘×67地标提速 · 蔚蓝港归位东海 · 顶栏上下排布 · 旧档免重捏续玩 · 多人防串台</div><div class="hb-li">• <b>🏰 开局三栏多资产 × 唯一数据源实算</b>：支持庄园/商行/港口/龙巢/血堡跨栏多选开局；状态栏折叠卡与政务面板共用唯一实算公式（同步覆盖 7 大满阶奇观与血堡+商行联营）。</div><div class="hb-li">• <b>🖼️ B+A 全身立绘引擎（208位NPC正式实装）</b>：内置 208 位全员 2:3 全身立绘精准白名单与 6 组简称别名，开箱默认亮图（四线 CDN 自动容灾、路人零 404，含 67 处交互舆图建筑横幅与 Esc 分层关闭）；楼顶可折叠全身舞台 + 对话框智能锁脸 + 点击弹全屏毛玻璃大图；手账随时一键开关省流或自定义直链覆盖。</div><div class="hb-li">• <b>📖 编年史 / 羁绊墙 / 里程碑 / 档案迁移</b>：手账新增自动编年史、好感关系墙与 10 项传奇里程碑，并支持一键导出/选文件直写世界书（含双仓、编年史与自定义立绘）。</div><div class="hb-li">• <b>🛡️ 465 条世界书全量校准</b>：恢复 29 条高频规则 AND_ANY 双词防误触，统一 7 大终局奇观、四季节庆历法、传家本命铭刻规范与法外三港 NPC 档案。</div></div><div class="hb-sec"><div class="hb-h">V6.3.2 独立港口 · 自由王城 · 四法外港入图 · 远洋锁骰 · 三皮肤全域同步</div><div class="hb-li">• <b>🌊 第 7 类独立资产【海湾与港口】</b>：新增 10 段港口折叠卡与全套港口政务面板（Lv.1 荒湾木栈 → Lv.4 沧海自由枢纽），支持 5%–25% 实时关税滑块、六大港建、三岗人事（港务总管/缉私水师长/船坞大匠），并与商行自动激活【海陆免税通商 +15%】，自船靠泊 0 关税半价极速修船。</div><div class="hb-li">• <b>👑 化外终局【自由王城 Lv.5】& 圣都双机构 Lv.2+ 统一开放</b>：自由自治领新增 Lv.5 自由王城（800 人口、全设施 Lv.3 造价 -15%、×1.55、0 皇室税），全面对标帝国 ✦圣阶；白石女仆协会与晨露自愿契约所统一向 Lv.2+ 自由领开放（须签《境外禁虐履约保证书》）。</div><div class="hb-li">• <b>⛵ 远洋高频遭遇锁骰面板</b>：工坊中枢新增第 4 拓展页签【⛵ 远洋】，内置四条东海航线（35%/60%/70%/85% 遭遇率）、恶劣天气 +25% 海怪权重与十二类动态事件锁骰，战斗类自动生成海战/水下衔接指引。</div><div class="hb-li">• <b>🎨 状态栏默认展开＋一键折叠 & 三套可切换皮肤</b>：状态栏顶栏与悬浮条新增【▾ 收起/展开】与三皮肤切换（⚜️ 黑金圣殿 / ❄️ 圣龙霜金 / 🌹 绯月暗红），并彻底修复降临铭刻速开路线错配与种族切换脚本报错。</div></div><div class="hb-sec"><div class="hb-h">V6.2.0 圣龙霜金双入口 · 战斗V3.10防爆平衡 · 商情/探险/手账/暂存单 · 17大心结支线与大陆奇观</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.10.0 防爆重构</b>：多项常规增伤改为加算池（超 +120% 启动边际递减），彻底根治中后期数值膨胀；同步实装舰船改装/任职/奇观【太古海神灯塔/太古星帆核心】海战护盾与炮威联动与水下非水栖禁骑铁律。</div><div class="hb-li">• <b>⚒️ 交互中枢四大新页签（零 Token 懒加载）</b>：右上角工坊中枢新增【📖 冒险手账】【📈 每周跑商行情】【🏛️ 遗迹三幕防 S/L 锁骰】与【📋 跨面板行动暂存单】，一键打包同步叙事。</div><div class="hb-li">• <b>🌹 世界书 457 条深度拓展</b>：新增学者巷双宗师裁缝甜点店主【灵罗娃娃·格温】、17 位核心伴侣 50/80/100 纵向心结支线与庄园共处剧场、满阶【大陆奇观工程】、季度【鎏金苍穹秘密大拍卖会】及五大异域长线扎根闭环。</div></div><div class="hb-sec"><div class="hb-h">V6.1.0 圣龙专精 · 四维商界 · 舰船海战水下 · 化外自治领 · 全资产升阶与多产合并</div><div class="hb-li">• <b>✨ 圣·龙之子独立圣光/破魔七脉 & 人龙双爵位三胶囊</b>：彻底区分普通龙之子与圣·龙之子种族专精；状态栏顶部自动拆分为人族爵位👑、龙庭尊位🐉与帝国官职🏛️最多三枚彩色徽章。</div><div class="hb-li">• <b>⚖️ 第四维声望【商界】</b>：商贸、工艺委托、拍卖与中立城邦独立核算商界声望（20/50/80 享折扣与净利加成，≤-75 亮牌 🚨 被商会封杀），不再万物皆加人族声望。</div><div class="hb-li">• <b>⚓ 舰船政务 + 海战守护 + 水下血战（战斗 V3.9.0）</b>：2 水手操 1 门有效火炮，支持总舵手/首席炮长/水手长委任、炮阶船壳改造与船规定制；海战敌方必攻船体，主角或手动队友消耗本回合行动下令全炮齐发；船体归 0 沉没时常规全灭，人鱼/海洋种族或携避水道具可【🌊 弃船入海】无缝转入【水下独立战区】（三档水下适应度与溺水 Debuff）。</div><div class="hb-li">• <b>🏕️ 化外自由自治领 & 全资产升阶/合并联营</b>：全种族免爵位在人族疆域外自建 0 皇室税、无圣法领地（奴隶仅限罗布尔/战俘，可正常行商）；新增【⬆️ 升阶目标】页签、设施 Lv.1–Lv.3 升级（圣裔领地/双界龙庭独尊 ✦圣阶）、跨产切页保草稿、金库互调与同类资产【🤝 合并扩编】！</div></div><div class="hb-sec"><div class="hb-h">V6.0.1 龙之子七脉 · 5倍大舆图 · 金库双仓 · 留手活捉 · 防炮灰全量修复</div><div class="hb-li">• <b>🐉✨ 全新独立双源【龙之子 / 圣·龙之子】</b>：无父系完璧母系无垢凝卵，血脉前缀直标 7 大龙脉，独立无分支、全兵器免跨职、随级五阶贴肤龙鳞甲（含战盔叠穿人甲封顶85%）、实体半龙翼低空掠行（不可登浮空岛）、三倍食量大胃王，含 16 门专属龙脉异常技与创角快捷预设。</div><div class="hb-li">• <b>🗺️ 5 倍史诗大舆图 & 11 座人族卫星村镇</b>：全大陆东西扩至 2600–3200 km（纯硬核无传送阵，新增官道驿马换乘），蔚蓝港归位人族南岸海港，补标碎星海湾与 11 座卫星村镇（顶栏开关可切）。</div><div class="hb-li">• <b>💰 资产/宝窟金库直扣建房 & 人事单职互斥</b>：领地/龙巢新增独立金库（公仓变现直入、建房优先扣金库），私仓支持单件/批量自由存取，大账房/总管家/守备教头全资产单职互斥灰禁。</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.8.1 & 三层防掉格式</b>：新增【🪢 留手活捉】开关（35%收力+1HP锁血制服+≥15级威压生擒）与【🩹 0HP 重伤休养3天禁出战 & 0 EXP】防炮灰；8 条折叠卡零回溯提速并配完整 JS 兜底重建器。</div></div><div class="hb-sec"><div class="hb-h">V5.9.0 浮空岛纯女性圣域 · 龙血局部显化 · 百工扩容 · 经验药水重平衡</div><div class="hb-li">• <b>☁️ 浮空岛【星陨悬庭】重制（绝尘纯女性圣域 · 星母掌权）</b>：彻底废除飞空艇设定，四百十二年无外人踏足；新增两大苍穹新种族<b>【星穹星裔】</b>与软萌<b>【浮绒云羊族】</b>、五大云端圣域、云端垂钓池与 6 位角色（丰满温威的至高<b>星母塞勒涅</b>、星岚、璃月、星遥、云羊女仆长绵朵、云茶小羊绒雪）。</div><div class="hb-li">• <b>🐉 龙骑士 / 圣·龙骑士【局部龙血显化】（战斗 V3.8.0 实装）</b>：探索常驻【龙瞳洞悉】与【虚幻光翼瞬跃/高空免摔】；未骑龙时战斗每战限开 1 次（15MP·2回合，不占出手），获 15% 最大生命龙鳞护盾、+10% 穿甲且豁免室内长柄冲锋限制（圣·龙骑额外净 1 负面），与骑龙互斥不超标。</div><div class="hb-li">• <b>⚒️ 六大工艺大扩容（新增 31 项造物与 4 门铭文）</b>：新增铁皮硬化药剂/圣光解咒露/龙息抗性合剂/魔导自动渔轮/发条侦察雀/避水呼吸面罩/恒温营帐/鹿皮消音猎靴/百鱼宴等全套造物与【轻盈/汲蓝/聚财/反重力星纹】铭文。</div><div class="hb-li">• <b>🧪 经验药水三重防刷锁</b>：新增 7 日<b>【以太饱和CD】</b>、单瓶经验封顶（低级≤300/中级≤1800/浓缩全生限3瓶且高倍职按1倍结算）及地牢/奇观硬原料（8金/30金/120金）。</div></div><div class="hb-sec"><div class="hb-h">V5.8.5 舆图全地标精准定位与本族自动发送 · 冷门百族群像(新增22位NPC含瑶瑶) · 女仆分部 · 鱼饵降价</div><div class="hb-li">• <b>🗺️ 高清大陆舆图底图上线</b>：接入 <code>eldran-world-map.png</code> 三节点加速直链，无网自动无缝回退离线羊皮纸矢量底图；<b>MVU 状态栏顶栏所在地改为全宽横排</b>，长地名彻底告别竖排挤压。</div><div class="hb-li">• <b>🦌 鹿裔家园【雾隐鹿谷】全面扩容 × 磨角定情</b>：新增六大生活建筑（百草雾屋/灵泉暖浴池/茸角工坊/古桦篝火坪/雾幕哨塔/静谧鹿角林）、<b>互相摩擦鹿角【贴角礼/鹿角之誓】</b>、望日满月雾灯节与 5 位常驻乡亲（芷兰/枫影/露芽/嘴硬黏人灵鹿女瑶瑶/银枝婆婆），并补齐<b>犬裔(粟米/烈影)、兔裔(白果)、狗头人(小铛)、梦魇(幽璃)、蛛网(织月)、史莱姆(莹泡)、花灵(绯蕊)、哈比(晴羽)、狮裔(沙琳)、人偶(星璃)、不死冥裔(幽纱)、火灵(炽绒)、冰元素(凛晶)、食人魔(碎岩)</b>共 15 位冷门种族常驻乡亲与家园建筑习俗！</div><div class="hb-li">• <b>🏛️ 白石女仆协会诸城分部</b>：圣都总馆延伸至奥蕾莉亚、维尔薇特、晨钟城、银溪渡、潮风港、月钩岬、银锚湾、橡木镇与霜铁要塞，新增待聘炼金疗养女仆<b>菲莉丝</b>(58金)与海风膳房女仆<b>珊妮</b>(62金)。</div><div class="hb-li">• <b>🎣 五阶鱼饵亲民降价＋实效增强</b>：精良3银(+1.6%/+0.5%)｜稀有10银(+3.0%/+1.0%)｜珍稀28银(+4.5%/+1.6%)｜传说海渊龙涎圣饵由2金大降至<b>65银</b>(+6.0%/+2.2%，单竿5分)！</div></div><div class="hb-sec"><div class="hb-h">V5.7.0 圣都女仆/契约圣法 · 远程战术优势 · 80+好感挡刀 · 罗布尔百族生态</div><div class="hb-li">• <b>🏛️ 圣都女仆公馆 × 晨露自愿契约所 × 罗布尔≤Lv.9上限</b>：圣都中城新增【白石专属女仆公馆】（玛格丽特、特级政务女仆克莱尔，45–120金，终身唯一主人·禁退换转卖），外环新增【晨露自愿契约所】（公证女官安洁、自愿兔裔佩妮，8–35金，无铁笼无颈环，地位低于女仆）；非自愿虐待即触圣法严裁！罗布尔铁枷奴隶场硬锁货源上限 ≤Lv.9。</div><div class="hb-li">• <b>🏹 六职业远程优势 × 80+好感残血挡刀（战斗 V3.8.0）</b>：游侠远狙先手+25%（苍穹狙击+5%、免多人摸近惩罚、白昼罚减半、91+大失败仅转正面不遇袭）；队伍有前排近战时，敌方近战75%被前排牵制且后排获额外闪避（<b>游侠+18%/法咒祭+10%</b>）；<b>好感≥80的队友/仆从/奴隶/坐骑</b>同享伴侣级 <b>75%残血挡刀</b>（但誓约连携技仍为伴侣专属）。</div><div class="hb-li">• <b>🏘️ 罗布尔【灰石百族杂货市】× 妮可拉盲盒大砍 × 钓竿识别修复</b>：新增哥布林修械匠【叽咕】与矮人女掌柜【洛蒂】展现百族共存日常；妮可拉奇货袋专长爆率由30%大砍至 <b>1%（限定1次，7日CD）</b>；彻底修复五阶钓竿与别名鱼饵识别。</div></div><div class="hb-sec"><div class="hb-h">V5.6.0 纯离线矢量简易舆图 · 真龙龙巢 · 蛇族扩充 · 全库触发大修</div><div class="hb-li">• <b>🗺️ 纯离线羊皮纸矢量简易舆图（0 Token · 0 外链秒开）</b>：切至左侧第 1 页「🗺️ 交互舆图」，内置纯离线手绘风 SVG 羊皮纸山河海域与势力疆域底图（零外部图床请求不卡不报错），支持大陆/苍穹/海域/地渊四层切换、实时状态栏定位与通缉/资产/任务角标、最短路径与坐骑/真龙【托翼之礼】耗时演算及「🧭 一键启程」！</div><div class="hb-li">• <b>🐉 真龙专属【龙巢领地】与四态政务双仓</b>：纯血真龙（及觉醒真龙亚龙）可在极北与雪山开辟【🐉 龙巢领地】写入 /不动资产，点击卡片打开四态政务统筹宝窟魔晶、7 大龙巢设施（熔岩锻炉/极光温巢/龙巢孵育池等）、自定义巢律与【龙眠】修行红利！</div><div class="hb-li">• <b>🐍 盘蛇温泉谷 · 拉弥亚群像扩充</b>：新增绿翡毒药师<b>翠鳞</b>（独制耐寒暖血温泉膏）、墨玉缠卫<b>汐雅</b>、纯白治愈幼蛇<b>糯糯</b>，并全面补强赤璃与全库 151 位 NPC 的两级触发词与 21 处枢纽常驻名册引路！</div><div class="hb-li">• <b>🐉 龙族五阶龙鳞/利爪 × 双形态隔离 × 三大双血脉</b>：亚龙灰禁人类兵器/人甲/六职，直接进化五阶爪鳞（Lv.30+可挑战试炼觉醒真龙一次性补职补技）；真龙龙化自动切换龙鳞+龙爪+巨龙技能组；补齐辉金霜焰/雷炎熔穹/极夜冰雷双血脉与【🔥燃烧】【🧊冻僵】异常。</div><div class="hb-li">• <b>💻 PC / 手机三态自适应修复</b>：悬浮条支持「自动 ➔ 💻PC ➔ 📱手机」三态循环，PC 端状态栏与交互舆图自动无损宽屏放大。</div></div><div class="hb-sec"><div class="hb-h">八大奇观 · 界隙天坠湖 · 月钩岬 · 铁棘塔</div>' +
+'<div class="hb-sec"><div class="hb-h">V7.4.0 四画风1,859立绘全员0留空 · 十五绝恶红颜 · 绯冠魅皇 · 舆图分层赶路铁律 · 状态栏立绘小窗（世界书 638条 · 战斗 V3.13.2 · ver 79）</div><div class="hb-li">• <b>🎨 四画风立绘切换满配（320 NPC × 1,859 立绘 · 0 留空）</b>：新增 <b>💎 RM 精绘</b> 与 <b>🌟 NAI 5·B(自己)</b> 双分仓（<code>eldran-assets-5</code> 补齐 34 位新女主 170 张 ＋ <code>eldran-assets-6</code> 实装 246 位旧女主 RM＋自己重绘 492 张，单人最高 7 图切换，男角与纯兽亚龙自动平滑回落 5·B 零裂图）。</div><div class="hb-li">• <b>🗡️ 新增【十五绝恶红颜】＋【绯冠魅皇 · 莉丝贝特(Lv.62·完璧)】</b>：15 位绝对黑暗、绝不洗白的高颜值反派女 NPC（Lv.10–56，含炼狱拷魂女伯爵直爆【狱】神兵）与紫雾幻谷至高魅魔皇，世界书扩至 638 条、UID 531 防重名墙同步至 320 人。</div><div class="hb-li">• <b>🧭 舆图同层与能力合理赶路铁律</b>：彻底封堵表界↔炽渊炼狱隔界直飞/步行、无高空飞行能力强登浮空岛/九阶云海地牢、内陆无船无翼直跨外海/镜海维涅齐亚、缺避水条件硬潜五百米海底人鱼宫殿/八阶海渊地牢及隔空钻地等穿模启程，并附带一键跳转定位入口/港口指引。</div><div class="hb-li">• <b>🖼️ MVU 状态栏点击人名弹出「立绘小窗」＋ UI 缩放根治</b>：伴侣/队友/仆从/奴隶/坐骑/在场/灵体栏具名角色均可直接点击人名打开悬浮立绘小窗（支持小窗内 ◀/▶ 四画风切图、📌 设为常用、🔍 全屏大图与 💬 搭话）；完整内置 V7.3.1–V7.3.2 悬浮球防丢失自愈、MVU 双端缩放、手机小手机弹窗与战斗/捏人缩放锁定。</div></div><div class="hb-sec"><div class="hb-h">V7.3.0 帝都七圣龙子与七圣庄园（14昼夜图）· 审判庭更名 · 炼狱高血脉专属技 · 自定义UI缩放（世界书 621条 · 战斗 V3.13.2 · ver 76）</div><div class="hb-li">• <b>🐉 帝都七位【圣·龙之子】女领主与 7 座独立圣庄园</b>：单脉（炽焰红赫斯缇亚/霜雪白克莉丝塔/暗雷黑雷欧妮）、双脉（辉金霜焰阿芙罗拉/雷炎熔穹伊格妮丝/极夜冰雷西尔维娜）与深渊圣龙子索拉娅全员入驻圣都外环与邻领外交体系，实装 14 张昼夜庄园实景。</div><div class="hb-li">• <b>⚖️ 审判庭全局更名 · 炼狱高血脉专属技 · 捏人与图鉴补齐</b>：全量统一「审判庭」口径；补齐曜角太古真魔/烬火贵裔/冥灯烛裔/夜光菌灵/三尾狱犬裔专属血脉战技与捏人开局配置。</div></div><div class="hb-sec"><div class="hb-h">V7.2.1 世界书全量触发词精修热更（解除24条AND双锁 · 补全镜海/东海/沙漠/炼狱小地标直触发 · ver 75）</div><div class="hb-li">• <b>🔧 彻底解除 24 条新角色/高阶地牢 AND 次级词双锁死锁</b>：清空 <code>UID 562–573</code>（东海6妹/沙漠5妹/王陵圣女）、<code>UID 575</code>（6–9阶地牢）与 <code>UID 595–605</code>（炼狱11位女NPC）的 <code>keysecondary</code> 误锁并将各自专属小地标并入主词，彻底解决初见进店不触发与带出门同行失忆问题！</div><div class="hb-li">• <b>🎯 全面重构小地标＋自然口语触发词（42/42 实景模拟 100% 命中 · 0 误触）</b>：为维涅齐亚 10 位 NPC（<code>UID 549–558</code>）补齐专属小地标触发，并把炼狱 <code>UID 576–594</code> 全部冷门书生词升级为「灰烬城/红泉馆/千炉铁坊/血契暗市/造星门/离开地狱/狱装备」等高频小地标与自然口语，同时验证罗布尔日常闲聊 0 误触！</div></div><div class="hb-sec"><div class="hb-h">V7.2.0 全新里世界位面【炽渊炼狱 / 赤狱下界】· 红黑灰暗32图 · 曜角太古真魔(1.8×) · 【狱】超阶六职神兵 · 死亡坠狱与黑曜星门（世界书 606条 · 战斗 V3.13.0 · ver 74）</div><div class="hb-li">• <b>🔥 全新红黑灰暗里世界【炽渊炼狱】（118 节点 · 447 实景 + 18 庆典 + 4 张高清舆图）</b>：实装 Muse 全新红黑灰暗 1600×900 炼狱舆图、28 张炽潮/晦冥双态实景与 3 大炼狱节庆（锁 <code>eldran-assets-4@c8964200...</code>）；手账新增 <b>🔥 炼狱域（UID 576–605）一键休眠/唤醒</b>，表界游玩 0 额外 Token！</div><div class="hb-li">• <b>👑 赤曜王庭与 11 位首发红黑女性 NPC（UID 531 扩至 297 人）</b>：至高女王<b>赫卡蒂娅（Lv.84 · 曜角太古真魔 · 完璧之身 · 强强逆推攻略）</b>领衔 5 大原创下界种族（曜角太古真魔 / 烬火贵裔 / 冥灯烛裔 / 夜光菌灵 / 冥门三尾狱犬裔），完整打造灰烬熔炉大城、炭渊赤泉炙酒坊、赤血斗技剧场、熔岩暗海垂钓、灰烬黑曜公馆置业与第 12 套黄金剧本！</div><div class="hb-li">• <b>⛓️ 唯三入口 × 只进难出 × 7 天冷却</b>：死斗 0 HP 阵亡新增「🔥 残魂坠入炽渊炼狱」（2A+4A 装备随魂、终生真契灵体随行）；全大陆唯一野生古星门藏于<b>六阶·猩红灾厄血狱（Lv.45–56）</b>终幕；工坊自建黑曜星门需 Lv.30+、双三阶大师（附魔+锻造/技师）与五大极稀材；离境须获极难签发的<b>赤曜离境通行印</b>或强闯遭通缉！</div><div class="hb-li">• <b>⚔️ 独立超阶【狱】前缀六职神兵（×2.15 / 80%）× 位面虚弱免疫 × 血脉压制与渎圣克制</b>：表界全种族入狱承受虚弱（-25%伤/+25%易伤/回蓝减半），唯穿地狱独占【狱】防具 100% 免疫；六职【狱】武器各具炸裂专属 Buff 且全族通用；下界五族显性体征遭人族（除罗布尔）见而诛之、对大陆魔族血脉压制（+35%/+50%+畏惧-20%）、生来狠克圣裔（免疫破魔/碎盾+50%/蚀愈-35%至-45%/渎圣+22%至+28%）；五维声望新增独立<b>🔥 炼狱声望</b>！</div></div><div class="hb-sec"><div class="hb-h">V7.1.0 东海六妹舰队 · 赤沙五村与跑商剧本 · 六至九阶终局地牢 · 45张全境昼夜实景（世界书 576条 · 战斗 V3.12.2 · ver 73）</div><div class="hb-li">• <b>⚓ 东海航海扩充（6 位可招募上船女船员）</b>：新增<b>芙萝伦丝</b>（总舵手）、<b>玛蒂尔达</b>（首席炮长）、<b>斯卡蕾特</b>（黑帆猫裔女船长）、<b>佩拉</b>（珊瑚打捞人鱼妹）、<b>科琳娜</b>（垂耳兔蒸汽船坞大匠）与<b>奈丽雅</b>（浪涛海风女祭司），覆盖银锚湾/潮风港/风帆荒湾/断锚岛/潮歌浮市/月钩岬，彻底告别开船缺妹！</div><div class="hb-li">• <b>🐪 黄金剧本新增「鎏金沙海·荒漠商队大亨」＋ 沙漠五村大丰富</b>：创角一键速开直降沙棘驿驼铃镇随领队<b>雅斯敏</b>启程跑商；深度扩充星月古井驿（<b>阿米拉</b>）、红岩狮垒（<b>塔玛拉</b>）、琥珀盐泉村（<b>迦娜</b>）、枯骨沙峡（<b>娜迪亚</b>）民俗活动与特产，新增<b>5/22–24 星井月泉沐盐节</b>与<b>8/18–20 赤沙流火节</b>！</div><div class="hb-li">• <b>🗝️ 新增 4 座高等级终局地牢（Lv.45–95+ · 九大地牢）</b>：舆图与工坊三幕锁骰同步实装<b>六阶·猩红灾厄血狱(Lv.45–56)</b>、<b>七阶·沉沙黄金太阳王陵(Lv.58–70 · 守墓圣女妮菲塔丽)</b>、<b>八阶·海渊归墟古神殿(Lv.72–82)</b>、<b>九阶·苍穹星蚀裁决圣殿(Lv.85–95+)</b>。</div><div class="hb-li">• <b>🛠️ 两大体验精修（0 正则变动）</b>：彻底修复多资产（龙巢＋庄园）邻领外交串台问题，按资产所属域自动隔离同域邻领；重做状态栏【魔巢】与【独立门店】折叠卡双列网格排版，视觉与庄园卡 100% 统一；全量实装 Muse 新绘 45 张实景（世界总览 4×2 / 维涅齐亚 2 外岛×2 / 7 大新节庆 / 4 座高阶地牢 + 第 8 奇观太古魔渊王座 / 沙漠 4 标志建筑 + 苍穹东海 4 专属 + 魔巢 2 阶私产，全卡跃升至 <b>419 实景 + 15 庆典</b>）与 DSH 全新 22 位 NPC 110 张三画风满配立绘（V7.1.0 新 12 位 + V7.0 维涅齐亚 10 位全员 ×5，全卡 <b>286/286 具名 NPC · 1,197 张立绘 0 留空大圆满</b>！）。</div></div>'+'<div class="hb-sec"><div class="hb-h">V7.0.2 艾大陆重绘版图 · GAL对话框修复 · 魔巢领地 · 化外法典去人族化 · 栏D商店与周一领钱提醒（世界书 562条 · 战斗 V3.12.2 · ver 72）</div><div class="hb-li">• <b>🗺️ 艾尔德兰主大陆高清版图重绘升级</b>：全面换装全新精绘 1600×900 WebP 艾大陆羊皮纸版图（<code>eldran-assets-4@106f4692...</code> · 仅 442KB 体积暴降 88% · 88 处大陆/苍穹/海域/地牢节点零偏移精准锁位），与世界海图及维涅齐亚运河图画风完全统一！</div><div class="hb-li">• <b>💬 GAL 立绘对话框正则扩容修复</b>：彻底修复「同人名较长括号神态/动作描述（&gt;18字）漏触发立绘美化框」顽疾，神态括号上限扩至 <b>64 字</b>，并兼容加粗人名、长句台词与冒号后英文双引号，且弹窗头部支持自动折行不挤压。</div><div class="hb-li">• <b>🔔 旅者状态栏「周一结算拿钱提醒」</b>：名下持有任意资产（领地/自由领/商行/港口/血堡/龙巢/魔巢）、独立门店或帝国官职周俸时，周一全天在状态栏顶部亮起醒目金边结算条，支持<b>一键直达资产结算 / 门店结账 / 官职领俸</b>或「✓ 已领」静默收起（无产新手完全零干扰）。</div><div class="hb-li">• <b>👹 第 8 类魔物专属领地【魔巢】（UID 561 · 0 正则变动）</b>：面向全魔物/半魔物/纯兽种族开放 Lv.1–Lv.4【荒野魔窟 ➔ 暗影巢堡 ➔ 魔物王穴 ➔ 深渊魔城】专属政务面板，配 7 大魔巢设施、3 岗人事（黑窖军师/巢穴大萨满/督战头目）、专属魔巢巢律、0 皇室税与满阶奇观<b>👹【太古魔渊王座】</b>，开局创角按种族自动匹配 11 种专属巢穴名与地貌！</div><div class="hb-li">• <b>🏕️ 化外自治领法律全面去人族化 ＋ 创角新增「栏D · 商店资产」</b>：为化外自治领重写 4 大万族边疆法典类别并自动兼容迁移老存档旧法条；开局捏人新增独立<b>「栏D · 独立商店资产」</b>（6 大业态自有免周租开局，与栏B商行组合自动升级「商行直供」），状态栏零正则改动原生直出魔巢与独立门店折叠卡！</div></div>'+'<div class="hb-sec"><div class="hb-h">V7.0.0 跨海资料片 · 镜海白城维涅齐亚 · 三级世界海图 · 全量防重名防火墙（世界书 561条 · 战斗 V3.12.2 · ver 70）</div><div class="hb-li">• <b>🪞 全新跨洋过渡带【镜海白城 · 维涅齐亚（Venizia）】</b>：位于艾尔德兰极东星蚀雾带东侧暖流礁湖的中立西幻威尼斯水城（白昼优雅商都 × 入夜假面暗流双面循环），含 <b>4 大首发异域族群</b>（羽蛇裔/月光蛾裔/白玉石像鬼裔/琉璃水母裔＋秘银发条偶）、<b>10 位严格公式校准新 NPC</b>（切莱丝特/比安卡/索蕾娅/佩特拉/缪琳/洛蕾塔/瓦妮莎/珂赛特/娜塔莎/洛伦佐）、<b>三大独家威尼斯节庆</b>（千面狂欢周/海婚大典/星藻漂灯夜）与<b>双轨跨海自由度</b>（15金定期星隙客船或自驾舰船/太古星帆免税直航，另增 Lv.1 维涅齐亚假面旅者开局剧本）；东方彼岸严格留白供未来扩展！</div><div class="hb-li">• <b>🌐 舆图升级为「三级钻取式世界海图」</b>：100% 原封不动保留艾尔德兰原版底图与 88 节点，顶栏新增 <b>[🌐 世界海图] / [🏰 艾尔德兰] / [🪞 维涅齐亚]</b> 三级切换、维涅齐亚 12 水陆节点与 20 张昼夜实景槽位，并打通跨大陆自动分段寻路！</div><div class="hb-li">• <b>🛡️ 方案 A 全量 NPC 防重名防火墙（UID 531 · 0 二次触发）</b>：常驻植入正向路人造名法则 ＋ 全卡 274 位具名 NPC 专属保留名录，开启 <code>preventRecursion + excludeRecursion</code> 双锁绝不误触发世界书，彻底杜绝原创路人与既有角色撞名串戏！</div><div class="hb-li">• <b>⚡ 跨海世界书一键域热切 ＋ 星纹琉璃工艺 ＋ 运河水阁私产</b>：手账新增「🌐 活跃大陆世界书域切换」可一键休眠另一大陆纯本地地标（永不爆 Token）；百工坊实装 4 门独家【星纹琉璃】配方与维涅齐亚【运河水阁/水上商馆】私产；新 10 位 NPC 立绘槽已做无破图安全留空降级，后续补图即无缝点亮！</div></div>'+'<div class="hb-sec"><div class="hb-h">V6.7.2 体验与架构跃升版 · 战斗省70% Token · 工坊四类分组 · 数值体检 · 视听沉浸 · 驿鸽来信（世界书 531条 · 战斗 V3.12.2 · ver 69）</div><div class="hb-li">• <b>⚡ 战斗大条目精准拆分（单战直省 ~11,500 字 Token）</b>：将 <code>UID 13</code>（14,060字）精简为 2,518 字高频主纲，原海战/水下、骑乘/龙化/傀儡/灵体、分支兵器/元素反应/暗夜克制全部零损拆入 <code>UID 524–526</code> 按需触发；常驻世界书仍严格维持 <b>5 条</b>。</div><div class="hb-li">• <b>🌹 纵深内容大补齐（UID 527–530 · 0 常驻 Token）</b>：新增露西尔/克里斯汀双宿主、瑟莉丝×法芙娜、光暗姐妹 50/80/100 心结线；新增四大暗教/五星陨遗兵/七奇观万族峰会终局挑战链；新增三大自然秘裔 6 门工坊配方与季节奇遇；新增<b>🕊️ 驿鸽来信 / 领地邸报</b>留守伴侣动态互动！</div><div class="hb-li">• <b>🎛️ 前端降噪与防崩闭环</b>：工坊 15 页签重整为 <b>4 大类二级分组导航</b>（手机端巨幅减负）；状态栏新增异常才亮的 <b>🩺 数值防崩体检器</b>、<b>情境快捷行动胶囊</b>、<b>新手前 2 楼轻启程条</b>、<b>在场 NPC 轻量人物名片</b>与抵达名片 <b>纯 CSS 轻天气微特效</b>；手账内置 <b>📖 0T 规则速查卡</b> 与 <b>☁️ 云端热更中心</b>。</div><div class="hb-li">• <b>🎵 视听沉浸升级（0 外链）</b>：新增纯 WebAudio 本地交互音效引擎（锻造/垂钓/星盘金光/战斗暴击与合体技）与可开关<b>🎧 场景智能自动切歌</b>；<b>🖼️ 12 位新 NPC 三画风满配立绘全实装（60 张 640×936 WebP · 单人全 5 张 · <code>eldran-assets-4@4624aed0...</code>）</b>：露西尔、克里斯汀、空条馄饨、莎拉、娜娜、尼希尔、蜜铃、铃薇、雪糯、米霜、青芽、铃露全员补齐风A双图＋风B双图＋经典槽，全卡由 252 位/1,027 张跃升至 <b>264 位/1,087 张</b>，0 正则变动无缝热更新！</div></div>'+'<div class="hb-sec"><div class="hb-h">V6.7.1 云端创作者注释自动同步升级（ver 68 · 无需重导 PNG）</div><div class="hb-li">• <b>📝 创作者注释与版本号自动无损同步</b>：每次云端热更新拉取新 Tag 后，<code>core.js</code> 自动读取 <code>manifest.json</code> 更新说明，无损追加带版本号的更新日志到角色卡「创作者注释」最顶部并刷新 <code>character_version</code>（按版本号防重复，绝不覆盖旧日志或玩家备注）。</div><div class="hb-li">• <b>🛡️ 双通道持久化兜底</b>：优先通过酒馆助手 <code>updateCharacterWith</code> 写回并回读校验，自动兼容 SillyTavern 原生 <code>/api/characters/merge-attributes</code> 接口；支持跨多版本补齐漏掉的中间更新日志。</div></div><div class="hb-sec"><div class="hb-h">V6.7.0 终极全大陆 361 实景大圆满 · 三大自然秘裔与 6 新女主 · 尼希尔 · 四角色公式终校（世界书 524条 · 战斗 V3.12.2 · ver 67）</div><div class="hb-li">• <b>🌄 全大陆实景由 222 张飙升至 361 张（新增 <code>eldran-assets-4@a662a004...</code> 全套 139 张 · A–E 五批全齐）</b>：覆盖 <b>A批三大新秘境(30张)</b>、<b>B批旧漏画大地标与秘境(26张)</b>、<b>C批圣都/罗布尔/六大工艺圣地与星母内殿(42张)</b>、<b>D批七大满阶终局奇观(13张)</b>、<b>E批帝国十四名门私人庄园(28张)</b>，全部 960×540 WebP 昼夜同机位锁定，四线 CDN 容灾！</div><div class="hb-li">• <b>🌸 新增三大纯女自然秘裔族群 + 3 处独立舆图秘境 + 6 位差异化具名少女（严格公式×门槛）</b>：<b>【绯铃角魔】</b>（<b>开局可选</b> · <code>绯铃花海 (46.5,69.5)</code> · 蜜铃/铃薇 · 玫瑰岩盐换绯铃花蜜/双生铃巫术/男性无特权仅好奇）、<b>【极北雪兔裔】</b>（<code>寒镜雪洼 (31.2,26.8)</code> · 雪糯/米霜 · 换毛期贴冰散热/消暑按摩换雪兔酿）、<b>【森林妖精】</b>（<code>铃兰荫林 (26.2,54.2)</code> · 青芽/铃露 · 低空至树顶飞行/外敷内服过头治愈之泪+惊人怪力）；现存均走原生古法，生理均兼容异族胎生。</div><div class="hb-li">• <b>⚔️ 新增流浪剑士巫妖【尼希尔】+ 四名定制角色严格公式终校</b>：新增 UID 511<b>【尼希尔】</b>（Lv.30 战士·灵巧轻刃，修正 <code>致命要害</code>）；<b>空条馄饨</b>砍除 Lv.1 未达门槛副职；<b>娜娜(小红)</b>严格按 Lv.7 双脉法师公式校准为 <code>HP 198 / MP 300</code> 并砍除超门槛技；<b>莎拉</b>全项达标保留。</div><div class="hb-li">• <b>🔧 繁体兼容补字 &amp; 热更新模块脱壳就绪</b>：<code>_eldT2S</code> 补齐 <code>窪→洼 / 術→术</code> 等高频缺字，<code>core.js</code> 原生支持云端热更新仓 <code>eldran-core</code> 模块接管与本地离线双模。</div></div><div class="hb-sec"><div class="hb-h">V6.6.8 繁体中文全兼容 · 独立门店经营（12昼夜内景） · 三名定制新角色（222实景 · 世界书 511条 · ver 66）</div><div class="hb-li">• <b>🌏 繁体中文全链路兼容（港澳台玩家专属优化）</b>：核心内置超轻量繁简归一化引擎 <code>__eldT2S</code>（1000+ 繁简/异体字映射），全面打通 <b>NPC 繁体立绘识别、阵营名牌、舞台立绘列、<code>「」『』</code> 对话框、222 张昼夜实景、装备/技能/专长/副职弹窗、交互战斗与资产解析</b>，全程繁体游玩零漏图！</div><div class="hb-li">• <b>🏪 全新独立「门店经营」玩法 + 12 张 960×540 昼夜内景横幅（总计 222 张实景）</b>：工坊新增独立 <code>🏪 门店</code> 页签，涵盖六大细分业态（武器防具工坊/炼金魔药屋/甜点茶肆酒馆/奇珍华服阁/宠兽坐骑驿坊/暗巷黑市典当行），顶部实景横幅随游戏时间自动切昼夜（锁 <code>eldran-assets-3@5a960ab1...</code> 四线 CDN）；支持<b>亲自看店 vs 委托店长</b>、<b>商行直供（45%成本·跨区×1.72溢价）/ 自家手作零成本上架</b>、先租后买、四档定价与每周大客户定制单！</div><div class="hb-li">• <b>✨ 新增 3 名玩家定制具名角色（世界书 507 ➔ 511 条）</b>：黑炉街穿越破局者<b>【圣渊破局者 · 空条馄饨】</b>（Lv.1 深渊圣·龙之子）、暮色峡谷南缘法外战团首领<b>【「赤狼女王」莎拉】</b>（Lv.18 魔狼战士）与罗布尔北郊林地幼年双脉真龙<b>【迷途双脉真龙 · 娜娜（小红）】</b>（Lv.7 雷炎熔穹双脉真龙）。</div></div><div class="hb-sec"><div class="hb-h">V6.6.7 全室外昼夜实景大圆满 · 战斗V3.12.1精修 · 灵体触发双闭环（210张实景 · 世界书 507条）</div><div class="hb-li">• <b>🌄 新增 20 张 960×540 实景横幅（总计 210 张 · 92 处全昼夜双态）</b>：独立实装赤沙大荒漠 4 座新聚落全昼夜 8 张（星月古井驿/红岩狮垒/琥珀盐泉村/枯骨沙峡）与全部 12 处室外玩家私产夜景 12 张，锁 <code>eldran-assets-3@5cafc981...</code> 四线 CDN；领地政务横幅同步支持随游戏时间自动切换夜景！</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.12.1 核心修复</b>：修复灵体合体技伤害倍率平方核爆与无单体目标空耗 MP；修复伙伴/敌人 <code>|灵体:</code> 括号内 <code>｜</code> 被拦腰截断；补全敌方 <code>|灵体:</code> 对称实算；修复光暗混居（2天使+1恶魔等）圣疗净值算法；彻底清理旧版残留 <code>Lv.10实体分身</code> 冲突按钮。</div><div class="hb-li">• <b>🧭 天使/恶魔与完璧女宿主触发双闭环</b>：为露西尔/塞拉菲尔/奥蕾拉/克里斯汀/阿撒托莉/玛尔菲补齐精准复合地标触发词，并在 8 处常驻地标补入轻量引路钩子；同步统一 28 行 <code>[StatusPanel]</code> 口径与纯灵体 <code>0 / 0（待继承·未附身）</code> 规范。</div></div><div class="hb-sec"><div class="hb-h">V6.6.6 灵体共鸣大重做·完璧女宿主·沙海四新聚落（战斗 V3.12.0 · 世界书 V6.6.6 · 507条）</div><div class="hb-li">• <b>⚙️😈 多灵体共鸣与合体技（上限 4 灵体）</b>：未附身 0 攻/不可见/72h 离体倒计时；Lv.10–29 短暂投影、Lv.30+ 宿主身侧常驻显形（全属性继承宿主，好感≥60可心念召唤/召回）；同系 100%/50%/25%/15% 防爆伤递减＋混居×0.80内耗；好感 60/80/100 解锁武器自适应合体技（1次/灵体/战＋1T冷却）；新增全员固定 <code>✨ 灵体</code> 栏（含 NPC 面板）。</div><div class="hb-li">• <b>🌹 双完璧可攻略女宿主 & 双轨收服</b>：新增【圣银守誓者·露西尔(Lv.46)】与【绯烬女爵·克里斯汀(Lv.48)】；支持路线A连宿主带灵体同收，或路线B了结誓愿/复仇和平解约后在 72h 内缔结【终生真契】。</div><div class="hb-li">• <b>🏜️ 赤沙大荒漠四座常驻新聚落</b>：舆图主层新增【星月古井驿】【红岩狮垒·烈阳石村】【琥珀盐泉村】【枯骨沙峡·沙盗黑市营】，贯通南下碎星海湾与鲜鳞湾商路。</div></div><div class="hb-sec"><div class="hb-h">V6.6.4 战牧强化·偷袭等级修复·双索引静态内嵌版（战斗 V3.11.4 · 世界书 V6.6.4）</div><div class="hb-li">• <b>⚡ 双立绘索引静态内嵌（零延迟零请求）</b>：将 NAI 5·风A（78 位双立绘 / 330 张）与 NAI 5·风B（193 位双立绘 / 445 张）两份 <code>manifest.json</code> 直接静态内嵌核心脚本，开箱即刻点亮全员 1,027 张立绘与 <code>×3 / ×4 / ×5</code> 角标，免去首次联网探测。</div><div class="hb-li">• <b>✝️ 战牧惩戒全面加强（交互战斗 V3.11.4 ＋ 世界书同步）</b>：神术惩戒与钝器/圣矛伤害由 +20% 升至 <b>+35%</b> 且附带 <b>15% 破魔穿甲</b>；近战平A/钝击自动以圣力灌注（取物/魔攻高者结算，告别刮痧）；施放治疗神术新增 <b>+15%</b> 战地急救加成，攻守兼备。</div><div class="hb-li">• <b>🐛 修复偷袭怪物误显 Lv.1 致经验为 0 的 Bug</b>：战斗解析器新增三层容错——自动纠偏 AI 偷袭时漏写「阶级」列导致的列偏移、自动扫描整行 <code>Lv.X / X级</code>，并可从战斗文字说明栏反捞真实等级，彻底杜绝等级归 1 与 0 经验。</div><div class="hb-li">• <b>🐉 龙之子诞生法则双途径（世界书 UID 439）</b>：明确龙之子既可由完璧纯血女真龙「无垢凝卵」诞生（现有已登场 NPC 如菲雪/瑟莉丝均保持无垢诞生），亦可由真龙化形后与伴侣正常交合孕育子嗣。</div></div><div class="hb-sec"><div class="hb-h">V6.6.3 全员252位三画风终极立绘版（1027张全身立绘 · 单人3–5张 · 三仓全锁 Commit）</div><div class="hb-li">• <b>🌟 实装第二套 NAI 5·风B 全员 445 张立绘（独立新仓零超限）</b>：全员 252 位 NPC 补齐第二套 NAI 5 画风（<b>59 位单图 + 193 位双立绘 = 445 张 WebP</b>），独立挂载 <code>zihanzhang590-create/eldran-assets-3@c7ae52fc...</code>（四线 CDN 容灾），与 <code>music-links@c9cddd37...</code>（208 老角色 4.5）及 <code>eldran-assets-2@626695d8...</code>（44 新角色 4.5 + 330 张 NAI 5·风A + 20 张建筑夜景）构成三仓分流，彻底规避 jsDelivr 50MB 403。</div><div class="hb-li">• <b>🎨 三画风一键全局切换 × 全员 3–5 张自由切图（共 1,027 张立绘）</b>：冒险手账「立绘管理」升级为四态画风切换（<b>🌟 NAI 5·B</b> / <b>✨ NAI 5·A</b> / <b>🎨 NAI 4.5</b> / <b>🎲 跨画风随机 + ↻ 洗牌</b>，新档默认开箱即用 NAI 5·B）；启动自动并行拉取并按 Commit 缓存两份 <code>manifest.json</code>（零 404 探测），图鉴角标实时显示单人总张数（<code>×3</code> / <code>×4</code> / <code>×5</code>），全屏灯箱底栏 <b>◀ / ▶（← / →）</b> 畅刷 3–5 张立绘并可 <b>📌 设为常用</b> 单人锁定。</div><div class="hb-li">• <b>📂 存档兼容与无缝继承</b>：核心升级至 <code>ver 58 / data-v 6630</code>，旧版 <code>eld_vn_pins</code> 锁定与命途存档冷备 100% 向下兼容；配套世界书保持 V6.6.1 原样（501 条），导入新卡自动热洗楼层，老存档无缝续玩。</div></div><div class="hb-sec"><div class="hb-h">V6.6.2 全员252位双画风立绘实装版（NAI 4.5 × NAI 5 · 多立绘灯箱 · 锁 Commit 防 403）</div><div class="hb-li">• <b>🖼️ 全员 252 位 NPC 立绘全覆（补齐 44 位新角色与市井平民）</b>：原 208 位老角色维持锁定 <code>music-links@c9cddd37...</code>；新增 36 位核心新角色与 8 位 <code>UID 330</code> 平民 NAI 4.5 立绘及 <b>330 张 NAI 5（174 单图 + 78 双立绘）</b>与 20 张建筑夜景统一锁定 <code>eldran-assets-2@626695d8...</code>，四线 CDN 自动复用最快线路并防超 50MB 403。</div><div class="hb-li">• <b>🎨 NAI 5 ⇄ NAI 4.5 双画风一键切换 × 零 404 多立绘灯箱</b>：冒险手账「立绘管理」新增全局画风切换（<b>✨ NAI 5 新版 / 🎨 NAI 4.5 经典 / 🎲 跨画风随机 + ↻ 洗牌</b>，默认开箱即用 NAI 5）；前端自动拉取并缓存 <code>portraits_nai5/manifest.json</code> 精准识别全部双立绘角色，单图角色零多余 404 探测。全屏大图灯箱底栏新增 <b>◀ / ▶ 切图（支持键盘 ← / →）</b> 与 <b>📌 设为常用</b> 单人锁定，切换后实时同步对话框与楼顶舞台。</div><div class="hb-li">• <b>📋 词典补齐与无缝继承</b>：补全 8 位平民阵营与称谓、<code>绯雪圣礼使/圣诞老人/奥莉/莉薇</code> 别名及 8 位新增男性词典；核心升级至 <code>ver 57 / data-v 6620</code>，导入后自动热洗已有楼层。世界书保持 V6.6.1 原样（501 条），老存档 100% 无缝继承。</div></div><div class="hb-sec"><div class="hb-h">V6.6.1 命途存档与跨卡迁移合并版（多档隔离 · 世界书对齐 · 一键全导入）</div><div class="hb-li">• <b>📂 命途存档与档案迁移二合一</b>：将开局「命途存档」与「旅者档案迁移」合并为全站共享的 <code>◆ 命途存档与跨卡迁移中心</code>（降临铭刻与冒险手账双端直连），一套界面搞定开局模板、换卡续玩、导入旧 <code>.jsonl</code> 对齐世界书与跨设备文件冷备。</div><div class="hb-li">• <b>🛡️ 三层独立防串档架构</b>：<code>上次开局[自动模板]</code> 仅创角写入、<code>4个手动固定槽</code> 永久锁定、<code>近期聊天档(最多8档)</code> 按 <code>chatId</code> 独立后台静默留档，彻底杜绝多聊天互覆盖与串档。</div><div class="hb-li">• <b>⚡ 智能一键全导入 ＋ 世界书对齐守护</b>：顶栏实时检测当前世界书挂载人设，换绑新版世界书或切档时一键刷正；在已有对话楼层点击全导入自动锁死楼层仅同步世界书与双仓/编年史，0 号楼空白聊天则一步无缝续玩；新增全量冷备 <code>.json</code> 导出/导入（100% 兼容 V6.4–V6.6 旧导出文件），无惧清理浏览器站点数据或换设备。</div></div><div class="hb-sec"><div class="hb-h">V6.6.0 暗教·天使恶魔·命途本地存档·全私产父子切图大扩展版</div><div class="hb-li">• <b>🕯️ 三大新黑暗宗教反派 ＋ 6 位具名首领</b>：新增【猩红渴肉教团】（玛尔戈斯/伊芙蕾）、【永黯虚空圣会】（克洛维斯/维斯塔）、【灰烬灾疫密教】（墨尔维斯/卡拉），与残星教团构成四大跨陆暗敌。</div><div class="hb-li">• <b>⚙️ 机械天使 × 😈 灵体恶魔纯对立体系与双可选种族</b>：新增 4 位对立 NPC（塞拉菲尔/奥蕾拉/阿撒托莉/玛尔菲）及可选种族 <code>机械天使[伪附身]</code>、<code>灵体恶魔[伪附身]</code>；终生唯一宿主同生共死、MVU 直接呈加成后宿主面板并挂附身状态徽章；战斗 <b>V3.11.3</b> 实算双态 Buff/恶魔圣光痛击 +30% Debuff 及 <b>Lv.10+ 实体分身</b>主动技。</div><div class="hb-li">• <b>🩸 血奴上限全面放宽 & 🍺 四维声望酒馆风评系统</b>：血奴限额放宽至 新裔5/男爵15/子爵30/伯爵60/侯爵以上无上限；四维声望高/低将在各大酒馆自然触发赞美歌颂或诋毁造谣风评，MVU 顶栏同步亮出风评胶囊。</div><div class="hb-li">• <b>🏛️ 舆图醒目可点建筑画廊 ＋ 全 13 处玩家私产父子切图 ＋ MVU 协会等级修复</b>：勾选「建筑」后节点亮起醒目可点金边 <code>🏛️N</code> 胶囊，直开建筑与庄园大图画廊并连灯箱赏大图；全部 13 处玩家庄园/商行/舰船（含白百合圣赐庄园）接入正文楼顶父子切图与舆图；修复 MVU 协会 F–S 徽章漏显；统一星璃/米露/阿丽亚归入 <code>✨ 星辉/天穹</code>。</div><div class="hb-li">• <b>📂 降临铭刻「命途存档抽屉」</b>：新增跨聊天本地存档抽屉（含 <code>上次开局 [自动]</code> ＋ 4 个自定义用户保存槽位），一键读写全部捏人表单。</div></div><div class="hb-sec"><div class="hb-h">V6.5.4 182全昼夜实景升级版 · 20城内建筑夜景双仓路由 · 舆图可勾选建筑栏 · 正文父子地标切图</div><div class="hb-li">• <b>🌙 20 座城内单体建筑夜景全实装（182 张总实景 · 76 处昼夜双态）</b>：新增 <code>eldran-assets-2@main/locations/</code> 独立四线 CDN 路由专载全部 20 张 <code>bld_*_night.webp</code>（圣都10/罗布尔3/夜宴王都2/潮风港/银溪渡/绯月古堡/世界神树/赤焰王庭），原 162 张继续锁定 <code>music-links@c9cddd37...</code>，四线失败自动回退白天原图零 404。</div><div class="hb-li">• <b>🏛️ 舆图顶栏新增可勾选「建筑」复选框（默认不勾选）</b>：平日保持极简舆图界面；勾选后立即在 8 座主城亮起 <code>🏛️</code> 建筑角标、展开底部详情卡的城内建筑昼夜实景栏，并在无建筑节点提供 8 城 20 建筑直达入口。</div><div class="hb-li">• <b>🌄 正文顶部抵达名片新增「父子地标双向切图 ＋ 主城下属建筑浏览」</b>：身处子建筑可一键切看 <code>🌄 主城全景</code> 或切回 <code>🏛️ 当前建筑</code>；身处 8 座含建筑主城亦可直接展开 <code>🏛️ 城内建筑(N) ▾</code> 自由预览全部下属建筑实景，全程自动联动 19:00–05:59 夜景与全屏赏大图。</div></div><div class="hb-sec"><div class="hb-h">V6.5.3 终校全通精修版 · 162全昼夜地标防截胡 · 战斗 V3.11.2 · 491条世界书双向闭环</div><div class="hb-li">• <b>🗺️ 抵达名片防截胡全修</b>：收紧圣都跨城宽泛词（修复<code>黑曜堡垒·演武场</code>、<code>龙脊王城演武场</code>、<code>星辉白玉城外环</code>误弹圣都）；调优<code>霜花暖穹</code>、<code>暗影集市酒廊</code>与<code>断云赤棘空堡</code>匹配次序；悬浮 BGM 播放器补齐 <code>testingcf</code> 国内高速首跳。</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.11.2 全技能入库</b>：26 位新 NPC 的 24 门专属技能全量补录至战斗核心 <code>KMP</code> 与群攻/控场/毒刃判定表，彻底消除默认耗蓝或错类结算。</div><div class="hb-li">• <b>📚 491 条世界书地标反向引路闭环</b>：银溪渡、夜宴王都、白露溪修道院、白石关、凛冬圣脊雪山、寒松堡、冰晶峡谷、圣都下城钟声里、蔚蓝港、鲜鳞湾、黑炉街、五大地下城图鉴与苍风圣原全部补齐新 NPC 常驻引路钩子，并统一全书战斗与版本口径至 <b>V6.5.3 / V3.11.2</b>。</div></div><div class="hb-sec"><div class="hb-h">V6.5.2 终极故事大扩展版 · 26 位鲜活 NPC(491条世界书) · 162张全大陆昼夜地标与建筑实景(56室外全昼夜) · 节日盛装联动</div><div class="hb-li">• <b>🎭 新增 26 位强故事线 NPC（0 常驻 Token · 全带地标触发）</b>：含 5 位岁时节日限定盛装奇人（女圣诞老人<b>诺艾尔</b>、极光冰雕匠<b>露丝卡</b>、盲眼花灵琴师<b>薇奥拉</b>、深海拾遗巫女<b>汐琳</b>、千面梦魇女爵<b>瑟兰</b>，状态栏日历倒计时/节期当天自动括号播报出没地点）；高阶孤僻女龙之子<b>瑟莉丝</b>(Lv.38)×隐情太古龙母<b>法芙娜</b>(Lv.62)母女宿命线；5 位鲜活酒馆灵魂人物（断矛端酒娘<b>莫妮卡</b>、银铃猫裔打杂丫头<b>温妮</b>、断锚独眼老板娘<b>格蕾塔</b>、银溪渡算盘账房<b>艾米雅</b>、夜宴暗影侍酒娘<b>丝黛拉</b>）；出逃烤肉战牧修女<b>布兰琪</b>与逃家翡翠二公主<b>奥莉薇亚</b>；以及圣剑姬<b>伊索尔德</b>、血猎×血族姐妹<b>凯瑟琳/尤菲</b>、森/暗双生精灵<b>希尔瓦娜/卡西娅</b>、水闸船医<b>海伦娜</b>、坠星歌姬<b>星汐</b>、失忆日轮遗偶<b>阿丽亚</b>、病弱谋士<b>维罗妮卡</b>、怕深海人鱼<b>米洛拉</b>、寻父女铁匠<b>艾尔莎</b>与断矛人马女骑<b>伊莲娜</b>。</div><div class="hb-li">• <b>🛠️ 前端 4 项体验精修</b>：手账内置图鉴切阵营/检索改局部刷新彻底零回顶；<b>塞勒涅/星岚/璃月/星遥/星璃</b>全部迁回 <code>✨ 星辉/天穹</code> 阵营；状态栏 <code>👥 在场</code> 升级为迷你可折叠芯片，彻底杜绝完整伙伴卡在场被切碎刷屏；日历行自动括号提醒节日盛装 NPC 实时位置。</div></div><div class="hb-sec"><div class="hb-h">V6.5.1 精校完全版 · 白荆棘圣诞节 · 五大地下城(73地标) · 副职重平衡</div><div class="hb-li">• <b>🔧 V6.5.1 全量精校修复</b>：修复五大地牢图层主城反向误判；补全战斗 V3.11.1 五大地牢地下暗处（血族防白昼误晒）、室内长柄与涨潮浅水涉行实算；接入 12/24–25 圣诞商行 +15% / 领地民心 +3 唯一数据源实算；探险页签按所在地自动选地牢、远洋避险委任排重、开局副职门槛即时提醒与世界书 4 处口径统一。</div><div class="hb-li">• <b>🎄 人族圣诞盛典【白荆棘圣诞节】（12/24–25）</b>：嵌入冬月圣火守夜周高潮，圣都与人族诸城立起冬青银松圣树、办红冬青圣诞夜市与壁炉拆礼约会；状态栏日历自动倒计时提醒，节期旅店/酒馆/夜市 8 折、帝国领地民心 +3、商行周收 +15%、圣诞双日赠礼好感 ×1.5。</div><div class="hb-li">• <b>🗝️ 交互舆图第 5 图层【五大地牢】× 73 张专属地标横幅</b>：精准标绘【一阶·苔石狼嗥古矿窟】【二阶·潮蚀沉钟旧水闸】【三阶·炽沙日轮太阳碑廊】【四阶·冰脊古龙眠寒窟】【五阶·太古星辉裂隙深渊】坐标与三幕机关机制，全套接入 <code>dg_*.webp</code> 抵达转场名片、大陆直算耗时与工坊遗迹三幕锁骰。</div><div class="hb-li">• <b>⚒️ 副职高门槛重塑 × 委托收益防倒挂</b>：六艺拆为【民生三艺（Lv.3+·1.5–2.5金）】与【高精秘法三艺（技师5金/炼金6金·魔力≥80/附魔8金·魔力≥120+魔力感知）】，取消街边 15 银拿证；工艺委托纯代工费封顶在同阶冒险悬赏 35%–45%，普通商铺按 65%–75% 回收，珍宝阁寄售限 3–5 件/周。</div></div><div class="hb-sec"><div class="hb-h">V6.5.0 差分胶囊 · 68地标转场 · 情绪滤镜 · 留守实算 · 风闻录 · 开局技能自动补全</div><div class="hb-li">• <b>🗺️ 新增极北地标【深渊峡谷 · 堕落龙渊】</b>：独立拆离诺克蒂娅隐世禁地（<code>abyss_canyon.webp</code>），接入 68 张地标四线 CDN，舆图角标同步新增 <code>🌊</code> 港口与 <code>👥</code> 驻守伙伴显示。</div><div class="hb-li">• <b>✨ 0 Token 前端全面进化</b>：状态栏新增数值变动差分胶囊（HP/MP/EXP/财富/声望/好感）；跨城换地自动弹可折叠 16:9 抵达风景名片；立绘支持情绪/重伤/高好感纯 CSS 滤镜，手账新增 208 位按需检索图鉴与逐条删直链。</div><div class="hb-li">• <b>🏛️ 留守岗位实算 × 羁绊四阶刻度 × 大陆风闻录</b>：留守伙伴按职业/副职/种族自动折算收益（上限 +20%），羁绊墙标注 40/60/80/100 里程碑刻度，手账自动归档近 15 楼【风闻/号外/传闻】。</div><div class="hb-li">• <b>⚔️ 战斗 V3.11.0 × 降临铭刻硬锁</b>：双人连携按双方职业/元素特化招式名与反应（含光暗终焉共鸣/炽霜融爆/双龙耀世等）＋5大地域/天气元素词条；开局高等级自动配齐里程碑技能，等级 1–100 / 金币 0–100,000 / 银币 0–99 / 声望 ±100 全硬钳制。</div></div><div class="hb-sec"><div class="hb-h">V6.4.5 208位立绘×67地标提速 · 蔚蓝港归位东海 · 顶栏上下排布 · 旧档免重捏续玩 · 多人防串台</div><div class="hb-li">• <b>🏰 开局三栏多资产 × 唯一数据源实算</b>：支持庄园/商行/港口/龙巢/血堡跨栏多选开局；状态栏折叠卡与政务面板共用唯一实算公式（同步覆盖 7 大满阶奇观与血堡+商行联营）。</div><div class="hb-li">• <b>🖼️ B+A 全身立绘引擎（208位NPC正式实装）</b>：内置 208 位全员 2:3 全身立绘精准白名单与 6 组简称别名，开箱默认亮图（四线 CDN 自动容灾、路人零 404，含 67 处交互舆图建筑横幅与 Esc 分层关闭）；楼顶可折叠全身舞台 + 对话框智能锁脸 + 点击弹全屏毛玻璃大图；手账随时一键开关省流或自定义直链覆盖。</div><div class="hb-li">• <b>📖 编年史 / 羁绊墙 / 里程碑 / 档案迁移</b>：手账新增自动编年史、好感关系墙与 10 项传奇里程碑，并支持一键导出/选文件直写世界书（含双仓、编年史与自定义立绘）。</div><div class="hb-li">• <b>🛡️ 465 条世界书全量校准</b>：恢复 29 条高频规则 AND_ANY 双词防误触，统一 7 大终局奇观、四季节庆历法、传家本命铭刻规范与法外三港 NPC 档案。</div></div><div class="hb-sec"><div class="hb-h">V6.3.2 独立港口 · 自由王城 · 四法外港入图 · 远洋锁骰 · 三皮肤全域同步</div><div class="hb-li">• <b>🌊 第 7 类独立资产【海湾与港口】</b>：新增 10 段港口折叠卡与全套港口政务面板（Lv.1 荒湾木栈 → Lv.4 沧海自由枢纽），支持 5%–25% 实时关税滑块、六大港建、三岗人事（港务总管/缉私水师长/船坞大匠），并与商行自动激活【海陆免税通商 +15%】，自船靠泊 0 关税半价极速修船。</div><div class="hb-li">• <b>👑 化外终局【自由王城 Lv.5】& 圣都双机构 Lv.2+ 统一开放</b>：自由自治领新增 Lv.5 自由王城（800 人口、全设施 Lv.3 造价 -15%、×1.55、0 皇室税），全面对标帝国 ✦圣阶；白石女仆协会与晨露自愿契约所统一向 Lv.2+ 自由领开放（须签《境外禁虐履约保证书》）。</div><div class="hb-li">• <b>⛵ 远洋高频遭遇锁骰面板</b>：工坊中枢新增第 4 拓展页签【⛵ 远洋】，内置四条东海航线（35%/60%/70%/85% 遭遇率）、恶劣天气 +25% 海怪权重与十二类动态事件锁骰，战斗类自动生成海战/水下衔接指引。</div><div class="hb-li">• <b>🎨 状态栏默认展开＋一键折叠 & 三套可切换皮肤</b>：状态栏顶栏与悬浮条新增【▾ 收起/展开】与三皮肤切换（⚜️ 黑金圣殿 / ❄️ 圣龙霜金 / 🌹 绯月暗红），并彻底修复降临铭刻速开路线错配与种族切换脚本报错。</div></div><div class="hb-sec"><div class="hb-h">V6.2.0 圣龙霜金双入口 · 战斗V3.10防爆平衡 · 商情/探险/手账/暂存单 · 17大心结支线与大陆奇观</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.10.0 防爆重构</b>：多项常规增伤改为加算池（超 +120% 启动边际递减），彻底根治中后期数值膨胀；同步实装舰船改装/任职/奇观【太古海神灯塔/太古星帆核心】海战护盾与炮威联动与水下非水栖禁骑铁律。</div><div class="hb-li">• <b>⚒️ 交互中枢四大新页签（零 Token 懒加载）</b>：右上角工坊中枢新增【📖 冒险手账】【📈 每周跑商行情】【🏛️ 遗迹三幕防 S/L 锁骰】与【📋 跨面板行动暂存单】，一键打包同步叙事。</div><div class="hb-li">• <b>🌹 世界书 457 条深度拓展</b>：新增学者巷双宗师裁缝甜点店主【灵罗娃娃·格温】、17 位核心伴侣 50/80/100 纵向心结支线与庄园共处剧场、满阶【大陆奇观工程】、季度【鎏金苍穹秘密大拍卖会】及五大异域长线扎根闭环。</div></div><div class="hb-sec"><div class="hb-h">V6.1.0 圣龙专精 · 四维商界 · 舰船海战水下 · 化外自治领 · 全资产升阶与多产合并</div><div class="hb-li">• <b>✨ 圣·龙之子独立圣光/破魔七脉 & 人龙双爵位三胶囊</b>：彻底区分普通龙之子与圣·龙之子种族专精；状态栏顶部自动拆分为人族爵位👑、龙庭尊位🐉与帝国官职🏛️最多三枚彩色徽章。</div><div class="hb-li">• <b>⚖️ 第四维声望【商界】</b>：商贸、工艺委托、拍卖与中立城邦独立核算商界声望（20/50/80 享折扣与净利加成，≤-75 亮牌 🚨 被商会封杀），不再万物皆加人族声望。</div><div class="hb-li">• <b>⚓ 舰船政务 + 海战守护 + 水下血战（战斗 V3.9.0）</b>：2 水手操 1 门有效火炮，支持总舵手/首席炮长/水手长委任、炮阶船壳改造与船规定制；海战敌方必攻船体，主角或手动队友消耗本回合行动下令全炮齐发；船体归 0 沉没时常规全灭，人鱼/海洋种族或携避水道具可【🌊 弃船入海】无缝转入【水下独立战区】（三档水下适应度与溺水 Debuff）。</div><div class="hb-li">• <b>🏕️ 化外自由自治领 & 全资产升阶/合并联营</b>：全种族免爵位在人族疆域外自建 0 皇室税、无圣法领地（奴隶仅限罗布尔/战俘，可正常行商）；新增【⬆️ 升阶目标】页签、设施 Lv.1–Lv.3 升级（圣裔领地/双界龙庭独尊 ✦圣阶）、跨产切页保草稿、金库互调与同类资产【🤝 合并扩编】！</div></div><div class="hb-sec"><div class="hb-h">V6.0.1 龙之子七脉 · 5倍大舆图 · 金库双仓 · 留手活捉 · 防炮灰全量修复</div><div class="hb-li">• <b>🐉✨ 全新独立双源【龙之子 / 圣·龙之子】</b>：无父系完璧母系无垢凝卵，血脉前缀直标 7 大龙脉，独立无分支、全兵器免跨职、随级五阶贴肤龙鳞甲（含战盔叠穿人甲封顶85%）、实体半龙翼低空掠行（不可登浮空岛）、三倍食量大胃王，含 16 门专属龙脉异常技与创角快捷预设。</div><div class="hb-li">• <b>🗺️ 5 倍史诗大舆图 & 11 座人族卫星村镇</b>：全大陆东西扩至 2600–3200 km（纯硬核无传送阵，新增官道驿马换乘），蔚蓝港归位人族南岸海港，补标碎星海湾与 11 座卫星村镇（顶栏开关可切）。</div><div class="hb-li">• <b>💰 资产/宝窟金库直扣建房 & 人事单职互斥</b>：领地/龙巢新增独立金库（公仓变现直入、建房优先扣金库），私仓支持单件/批量自由存取，大账房/总管家/守备教头全资产单职互斥灰禁。</div><div class="hb-li">• <b>⚔️ 交互战斗 V3.8.1 & 三层防掉格式</b>：新增【🪢 留手活捉】开关（35%收力+1HP锁血制服+≥15级威压生擒）与【🩹 0HP 重伤休养3天禁出战 & 0 EXP】防炮灰；8 条折叠卡零回溯提速并配完整 JS 兜底重建器。</div></div><div class="hb-sec"><div class="hb-h">V5.9.0 浮空岛纯女性圣域 · 龙血局部显化 · 百工扩容 · 经验药水重平衡</div><div class="hb-li">• <b>☁️ 浮空岛【星陨悬庭】重制（绝尘纯女性圣域 · 星母掌权）</b>：彻底废除飞空艇设定，四百十二年无外人踏足；新增两大苍穹新种族<b>【星穹星裔】</b>与软萌<b>【浮绒云羊族】</b>、五大云端圣域、云端垂钓池与 6 位角色（丰满温威的至高<b>星母塞勒涅</b>、星岚、璃月、星遥、云羊女仆长绵朵、云茶小羊绒雪）。</div><div class="hb-li">• <b>🐉 龙骑士 / 圣·龙骑士【局部龙血显化】（战斗 V3.8.0 实装）</b>：探索常驻【龙瞳洞悉】与【虚幻光翼瞬跃/高空免摔】；未骑龙时战斗每战限开 1 次（15MP·2回合，不占出手），获 15% 最大生命龙鳞护盾、+10% 穿甲且豁免室内长柄冲锋限制（圣·龙骑额外净 1 负面），与骑龙互斥不超标。</div><div class="hb-li">• <b>⚒️ 六大工艺大扩容（新增 31 项造物与 4 门铭文）</b>：新增铁皮硬化药剂/圣光解咒露/龙息抗性合剂/魔导自动渔轮/发条侦察雀/避水呼吸面罩/恒温营帐/鹿皮消音猎靴/百鱼宴等全套造物与【轻盈/汲蓝/聚财/反重力星纹】铭文。</div><div class="hb-li">• <b>🧪 经验药水三重防刷锁</b>：新增 7 日<b>【以太饱和CD】</b>、单瓶经验封顶（低级≤300/中级≤1800/浓缩全生限3瓶且高倍职按1倍结算）及地牢/奇观硬原料（8金/30金/120金）。</div></div><div class="hb-sec"><div class="hb-h">V5.8.5 舆图全地标精准定位与本族自动发送 · 冷门百族群像(新增22位NPC含瑶瑶) · 女仆分部 · 鱼饵降价</div><div class="hb-li">• <b>🗺️ 高清大陆舆图底图上线</b>：接入 <code>eldran-world-map.png</code> 三节点加速直链，无网自动无缝回退离线羊皮纸矢量底图；<b>MVU 状态栏顶栏所在地改为全宽横排</b>，长地名彻底告别竖排挤压。</div><div class="hb-li">• <b>🦌 鹿裔家园【雾隐鹿谷】全面扩容 × 磨角定情</b>：新增六大生活建筑（百草雾屋/灵泉暖浴池/茸角工坊/古桦篝火坪/雾幕哨塔/静谧鹿角林）、<b>互相摩擦鹿角【贴角礼/鹿角之誓】</b>、望日满月雾灯节与 5 位常驻乡亲（芷兰/枫影/露芽/嘴硬黏人灵鹿女瑶瑶/银枝婆婆），并补齐<b>犬裔(粟米/烈影)、兔裔(白果)、狗头人(小铛)、梦魇(幽璃)、蛛网(织月)、史莱姆(莹泡)、花灵(绯蕊)、哈比(晴羽)、狮裔(沙琳)、人偶(星璃)、不死冥裔(幽纱)、火灵(炽绒)、冰元素(凛晶)、食人魔(碎岩)</b>共 15 位冷门种族常驻乡亲与家园建筑习俗！</div><div class="hb-li">• <b>🏛️ 白石女仆协会诸城分部</b>：圣都总馆延伸至奥蕾莉亚、维尔薇特、晨钟城、银溪渡、潮风港、月钩岬、银锚湾、橡木镇与霜铁要塞，新增待聘炼金疗养女仆<b>菲莉丝</b>(58金)与海风膳房女仆<b>珊妮</b>(62金)。</div><div class="hb-li">• <b>🎣 五阶鱼饵亲民降价＋实效增强</b>：精良3银(+1.6%/+0.5%)｜稀有10银(+3.0%/+1.0%)｜珍稀28银(+4.5%/+1.6%)｜传说海渊龙涎圣饵由2金大降至<b>65银</b>(+6.0%/+2.2%，单竿5分)！</div></div><div class="hb-sec"><div class="hb-h">V5.7.0 圣都女仆/契约圣法 · 远程战术优势 · 80+好感挡刀 · 罗布尔百族生态</div><div class="hb-li">• <b>🏛️ 圣都女仆公馆 × 晨露自愿契约所 × 罗布尔≤Lv.9上限</b>：圣都中城新增【白石专属女仆公馆】（玛格丽特、特级政务女仆克莱尔，45–120金，终身唯一主人·禁退换转卖），外环新增【晨露自愿契约所】（公证女官安洁、自愿兔裔佩妮，8–35金，无铁笼无颈环，地位低于女仆）；非自愿虐待即触圣法严裁！罗布尔铁枷奴隶场硬锁货源上限 ≤Lv.9。</div><div class="hb-li">• <b>🏹 六职业远程优势 × 80+好感残血挡刀（战斗 V3.8.0）</b>：游侠远狙先手+25%（苍穹狙击+5%、免多人摸近惩罚、白昼罚减半、91+大失败仅转正面不遇袭）；队伍有前排近战时，敌方近战75%被前排牵制且后排获额外闪避（<b>游侠+18%/法咒祭+10%</b>）；<b>好感≥80的队友/仆从/奴隶/坐骑</b>同享伴侣级 <b>75%残血挡刀</b>（但誓约连携技仍为伴侣专属）。</div><div class="hb-li">• <b>🏘️ 罗布尔【灰石百族杂货市】× 妮可拉盲盒大砍 × 钓竿识别修复</b>：新增哥布林修械匠【叽咕】与矮人女掌柜【洛蒂】展现百族共存日常；妮可拉奇货袋专长爆率由30%大砍至 <b>1%（限定1次，7日CD）</b>；彻底修复五阶钓竿与别名鱼饵识别。</div></div><div class="hb-sec"><div class="hb-h">V5.6.0 纯离线矢量简易舆图 · 真龙龙巢 · 蛇族扩充 · 全库触发大修</div><div class="hb-li">• <b>🗺️ 纯离线羊皮纸矢量简易舆图（0 Token · 0 外链秒开）</b>：切至左侧第 1 页「🗺️ 交互舆图」，内置纯离线手绘风 SVG 羊皮纸山河海域与势力疆域底图（零外部图床请求不卡不报错），支持大陆/苍穹/海域/地渊四层切换、实时状态栏定位与通缉/资产/任务角标、最短路径与坐骑/真龙【托翼之礼】耗时演算及「🧭 一键启程」！</div><div class="hb-li">• <b>🐉 真龙专属【龙巢领地】与四态政务双仓</b>：纯血真龙（及觉醒真龙亚龙）可在极北与雪山开辟【🐉 龙巢领地】写入 /不动资产，点击卡片打开四态政务统筹宝窟魔晶、7 大龙巢设施（熔岩锻炉/极光温巢/龙巢孵育池等）、自定义巢律与【龙眠】修行红利！</div><div class="hb-li">• <b>🐍 盘蛇温泉谷 · 拉弥亚群像扩充</b>：新增绿翡毒药师<b>翠鳞</b>（独制耐寒暖血温泉膏）、墨玉缠卫<b>汐雅</b>、纯白治愈幼蛇<b>糯糯</b>，并全面补强赤璃与全库 151 位 NPC 的两级触发词与 21 处枢纽常驻名册引路！</div><div class="hb-li">• <b>🐉 龙族五阶龙鳞/利爪 × 双形态隔离 × 三大双血脉</b>：亚龙灰禁人类兵器/人甲/六职，直接进化五阶爪鳞（Lv.30+可挑战试炼觉醒真龙一次性补职补技）；真龙龙化自动切换龙鳞+龙爪+巨龙技能组；补齐辉金霜焰/雷炎熔穹/极夜冰雷双血脉与【🔥燃烧】【🧊冻僵】异常。</div><div class="hb-li">• <b>💻 PC / 手机三态自适应修复</b>：悬浮条支持「自动 ➔ 💻PC ➔ 📱手机」三态循环，PC 端状态栏与交互舆图自动无损宽屏放大。</div></div><div class="hb-sec"><div class="hb-h">八大奇观 · 界隙天坠湖 · 月钩岬 · 铁棘塔</div>' +
 '<div class="hb-li">• <b>🌌 无源神迹【界隙天坠湖】</b>：大平原东南与沙海交界百米黑崖盆地，悬空天瀑滋养星液奇鱼，湖畔炼金/附魔享<b>+15%圣地加成</b>并伴生星辉钻与星液琉璃坠。</div>' +
 '<div class="hb-li">• <b>铁棘塔重刑狱</b>：B1潮汐水牢｜1F放风坪(14:00黑市/周三05:30驳船)｜2F重犯区(女狱友<b>米蕾娅</b>)｜3F贵族单间｜顶层狱长厅；每晚<b>22:00换岗15分盲区</b>。</div>' +
 '<div class="hb-li">• <b>垂钓圣地·月钩岬</b>：百竿栈桥、制竿秘饵坊与高价【珍鱼悬赏栏】(+50%~100%)，首席钓圣<b>露西娅</b>坐镇。</div></div>'
@@ -777,16 +1096,23 @@ if(selNode){
 if(curNode && selNode.id === curNode.id){
 var _wDrill=(ms.lyr==='world'?(selNode.id==='w_venizia'?'<button type="button" class="eld-map-go" data-mlyr="venizia" style="margin-top:5px;border-color:#4dd0e1;color:#d6fbff;">🪞 钻入【镜海白城 · 维涅齐亚运河舆图】</button>':'<button type="button" class="eld-map-go" data-mlyr="main" style="margin-top:5px;">🏰 钻入【艾尔德兰大陆 · 五层全境舆图】</button>'):'');
 routeBoxH = '<div class="eld-map-rbox" style="color:#9be0a8;">📍 你当前正位于 <b>'+esc(selNode.n)+'</b> 区域（状态栏所在：'+esc((curSt&&curSt.所在地)||selNode.n)+'）。点击地图圆点或上方下拉选单即可演算路线；双指/＋号放大可展开全部次级地名！'+_wDrill+'</div>';
-}else{
+}else if(calcR && calcR.blocked){
+var _wDrillB=(ms.lyr==='world'&&selNode.id==='w_eldran'?'<button type="button" class="eld-map-go" data-mlyr="main" style="margin-top:5px;">🏰 仅查看【艾尔德兰大陆 · 五层舆图】</button>':(ms.lyr==='world'&&selNode.id==='w_venizia'?'<button type="button" class="eld-map-go" data-mlyr="venizia" style="margin-top:5px;border-color:#4dd0e1;color:#d6fbff;">🪞 仅查看【镜海白城 · 维涅齐亚舆图】</button>':''));
+var _fBtnsH=(Array.isArray(calcR.focusBtns)&&calcR.focusBtns.length)?('<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">'+calcR.focusBtns.map(function(fb){return '<button type="button" class="eld-map-go" data-map-focus="'+esc(fb.id)+'" style="flex:1;min-width:130px;margin-top:0;padding:5px 8px;font-size:10.5px;background:linear-gradient(90deg,#2a1f14,#422f18);border-color:#cfa24c;color:#ffecc0;">'+esc(fb.lbl)+'</button>';}).join('')+'</div>'):'';
+routeBoxH = '<div class="eld-map-rbox eld-map-block" style="background:rgba(42,12,14,0.88);border-color:#b83b3b;color:#f7d4d4;">'
++'<div style="font-weight:bold;color:#ff9494;font-size:11px;margin-bottom:3px;">'+esc(calcR.blockTitle||'🚫 当前无法直接一键启程')+'</div>'
++'<div style="font-size:10px;line-height:1.55;color:#f0cfcf;">'+esc(calcR.blockReason||'')+'</div>'
++_fBtnsH+_wDrillB+'</div>';
+}else if(calcR && calcR.est){
 var wpNames = routeIds.map(function(id){var x=MAP_NODES.find(function(n){return n.id===id;});return x?((MAP_UI_META[x.id]&&MAP_UI_META[x.id].sn)||x.n):id;});
 var est = calcR.est;
-var is24h=(/真龙|舰船|商船/.test(est.mode));
+var is24h=(/真龙|舰船|商船|星隙客船|星帆/.test(est.mode));
 var fmtH = est.hours >= (is24h?24:10) ? ('约 '+(Math.round(est.hours/(is24h?2.4:1.0))/10)+' 天（'+(is24h?'日夜兼程':'每日行军10h')+' · 总计 '+est.hours+'h）') : ('约 '+est.hours+' 小时');
 routeBoxH = '<div class="eld-map-rbox">'
 +'<div>🧭 <b>路线演算：</b>'+(curNode?esc(curNode.n):esc((curSt&&curSt.所在地)||'当前位置'))+' ➔ <b style="color:#ffe082;">'+esc(selNode.n)+'</b></div>'
 +(wpNames.length>2?'<div style="color:#bfb086;font-size:9.5px;">途经节点：'+esc(wpNames.join(' → '))+'</div>':'')
 +'<div>🐎 <b>当前载具与加成：</b>'+esc(est.mode)+(est.tags.length?'（'+esc(est.tags.join(' · '))+'）':'')+'｜天气：'+esc(est.wth)+'</div>'
-+'<div>⏳ <b>预计真实耗时：</b><b style="color:#9be0a8;">'+fmtH+'</b>'+(ms.lyr==='sky'&&!est.canFly&&!eldMapDetectLoc((curSt&&curSt.所在地)||'','sky')?' <span style="color:#ff9e9e;">⚠️ 需真龙托翼/飞行亚龙/哈比羽翼或星裔晶翼强穿云幕星障方可登岛</span>':'')+'</div>'
++'<div>⏳ <b>预计真实耗时：</b><b style="color:#9be0a8;">'+fmtH+'</b></div>'
 +(ms.lyr==='world'&&selNode.id==='w_eldran'?'<button type="button" class="eld-map-go" data-mlyr="main">🏰 钻入【艾尔德兰大陆 · 五层全境舆图】</button>':(ms.lyr==='world'&&selNode.id==='w_venizia'?'<button type="button" class="eld-map-go" data-mlyr="venizia" style="border-color:#4dd0e1;color:#d6fbff;">🪞 钻入【镜海白城 · 维涅齐亚运河舆图】</button>':(ms.lyr==='world'&&selNode.id==='w_eastfog'?'<div style="color:#ffe082;font-size:10px;margin-top:4px;">🌅 此海域暂被金色海雾封锁，为未来全新大陆预留的留白疆域。</div>':'<button type="button" class="eld-map-go" data-map-go="1">🧭 一键启程前往【'+esc(selNode.n)+'】（填入输入框）</button>')))
 +'</div>';
 }
@@ -1160,6 +1486,21 @@ ms.subBldId = bldB.getAttribute('data-mbld') || ''; ms.nightMode = 'auto'; ms.fe
 draw();
 return;
 }
+var fcsB = target.closest && target.closest('[data-map-focus]');
+if (fcsB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var _fid = fcsB.getAttribute('data-map-focus') || '';
+var _fnd = _fid ? MAP_NODES.find(function(x){return x.id===_fid;}) : null;
+if (_fnd) {
+ms.lyr = _fnd.l || 'main';
+if (_fnd.sub) ms.showSubs = true;
+ms.selId = _fnd.id; ms.subBldId = ''; ms.nightMode = 'auto'; ms.festMode = 'auto';
+ensureCurMapBg(false);
+focusNodeOnMap(_fnd.id);
+draw();
+}
+return;
+}
 var gob = target.closest && target.closest('[data-map-go]');
 if (gob) {
 if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
@@ -1167,20 +1508,21 @@ var nd = MAP_NODES.find(function(x){return x.id===ms.selId;});
 if (nd) {
 curSt = (typeof topWin.__eldGetStat === 'function') ? topWin.__eldGetStat() : {};
 var cr0 = eldMapCalcRoute(curSt, nd, ms.lyr, ms.useRelay), cNd = cr0.curNode, r0 = cr0.routeRes, est0 = cr0.est;
+if (cr0 && cr0.blocked) return;
 var sbList = MAP_SUB_BLDS[nd.id] || [], sbObj = ms.subBldId ? sbList.find(function(b){return b.id===ms.subBldId;}) : null;
 var destName = sbObj ? (nd.n + ' · ' + sbObj.n) : nd.n;
 var txt;
 if (cNd && cNd.id === nd.id && sbObj) {
 txt = '【🚪 城内前往】我穿过街巷，径直前往【' + destName + '】。请描写步入该建筑的环境细节与常驻人物动态，并同步推进 /时间 与 /所在地。';
-} else {
+} else if (est0) {
 var wps = r0 && r0.path.length > 2 ? ('（沿途经：' + r0.path.map(function(id){var q=MAP_NODES.find(function(n){return n.id===id;});return q?q.n:id;}).join(' → ') + '）') : '';
 if (cr0 && cr0.crossOcean) {
-txt = '【⛵ 跨洋启程】我从【' + ((curSt&&curSt.所在地)||'当前所在') + '】出发，采用「' + est0.mode + '」穿越极东星蚀绝雾带（银锚湾 ⇄ 维涅齐亚·银雾西港），前往【' + destName + '】。预计全程约 ' + est0.hours + ' 小时（当前天气：' + est0.wth + '）。若乘定期星隙客船请扣除 15 金船票并描写穿雾见闻；若自驾舰船/太古星帆请免票直航并描写破雾登岸场景，同步推进 /时间 与 /所在地。';
+txt = '【⛵ 跨洋启程】我从【' + ((curSt&&curSt.所在地)||'当前所在') + '】出发，采用「' + est0.mode + '」穿越极东星蚀绝雾带（银锚湾 ⇄ 维涅齐亚·银雾西港），前往【' + destName + '】。预计全程约 ' + est0.hours + ' 小时（当前天气：' + est0.wth + '）。若乘定期星隙客船请扣除 15 金船票并描写穿雾见闻；若自驾舰船/太古星帆/真龙直飞请免票破雾并描写登岸场景，同步推进 /时间 与 /所在地。';
 } else {
 txt = '【🗺️ 舆图启程】我从【' + ((curSt&&curSt.所在地)||(cNd?cNd.n:'当前所在')) + '】出发，采用「' + est0.mode + '」前往【' + destName + '】' + wps + '。预计耗费约 ' + est0.hours + ' 小时（当前天气：' + est0.wth + '）。沿途保持戒备并留意风物与奇遇，请顺势描写赶路见闻与抵达场景，并同步推进 /时间 与 /所在地。';
 }
 }
-if (fillBox(txt, false)) closeHandbook();
+if (txt && fillBox(txt, false)) closeHandbook();
 }
 return;
 }

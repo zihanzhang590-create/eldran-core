@@ -2,30 +2,31 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.3.2",
-  "tag": "v7.3.2",
+  "version": "7.4.0",
+  "tag": "v7.4.0",
   "updated_at": "2026-12-26",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 78,
-    "data_v": "7300",
-    "prose_v": "7300",
-    "battle_ver": "3.13.1",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.3.0完整版",
-    "worldbook_entries": 621,
-    "worldbook_max_uid": 620,
+    "core_ver": 79,
+    "data_v": "7400",
+    "prose_v": "7400",
+    "battle_ver": "3.13.2",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.4.0完整版",
+    "worldbook_entries": 638,
+    "worldbook_max_uid": 637,
     "total_location_images": 461,
     "preserve_user_uids": [
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 286,
-    "total_portrait_images": 1197,
+    "total_portrait_chars": 320,
+    "total_portrait_images": 1859,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
-    "total_inferno_npcs_pending_portraits": 11,
-    "total_holy_dragon_npcs_pending_portraits": 7
+    "total_inferno_npcs_pending_portraits": 0,
+    "total_holy_dragon_npcs_pending_portraits": 0,
+    "total_portrait_styles": 4
   },
   "cdn_order": [
     "https://testingcf.jsdelivr.net/gh/",
@@ -36,60 +37,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.3.2",
+      "ver": "7.4.0",
       "auto_update": true,
       "size": 835911,
-      "sha256": "4f4ad1276aad4a8c1951ecf6eb1c73c1ed0a3fd804ae9cc21a2f6518d7e50ddc",
-      "bytes": 866615
+      "sha256": "0338f414d0df8276cf24c25c50f9755d2413a42579fde1c7aaabe2e0276668ac",
+      "bytes": 904436
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.3.0",
+      "ver": "7.4.0",
       "auto_update": true,
       "size": 216193,
-      "sha256": "1ade592939776d17da0d13f6f7a765f8e956723858fb1ac941d658d4acfd332b",
-      "bytes": 222036
+      "sha256": "628211ffb705b05a163a3d85fee49523dcac71d078e1b8c4e5e369e89c1e8ef5",
+      "bytes": 247713
     },
     "st": {
       "file": "st.js",
-      "ver": "7.3.1",
+      "ver": "7.4.0",
       "auto_update": true,
       "size": 416890,
-      "sha256": "708aa47c527cff8a49cee80f10c3d25f1daf35c40ad184513d06e4989acd70f6",
-      "bytes": 419634
+      "sha256": "91bf77d85d0eb968145a8bf6bb4fef6bc3d42560ef2497059ae32ddc672e903c",
+      "bytes": 419983
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.3.2",
+      "ver": "3.13.2",
       "auto_update": true,
       "size": 292652,
-      "sha256": "5d15373db61116d58db93c29e7f351a5eaf87be45f544ddfdc7fd51e7a425683",
-      "bytes": 298074
+      "sha256": "2921d1f3f0bf7750971978b369aefef4acc893256e5043f3496aa86a1e84cf95",
+      "bytes": 298546
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.3.2",
+      "ver": "7.4.0",
       "auto_update": true,
       "size": 364015,
-      "sha256": "52d030aea0fb6c1a2b1eca7b54d539ae2ba7304d879953393ba2f178f3bf854f",
+      "sha256": "cd5991f5452be42e57146acecb108f9907a295f7d2dfc97c92121c4d22c3f90b",
       "bytes": 371853
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.3.2",
+      "ver": "7.4.0",
       "auto_update": true,
       "size": 13410,
-      "sha256": "26101ab1b92bd1fc9497952ad8943dcc393361231b38801692e0efd23a6470e5",
+      "sha256": "1dc0ecb6fdd91c90d16aa522ea5e882bfb68eebe10cc621b1d6715eb0c8ca0ac",
       "bytes": 13506
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.3.0",
+      "ver": "7.4.0",
       "auto_update": false,
       "prompt_user": true,
       "size": 2205082,
-      "sha256": "1722943a2898db0ccfbb12b0fd2a9924d18e3d0e0ad061dd170d7a9ba1a882bf",
-      "bytes": 2257565
+      "sha256": "8c369df06d13dccbc99f6b75a1874d1de57c0a35a999ef3cf3360e9beffc7fa1",
+      "bytes": 2313021
     }
   },
   "asset_repos": {
@@ -141,9 +142,33 @@
       "v720_inferno_assets": "1600x900 inferno_map + 28 dual-state 炽潮/晦冥 locations + 3 inferno festivals (32 WebPs)",
       "v730_holy_dragon_manors_commit": "bc733588db1498cfa39e9400596be5258af57908",
       "v730_holy_dragon_manors_assets": "14 dual-state day/night 960x540 WebPs for the 7 Imperial Holy Dragon-Child Manors (est_sdc_*)"
+    },
+    "eldran-assets-5": {
+      "repo": "zihanzhang590-create/eldran-assets-5",
+      "v740_portraits_commit": "f1a3af630641ae870006e0a680cb84c4f208d19a",
+      "v740_portraits_chars": 34,
+      "v740_portraits_images": 170
+    },
+    "eldran-assets-6": {
+      "repo": "zihanzhang590-create/eldran-assets-6",
+      "rm_old_females_commit": "72a63eaf20691b65a43b90fc6fc6cfd9e078103d",
+      "rm_old_females_chars": 246,
+      "rm_old_females_images": 492
     }
   },
   "changelog": [
+    {
+      "version": "7.4.0",
+      "date": "2026-12-26",
+      "title": "【四画风1,859立绘全员0留空】246旧女RM+自己双画风 · 十五绝恶红颜 · 绯冠魅皇 · 舆图赶路铁律 · 状态栏立绘小窗",
+      "highlights": [
+        "🎨 四画风立绘切换（💎 RM 精绘 / 🌟 NAI 5·B(自己) / ✨ NAI 5·A / 🎨 NAI 4.5）＋ 双新分仓满配上线：eldran-assets-5@f1a3af63... 补齐 34 位新 NPC 全员立绘（170 张），eldran-assets-6@72a63eaf... 实装 246 位旧女 NPC「RM 精绘 + 自己重绘」双画风全收（492 张），全卡 320 NPC × 1,859 张立绘（单人最高 7 图切换 · 全员 0 留空 · 32 男与 8 亚龙切 RM 自动回落 5·B 零裂图）！",
+        "🗡️ 新增【十五绝恶红颜】15 位纯黑无洗白高颜值反派女 NPC（世界书 638 条 · UID 531 扩至 320 人）：覆盖 Lv.10 罗布尔高利贷毒妇芭芭拉 → Lv.14 伪善白莲修女德丽莎 → Lv.16 雪山推崖绿茶雪狐达芙妮 → Lv.18 毒舌贵族尤金妮娅 → Lv.22–32 哈比/极端高精/海盗/沙匪/邪人鱼 → Lv.36–56 暗精灵/镜海毒娘/血族屠爵/死灵冰后/暴虐红龙女/炼狱拷魂女伯爵耶洗别（直爆【狱】神兵！），15 种绝美画风 0 丑化、绝对禁止洗白、到死都嘴臭欠揍，格杀爆装领重赏或活捉随心处置！",
+        "👑 新增客串传奇 NPC【绯冠魅皇 · 莉丝贝特（Lv.62 咒术师 · 魅魔一族至高女皇 · 100% 完璧之身）】：长居紫雾幻谷深处【绯冠黑曜秘殿】，银白长发血瞳黄金小冠，高傲抖 S 冰心无垢，具备隔空灵韵噬汲、绝对理智、心防破防以太逆流反差与绯梦极乐魔域。",
+        "🧭 交互舆图新增【同层与能力合理赶路铁律】：彻底拦截表界↔炽渊炼狱双向隔界直飞/赶路、无高空飞行能力硬飞苍穹浮空岛/九阶云海地牢、身处内陆无船无翼直接飘洋过海赴外海/维涅齐亚、缺避水潜海条件直潜五百米海底人鱼宫殿/八阶海渊地牢及隔空钻入地底通道，并附带一键跳转定位入口/港口按钮。",
+        "🖼️ 状态栏新增【点击人名打开立绘小窗】＋ UI 缩放根治修复：伴侣/队友/仆从/奴隶/坐骑/在场/灵体栏具名角色（含收起胶囊与展开卡片）均可直接点击人名弹出悬浮立绘小窗（支持 ◀/▶ 四画风切图、📌 设为常用、🔍 全屏大图与 💬 搭话）；完整集成 V7.3.1–V7.3.2 悬浮球防丢失自愈、MVU 双端缩放、手机小手机弹窗与战斗/捏人缩放锁定。"
+      ]
+    },
     {
       "version": "7.3.2",
       "date": "2026-12-26",
