@@ -1,4 +1,4 @@
-/* @eld-ver:7.3.1 */
+/* @eld-ver:7.3.2 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=topWin.document;if(!doc||!doc.body)return;
@@ -161,7 +161,7 @@ return _eldStLoad;
 }
 
 function initBgm(){
-if (topWin.__eldBgm && topWin.__eldBgm.ver === 77 && doc.getElementById('eld-float-bgm')) {
+if (topWin.__eldBgm && topWin.__eldBgm.ver === 78 && doc.getElementById('eld-float-bgm')) {
 if (typeof topWin.__eldBgm.sync === 'function') topWin.__eldBgm.sync();
 return;
 }
@@ -425,7 +425,10 @@ try{var n=parseFloat(topWin.localStorage.getItem('eld_ui_scale')||'1');if(isFini
 return 1;
 }
 function syncIframesScale(sc){
-try{var chat=doc.getElementById('chat');if(!chat)return;var ifrs=chat.querySelectorAll('.mes iframe');for(var i=0;i<ifrs.length;i++){try{if(ifrs[i].contentWindow)ifrs[i].contentWindow.postMessage({type:'eld_ui_scale',scale:sc},'*');}catch(e){}}}catch(e){}
+var n=parseFloat(sc);if(!isFinite(n)||n<0.75||n>1.65)n=1;
+var btCss=Math.abs(n-1)<0.005?'':('.eld-bt-wrap{zoom:'+n+' !important;max-width:min(100%,'+Math.round(440*Math.max(1,Math.min(n,1.35)))+'px) !important;box-sizing:border-box !important;}body.eld-pc-mode .eld-bt-wrap{max-width:min(100%,'+Math.round(640*Math.max(1,Math.min(n,1.35)))+'px) !important;}');
+var ccCss=Math.abs(n-1)<0.005?'':('.wrap{zoom:'+n+' !important;max-width:100% !important;box-sizing:border-box !important;}body.eld-pc-mode .wrap{width:min(100%,'+Math.round(580*Math.max(1,Math.min(n,1.3)))+'px) !important;}');
+try{var chat=doc.getElementById('chat');if(!chat)return;var ifrs=chat.querySelectorAll('.mes iframe');for(var i=0;i<ifrs.length;i++){try{var cd=ifrs[i].contentDocument;if(cd&&cd.head){if(cd.querySelector('.eld-bt-wrap')||cd.getElementById('eld-battle-system-style')){var bs=cd.getElementById('eld-bt-scale-css');if(!bs){bs=cd.createElement('style');bs.id='eld-bt-scale-css';}cd.head.appendChild(bs);bs.textContent=btCss;}if(cd.querySelector('.wrap')&&(cd.getElementById('cfgBox')||cd.getElementById('quickBox'))){var cs=cd.getElementById('eld-cc-scale-css');if(!cs){cs=cd.createElement('style');cs.id='eld-cc-scale-css';}cd.head.appendChild(cs);cs.textContent=ccCss;}}}catch(e){}try{if(ifrs[i].contentWindow)ifrs[i].contentWindow.postMessage({type:'eld_ui_scale',scale:n},'*');}catch(e){}}}catch(e){}
 }
 function applyUiScale(scArg){
 var sc=(typeof scArg==='number'&&isFinite(scArg))?Math.max(0.8,Math.min(1.6,Math.round(scArg*20)/20)):getUiScale();
@@ -525,7 +528,7 @@ rng.oninput=function(ev){setUiScale(Number(ev.target.value)/100);};
 rng.onchange=function(ev){setUiScale(Number(ev.target.value)/100);};
 }
 function cycleUiMode(){toggleUiPop();}
-topWin.__eldGetUiScale=getUiScale;topWin.__eldSetUiScale=setUiScale;topWin.__eldApplyUiScale=applyUiScale;topWin.__eldOpenUiSettings=toggleUiPop;topWin.__eldResetOrbPos=resetOrbPos;
+topWin.__eldGetUiScale=getUiScale;topWin.__eldSetUiScale=setUiScale;topWin.__eldApplyUiScale=applyUiScale;topWin.__eldSyncIframesScale=syncIframesScale;topWin.__eldOpenUiSettings=toggleUiPop;topWin.__eldResetOrbPos=resetOrbPos;
 var skinBtn = box.querySelector('#eld-skin-btn');
 var skinOrb = box.querySelector('#eld-skin-orb');
 var SKIN_META = {gold:{ic:'⚜️',n:'黑金圣殿'},frost:{ic:'❄️',n:'圣龙霜金'},crimson:{ic:'🌹',n:'绯月暗红'}};
@@ -806,7 +809,7 @@ for (var i = 0; i < nodes.length; i++) nodes[i].remove();
 try { delete topWin.__eldBgm; } catch (e) { topWin.__eldBgm = null; }
 }
 topWin.__eldBgm = {
-ver: 77, toggle: togglePlay, next: nextTrack, openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
+ver: 78, toggle: togglePlay, next: nextTrack, openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
 getState: function () { return { text: statusText, isPlaying: isPlaying, ti: ti }; },
 subscribe: function (fn) { if (typeof fn === 'function') { listeners.push(fn); fn({ text: statusText, isPlaying: isPlaying, ti: ti }); } },
 sync: updateVisibility, syncScene: syncSceneBgm
@@ -5003,7 +5006,7 @@ ifr.__eldRo.observe(w);
 }
 }catch(e){}
 }
-function scanIframes(){
+function scanIframes(){try{if(typeof topWin.__eldSyncIframesScale==='function'&&typeof topWin.__eldGetUiScale==='function')topWin.__eldSyncIframesScale(topWin.__eldGetUiScale());}catch(e){}
 if(!isCurrentCard())return;
 var chat=doc.getElementById('chat');if(!chat)return;
 var ifrs=chat.querySelectorAll('.mes iframe');
@@ -5256,7 +5259,7 @@ topWin.__eldGuardTimer=setInterval(function(){if(doc.hidden||isStreaming()||!isC
 
 /* === V6.7.2 离线版低频只读新版探测（每周至多1次，热更底包模式下自动跳过） === */
 (function(){
-  var CUR_VER='7.3.1';
+  var CUR_VER='7.3.2';
   function cmpV(a,b){
     var pa=String(a||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
     var pb=String(b||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
@@ -5295,7 +5298,7 @@ topWin.__eldGuardTimer=setInterval(function(){if(doc.hidden||isStreaming()||!isC
 
 /* === V7.3.0 Bug #5 子模块版本自愈引擎（免换底包根治 localStorage 配额截断与第 0 楼竞态退回旧版） === */
 (function(){
-  var EXPECT_VER='7.3.1',REPO='zihanzhang590-create/eldran-core',TAG='v7.3.1';
+  var EXPECT_VER='7.3.2',REPO='zihanzhang590-create/eldran-core',TAG='v7.3.2';
   var CDNS=[
     'https://testingcf.jsdelivr.net/gh/'+REPO+'@',
     'https://fastly.jsdelivr.net/gh/'+REPO+'@',

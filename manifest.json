@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.3.1",
-  "tag": "v7.3.1",
+  "version": "7.3.2",
+  "tag": "v7.3.2",
   "updated_at": "2026-12-26",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 77,
+    "core_ver": 78,
     "data_v": "7300",
     "prose_v": "7300",
     "battle_ver": "3.13.1",
@@ -36,11 +36,11 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.3.1",
+      "ver": "7.3.2",
       "auto_update": true,
       "size": 835911,
-      "sha256": "143e98327f11e6ada856041e5a0eb914e280ab59635f8b7c6386f71d06f2111d",
-      "bytes": 865269
+      "sha256": "4f4ad1276aad4a8c1951ecf6eb1c73c1ed0a3fd804ae9cc21a2f6518d7e50ddc",
+      "bytes": 866615
     },
     "hb": {
       "file": "hb.js",
@@ -60,26 +60,26 @@
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.13.1",
+      "ver": "7.3.2",
       "auto_update": true,
       "size": 292652,
-      "sha256": "0f65338cec9a24cff3420f688de85d2e124fed54c119f1da5c23a0e85b54ddec",
-      "bytes": 297505
+      "sha256": "5d15373db61116d58db93c29e7f351a5eaf87be45f544ddfdc7fd51e7a425683",
+      "bytes": 298074
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.3.0",
+      "ver": "7.3.2",
       "auto_update": true,
       "size": 364015,
-      "sha256": "890a330411c9e65b4c5880c6022bf3635cb4fa14efa8036aeaa2fbcbda903f5b",
-      "bytes": 371622
+      "sha256": "52d030aea0fb6c1a2b1eca7b54d539ae2ba7304d879953393ba2f178f3bf854f",
+      "bytes": 371853
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.3.0",
+      "ver": "7.3.2",
       "auto_update": true,
       "size": 13410,
-      "sha256": "eb88ab8ed2f839ffe7a19c9257a2e3c2144107369158f57683a9e2f048956b30",
+      "sha256": "26101ab1b92bd1fc9497952ad8943dcc393361231b38801692e0efd23a6470e5",
       "bytes": 13506
     },
     "worldbook": {
@@ -144,6 +144,15 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.3.2",
+      "date": "2026-12-26",
+      "title": "【UI热修】修复战斗界面切换角色/操作后缩放重置回默认大小的BUG",
+      "highlights": [
+        "⚔️ 根治战斗界面（bt.js）全局缩放后点击其他角色或操作按钮时瞬间变回 100% 默认大小的 BUG：将原先易被 `render()` 局部重绘抹除的内联 `w.style.zoom` 全面重构为 `<style id=\"eld-bt-scale-css\">` 持久样式表（捏人界面 cc.js 同步重构），切角色、锁敌、放技能、切龙化全程稳锁当前缩放比例不反弹。",
+        "🛡️ 同步升级 `core.js` 跨 iframe 缩放直注：即使旧聊天楼层里已经渲染好的历史战斗面板，刷新后也会自动注入持久缩放样式，立竿见影零回退。"
+      ]
+    },
     {
       "version": "7.3.1",
       "date": "2026-12-26",
