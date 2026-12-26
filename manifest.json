@@ -2,19 +2,19 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.2.1",
-  "tag": "v7.2.1",
-  "updated_at": "2026-12-25",
+  "version": "7.3.0",
+  "tag": "v7.3.0",
+  "updated_at": "2026-12-26",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 75,
-    "data_v": "7210",
-    "prose_v": "7210",
-    "battle_ver": "3.13.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.2.1完整版",
-    "worldbook_entries": 606,
-    "worldbook_max_uid": 605,
-    "total_location_images": 447,
+    "core_ver": 76,
+    "data_v": "7300",
+    "prose_v": "7300",
+    "battle_ver": "3.13.1",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.3.0完整版",
+    "worldbook_entries": 621,
+    "worldbook_max_uid": 620,
+    "total_location_images": 461,
     "preserve_user_uids": [
       121
     ],
@@ -24,7 +24,8 @@
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
-    "total_inferno_npcs_pending_portraits": 11
+    "total_inferno_npcs_pending_portraits": 11,
+    "total_holy_dragon_npcs_pending_portraits": 7
   },
   "cdn_order": [
     "https://testingcf.jsdelivr.net/gh/",
@@ -35,53 +36,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.2.1",
+      "ver": "7.3.0",
       "auto_update": true,
       "size": 835911,
-      "sha256": "d97c63a6dd3176365c0d9d53afa75c0d1bc5660395ab532fb7c0b4d27397b0b0"
+      "sha256": "3c41adcfe9d554f25ba37e338b62776ccfad6e16706f1cd270525a2fe5858ba2",
+      "bytes": 859095
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.2.1",
+      "ver": "7.3.0",
       "auto_update": true,
       "size": 216193,
-      "sha256": "ca5f84f0971de0458e3ff894f54e64466f099291447581eb09d6af3d0411cf63"
+      "sha256": "1ade592939776d17da0d13f6f7a765f8e956723858fb1ac941d658d4acfd332b",
+      "bytes": 222036
     },
     "st": {
       "file": "st.js",
-      "ver": "7.2.0",
+      "ver": "7.3.0",
       "auto_update": true,
       "size": 416890,
-      "sha256": "67fd04b2654c618980b9b67392f6c042134c61a8796997d6b9c54d4b73055ee2"
+      "sha256": "de349b052bcbf7229166a051e2fa4000920457d5489225edfab33b138a9709fd",
+      "bytes": 418996
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.13.0",
+      "ver": "3.13.1",
       "auto_update": true,
       "size": 292652,
-      "sha256": "90750a746cecec4ee4b7288ee84ec8056e563ebc333f9954f1c9b4707f1f4a59"
+      "sha256": "0f65338cec9a24cff3420f688de85d2e124fed54c119f1da5c23a0e85b54ddec",
+      "bytes": 297505
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.2.0",
+      "ver": "7.3.0",
       "auto_update": true,
       "size": 364015,
-      "sha256": "4f43e9be62a1e2b6ad97ada5f56c9486be614729341e8adb5ba2b724da42b93a"
+      "sha256": "890a330411c9e65b4c5880c6022bf3635cb4fa14efa8036aeaa2fbcbda903f5b",
+      "bytes": 371622
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "6.7.0",
+      "ver": "7.3.0",
       "auto_update": true,
       "size": 13410,
-      "sha256": "ba20a84f50f1d6c9a40e8a44a8239c3dbc500806f3b64a7fd9d053146e143e74"
+      "sha256": "eb88ab8ed2f839ffe7a19c9257a2e3c2144107369158f57683a9e2f048956b30",
+      "bytes": 13506
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.2.1",
+      "ver": "7.3.0",
       "auto_update": false,
       "prompt_user": true,
       "size": 2205082,
-      "sha256": "6a9c23ed8ca622c02dd02d80972ef0326977064114848b2dca38d289fdde144c"
+      "sha256": "1722943a2898db0ccfbb12b0fd2a9924d18e3d0e0ad061dd170d7a9ba1a882bf",
+      "bytes": 2257565
     }
   },
   "asset_repos": {
@@ -130,10 +138,24 @@
       },
       "notes": "含 139 张艾大陆实景（a662a004...）＋ 维涅齐亚 20 实景+2 图（2a4d5ac2...）＋ 艾大陆重绘版图（106f4692...）＋ V7.1.0 新增 38 张实景与 7 张节庆大景（cdd703f5...）＋ 全量 34 位 NPC（原12+维涅齐亚10+V7.1.0东海沙漠王陵12）170 张三画风满配立绘（e2a7a7f3...），全验 HTTP 200。",
       "v720_inferno_commit": "c8964200d64d21ce4faae2969c6fbe6b3f395947",
-      "v720_inferno_assets": "1600x900 inferno_map + 28 dual-state 炽潮/晦冥 locations + 3 inferno festivals (32 WebPs)"
+      "v720_inferno_assets": "1600x900 inferno_map + 28 dual-state 炽潮/晦冥 locations + 3 inferno festivals (32 WebPs)",
+      "v730_holy_dragon_manors_commit": "bc733588db1498cfa39e9400596be5258af57908",
+      "v730_holy_dragon_manors_assets": "14 dual-state day/night 960x540 WebPs for the 7 Imperial Holy Dragon-Child Manors (est_sdc_*)"
     }
   },
   "changelog": [
+    {
+      "version": "7.3.0",
+      "date": "2026-12-26",
+      "title": "帝都七圣·龙之子与七座环城圣庄(14昼夜实景) · PC自定义UI缩放 · 地狱五族专属技 · 捏人热更自愈修复 · 审判庭更名 · 全种族协同补齐",
+      "highlights": [
+        "🐉✨ 新增【帝都七圣·龙之子星环】7 位女性「圣·龙之子」与 7 座环圣都庄园（14 张 Muse 昼夜实景锁 eldran-assets-4@bc733588... · 全卡 461 实景 · 世界书 621 条 · UID 531 扩至 304 人）：涵盖三单脉（赤冠圣焰赫斯缇亚/白雪圣咏克莉丝塔/黑曜圣雷雷欧妮）、三双脉（晨辉双圣阿芙罗拉/熔雷女爵伊格妮丝/极夜星冰西尔维娜）与一深渊悖论（圣渊暗冕索拉娅），均由无垢凝卵所生且全女完璧；7 座庄园既直显于主大陆舆图环圣都七方位（坐标逐点校对绝不落海），亦收录圣都子地点抽屉与帝国庄园邻领外交面板（白百合圣赐庄园开局直带全部 7 庄邻领，老存档帝国庄园亦支持一键「✉️ 递帖建交」零串台），每位角色均配置圣都高频自然偶遇点。",
+        "📐 PC / 手机全端新增「自定义 UI 大小」滑块（80%–160% · 5% 步进 ＋ 100/115/130/145% 快捷档位）：点击悬浮球栏「💻」即可弹出排版与缩放设置，实时同步缩放状态栏、舆图手札、百工坊、地标/立绘框、开局捏人面板与交互战斗面板，桌面端宽度同步放宽、iframe 自动重算高度不裁切，绝不影响酒馆本体布局。",
+        "🔧 根治热更玩家「开局捏人看不到炼狱剧本与下界五族」问题（0 正则变动 · 老底包免换卡生效）：在 core.js 内新增子模块版本体检与 RAM + IndexedDB 双层自愈引擎，彻底绕开浏览器 5MB localStorage 配额静默截断与第 0 楼竞态退回旧压缩包的顽疾，并自动原地无刷新热升级旧版捏人 iframe（新增 V7.3.0 面板引擎版本标）。",
+        "🔥 补齐地狱下界五族全部专属种族战技与奥义（战斗 V3.13.1）：曜角太古真魔 8 项魔皇技全面接入创角随等级自动领悟与战斗 KMP/破盾/吸血/灼烧实算；烬火贵裔、冥灯烛裔、夜光菌灵（绯伞/炭灰）、冥门三尾狱犬裔各增 Lv.1 / Lv.12 / Lv.25 三阶专属狱血技与战斗特效实算。",
+        "⚖️ 全仓统一更名「异端审问庭 ➔ 审判庭」「审问官 ➔ 审判官」（世界书 53 条与全前端脚本 0 残留，精准保留地狱审讯女官不误伤）；同步补全 UID 383《全种族专精职业微幅协同加成》、UID 159《非战斗修行》、bt.js 与状态栏种族弹窗中遗漏的 13 个新种族（三大自然秘裔＋镜海五族＋炽渊炼狱五族）。"
+      ]
+    },
     {
       "version": "7.2.1",
       "date": "2026-12-25",

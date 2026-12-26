@@ -52,7 +52,7 @@ var TRADE_ROUTES=[
 {id:'spice',n:'鎏金沙海香料道',path:'蔚蓝港 ↔ 沙棘驿 ↔ 绯砂绿洲 ↔ 树根集市',buy:'万年寒冰/海盐/精灵花酿/精铸兵甲',sell:'赤沙香料/幻蜃琉璃/太阳红宝石/丝绸',base:32,risk:'中高（赤蝎帮/沙暴）',sea:false},
 {id:'snow',n:'极北雪脊寒晶道',path:'霜铁要塞 ↔ 铁砧堡 ↔ 银霜镇 ↔ 龙脊王城外市',buy:'烈麦酒/蔚蓝辣粉/糖霜甜点/星象奇巧',sell:'北境寒铁/万年寒冰/寒霜魔晶/雪狐皮',base:36,risk:'高（暴雪/雪线稽查）',sea:false},
 {id:'coast',n:'东海碧涛近海线',path:'圣火港 ↔ 潮风港 ↔ 月钩岬 ↔ 银锚湾 ↔ 蔚蓝港',buy:'海味鱼干/造船木料/珍珠/鲜鳞海产',sell:'内环麦酒/药草/工艺器械/精盐',base:20,risk:'低（海雾/偶发海盗）',sea:true},
-{id:'shadow',n:'灰帆暗影黑市道',path:'罗布尔锈钥匙 ↔ 沉钟暗市 ↔ 黑暗森林 ↔ 黑曜蕈城',buy:'伪造路引/禁魔钥匙/毒草/暗影矿',sell:'禁忌卷轴/发光黑曜蕈/血族秘酒/古遗物',base:44,risk:'极高（审问庭/黑吃黑）',sea:false},
+{id:'shadow',n:'灰帆暗影黑市道',path:'罗布尔锈钥匙 ↔ 沉钟暗市 ↔ 黑暗森林 ↔ 黑曜蕈城',buy:'伪造路引/禁魔钥匙/毒草/暗影矿',sell:'禁忌卷轴/发光黑曜蕈/血族秘酒/古遗物',base:44,risk:'极高（审判庭/黑吃黑）',sea:false},
 {id:'ocean',n:'东海星帆远洋航线',path:'银锚湾 ↔ 赤礁自由港 ↔ 迷雾沉船坟场 ↔ 星陨环礁',buy:'远洋淡水/舰炮弹/淡水干粮/精铸器',sell:'沉船古银币/深海星泪/秘海香料/珊瑚奇珍',base:48,risk:'高（幽灵船/海怪/风暴）',sea:true},
 {id:'canal',n:'沉钟暗渠与苍月秘道',path:'圣都地下暗渠 ↔ 苍月孤堡 ↔ 绯月古堡群',buy:'圣都细纱/艺术孤本/防晒香膏/精致甜品',sell:'百年绯红血酒/夜昙香露/暗月宝石',base:38,risk:'高（圣灯夜巡/血猎）',sea:false}
 ];
@@ -569,7 +569,7 @@ var EST_BLD=[
 var BLD_BLD=[
 {k:'cellar',n:'恒温地下血窖',ic:'🍷',man:4,cost:38,rev:550,upk:70,food:2,unit:'产血酒',uQty:2,uSuff:'瓶/周',good:'百年绯红蔷薇血酒',gQty:2,gVal:220,desc:'每周窖藏百年血酒入公仓，解血渴且暴利'},
 {k:'bmanor',n:'采血庄园',ic:'🩸',man:8,cost:24,rev:360,upk:35,food:4,unit:'供血',uQty:4,uSuff:'份/周',good:'保鲜红露血浆瓶',gQty:3,gVal:80,desc:'温和庇护采血领民，稳定供应血税与新鲜血源'},
-{k:'ward',n:'暗影警戒结界塔',ic:'🌑',man:4,cost:42,rev:150,upk:60,food:0,unit:'结界',uQty:1,uSuff:'座',good:'',gQty:0,gVal:0,desc:'遮蔽圣殿侦查并预警猎魔人与异端审问庭突袭'},
+{k:'ward',n:'暗影警戒结界塔',ic:'🌑',man:4,cost:42,rev:150,upk:60,food:0,unit:'结界',uQty:1,uSuff:'座',good:'',gQty:0,gVal:0,desc:'遮蔽圣殿侦查并预警猎魔人与审判庭突袭'},
 {k:'bats',n:'黑曜蝠巢',ic:'🦇',man:4,cost:36,rev:100,upk:75,food:0,unit:'卫队',uQty:20,uSuff:'席',good:'',gQty:0,gVal:0,desc:'夜行卫队编制上限 +20人，暗夜侦察范围翻倍'},
 {k:'shade',n:'遮阳秘银回廊',ic:'☂️',man:4,cost:32,rev:120,upk:45,food:0,unit:'廊道',uQty:1,uSuff:'段',good:'',gQty:0,gVal:0,desc:'血堡全域白昼免烈日灼烧与倦怠，周威望 +1'},
 {k:'canal',n:'沉钟暗渠私港',ic:'🕯️',man:6,cost:55,rev:680,upk:90,food:0,unit:'暗线',uQty:1,uSuff:'港',good:'圣都暗渠走私奇货',gQty:2,gVal:260,desc:'直通圣都与夜宴王都暗渠，高溢价销赃与情报'},
@@ -597,7 +597,7 @@ var DRG_BLD=[
 ];
 var SUP_LAWS=[
 {n:'《忠诚誓约法》',d:'严禁通敌叛国、私联永夜魔境或煽动反叛帝国（违者逆罪削爵抄产处斩）。'},
-{n:'《圣约禁邪法》',d:'严禁私设深渊祭坛、炼制亡灵军团或窝藏残星邪教（违者押审问庭黑曜地牢）。'},
+{n:'《圣约禁邪法》',d:'严禁私设深渊祭坛、炼制亡灵军团或窝藏残星邪教（违者押审判庭黑曜地牢）。'},
 {n:'《护使尊圣法》',d:'严禁擅杀皇室特使、检控御史与圣裔尊位（违者直列帝国最高通缉）。'},
 {n:'《公民人身保护法》',d:'严禁强掳或非法奴役持牌帝国公民与合法归化亚人（违者按重罪削爵罚产）。'},
 {n:'《契约人权与禁虐圣法》',d:'白石公馆专属女仆与晨露契约所自愿契约奴均实行终身唯一主人制、严禁退换转卖，严禁任何非自愿虐待或折磨（违者按帝国重罪削爵押入铁棘塔）。'}
@@ -625,7 +625,7 @@ var LOC_LAWS=[
 {cat:'族群令',opts:[
 {n:'纯血清律',fx:'周民心 +1｜保守派贵族与教廷好感提升',d:'仅招收纯血帝国公民定居，治安单纯但人口扩张较慢。',revM:1.0,upkM:1,mor:+1,pro:0},
 {n:'亚人特区',fx:'农牧收入 +12%｜每周自发增员 +2人｜周繁荣 +1',d:'合法接纳持牌猫/犬/兔/鹿裔定居务农侦察，快速补足设施人手缺口。',revM:1.12,upkM:1,mor:+1,pro:+1},
-{n:'灰线招贤',fx:'工坊与商税 +25%｜督查院/审问庭暗访警戒上升',d:'暗中延揽矮人、赤狐乃至异族秘匠入驻领地，暴利但须谨防巡查官贝拉突查。',revM:1.25,upkM:1,mor:0,pro:+2}
+{n:'灰线招贤',fx:'工坊与商税 +25%｜督查院/审判庭暗访警戒上升',d:'暗中延揽矮人、赤狐乃至异族秘匠入驻领地，暴利但须谨防巡查官贝拉突查。',revM:1.25,upkM:1,mor:0,pro:+2}
 ]},
 {cat:'治安令',opts:[
 {n:'明法赏罚',fx:'周民心 +2｜领地治安稳定',d:'依帝国总法公正断案，领民安居乐业、盗贼敛迹。',revM:1.0,upkM:1,mor:+2,pro:0},
@@ -1919,6 +1919,7 @@ return 'man';
 };
 var _eldNbrDom=function(ns){
 var s=String(ns||'');
+if(/赤焰圣冠庄园|寒晶白鸽圣庄|雷曜黑石圣庄|辉金霜焰圣苑|熔穹圣雷堡庄|极夜冰雷圣邸|圣渊黑玫庄园|赫斯缇亚|克莉丝塔|雷欧妮|阿芙罗拉|伊格妮丝|西尔维娜|索拉娅/.test(s))return 'man';
 if(/龙庭|龙巢|龙脊|赤焰|极北|雪线|冰脊|霜花|霜焰|白龙|红龙|黑龙|法芙娜|阿斯塔莉亚|银霜/.test(s))return 'drg';
 if(/绯月|苍月|暗影|永夜|魔宫|血堡|血雾|紫雾|暗精灵|黑曜|蕾蒂西亚|卡蜜拉|莫甘娜/.test(s))return 'bld';
 if(/魔窟|魔巢|腐骨|灰岩|哥布林|豺狼|黑暗森林|盘蛇|骸骨荒原|暮色峡谷|魔物/.test(s))return 'lair';
@@ -1953,7 +1954,22 @@ if(_ok)_matchedNbrs.push({ns:_s,ni:ni});else _hiddenNbrN++;
 });
 var _dipLbl1=_myDom==='drg'?'🐉龙域互市':(_myDom==='bld'?'🩸血庭互市':(_myDom==='lair'?'👹黑窖交易':(_myDom==='sea'?'⚓通航互市':'🤝通商')));
 var _dipLbl2=_myDom==='drg'?'🛡️龙庭联防':(_myDom==='bld'?'🦇暗夜盟约':(_myDom==='lair'?'⚔️巢域结盟':(_myDom==='sea'?'🛡️海路护航':'🛡️联防')));
-var nbrBox=(_matchedNbrs.length||_hiddenNbrN)?('<div style="background:#0d0e17;border:1px solid #485085;border-radius:3px;padding:6px 8px;margin-top:6px;font-size:10px;"><div style="color:#b8c7ff;font-weight:bold;margin-bottom:4px;">🗺️ 【'+esc(est.name)+'】同域邻领外交速览（'+_matchedNbrs.length+'位可交互'+(_hiddenNbrN?' · 已隔离 '+_hiddenNbrN+' 处跨区邻领':'')+'）</div>'+(_matchedNbrs.length?_matchedNbrs.map(function(it){var ns=it.ns,ni=it.ni,nNm=ns.split('{')[0].trim(),nIn=ns.slice(ns.indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);var ld=nIn[1]||'',rl=nIn[2]||'';return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #252947;"><div style="min-width:0;"><strong style="color:#dce2ff;">'+esc(nNm)+'</strong> <span style="color:#9da8e0;font-size:9px;">'+esc(ld)+' · '+esc(rl)+'</span></div><div style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-nbr-act="trade:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl1+'</button><button type="button" class="eld-cf-sbtn" data-nbr-act="ally:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl2+'</button></div></div>';}).join(''):'<div style="color:#8f96b8;font-size:9.5px;padding:2px 0;">当前资产所在域（'+esc(est.zone)+'）暂无直接相邻的邻领；其余 '+_hiddenNbrN+' 处邻领归属名下其他领地，已自动隔离防串台。</div>')+'</div>'):'';
+var nbrBox=(_matchedNbrs.length||_hiddenNbrN)?('<div style="background:#0d0e17;border:1px solid #485085;border-radius:3px;padding:6px 8px;margin-top:6px;font-size:10px;"><div style="color:#b8c7ff;font-weight:bold;margin-bottom:4px;">🗺️ 【'+esc(est.name)+'】同域邻领外交速览（'+_matchedNbrs.length+'位可交互'+(_hiddenNbrN?' · 已隔离 '+_hiddenNbrN+' 处跨区邻领':'')+'）</div>'+(_matchedNbrs.length?_matchedNbrs.map(function(it){var ns=it.ns,ni=it.ni,nNm=ns.split('{')[0].trim(),nIn=ns.slice(ns.indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);var ld=nIn[1]||'',rl=nIn[2]||'';return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #252947;"><div style="min-width:0;"><strong style="color:#dce2ff;">'+esc(nNm)+'</strong> <span style="color:#9da8e0;font-size:9px;">'+esc(ld)+' · '+esc(rl)+'</span></div><div style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-nbr-act="trade:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl1+'</button><button type="button" class="eld-cf-sbtn" data-nbr-act="ally:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl2+'</button></div></div>';}).join(''):'<div style="color:#8f96b8;font-size:9.5px;padding:2px 0;">当前资产所在域（'+esc(est.zone)+'）暂无直接相邻的邻领；其余 '+_hiddenNbrN+' 处邻领归属名下其他领地，已自动隔离防串台。</div>')+(function(){
+if(_myDom!=='man')return '';
+var _sdcAll=[
+['赤焰圣冠庄园','赫斯缇亚·单脉炽焰红(东崖5km)'],
+['寒晶白鸽圣庄','克莉丝塔·单脉霜雪白(北麓7km)'],
+['雷曜黑石圣庄','雷欧妮·单脉暗雷黑(西北9km)'],
+['辉金霜焰圣苑','阿芙罗拉·双脉辉金霜焰(东北11km)'],
+['熔穹圣雷堡庄','伊格妮丝·双脉雷炎熔穹(东南崖9km)'],
+['极夜冰雷圣邸','西尔维娜·双脉极夜冰雷(西南8km)'],
+['圣渊黑玫庄园','索拉娅·深渊魔龙(南郊谷10km)']
+];
+var _haveTxt=_matchedNbrs.map(function(x){return x.ns;}).join(' ');
+var _miss=_sdcAll.filter(function(it){return _haveTxt.indexOf(it[0])===-1;});
+if(!_miss.length)return '';
+return '<details style="margin-top:5px;border-top:1px dashed #39406e;padding-top:4px;"><summary style="cursor:pointer;color:#f3cf7a;font-size:9.5px;user-select:none;">🐉✨ 帝都七圣龙庄园 · 递帖建交（尚有 '+_miss.length+' 座未纳邻领）</summary><div style="margin-top:4px;display:flex;flex-direction:column;gap:3px;">'+_miss.map(function(it){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span style="color:#d6dfff;font-size:9px;"><b>'+esc(it[0])+'</b> · '+esc(it[1])+'</span><button type="button" class="eld-cf-sbtn" data-sdc-inv="'+esc(it[0])+'|'+esc(it[1])+'" style="padding:1px 6px;font-size:9px;flex-shrink:0;">✉️ 递帖建交</button></div>';}).join('')+'</div></details>';
+})()+'</div>'):'';
 var _estBanH='';
 (function(){
 if(typeof topWin.__eldGetLocBannerUrls!=='function')return;
@@ -2272,6 +2288,15 @@ var nNm=String(nRaw).split('{')[0].trim(),_eN=state.eObj.name,_eK=state.eObj.kin
 var _tAct=_eK==='drg'?'遣眷属商议龙域互市与魔晶易货':(_eK==='bld'?'遣血使商议暗夜血庭互市':(_eK==='lair'?'遣头目商议黑窖易货与掠道分账':(_eK==='prt'||_eK==='sea'?'派船队商议通航互市与免税泊位':'派使商议通商互市与余粮换货')));
 var _aAct=_eK==='drg'?'提议龙域守望与雪线联防协定':(_eK==='bld'?'提议永夜暗影互助盟约':(_eK==='lair'?'提议荒野巢域互不侵犯协定':(_eK==='prt'||_eK==='sea'?'提议东海航路联合护航协定':'派使提议双边联防协定')));
 state.eChanges.push('由【'+_eN+'】向同域邻领【'+nNm+'】'+(nKind==='trade'?_tAct:_aAct));
+state.report='';draw();
+}
+return;
+}
+var sdcInvEl=t.closest&&t.closest('[data-sdc-inv]');
+if(sdcInvEl&&state.eObj){
+var sp=String(sdcInvEl.getAttribute('data-sdc-inv')||'').split('|'),sm=sp[0]||'',sl=sp[1]||'';
+if(sm){
+state.eChanges.push('由【'+state.eObj.name+'】遣专使持礼帖前往帝都七圣龙星环【'+sm+'】（'+sl+'）拜会建交，提议纳入邻领外交并开启通商联防');
 state.report='';draw();
 }
 return;
@@ -2944,7 +2969,7 @@ var rep=[
 '最终职业：'+finJob+'（Lv.'+curLv+'）｜升级所需经验：'+nExp,
 '新血蓝上限：生命 '+nHp+'/'+nHp+'｜魔力 '+nMp+'/'+nMp,
 '替换伴生技：将【基础】全力挥击(3MP) 替换为 '+nSk,
-isPlA?(isHoly?'【圣裔天命】：/爵位 同步 replace 为「圣裔尊位（凌驾世俗百爵）」，冲天金光将迅速惊动教廷与审问庭前来接引受封（大圣堂登册当日发放圣赐庄园+50金+随侍管家）！':(/黑曜|幽影|黑市|暗影星盘|残碑|图腾|晶簇|星陨悬庭|星辉白玉城|星母圣殿|七浮岩/.test(state.fac||stA.所在地||'')||/魔裔|魅魔|血族|吸血鬼|血奴|魔狼|暗精灵|梦魇|哥布林|史莱姆|不死|冥裔|食尸鬼|怨灵|幽魂|豺狼人|食人魔|狗头人|拉弥亚|阿剌克涅|火灵|冰元素|亚龙|魔兽|海怪|星裔|星民|云羊/.test(curR)?'【暗夜/原初职业觉醒】：已通过本族/暗影契约完成职业认证（无需人类协会铁牌），正式获准按本职业准入持械与施放职业技能。':'【合法持械】：免费获颁【协会·F级黑铁牌】入 /随身物品，正式获准按本职业准入佩戴兵器。')):('【伙伴折叠卡同步】：请同步更新 '+uA.field+' 中 ['+uA.name+'] 的职业、生命/魔力上限、升级所需经验与伴生技能。'),
+isPlA?(isHoly?'【圣裔天命】：/爵位 同步 replace 为「圣裔尊位（凌驾世俗百爵）」，冲天金光将迅速惊动教廷与审判庭前来接引受封（大圣堂登册当日发放圣赐庄园+50金+随侍管家）！':(/黑曜|幽影|黑市|暗影星盘|残碑|图腾|晶簇|星陨悬庭|星辉白玉城|星母圣殿|七浮岩/.test(state.fac||stA.所在地||'')||/魔裔|魅魔|血族|吸血鬼|血奴|魔狼|暗精灵|梦魇|哥布林|史莱姆|不死|冥裔|食尸鬼|怨灵|幽魂|豺狼人|食人魔|狗头人|拉弥亚|阿剌克涅|火灵|冰元素|亚龙|魔兽|海怪|星裔|星民|云羊/.test(curR)?'【暗夜/原初职业觉醒】：已通过本族/暗影契约完成职业认证（无需人类协会铁牌），正式获准按本职业准入持械与施放职业技能。':'【合法持械】：免费获颁【协会·F级黑铁牌】入 /随身物品，正式获准按本职业准入佩戴兵器。')):('【伙伴折叠卡同步】：请同步更新 '+uA.field+' 中 ['+uA.name+'] 的职业、生命/魔力上限、升级所需经验与伴生技能。'),
 '请承接以上星盘精确判定生动描写觉醒仪式，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable> 同步变动。'
 ].join('\n');
 if(topWin.__eldSfx)topWin.__eldSfx.play(isHoly?'epic':'craft');
