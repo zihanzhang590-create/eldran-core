@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.2.0",
-  "tag": "v7.2.0",
+  "version": "7.2.1",
+  "tag": "v7.2.1",
   "updated_at": "2026-12-25",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 74,
-    "data_v": "7200",
-    "prose_v": "7200",
+    "core_ver": 75,
+    "data_v": "7210",
+    "prose_v": "7210",
     "battle_ver": "3.13.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.2.0完整版",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.2.1完整版",
     "worldbook_entries": 606,
     "worldbook_max_uid": 605,
     "total_location_images": 447,
@@ -35,17 +35,17 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.2.0",
+      "ver": "7.2.1",
       "auto_update": true,
-      "size": 835255,
-      "sha256": "d4dbee29ccbb4b9e965eb3c50a913be1733b7fd971852dcdff3480e59f72fea9"
+      "size": 835911,
+      "sha256": "d97c63a6dd3176365c0d9d53afa75c0d1bc5660395ab532fb7c0b4d27397b0b0"
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.2.0",
+      "ver": "7.2.1",
       "auto_update": true,
-      "size": 215125,
-      "sha256": "2a1634c6488e3cf8868a76ccfa9c829a0bf12d1636ba4a6e32ec7730bb5f4488"
+      "size": 216193,
+      "sha256": "ca5f84f0971de0458e3ff894f54e64466f099291447581eb09d6af3d0411cf63"
     },
     "st": {
       "file": "st.js",
@@ -77,11 +77,11 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.2.0",
+      "ver": "7.2.1",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2202477,
-      "sha256": "57097ca8c6e99d74e2faa022a904ca2fcdc44054b18a4ee298a1ffb5409f4374"
+      "size": 2205082,
+      "sha256": "6a9c23ed8ca622c02dd02d80972ef0326977064114848b2dca38d289fdde144c"
     }
   },
   "asset_repos": {
@@ -134,6 +134,16 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.2.1",
+      "date": "2026-12-25",
+      "title": "世界书全量触发词精修（解除24条AND双锁 · 补全镜海/东海/沙漠/炼狱小地标直触发）",
+      "highlights": [
+        "🔧 彻底解除 24 条新角色与高阶地牢 AND 次级词双锁死锁（UID 562–573 东海6妹/沙漠5妹/王陵圣女、UID 575 六至九阶地牢、UID 595–605 炼狱11位女NPC）：清空 keysecondary 并把各自专属小地标并入主词，实现初见进小地标必触发、收编带出门喊名字也绝不丢失档案！",
+        "🎯 补齐维涅齐亚 10 位 NPC（UID 549–558）全部专属小地标触发词（白镜总督府/镜海歌剧院/望彼岸灯塔/圣星钟楼/海月珊瑚环礁/星琉璃岛/星镜拍卖行/黄金拱桥/黑天鹅号/银雾西港），并软化 UID 533–535 过严次级词限制。",
+        "🔥 全面重构炽渊炼狱核心规则、支线、种族与 8 大地标触发词（UID 576–594）：淘汰书面冷门词，改用高频小地标简称与自然口语（灰烬城/红泉馆/千炉铁坊/血契暗市/造星门/离开地狱/狱武器/狱防具/三尾狱犬等），42/42 真实正文场景模拟 100% 命中且表界罗布尔日常 0 误触！"
+      ]
+    },
     {
       "version": "7.2.0",
       "date": "2026-12-25",
