@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.3.0",
-  "tag": "v7.3.0",
+  "version": "7.3.1",
+  "tag": "v7.3.1",
   "updated_at": "2026-12-26",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 76,
+    "core_ver": 77,
     "data_v": "7300",
     "prose_v": "7300",
     "battle_ver": "3.13.1",
@@ -36,11 +36,11 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.3.0",
+      "ver": "7.3.1",
       "auto_update": true,
       "size": 835911,
-      "sha256": "3c41adcfe9d554f25ba37e338b62776ccfad6e16706f1cd270525a2fe5858ba2",
-      "bytes": 859095
+      "sha256": "143e98327f11e6ada856041e5a0eb914e280ab59635f8b7c6386f71d06f2111d",
+      "bytes": 865269
     },
     "hb": {
       "file": "hb.js",
@@ -52,11 +52,11 @@
     },
     "st": {
       "file": "st.js",
-      "ver": "7.3.0",
+      "ver": "7.3.1",
       "auto_update": true,
       "size": 416890,
-      "sha256": "de349b052bcbf7229166a051e2fa4000920457d5489225edfab33b138a9709fd",
-      "bytes": 418996
+      "sha256": "708aa47c527cff8a49cee80f10c3d25f1daf35c40ad184513d06e4989acd70f6",
+      "bytes": 419634
     },
     "bt": {
       "file": "bt.js",
@@ -144,6 +144,16 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.3.1",
+      "date": "2026-12-26",
+      "title": "【紧急UI热修】悬浮球防飞出屏幕自愈 · MVU状态栏双端真实缩放 · 手机端小手机秒开",
+      "highlights": [
+        "🛟 根治 PC 端调大缩放后悬浮球永久消失（删卡重导也找不回）的 BUG：彻底移除固定定位 `#eld-float-bgm` 本体 CSS zoom（改用内部变量缩放），升级四边视口防溢出夹紧与坏坐标自愈机制，中招玩家刷新页面立即自动拉回悬浮球，并在设置弹窗与工坊设置区双处新增【📍 复位悬浮球位置】一键救场按钮。",
+        "📐 修复 MVU 状态栏（`.custom-eld-sp-card`）无法随缩放变大的 BUG：补齐 SillyTavern DOMPurify `custom-` 双类名覆盖与样式表置底优先级，实机验证 PC 端与手机端状态栏 80%–160% 同步缩放且绝不横向撑爆屏幕。",
+        "📱 修复手机端点击小手机（`📱`）打不开设置面板的 BUG：升级真实 `<button>` 扩大触控热区、拖拽监听严格隔离工具栏按钮防误吞点击、新增 `touchend` 零延迟直触绑定，并将设置窗改为与舆图/工坊一致的全屏居中暗幕弹窗 `#eld-ui-modal`。"
+      ]
+    },
     {
       "version": "7.3.0",
       "date": "2026-12-26",

@@ -1549,6 +1549,8 @@ return '<div class="eld-cf-box"><div style="font-size:10.5px;font-weight:bold;co
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="stage-toggle" style="padding:2px 6px;">楼顶全身舞台：'+(_stOn?'✅开':'⚪关')+'</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="cdn-toggle" style="padding:2px 6px;">官方图床：'+(_cdnOn?'✅开':'⚪关')+'</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="arr-toggle" style="padding:2px 6px;">抵达名片：'+(_arrOn?'✅开':'⚪关')+'</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="ui-scale-open" style="padding:2px 6px;border-color:#e2be5a;color:#ffe494;">📐 排版与缩放</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="orb-reset" style="padding:2px 6px;border-color:#72a4cc;color:#d6ecff;">📍 复位悬浮球</button>'
 +'</div></div>'
 +'<div style="font-size:9.5px;color:#bfd8ee;line-height:1.5;margin-bottom:4px;">• 原生适配 <b>2:3 全身立绘（640×936 .webp）</b>：楼顶全身舞台 + 对话锁脸 + 大图灯箱 ◀/▶ 切图与常用锁定。<br>• 已内置 <b>'+((Array.isArray(topWin.__eldPortraitSet)&&topWin.__eldPortraitSet.length)||286)+' 位 NPC 三画风立绘（NAI 4.5 + NAI 5·A + NAI 5·B · 共 '+_allPicTot+' 张，单人 3–5 张）＋ 419 张实景横幅 ＋ 15 张岁时庆典大景 ＋ 3 张高清重绘舆图（四仓全锁 40 位 commit 防 403 · 四线 CDN · 全卡 286 位具名 NPC 立绘 100% 满配无留空！）</b>。</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-bottom:5px;padding:4px 5px;background:#081018;border:1px solid #2b455e;border-radius:4px;"><span style="font-size:9px;color:#9ad6ff;">默认画风：</span>'+[['nai5b','🌟 NAI 5·B'],['nai5','✨ NAI 5·A'],['nai45','🎨 NAI 4.5'],['rand','🎲 跨画风随机']].map(function(sp){return '<button type="button" class="eld-cf-sbtn" data-cf-act="vn-style" data-vn-style="'+sp[0]+'" style="padding:2px 6px;font-size:9px;'+(_vnStyle===sp[0]?'border-color:#ffe082;color:#ffe082;background:#261f10;':'')+'">'+sp[1]+'</button>';}).join('')+(_vnStyle==='rand'?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-reroll" style="padding:2px 6px;font-size:9px;border-color:#9b80d4;color:#e0d0ff;">↻ 洗牌</button>':'')+'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-mf-reload" style="padding:2px 6px;font-size:9px;">🔄 刷新多图索引</button>'+(_pinCnt?'<button type="button" class="eld-cf-sbtn" data-cf-act="vn-pins-clear" style="padding:2px 6px;font-size:9px;border-color:#c9a24a;color:#ffe699;">📌 清空常用('+_pinCnt+')</button>':'')+'<span id="cf-mf-stat" style="font-size:8.5px;color:#8fb8d6;">'+_mfStatTxt+'</span></div>'
 +'<div style="display:grid;grid-template-columns:90px 1fr;gap:4px;margin-bottom:4px;">'
@@ -2622,6 +2624,15 @@ if(act==='arr-toggle'){
 try{var _curA=topWin.localStorage.getItem('eld_loc_card')!=='0';topWin.localStorage.setItem('eld_loc_card',_curA?'0':'1');}catch(e){}
 if(typeof topWin.__eldRefreshArrivals==='function')topWin.__eldRefreshArrivals();
 draw();return;
+}
+if(act==='ui-scale-open'){
+if(typeof topWin.__eldOpenUiSettings==='function')topWin.__eldOpenUiSettings();
+return;
+}
+if(act==='orb-reset'){
+if(typeof topWin.__eldResetOrbPos==='function')topWin.__eldResetOrbPos();
+try{t.textContent='✅ 已复位悬浮球';setTimeout(function(){draw();},1200);}catch(e){}
+return;
 }
 if(act==='wiki-cat'){state.wikiCat=actEl.getAttribute('data-wk')||'exp';state.wikiQ='';draw();return;}
 if(act==='pigeon-fill'||act==='pigeon-cart'){
