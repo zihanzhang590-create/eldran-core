@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.4.2",
-  "tag": "v7.4.2",
-  "updated_at": "2026-12-26",
+  "version": "7.5.0",
+  "tag": "v7.5.0",
+  "updated_at": "2026-12-27",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 81,
-    "data_v": "7420",
-    "prose_v": "7420",
-    "battle_ver": "3.13.3",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.4.2完整版",
+    "core_ver": 82,
+    "data_v": "7500",
+    "prose_v": "7500",
+    "battle_ver": "3.14.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.5.0完整版",
     "worldbook_entries": 638,
     "worldbook_max_uid": 637,
     "total_location_images": 461,
@@ -37,11 +37,11 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.4.2",
+      "ver": "7.5.0",
       "auto_update": true,
-      "size": 909752,
-      "sha256": "67ac8c9c82467c9fc4e2d12eb46b5ff317a764dec0e5ea312cb9ca81a2718d2c",
-      "bytes": 909752
+      "size": 919130,
+      "sha256": "a8f34ffdc6e0f012bb85a1eb2e8f1b2b5832dbbfd50024732da2a2da000c87b5",
+      "bytes": 919130
     },
     "hb": {
       "file": "hb.js",
@@ -61,19 +61,19 @@
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.13.3",
+      "ver": "3.14.0",
       "auto_update": true,
-      "size": 298707,
-      "sha256": "f2f653649c5146636a561c97e5fc4e5f0cb8e33e92c3da552f61dac8df8e1ed9",
-      "bytes": 298707
+      "size": 312944,
+      "sha256": "3c59a0571e62f9dd1e03dbbe9d86ae00bfa9d117dec5e801f33cfdfc021fe53f",
+      "bytes": 312944
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.4.2",
+      "ver": "7.5.0",
       "auto_update": true,
-      "size": 380046,
-      "sha256": "dfd4abd63a898b246b7ca84c8dd95557b03ba146a2d6c1e162ee29e7af7175e8",
-      "bytes": 380046
+      "size": 380453,
+      "sha256": "f3a393e80662d3cd6e20636c6fc0c884609a3e1159eccee929f370a08761b862",
+      "bytes": 380453
     },
     "cc_css": {
       "file": "cc.css",
@@ -85,12 +85,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.4.2",
+      "ver": "7.5.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2318880,
-      "sha256": "67d9dd5da18cba403b7bc387cedac282b4cbdbe3c9d7e0ce67cb6e5b0b46ce8e",
-      "bytes": 2318880
+      "size": 2320281,
+      "sha256": "7757c68beb41b8b48781d18b25697d8ad0abb590d6e73f87824ee20cf8c95b98",
+      "bytes": 2320281
     }
   },
   "asset_repos": {
@@ -157,6 +157,17 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.5.0",
+      "date": "2026-12-27",
+      "title": "【安卓TT 360px死循环与槽位根治 · 拼接护盾白条 · 双层荆棘反震 · 角色独立技能熟练度与极意异变】",
+      "highlights": [
+        "📱 根治安卓 TT 360px 窄屏 ResizeObserver 死循环（×616）与 EmbeddedRuntimeManager 槽位丢失（core.js + cc.js + bt.js）：移除 cc.js _ccScale 内向父页回弹的 resize 派发；core.js onRS 升级 160ms 防抖与视口/缩放变更短路、隐藏窄屏按钮文字阈值放宽至 400px、悬浮条加 contain 隔离与 2px 位置容差；tryRepairRawStatus 检测到楼层含 iframe 时禁止覆写整个 txtEl.innerHTML，syncIframes* 严格过滤已断开或非本卡槽位；bt.js 高度同步升级 120ms 防抖。",
+        "🛡️ 战斗界面（bt.js V3.14.0）实装 LoL 经典红白拼接护盾条（方案 A · 敌我双显）：血条同轨动态拼接青白护盾条（带荆棘反震时泛微翠光）并在数值栏醒目附带 +护盾值，补齐此前敌方护盾未显示的遗漏。",
+        "🌵 彻底修复【荆棘反震】实战未生效 BUG：重构近战/远程攻击识别（isRangedStrike），补全防具【荆棘】铭文常驻近战反伤 15%，放宽主动护盾反伤技能匹配（25%），两者叠加封顶 35%（远程与法术不触发），并修复秘法护阵反伤被覆盖的问题与战报高亮标注。",
+        "⚡ 新增【角色独立技能熟练度与极意异变】系统（bt.js + core.js + worldbook.json）：主角从 0 阶实战积累，队友/伴侣与敌方 NPC 各自独立计算并按等级自带初始基线（绝不跨角色共享）；五阶成长先省蓝微增（85%→75%）、四阶✦极意威力+35%且蓝耗回调至 95% 近似原耗并觉醒专属异变特效；深度联动【专长】极速二连（2 阶放宽至 16MP、追击倍率 45%→70%、4 阶触发【极意追响】继承异变并 25% 返蓝）；前端按 chatId 自动持久化并随命途冷备迁移，零改动 26 条正则与 28 行状态栏。"
+      ]
+    },
     {
       "version": "7.4.2",
       "date": "2026-12-26",
