@@ -2,18 +2,18 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.5.0",
-  "tag": "v7.5.0",
-  "updated_at": "2026-12-27",
+  "version": "7.5.1",
+  "tag": "v7.5.1",
+  "updated_at": "2026-12-28",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 82,
-    "data_v": "7500",
-    "prose_v": "7500",
-    "battle_ver": "3.14.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.5.0完整版",
-    "worldbook_entries": 638,
-    "worldbook_max_uid": 637,
+    "core_ver": 83,
+    "data_v": "7510",
+    "prose_v": "7510",
+    "battle_ver": "3.15.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.5.1完整版",
+    "worldbook_entries": 639,
+    "worldbook_max_uid": 638,
     "total_location_images": 461,
     "preserve_user_uids": [
       121
@@ -37,11 +37,11 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.5.0",
+      "ver": "7.5.1",
       "auto_update": true,
-      "size": 919130,
-      "sha256": "a8f34ffdc6e0f012bb85a1eb2e8f1b2b5832dbbfd50024732da2a2da000c87b5",
-      "bytes": 919130
+      "size": 927025,
+      "sha256": "2cfe1c6ec8f2248ef125a98da539a76ed5f81ca5240eca0be92c495f38ea840f",
+      "bytes": 927025
     },
     "hb": {
       "file": "hb.js",
@@ -53,27 +53,27 @@
     },
     "st": {
       "file": "st.js",
-      "ver": "7.4.2",
+      "ver": "7.5.1",
       "auto_update": true,
-      "size": 421384,
-      "sha256": "b7ecbf29188ab313450673f0be6d94e06df2e42849158c3455427dc5ca2dd835",
-      "bytes": 421384
+      "size": 422645,
+      "sha256": "1cc240550878f60981c34e2587427bf5269a2342d26d0e2dc36fbd7510ae6ce4",
+      "bytes": 422645
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.14.0",
+      "ver": "3.15.0",
       "auto_update": true,
-      "size": 312944,
-      "sha256": "3c59a0571e62f9dd1e03dbbe9d86ae00bfa9d117dec5e801f33cfdfc021fe53f",
-      "bytes": 312944
+      "size": 337992,
+      "sha256": "b5abbc349b09243673344dbec287f15abcc33da41109b93f397685afb5725b95",
+      "bytes": 337992
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.5.0",
+      "ver": "7.5.1",
       "auto_update": true,
-      "size": 380453,
-      "sha256": "f3a393e80662d3cd6e20636c6fc0c884609a3e1159eccee929f370a08761b862",
-      "bytes": 380453
+      "size": 383901,
+      "sha256": "fd973d20901ece635fdfa20ebc8db8fdb64cc39defbfcd0b60833e632b5036e0",
+      "bytes": 383901
     },
     "cc_css": {
       "file": "cc.css",
@@ -85,12 +85,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.5.0",
+      "ver": "7.5.1",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2320281,
-      "sha256": "7757c68beb41b8b48781d18b25697d8ad0abb590d6e73f87824ee20cf8c95b98",
-      "bytes": 2320281
+      "size": 2330120,
+      "sha256": "0bf8f0db1b7f4d4685180e34d70366aab7e409f117c85eaf6fcaf2c0041e466e",
+      "bytes": 2330120
     }
   },
   "asset_repos": {
@@ -157,6 +157,17 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.5.1",
+      "date": "2026-12-28",
+      "title": "【战斗敌人空白根治 · 护甲材质分化 · 副手盾牌与全员持盾防御/弹反 · 新NPC苏茜（Susie）】",
+      "highlights": [
+        "🐛 彻底根治战斗触发时敌方栏空白 BUG（bt.js V3.15.0）：修复 AI 将敌方属性整行写入括号内（如 `大巫妖（首领 · Lv.51 ...｜武器：...｜技能：...）`）导致 `splitPipeSafe` 仅切出 1 段从而整行丢弃的致命缺陷；新增括号解包、Markdown 表格、带前缀键值字段与紧凑 `·` 行全兼容解析；空敌方禁止写入缓存并自动延时重读原楼 `[BattleStart]`，附带手动「↻ 重新读取本楼敌方」兜底按钮。",
+        "⚖️ 实装【护甲材质分化（重甲 / 轻甲 / 布甲）】：重甲物理减伤 +8%、受暴伤 -15%、免普通迟缓（法/刺/游强穿施法 +25%MP·闪 -12%）；轻甲闪避 +6%·暴击 +3%；布甲魔抗 +10%·施法 -8%MP·回合末额外回蓝 +3%（物理 -8% 保底 10%），重装战士与布甲施法者定位彻底拉开。",
+        "🛡️ 实装完整【副手盾牌】与【全员持盾防御 / 持盾弹反】体系（零正则改动保持 min_shell_ver: 67）：新增 MVU `/副手` 与状态栏动态【🛡️ 副手 / 盾牌】栏位、捏人盾牌自选（双手武器自动灰禁）、工坊 5 阶盾牌锻造（凡铁~史诗 + 【狱】焦铜熔炉壁垒盾）与修盾；盾牌严格按【实际挡伤池】扣耐久（400~6500 / 圣遗∞），精铸以上自带专属主动【盾技】；不仅玩家，所有持盾队友、NPC 与敌方首领/精英均会在实战中主动【持盾防御】（完挡常规物伤、重刃/破甲重压破防、毒火纯法穿透）与【持盾弹反】（高风险高回报，近战物理成功 0 伤反震+失衡+回蓝，失手承受 120% 易伤并受连弹衰减）；新增【专长】铁壁弹反与【专长】元素庇护盾（标准专长 16→18 项），并深度联动以盾为刃/绝境反击/重甲压制/磐石铁骨/命运双骰；同步为世界书中符合身份与单手兵器的盾剑/圣殿/护卫 NPC 配齐专属盾牌。",
+        "🌸 新增具名 NPC【UID 638 · 魅影书房侍女 · 苏茜（Susie）】（Lv.5 魅魔族 · 咒术师·血魅惑心 · 【资质】凡骨 · 见习荒野料理师 2/5），配齐书房防身裁信匕、暗纹侍女布装、白蕾丝安神发带与【咒术】微光安神咒(8MP)，同步注册 UID 531 防重名防火墙（世界书 638→639 条）。"
+      ]
+    },
     {
       "version": "7.5.0",
       "date": "2026-12-27",
