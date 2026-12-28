@@ -2,14 +2,14 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.6.0",
-  "tag": "v7.6.0",
+  "version": "7.6.1",
+  "tag": "v7.6.1",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 84,
-    "data_v": "7600",
-    "prose_v": "7600",
+    "core_ver": 85,
+    "data_v": "7610",
+    "prose_v": "7610",
     "battle_ver": "3.15.1",
     "worldbook_name": "红玫瑰与白荆棘_世界书_V7.6.0完整版",
     "worldbook_entries": 651,
@@ -37,11 +37,11 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.6.0",
+      "ver": "7.6.1",
       "auto_update": true,
-      "size": 931297,
-      "sha256": "172a96a5522438de7800c87a242b995d1498792a0f5d7974f3c692e20d0ca508",
-      "bytes": 931297
+      "size": 931843,
+      "sha256": "f1b9884f5bd46ee4122ac73bbc4a24b0c78a9043c8b2120259de151d0e8ea307",
+      "bytes": 931843
     },
     "hb": {
       "file": "hb.js",
@@ -69,10 +69,10 @@
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.6.0",
+      "ver": "7.6.1",
       "auto_update": true,
       "size": 388167,
-      "sha256": "2b49e4bcf8d84458b022443b95e2126d48f3b78261cdaa30d6d7d5c824745383",
+      "sha256": "159231ade5236bfa1e2c2d9d5ffd0598ceb6579b7065ea38c6f926740b6cd312",
       "bytes": 388167
     },
     "cc_css": {
@@ -85,12 +85,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.6.0",
+      "ver": "7.6.1",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2371270,
-      "sha256": "6f0ce620fdac30cbc92a0cfc31008a26af768c62d72d6d80ca7b41acb47144a2",
-      "bytes": 2371270
+      "size": 2371353,
+      "sha256": "0bdc59e83e671cf4dda32b955fc96ad4514517574b5299b86a7c108ed77b55ce",
+      "bytes": 2371353
     }
   },
   "asset_repos": {
@@ -165,6 +165,15 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.6.1",
+      "date": "2026-12-29",
+      "title": "【紧急热修：根治开局捏人被自愈回退至 V7.4.2 导致缺失盾牌槽 · UID 5 副手字段归位】",
+      "highlights": [
+        "根治自愈写死 7.4.2，动态读 manifest 兜底 7.6.1",
+        "UID 5 副手规则收编，保28行"
+      ]
+    },
     {
       "version": "7.6.0",
       "date": "2026-12-29",
