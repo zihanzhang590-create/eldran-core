@@ -2,24 +2,24 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.5.1",
-  "tag": "v7.5.1",
-  "updated_at": "2026-12-28",
+  "version": "7.6.0",
+  "tag": "v7.6.0",
+  "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 83,
-    "data_v": "7510",
-    "prose_v": "7510",
-    "battle_ver": "3.15.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.5.1完整版",
-    "worldbook_entries": 639,
-    "worldbook_max_uid": 638,
-    "total_location_images": 461,
+    "core_ver": 84,
+    "data_v": "7600",
+    "prose_v": "7600",
+    "battle_ver": "3.15.1",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.6.0完整版",
+    "worldbook_entries": 651,
+    "worldbook_max_uid": 650,
+    "total_location_images": 509,
     "preserve_user_uids": [
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 320,
+    "total_portrait_chars": 333,
     "total_portrait_images": 1859,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
@@ -37,19 +37,19 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.5.1",
+      "ver": "7.6.0",
       "auto_update": true,
-      "size": 927025,
-      "sha256": "2cfe1c6ec8f2248ef125a98da539a76ed5f81ca5240eca0be92c495f38ea840f",
-      "bytes": 927025
+      "size": 931297,
+      "sha256": "172a96a5522438de7800c87a242b995d1498792a0f5d7974f3c692e20d0ca508",
+      "bytes": 931297
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.4.2",
+      "ver": "7.6.0",
       "auto_update": true,
-      "size": 251026,
-      "sha256": "a4193249ed530d2b3373d166559d3be2d0124a000ded8e74ec59a4969ac64083",
-      "bytes": 251026
+      "size": 260655,
+      "sha256": "d56c501fe491c998dd811fd991cfd184b6e03ded9532420fb6a41d5d6b5f6d83",
+      "bytes": 260655
     },
     "st": {
       "file": "st.js",
@@ -61,19 +61,19 @@
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.15.0",
+      "ver": "3.15.1",
       "auto_update": true,
-      "size": 337992,
-      "sha256": "b5abbc349b09243673344dbec287f15abcc33da41109b93f397685afb5725b95",
-      "bytes": 337992
+      "size": 338490,
+      "sha256": "78bb6f3829676bf48683081701325fcd9409c68fa2e6e35a93153a1fc297a8c5",
+      "bytes": 338490
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.5.1",
+      "ver": "7.6.0",
       "auto_update": true,
-      "size": 383901,
-      "sha256": "fd973d20901ece635fdfa20ebc8db8fdb64cc39defbfcd0b60833e632b5036e0",
-      "bytes": 383901
+      "size": 388167,
+      "sha256": "2b49e4bcf8d84458b022443b95e2126d48f3b78261cdaa30d6d7d5c824745383",
+      "bytes": 388167
     },
     "cc_css": {
       "file": "cc.css",
@@ -85,12 +85,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.5.1",
+      "ver": "7.6.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2330120,
-      "sha256": "0bf8f0db1b7f4d4685180e34d70366aab7e409f117c85eaf6fcaf2c0041e466e",
-      "bytes": 2330120
+      "size": 2371270,
+      "sha256": "6f0ce620fdac30cbc92a0cfc31008a26af768c62d72d6d80ca7b41acb47144a2",
+      "bytes": 2371270
     }
   },
   "asset_repos": {
@@ -154,9 +154,28 @@
       "rm_old_females_commit": "72a63eaf20691b65a43b90fc6fc6cfd9e078103d",
       "rm_old_females_chars": 246,
       "rm_old_females_images": 492
+    },
+    "eldran-assets-7": {
+      "owner_repo": "zihanzhang590-create/eldran-assets-7",
+      "status": "active",
+      "locked_commits": {
+        "v760_locations_48_subblds_and_nights": "308e41167b88cd67faf258a3a82955b445c23463"
+      },
+      "notes": "V7.6.0 新增 18 处细分可点地标昼夜 36 张 + 补齐 12 处旧地标夜景 12 张 = 48 张 960×540 WebP（全卡实景跃升至 509 张）。"
     }
   },
   "changelog": [
+    {
+      "version": "7.6.0",
+      "date": "2026-12-29",
+      "title": "【34位冷门触发NPC全修 · 8大异域升格+18细分可点地标 · 48张昼夜实景(509张) · 12位鲜活纯人外新NPC】",
+      "highlights": [
+        "🎯 全面疏通 34 位难触发/零地点触发词 NPC（worldbook.json）：为苏茜（UID 638）、莉莉姆（UID 43）、海底人鱼 4 娇、魔宫 4 将、罗布尔流浪线、圣都细分官署/铁棘塔/慈幼所、龙庭/林海及三大自然秘裔补齐高频中小地标直触发词（严守绝不堆砌宽泛大主城防爆 Token），同步解除误锁次级词并补齐地标常驻引路。",
+        "🗺️ 交互舆图大扩容 + 48 张全新昼夜实景上线（hb.js + core.js + eldran-assets-7 · 总实景 461→509 张）：将紫雾幻谷、裂梦迷渊、永眠骸骨荒原、风啸云崖、腐骨地穴、雾隐鹿谷、荧光花谷、虹光溶洞 8 处高人气异域聚落升格为大陆主图独立可点节点（艾尔德兰 96→104 节点）；节点详情卡默认直接展开可点细分地标胶囊；新增 18 处细分可点地标全昼夜 36 张实景（魅影书房/夜昙汤屋/蛛网宫/魔狼战营/盘蛇暖泉/裂骨古碑林/主母议会殿/万蹄风环都/风息鞍坊/灵泉暖浴/战歌角斗场/白龙酒坊/光珊瑚塔/千炉地核锻炉/红伞菌市/黑曜星门海关/白百合慈幼所/中城四大官署）并补齐 12 处旧地标夜景，全量锁 40 位 SHA 接入四线 CDN。",
+        "🛡️ 开局捏人（cc.js）副手盾牌槽全面补齐：升级与武器/防具一致的【品阶下拉 + 全盾型范例 + 8 项防具铭文芯片 + 实时挡伤池与盾技预览】，为男爵/精锐/圣裔战士预设自动配盾并切换重置，同步写入 UID 121 档案、开场白与旧档续玩。",
+        "🐾 新增 12 位立体灵魂纯人外具名 NPC（UID 639–650 · 零人族零龙族 · 世界书 639→651 条）：豺狼人破冰斥候【飒牙】、沙蜥向导【赭砂】、蛛网机关裁缝【绛丝】、狗头人鉴矿盾卫【金爪】、食人魔巨釜大厨【奥格娜】、熊裔暖绒祭司【乌尔莎】、冰糖史莱姆【沫儿】、花灵调香师【岚苔】、不死冥裔守灯人【奈莎】、魔狼盾阵队长【芬妮】、羽蛇琉璃学徒【虹翎】与三尾狱犬铁匠娘【赫拉】；全员公式严格校准、自带中小地标直触发，24 门新招牌技同步入库 bt.js（V3.15.1），UID 531 防重名墙同步扩容（立绘待后续批次补齐，当前优雅无裂图降级）。"
+      ]
+    },
     {
       "version": "7.5.1",
       "date": "2026-12-28",
