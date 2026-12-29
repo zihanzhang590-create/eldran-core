@@ -1,10 +1,11 @@
-# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.7.6 · 2026-12-29）
+# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.7.7 · 2026-12-29）
 
-## 1. 当前线上基线（V7.7.6）
-- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.7.6`）
+## 1. 当前线上基线（V7.7.7）
+- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.7.7`）
 - **版本号与热更元数据**：
-  - `version: "7.7.6"` ｜ `tag: "v7.7.6"` ｜ `core_ver: 89` ｜ `data_v: "7760"` ｜ `prose_v: "7760"` ｜ `battle_ver: "3.16.1"` ｜ `min_shell_ver: 67`
+  - `version: "7.7.7"` ｜ `tag: "v7.7.7"` ｜ `core_ver: 90` ｜ `data_v: "7770"` ｜ `prose_v: "7770"` ｜ `battle_ver: "3.16.1"` ｜ `min_shell_ver: 67`
   - **零正则结构改动铁律**：26 条正则结构绝不增删改名，保持 `min_shell_ver: 67`，存量热更底包玩家刷新酒馆即可自动无痛升级（无需重导 PNG）。
+  - **PNG 内置世界书防递归铁律**：导出 PNG 时 `character_book.entries[*].extensions` 必须同时写入下划线 `prevent_recursion: true`（及 `UID 531` 的 `exclude_recursion: true`）与驼峰兼容字段，严防 SillyTavern `convertCharacterBook` 导入后关闭防递归。
 - **核心体量**：
   - **世界书**：`worldbook.json`（**652 条**，UID `0–651`；常驻 7 条含玩家档案 `UID 121` 与防重名防火墙 `UID 531`）
   - **具名 NPC 与四画风立绘**：**334 位具名 NPC 100% 全员实装 1,918 张立绘（0 留空，0 待补）**
@@ -14,6 +15,10 @@
   - **八类不动资产**：帝国庄园 / 化外自治领 / 商行 / 舰船 / 独立海湾港口 / 暗夜血堡 / 极北龙巢 / 魔物魔巢 + 栏D 6 大独立门店
 
 ## 2. 最近版本核心改动速记
+- **V7.7.7（2026-12-29）**：
+  - **根治圣·龙之子快速开局爆出 60W Token 核爆级注入 BUG（`core.js` ver 90 + `cc.js`）**：
+    - `core.js` 新增世界书防递归开关静默自愈引擎（`__eldHealWorldbookRecursion`）：启动自动检测当前绑定世界书，一旦发现 PNG 导入遗留的缺失 `recursion.prevent_outgoing = true`（或 `UID 531` 缺失 `prevent_incoming = true`），立即通过 `TavernHelper.updateWorldbookWith` 无损补齐全部 652 条并保留用户 `UID ≥ 9000` 与 `[自建]` 条目，同时接管加固旧壳 `__eldSyncWorldbook` 与 `UID 121` 写入，存量热更玩家无需重导 PNG 刷新即彻底阻断 60W 递归雪崩；
+    - `cc.js` 精简 `holy_grant`（圣·龙之子初始邻领 `9 → 3` 座）与 `holydk_fort`（圣·龙骑士初始邻领 `6 → 3` 座）并清洗动向误触雷词，将 0 递归直触从 50 条 / 63k–76k 字直接砍半回落至常规水平（其余六位圣龙星环姐妹完整保留在 `UID 606` 总纲中按需探索入栏）。
 - **V7.7.6（2026-12-29）**：
   - **彻底封死战斗面板「重置/重读」刷技能熟练度漏洞（`bt.js` V3.16.1）**：在单场战斗状态 `st.profBase` 持久化记录每门技能开战前基线计数（兼容旧存档 `profGains` 扣减回退）；无论战中还是打赢后点击「重置战斗 (`reset`)」或「重读原战 (`reload-raw`)」，立即精确回滚本战累计的全部主角与伙伴技能熟练度，杜绝原地刷满 4 阶。
   - **根治圣·龙骑士及全职业/全种族升级漏领里程碑技能（`worldbook.json` UID 15/180/21/388/439 + `bt.js` V3.16.1）**：

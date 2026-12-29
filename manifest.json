@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.6",
-  "tag": "v7.7.6",
+  "version": "7.7.7",
+  "tag": "v7.7.7",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 89,
-    "data_v": "7760",
-    "prose_v": "7760",
+    "core_ver": 90,
+    "data_v": "7770",
+    "prose_v": "7770",
     "battle_ver": "3.16.1",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.6完整版",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.7完整版",
     "worldbook_entries": 652,
     "worldbook_max_uid": 651,
     "total_location_images": 509,
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": true,
-      "size": 966999,
-      "sha256": "ff033f38b8b71a347fabbbe0a9aa7ced6b54defaa858799bfef6c608be936893",
-      "bytes": 966999
+      "size": 972249,
+      "sha256": "24912776f6f40827df9cdc52d0a1f449a0cc954fad79dcc867a570ed57be65bb",
+      "bytes": 972249
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": true,
       "size": 265873,
-      "sha256": "683679787653d458a355171f4e46aa57645d2da3ed70e35bde5555044d93a314",
+      "sha256": "5ce576aebcec2e0e1d7a2a7012d238788be35cbac421d6dafd95fac3901e0126",
       "bytes": 265873
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": true,
       "size": 448116,
-      "sha256": "c4c2d9feba6cb6807631cd9e0d48ea9395ff64e3511f78ed7cb2986ed910679b",
+      "sha256": "a7986a0c0d0d7a9a6c79960cc5059c0d2747ae3a4ba1d9550698c794ff0f25e2",
       "bytes": 448116
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": true,
       "size": 362803,
-      "sha256": "30996578ce64cdad79b7164485f069eccaae92177bc1870a975a380e2e5efdb9",
+      "sha256": "ad957c1f28e309d9a27961ec3af84e894e4139476075714e7b1ed7e50f46b924",
       "bytes": 362803
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": true,
-      "size": 400012,
-      "sha256": "8cd062ed059de66efe83f248e2ba54f6cf0f964923baa9f9b762700010834e1b",
-      "bytes": 400012
+      "size": 397576,
+      "sha256": "a084df2e72dd361b4209aa2b5014325dac91b5d70367d827296b831bfbd100e6",
+      "bytes": 397576
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": true,
       "size": 13946,
-      "sha256": "bc9ef88b5cb25c5d9e4dafbdf0118d6771bb1a84d478d816b016e257b8156986",
+      "sha256": "227396fb70b89ecac3d4003ae0ba100d77b07b18fc88e1c13f69f35b5ec6b246",
       "bytes": 13946
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.6",
+      "ver": "7.7.7",
       "auto_update": false,
       "prompt_user": true,
       "size": 2391907,
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.7.7",
+      "date": "2026-12-29",
+      "summary": "根治圣·龙之子快速开局爆出 60W Token 核爆级注入 BUG：core.js 新增世界书防递归开关静默自愈引擎（自动补齐 PNG 导入缺失的 652 条 recursion.prevent_outgoing=true 与 UID 531 prevent_incoming=true，并接管加固云端同步与 UID 121 写入，存量热更玩家无需重导 PNG 刷新即彻底阻断递归雪崩） · 精简 cc.js 圣·龙之子(holy_grant 9→3)与圣·龙骑士(holydk_fort 6→3)初始邻领栏并清洗误触雷词，0 递归直触砍半（ver 90 · 战斗 V3.16.1）"
+    },
     {
       "ver": "7.7.6",
       "date": "2026-12-29",
