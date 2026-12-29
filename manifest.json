@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.0",
-  "tag": "v7.7.0",
+  "version": "7.7.5",
+  "tag": "v7.7.5",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 86,
-    "data_v": "7700",
-    "prose_v": "7700",
-    "battle_ver": "3.15.2",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.0完整版",
+    "core_ver": 88,
+    "data_v": "7750",
+    "prose_v": "7750",
+    "battle_ver": "3.16.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.5完整版",
     "worldbook_entries": 652,
     "worldbook_max_uid": 651,
     "total_location_images": 509,
@@ -19,8 +19,8 @@
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 322,
-    "total_portrait_images": 1862,
+    "total_portrait_chars": 334,
+    "total_portrait_images": 1918,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": true,
-      "size": 947646,
-      "sha256": "33cd1df7beccc77b0e14c279dee2e1d7c37c5df74e31665118856b2d7f6dd282",
-      "bytes": 947646
+      "size": 967003,
+      "sha256": "afd6898f337a2599cb026d54982a960de37b3bf905aac2d03613f3c7cc8e7349",
+      "bytes": 967003
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": true,
-      "size": 263260,
-      "sha256": "a3df02a1e3a32a8e17de5b0bd05a81b6d8cd95b8ecb7ac7113dd691b7b07142b",
-      "bytes": 263260
+      "size": 265873,
+      "sha256": "8728d576451ad9702bb1d8f8e5a2f79c0d3f4b4b6e38e3e44fa79c82ca3a56f7",
+      "bytes": 265873
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": true,
-      "size": 422603,
-      "sha256": "d9996d6c5e6dd85c3033b0362b3ae1aee5a91e7936ae0eb07a0a9648371c5cc0",
-      "bytes": 422603
+      "size": 448116,
+      "sha256": "c564f4e16cdd2b9ae299f0aa5ca406a417776413e21b970bee11f00275fdae49",
+      "bytes": 448116
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": true,
-      "size": 338814,
-      "sha256": "020768203d431ffe9cc7d6893b7a4377c48ea7e627e2e1fe0079587177fb0b01",
-      "bytes": 338814
+      "size": 342895,
+      "sha256": "f33d74911f8ba11510f8c94bc538dfe1af47d1275474a2cce539d0bf1b0838c3",
+      "bytes": 342895
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": true,
-      "size": 388203,
-      "sha256": "9fab956542137d1ffbb421d9886af5c2a849e63971c0d4b889c247597c9317ae",
-      "bytes": 388203
+      "size": 400012,
+      "sha256": "f1576888b1ffef7f057b2a15273f650220ba0b228d2cb83c21eba0200259900a",
+      "bytes": 400012
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": true,
-      "size": 13506,
-      "sha256": "2c28c1224343fbb34165ab62a406afcf3669c38e6cddb36f7122e27dd190f577",
-      "bytes": 13506
+      "size": 13946,
+      "sha256": "ace43f6f7a9ff8505beef479971d43a30a3674225f77231aeb91bca848e2a028",
+      "bytes": 13946
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.0",
+      "ver": "7.7.5",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2381649,
-      "sha256": "8b7dd71589142df9f7032d6252145dabe400a938839d375014a1e9ada04a93e7",
-      "bytes": 2381649
+      "size": 2389231,
+      "sha256": "1509a366703fbe49e22846712f578b45278d07e8c20260a9cc3920c8e51cfd23",
+      "bytes": 2389231
     }
   },
   "asset_repos": {
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.7.5",
+      "date": "2026-12-29",
+      "summary": "334全员立绘满编(接入eldran-assets-8 +56张至1,918张0留空) · 铁棘塔双典狱长共治(刑狱缉捕官职线+【⚖️典狱署】通缉缉捕/狱中管教面板) · 龙骑士开局支持自捏契约真龙龙娘(解除绑定艾丝特尔) + 新增Lv.12护盾技与Lv.40对单破甲终极奥义(弑龙星陨贯心枪/白荆棘圣陨灭龙枪) · 交互垂钓台V2美学重构 · 持盾主副手耐久分离根治与技能熟练度全链路显性结算 · 13项世界书触发词优化（战斗 V3.16.0 · ver 88）"
+    },
     {
       "version": "7.7.0",
       "date": "2026-12-29",
