@@ -2,18 +2,18 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.7",
-  "tag": "v7.7.7",
+  "version": "7.7.8",
+  "tag": "v7.7.8",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 90,
-    "data_v": "7770",
-    "prose_v": "7770",
-    "battle_ver": "3.16.1",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.7完整版",
-    "worldbook_entries": 652,
-    "worldbook_max_uid": 651,
+    "core_ver": 91,
+    "data_v": "7780",
+    "prose_v": "7780",
+    "battle_ver": "3.17.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.8完整版",
+    "worldbook_entries": 653,
+    "worldbook_max_uid": 652,
     "total_location_images": 509,
     "preserve_user_uids": [
       121
@@ -27,7 +27,7 @@
     "total_inferno_npcs_pending_portraits": 0,
     "total_holy_dragon_npcs_pending_portraits": 0,
     "total_portrait_styles": 4,
-    "total_named_npcs": 334,
+    "total_named_npcs": 335,
     "total_bgm_tracks": 7
   },
   "cdn_order": [
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": true,
-      "size": 972249,
-      "sha256": "24912776f6f40827df9cdc52d0a1f449a0cc954fad79dcc867a570ed57be65bb",
-      "bytes": 972249
+      "size": 974037,
+      "sha256": "c75683c8398973e84aed870748a2bc6064a6100bb2698c362086aac83883d4bf",
+      "bytes": 974037
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": true,
-      "size": 265873,
-      "sha256": "5ce576aebcec2e0e1d7a2a7012d238788be35cbac421d6dafd95fac3901e0126",
-      "bytes": 265873
+      "size": 267350,
+      "sha256": "65dacce8a70fd9ec019f42a883c045c795f0dfab5488123f5554e5e3fac86bb7",
+      "bytes": 267350
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": true,
-      "size": 448116,
-      "sha256": "a7986a0c0d0d7a9a6c79960cc5059c0d2747ae3a4ba1d9550698c794ff0f25e2",
-      "bytes": 448116
+      "size": 449271,
+      "sha256": "f1ebc04b80cae8ed5d2436dd30c569bddc3ee609169a6ac65c435e661ba48794",
+      "bytes": 449271
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": true,
-      "size": 362803,
-      "sha256": "ad957c1f28e309d9a27961ec3af84e894e4139476075714e7b1ed7e50f46b924",
-      "bytes": 362803
+      "size": 376553,
+      "sha256": "fc335cf469ea93fb161077a020988721609c5ca7c3b0498f6b9aae1335e488c1",
+      "bytes": 376553
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": true,
       "size": 397576,
-      "sha256": "a084df2e72dd361b4209aa2b5014325dac91b5d70367d827296b831bfbd100e6",
+      "sha256": "7a9ef124c6bdc4f88b0a455189d870f6845965da2b2376ebba0935cf61588fe4",
       "bytes": 397576
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": true,
       "size": 13946,
-      "sha256": "227396fb70b89ecac3d4003ae0ba100d77b07b18fc88e1c13f69f35b5ec6b246",
+      "sha256": "fd79626057cc26d28b28d99c09fb34f2f01de50e4742e0dbfaaca3ce061a9cb8",
       "bytes": 13946
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.7",
+      "ver": "7.7.8",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2391907,
-      "sha256": "6e0d2fdb6650583274ca69455ea3cb669ea3ebfdebaa8eb1e60a42882bbcea58",
-      "bytes": 2391907
+      "size": 2398824,
+      "sha256": "37169dc9ed98730e1cf430f30ae8fcf491e8bb262ae0a835a5b5fd5005bfb53a",
+      "bytes": 2398824
     }
   },
   "asset_repos": {
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.7.8",
+      "date": "2026-12-29",
+      "summary": "交互战斗面板 V3.17.0 黑金锐锋沉浸美学重构（7大战区氛围主题＋鎏金锐角角花＋双阵营竖锋卡＋刻度高光血蓝盾条＋语义分色战报流＋分类色条技能键与微光连携条＋仪典结算顶栏） · 新增铁棘塔 3F 贵族单间北境质女小公主【苏凝雪】（UID 652 · Lv.6 法师·冰霜控场 · 软萌颜控×冰雪微幻术，兼容双典狱长提审/坐牢越狱/探监保释三线，同步接入 UID 225 与【⚖️ 典狱署】） · UID 531 防重名墙扩至 335 位（世界书 653 条 · ver 91 · 战斗 V3.17.0）"
+    },
     {
       "ver": "7.7.7",
       "date": "2026-12-29",
