@@ -2,31 +2,33 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.6.1",
-  "tag": "v7.6.1",
+  "version": "7.7.0",
+  "tag": "v7.7.0",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 85,
-    "data_v": "7610",
-    "prose_v": "7610",
-    "battle_ver": "3.15.1",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.6.0完整版",
-    "worldbook_entries": 651,
-    "worldbook_max_uid": 650,
+    "core_ver": 86,
+    "data_v": "7700",
+    "prose_v": "7700",
+    "battle_ver": "3.15.2",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.0完整版",
+    "worldbook_entries": 652,
+    "worldbook_max_uid": 651,
     "total_location_images": 509,
     "preserve_user_uids": [
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 333,
-    "total_portrait_images": 1859,
+    "total_portrait_chars": 322,
+    "total_portrait_images": 1862,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
     "total_inferno_npcs_pending_portraits": 0,
     "total_holy_dragon_npcs_pending_portraits": 0,
-    "total_portrait_styles": 4
+    "total_portrait_styles": 4,
+    "total_named_npcs": 334,
+    "total_bgm_tracks": 7
   },
   "cdn_order": [
     "https://testingcf.jsdelivr.net/gh/",
@@ -37,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.6.1",
+      "ver": "7.7.0",
       "auto_update": true,
-      "size": 931843,
-      "sha256": "f1b9884f5bd46ee4122ac73bbc4a24b0c78a9043c8b2120259de151d0e8ea307",
-      "bytes": 931843
+      "size": 947646,
+      "sha256": "33cd1df7beccc77b0e14c279dee2e1d7c37c5df74e31665118856b2d7f6dd282",
+      "bytes": 947646
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.6.0",
+      "ver": "7.7.0",
       "auto_update": true,
-      "size": 260655,
-      "sha256": "d56c501fe491c998dd811fd991cfd184b6e03ded9532420fb6a41d5d6b5f6d83",
-      "bytes": 260655
+      "size": 263260,
+      "sha256": "a3df02a1e3a32a8e17de5b0bd05a81b6d8cd95b8ecb7ac7113dd691b7b07142b",
+      "bytes": 263260
     },
     "st": {
       "file": "st.js",
-      "ver": "7.5.1",
+      "ver": "7.7.0",
       "auto_update": true,
-      "size": 422645,
-      "sha256": "1cc240550878f60981c34e2587427bf5269a2342d26d0e2dc36fbd7510ae6ce4",
-      "bytes": 422645
+      "size": 422603,
+      "sha256": "d9996d6c5e6dd85c3033b0362b3ae1aee5a91e7936ae0eb07a0a9648371c5cc0",
+      "bytes": 422603
     },
     "bt": {
       "file": "bt.js",
-      "ver": "3.15.1",
+      "ver": "7.7.0",
       "auto_update": true,
-      "size": 338490,
-      "sha256": "78bb6f3829676bf48683081701325fcd9409c68fa2e6e35a93153a1fc297a8c5",
-      "bytes": 338490
+      "size": 338814,
+      "sha256": "020768203d431ffe9cc7d6893b7a4377c48ea7e627e2e1fe0079587177fb0b01",
+      "bytes": 338814
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.6.1",
+      "ver": "7.7.0",
       "auto_update": true,
-      "size": 388167,
-      "sha256": "159231ade5236bfa1e2c2d9d5ffd0598ceb6579b7065ea38c6f926740b6cd312",
-      "bytes": 388167
+      "size": 388203,
+      "sha256": "9fab956542137d1ffbb421d9886af5c2a849e63971c0d4b889c247597c9317ae",
+      "bytes": 388203
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.4.2",
+      "ver": "7.7.0",
       "auto_update": true,
       "size": 13506,
-      "sha256": "77d3812c0c02e95d37fad0a9b60a5b264d570629f0da5c46fe31dbc944e6cbbb",
+      "sha256": "2c28c1224343fbb34165ab62a406afcf3669c38e6cddb36f7122e27dd190f577",
       "bytes": 13506
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.6.1",
+      "ver": "7.7.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2371353,
-      "sha256": "0bdc59e83e671cf4dda32b955fc96ad4514517574b5299b86a7c108ed77b55ce",
-      "bytes": 2371353
+      "size": 2381649,
+      "sha256": "8b7dd71589142df9f7032d6252145dabe400a938839d375014a1e9ada04a93e7",
+      "bytes": 2381649
     }
   },
   "asset_repos": {
@@ -159,12 +161,24 @@
       "owner_repo": "zihanzhang590-create/eldran-assets-7",
       "status": "active",
       "locked_commits": {
-        "v760_locations_48_subblds_and_nights": "308e41167b88cd67faf258a3a82955b445c23463"
+        "v760_locations_48_subblds_and_nights": "308e41167b88cd67faf258a3a82955b445c23463",
+        "v770_portraits_suxi_sanhong_and_bgm_3": "6ace9bdfb00088d9a871beca5900426ae8461ecd"
       },
-      "notes": "V7.6.0 新增 18 处细分可点地标昼夜 36 张 + 补齐 12 处旧地标夜景 12 张 = 48 张 960×540 WebP（全卡实景跃升至 509 张）。"
+      "notes": "含 V7.6.0 48 张昼夜实景（18 细分地标昼夜+12 旧地标夜景）、V7.7.0 3 首新 BGM（abyss-lostark/gufeng-yinyou/yunhai-yuezhang）及苏茜(×2)、三红娘(×1) 专属全身立绘，全量锁 40 位 SHA 6ace9bdfb00088d9a871beca5900426ae8461ecd（总仓约 10.9 MB）。"
     }
   },
   "changelog": [
+    {
+      "version": "7.7.0",
+      "date": "2026-12-29",
+      "title": "【捏人/战斗退回V6.7.0根治 · 首页版本号同步 · 7首BGM加权智能切歌 · 全新OC「三红娘」艾克西亚 · 苏茜/三红娘立绘与48实景全挂载】",
+      "highlights": [
+        "🛠️ 彻底根治开局捏人（缺失炼狱/荒漠黄金剧本与副手盾牌槽）与战斗面板退回 V6.7.0 旧版的致命 BUG（core.js + cc.js + cc.css + bt.js）：重构自愈引擎为按模块独立校验 `manifest.modules[k].ver` 并支持语义版本 `>=` 比较（终结此前 `cc.css@7.4.2` / `bt.js@7.6.0` 与单一 `EXPECT_VER` 错配导致的全部四线 CDN 被拒）；新增第 0 楼扉页 `.gver` 实时版本号刷新，V6.7.0 老热更底包刷新即显示最新 V7.7.0。",
+        "🎵 全局 BGM 播放器扩容至 7 首并默认开启【加权智能切歌】（core.js + st.js + eldran-assets-7）：新增《Ⅴ·深渊方舟》《Ⅵ·古风吟游》《Ⅶ·云海乐章》三首高质量曲目，智能场景切歌默认开启并支持单曲播完（onended）自动加权续播且绝不连播重复；3 首新曲权重 1.65 vs 4 首经典旧曲 1.0（新曲占比约 55%~62%，高频亮相而不刷屏），手账开关可随时切回单曲循环。",
+        "✨ 全新特邀 OC【UID 651 · 「三红娘」艾克西亚（Exia · 能翼机械天使 · Lv.44 法师）】及专属立绘上架，并同步上架【苏茜（Susie）】双立绘（worldbook.json 651→652 条 · bt.js V3.15.2 · eldran-assets-7@6ace9bd）：完整保留三无冷脸萌、饱和火力掀桌派、红哈罗魔导球、6 组既有 NPC 羁绊、双轨收服（禁奴役）与《红球停转之前》支线，精修融入西幻世界观并严格对齐立绘穿搭与 3 门招牌技 + 60/80/100 档专属合体技；全卡立绘扩至 322 位 / 1,862 张，UID 531 防重名墙同步更新至 334 位。",
+        "🗺️ 全面排雷补齐 V7.5.0–V7.6.1 遗漏项（core.js + st.js + worldbook.json）：补齐 `core.js` 对 `eldran-assets-7` 全部 48 张 V7.6.0 昼夜实景的匹配与横幅路由（原仅 hb.js 挂载）；修正 `core.js` 机械天使/恶魔弹窗残留 `V6.7.0 / V3.12.2`、庆典画廊误标 `8 张/15大`→`18 张`、图鉴搜索/阵营筛选变体数失准，以及 `worldbook.json` UID 326/526 残留 `16 项`→`18 项` 专长与 `V3.15.1`→`V3.15.2` 全量同步。"
+      ]
+    },
     {
       "version": "7.6.1",
       "date": "2026-12-29",
