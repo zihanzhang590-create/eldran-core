@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.8",
-  "tag": "v7.7.8",
+  "version": "7.7.9",
+  "tag": "v7.7.9",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 91,
-    "data_v": "7780",
-    "prose_v": "7780",
+    "core_ver": 92,
+    "data_v": "7790",
+    "prose_v": "7790",
     "battle_ver": "3.17.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.8完整版",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.9完整版",
     "worldbook_entries": 653,
     "worldbook_max_uid": 652,
     "total_location_images": 509,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": true,
-      "size": 974037,
-      "sha256": "c75683c8398973e84aed870748a2bc6064a6100bb2698c362086aac83883d4bf",
-      "bytes": 974037
+      "size": 978465,
+      "sha256": "791e446847899e85f0c45a7c1c3b3b6541a04949459666e9c2725370a1e53855",
+      "bytes": 978465
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": true,
-      "size": 267350,
-      "sha256": "65dacce8a70fd9ec019f42a883c045c795f0dfab5488123f5554e5e3fac86bb7",
-      "bytes": 267350
+      "size": 268141,
+      "sha256": "909037ca627ea93cde72d50d82531d930e8c12ca7ea9d43ee2e949714eb0b18d",
+      "bytes": 268141
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": true,
-      "size": 449271,
-      "sha256": "f1ebc04b80cae8ed5d2436dd30c569bddc3ee609169a6ac65c435e661ba48794",
-      "bytes": 449271
+      "size": 459013,
+      "sha256": "dd87ddeab316beca04d480c33f3626e652c53ba69404e01141ce31a6710bcbd7",
+      "bytes": 459013
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": true,
       "size": 376553,
-      "sha256": "fc335cf469ea93fb161077a020988721609c5ca7c3b0498f6b9aae1335e488c1",
+      "sha256": "906f6e1ab63a8b467e6e991261c1e22f28c666a0582a7cb40842d328af9c762b",
       "bytes": 376553
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": true,
       "size": 397576,
-      "sha256": "7a9ef124c6bdc4f88b0a455189d870f6845965da2b2376ebba0935cf61588fe4",
+      "sha256": "d0249682e88c64f465d565b460b6640356e601d23fefe3e68d75e59e6ace97c4",
       "bytes": 397576
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": true,
       "size": 13946,
-      "sha256": "fd79626057cc26d28b28d99c09fb34f2f01de50e4742e0dbfaaca3ce061a9cb8",
+      "sha256": "b10a579ef275700c8bc5ff4ce73a8bf29b48ff7143234b0bfef8dbb597e11095",
       "bytes": 13946
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.8",
+      "ver": "7.7.9",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2398824,
-      "sha256": "37169dc9ed98730e1cf430f30ae8fcf491e8bb262ae0a835a5b5fd5005bfb53a",
-      "bytes": 2398824
+      "size": 2400714,
+      "sha256": "53fed0f9f3f7edb0fc3de575b398bd2b9f32ff77d89b8c5439decbe0486ec3e7",
+      "bytes": 2400714
     }
   },
   "asset_repos": {
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.7.9",
+      "date": "2026-12-29",
+      "summary": "领地与全 8 类资产新增【📯 招兵买马 · 四锁募民与扩编守备】系统（st.js + worldbook.json UID 223）：支持花金币（金库优先）招募领民/雇员/船员/眷属/魔仆及本地征兵/外聘精锐扩编守备，同时以民心门槛×繁荣周募额度、良法/高民心最高6折 vs 苛政+60%溢价掉民心、粮食赤字禁超募与升阶繁荣硬锁四重机制兼顾便捷扩张与治国深度（ver 92 · 战斗 V3.17.0 · 世界书 653 条）"
+    },
     {
       "ver": "7.7.8",
       "date": "2026-12-29",
