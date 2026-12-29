@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.5",
-  "tag": "v7.7.5",
+  "version": "7.7.6",
+  "tag": "v7.7.6",
   "updated_at": "2026-12-29",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 88,
-    "data_v": "7750",
-    "prose_v": "7750",
-    "battle_ver": "3.16.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.5完整版",
+    "core_ver": 89,
+    "data_v": "7760",
+    "prose_v": "7760",
+    "battle_ver": "3.16.1",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.6完整版",
     "worldbook_entries": 652,
     "worldbook_max_uid": 651,
     "total_location_images": 509,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": true,
-      "size": 967003,
-      "sha256": "afd6898f337a2599cb026d54982a960de37b3bf905aac2d03613f3c7cc8e7349",
-      "bytes": 967003
+      "size": 966999,
+      "sha256": "ff033f38b8b71a347fabbbe0a9aa7ced6b54defaa858799bfef6c608be936893",
+      "bytes": 966999
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": true,
       "size": 265873,
-      "sha256": "8728d576451ad9702bb1d8f8e5a2f79c0d3f4b4b6e38e3e44fa79c82ca3a56f7",
+      "sha256": "683679787653d458a355171f4e46aa57645d2da3ed70e35bde5555044d93a314",
       "bytes": 265873
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": true,
       "size": 448116,
-      "sha256": "c564f4e16cdd2b9ae299f0aa5ca406a417776413e21b970bee11f00275fdae49",
+      "sha256": "c4c2d9feba6cb6807631cd9e0d48ea9395ff64e3511f78ed7cb2986ed910679b",
       "bytes": 448116
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": true,
-      "size": 342895,
-      "sha256": "f33d74911f8ba11510f8c94bc538dfe1af47d1275474a2cce539d0bf1b0838c3",
-      "bytes": 342895
+      "size": 362803,
+      "sha256": "30996578ce64cdad79b7164485f069eccaae92177bc1870a975a380e2e5efdb9",
+      "bytes": 362803
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": true,
       "size": 400012,
-      "sha256": "f1576888b1ffef7f057b2a15273f650220ba0b228d2cb83c21eba0200259900a",
+      "sha256": "8cd062ed059de66efe83f248e2ba54f6cf0f964923baa9f9b762700010834e1b",
       "bytes": 400012
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": true,
       "size": 13946,
-      "sha256": "ace43f6f7a9ff8505beef479971d43a30a3674225f77231aeb91bca848e2a028",
+      "sha256": "bc9ef88b5cb25c5d9e4dafbdf0118d6771bb1a84d478d816b016e257b8156986",
       "bytes": 13946
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.5",
+      "ver": "7.7.6",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2389231,
-      "sha256": "1509a366703fbe49e22846712f578b45278d07e8c20260a9cc3920c8e51cfd23",
-      "bytes": 2389231
+      "size": 2391907,
+      "sha256": "6e0d2fdb6650583274ca69455ea3cb669ea3ebfdebaa8eb1e60a42882bbcea58",
+      "bytes": 2391907
     }
   },
   "asset_repos": {
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.7.6",
+      "date": "2026-12-29",
+      "summary": "彻底封死战斗面板「重置/重读」刷技能熟练度漏洞(战前快照profBase精准回滚) · 根治圣·龙骑士及全职业/全种族升级漏领里程碑技能：解除UID 15主/次触发词死锁并补全六圣职Lv.6与炼狱五族技能总表、修正UID 180四处4阶/5阶内部冲突、补全UID 21/388/439升级触发词，并在战斗结算新增跨级里程碑技能自动直出与漏领自检补漏（战斗 V3.16.1 · ver 89）"
+    },
     {
       "ver": "7.7.5",
       "date": "2026-12-29",

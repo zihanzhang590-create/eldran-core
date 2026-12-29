@@ -1,4 +1,4 @@
-/* @eld-ver:7.7.5 */
+/* @eld-ver:7.7.6 */
 (function(){
 function el(id){return document.getElementById(id);}
 function msg(t,err){var m=el('statusMsg');if(m){m.textContent=t;m.style.color=err?'#d46a5b':'#c9a24a';}}
@@ -70,7 +70,7 @@ el('cfgBox').style.display='block';setWrapGlass(false);
 function openCfg(){
 showQuickMode();
 }
-try{document.documentElement.dataset.eldCcVer='7.7.5';}catch(e){}
+try{document.documentElement.dataset.eldCcVer='7.7.6';}catch(e){}
 function _ccUi(pc){document.body.classList.toggle('eld-pc-mode',!!pc);}
 function _ccSkin(sk){document.body.classList.remove('eld-skin-frost','eld-skin-crimson');if(sk==='frost'||sk==='crimson')document.body.classList.add('eld-skin-'+sk);}
 var _lastCcSc=-1,_ccRsTm=null,_ccLastH=0;
@@ -425,7 +425,7 @@ var ch=el('jConflictHint');if(!ch)return;
 var v1=el('pAcc1')?el('pAcc1').value.trim():'',v2=el('pAcc2')?el('pAcc2').value.trim():'';
 var p1=getAccPart(v1),p2=getAccPart(v2);
 if(p1&&p2&&p1===p2){ch.style.color='#ff8a80';ch.textContent='⚠️ 同部位互斥：两槽均为【'+p1+'】，请更换其一！';}
-else{var cnt=(v1&&v1!=='无'?1:0)+(v2&&v2!=='无'?1:0);ch.style.color='#9be0a8';ch.textContent=cnt===0?'双槽可用（选配）':('已选 '+cnt+'/2 件不同部位 · 战斗V3.16.0实算');}
+else{var cnt=(v1&&v1!=='无'?1:0)+(v2&&v2!=='无'?1:0);ch.style.color='#9be0a8';ch.textContent=cnt===0?'双槽可用（选配）':('已选 '+cnt+'/2 件不同部位 · 战斗V3.16.1实算');}
 }
 (function bindAcc(){
 [1,2].forEach(function(idx){
@@ -828,7 +828,7 @@ if(needMount&&(!me.value||isHorseKey(me.value))){me.value=(job==='圣·龙骑士
 var mv=me.value;
 if(!h)return;
 if(!mv)h.textContent=isCen?'人马族高傲不骑凡马与亚龙（可保留契约真龙伴侣或留空）':'战马/亚龙配马鞍入/坐骑栏 · 真龙入/伴侣栏';
-else if(isHorseKey(mv))h.textContent='已配齐马铠与独立战鞍 · 入/坐骑栏（战斗 V3.16.0 支持骑乘与铁蹄合击）';
+else if(isHorseKey(mv))h.textContent='已配齐马铠与独立战鞍 · 入/坐骑栏（战斗 V3.16.1 支持骑乘与铁蹄合击）';
 else if(isTrueDrgMountKey(mv))h.textContent=(needMount?'龙骑士必选搭档 · ':'')+(mv==='custom_dragon'?'自定义原创契约真龙龙娘入/伴侣栏（禁套鞍·战中龙化可跃登龙背）':'契约真龙伴侣入/伴侣栏（禁套鞍·战中龙化可跃登龙背）');
 var _cdb=el('customDrgBox');if(_cdb)_cdb.classList.toggle('show',mv==='custom_dragon');
 else h.textContent=needMount?'龙骑士必选搭档 · 配龙鞍亚龙入/坐骑栏 · 龙族敌视':'见习驯龙手资格（亚龙无法化形） · 龙族厌恶';
@@ -1394,7 +1394,7 @@ var b='';try{if(gp)b=(await gp())||'';}catch(e){}
 if(!b&&gcw){try{var cw=await gcw('current');if(cw&&cw.primary)b=cw.primary;}catch(e){}}
 if(!b){try{var tw=getTopW(),cx=tw.SillyTavern&&tw.SillyTavern.getContext&&tw.SillyTavern.getContext();if(cx&&cx.characters&&cx.characterId!=null){var ch=cx.characters[cx.characterId];if(ch&&ch.data&&ch.data.extensions&&ch.data.extensions.world)b=ch.data.extensions.world;}}catch(e){}}
 if(!b&&gl){try{var bs=await gl();if(Array.isArray(bs))b=bs.find(function(x){return typeof x==='string'&&x.indexOf('红玫瑰与白荆棘')!==-1;})||'';}catch(e){}}
-return b||'红玫瑰与白荆棘_世界书_V7.7.5完整版';
+return b||'红玫瑰与白荆棘_世界书_V7.7.6完整版';
 }
 async function readArchEntry(){
 var ge=getApi('getLorebookEntries');if(!ge)return null;
@@ -1920,7 +1920,7 @@ if((cfg.baseJob||cfg.job)==='圣·龙骑士')sr.push('【圣·龙骑士】4倍�
 else if((cfg.baseJob||cfg.job)==='龙骑士')sr.push('【龙骑士】2倍经验，龙族天然敌视。');
 else if(isHolyJob(cfg.baseJob||cfg.job))sr.push('【圣职者】3倍经验，对魔族/不死/深渊+35%伤。');
 else if(cfg.mounts.length&&/亚龙|飞龙|地行龙/.test(cfg.mountName||''))sr.push('【见习驯龙手】已驯亚龙【'+cfg.mountName+'】（常规不可化形，唯Lv.30+经陨龙圣崖试炼可逆命觉醒），龙族厌恶。');
-else if(cfg.mounts.length)sr.push('【战马坐骑】已配备带马铠与独立马鞍的【'+cfg.mountName+'】（战斗 V3.16.0 支持骑乘与人骑合击）。');
+else if(cfg.mounts.length)sr.push('【战马坐骑】已配备带马铠与独立马鞍的【'+cfg.mountName+'】（战斗 V3.16.1 支持骑乘与人骑合击）。');
 if(cfg.partners.length||cfg.allies.length){sr.push('【真龙伴侣】纯血真龙【'+(cfg.partnerName||cfg.allyName)+'】入/伴侣栏（禁入/坐骑栏），享75%援护与托翼之礼。');if(cfg.customDragon){sr.push('【自捏契约真龙龙娘档案】姓名：'+cfg.customDragon.shortName+'｜血脉：'+cfg.customDragon.blood+'｜表观年龄：'+cfg.customDragon.age+'｜职业：Lv.'+cfg.customDragon.lv+' '+cfg.customDragon.job+'｜外貌：'+cfg.customDragon.look+'｜性格与羁绊：'+cfg.customDragon.pers+'（严格按此原创龙娘人设互动，切勿混同艾丝特尔）。');}}
 if(route==='bloodslave')sr.push('【苍月血契】烙有【苍月留香印】（脱战日灼减半8%/10m，顺从品血日获8%EXP），可走初拥/反客/破契线。');
 if(route==='voyage')sr.push('【远洋航海】自东海启航，可改船、结周航运利并探外海秘境。');

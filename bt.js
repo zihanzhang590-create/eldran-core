@@ -1,12 +1,12 @@
-/* @eld-ver:7.7.5 */
+/* @eld-ver:7.7.6 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=document,topDoc=topWin.document||document;
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fillBox(t,send){var ta=topDoc.getElementById('send_textarea');if(!ta)return false;ta.value=t;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.dispatchEvent(new Event('change',{bubbles:true}));ta.focus();if(send)setTimeout(function(){var b=topDoc.getElementById('send_but');if(b)b.click();},120);return true;}
 
-function ensureBtCss(){var SID='eld-battle-system-style';if(doc.getElementById(SID))return;var stEl=doc.createElement('style');stEl.id=SID;stEl.textContent='.eld-bt-wrap{width:100%;max-width:440px;margin:10px auto;background:linear-gradient(180deg,#16120b 0%,#0b0906 100%);border:1px solid #6b5836;border-radius:4px;padding:10px;font-family:Georgia,"Songti SC",serif;color:#d6c69c;font-size:11px;box-shadow:0 4px 12px rgba(0,0,0,.55);user-select:none}.eld-bt-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid #3d3421}.eld-bt-title{font-size:13px;font-weight:bold;color:#f0e4c3;letter-spacing:1.5px}.eld-bt-env{font-size:10px;color:#a6956c;background:#1e1810;border:1px solid #4a3d26;border-radius:2px;padding:2px 6px}.eld-bt-legion{background:#120e09;border:1px solid #4a3d26;border-radius:3px;padding:6px 8px;margin-bottom:8px}.eld-bt-legion-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;margin-bottom:4px;gap:4px;flex-wrap:wrap}.eld-bt-legion-bar{display:flex;height:8px;background:#1c1710;border:1px solid #3d3421;border-radius:2px;overflow:hidden}.eld-bt-legion-ally{background:#3a8a55}.eld-bt-legion-enemy{background:#b8382e}.eld-bt-arena{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:stretch;margin-bottom:8px}.eld-bt-col{display:flex;flex-direction:column;gap:5px;min-width:0}.eld-bt-col-hdr{font-size:10px;color:#8a7a55;text-align:center;padding-bottom:2px;border-bottom:1px dashed #2e2618}.eld-bt-vs-col{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.eld-bt-vs-line{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#6b5836,transparent)}.eld-bt-vs-badge{position:relative;z-index:1;width:28px;height:28px;background:#1e150e;border:1px solid #c9a24a;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}.eld-bt-vs-badge span{transform:rotate(-45deg);font-size:10px;font-weight:bold;color:#f3d27a}.eld-bt-rnd{position:relative;z-index:1;margin-top:10px;font-size:9px;color:#a6956c;background:#120f0a;padding:1px 3px;border:1px solid #3d3421;border-radius:2px}.eld-bt-unit{background:#130f0a;border:1px solid #3d3421;border-radius:3px;padding:5px 6px;position:relative}.eld-bt-unit.ally-main{border-color:#8a7243;background:#19140d}.eld-bt-unit.ally-sel{border-color:#e3c16f;box-shadow:0 0 6px rgba(227,193,111,.35)}.eld-bt-unit.enemy-card{cursor:pointer}.eld-bt-unit.locked{border-color:#d9534f;background:#1c110e}.eld-bt-unit.charging{border-color:#ff9800;background:#24160a}.eld-bt-unit.dead{opacity:.42}.eld-bt-unit.benched{opacity:.5;border-style:dashed}.eld-bt-u-top{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-bottom:2px}.eld-bt-u-name{font-weight:bold;color:#f0e4c3;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eld-bt-u-tag{font-size:9px;padding:0 4px;border-radius:2px;background:#211a0f;border:1px solid #4a3d26;color:#c9a24a;white-space:nowrap}.eld-bt-u-tag.boss{color:#ff8a80;border-color:#7a231d;background:#29110f}.eld-bt-u-tag.elite{color:#ffd54f;border-color:#8a6d24;background:#261e0d}.eld-bt-u-tag.blood{color:#ff9aa6;border-color:#7a2632;background:#291015}.eld-bt-u-tag.partner{color:#ffd6e3;border-color:#c95f80;background:#301420}.eld-bt-mode{font-size:9.5px;padding:1px 6px;border-radius:2px;font-weight:bold;border:1px solid #5c4b2e;background:#211a0f;color:#e3c16f}.eld-bt-mode.spar{border-color:#4d8a6e;background:#10241b;color:#9be0c2}.eld-bt-mode.endure{border-color:#4a8db8;background:#0e1d29;color:#b8e2ff}.eld-bt-btn.def-btn{border-color:#4a8db8;background:#101c26;color:#c2e6ff}.eld-bt-btn.parry-btn{border-color:#d4af37;background:linear-gradient(90deg,#2b200d,#402d10);color:#fff2c2;font-weight:bold}.eld-bt-u-tag.sh-dur{color:#b8e2ff;border-color:#3a6a8a;background:#0e1d29}.eld-bt-u-tag.sh-guard{color:#9ee8ff;border-color:#4fc3f7;background:#0d2536;font-weight:bold}.eld-bt-u-tag.sh-parry{color:#ffe680;border-color:#e6b84c;background:#36250c;font-weight:bold}.eld-bt-empty-box{background:#1c120d;border:1px dashed #b85d43;border-radius:3px;padding:8px;text-align:center;color:#f0b8a8;font-size:10.5px;line-height:1.5}.eld-bt-mini-btn.tog-blood{border-color:#d9534f;background:#331214;color:#ff9aa6;font-weight:bold}.eld-bt-mini-btn.tog-meta{border-color:#9b6be8;background:#1f1333;color:#e0c2ff;font-weight:bold}.eld-bt-mini-btn.tog-pup{border-color:#78a8d8;background:#101f30;color:#c2e4ff;font-weight:bold}.eld-bt-mini-btn.tog-pup-cd{border-color:#b84a4a;background:#2b1114;color:#ff9aa6;font-weight:bold}.eld-bt-feats{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px;font-size:9px}.eld-bt-fchip{padding:0 4px;border-radius:2px;background:#1e1810;border:1px solid #5c4b2e;color:#e3c16f}.eld-bt-away{font-size:9.5px;color:#8a7f6b;background:#100d09;border:1px dashed #332b1e;border-radius:2px;padding:3px 7px;margin-bottom:6px}.eld-bt-u-sub{font-size:9.5px;color:#8a7a55;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eld-bt-bar-row{display:flex;align-items:center;gap:4px;font-size:9px;margin-top:2px}.eld-bt-bar-bg{flex:1;height:6px;background:#1e1911;border:1px solid #332b1c;border-radius:2px;overflow:hidden;display:flex;position:relative}.eld-bt-bar-hp{height:100%;background:linear-gradient(90deg,#962b23,#cf4236);flex-shrink:0;transition:width .18s ease}.eld-bt-bar-sh{height:100%;background:linear-gradient(90deg,#d8f1ff,#ffffff);box-shadow:inset 1px 0 0 rgba(12,16,24,.45),0 0 4px rgba(215,242,255,.6);flex-shrink:0;transition:width .18s ease}.eld-bt-bar-sh.thorn{background:linear-gradient(90deg,#dcffe6,#ffffff);box-shadow:inset 1px 0 0 rgba(12,16,24,.45),0 0 5px rgba(135,235,165,.75)}.eld-bt-sh-num{color:#e8f8ff;font-weight:bold;margin-left:2px;font-size:8.5px}.eld-bt-bar-mp{height:100%;background:#3273b5;flex-shrink:0}.eld-bt-pf-tag{font-size:8px;padding:0 3px;border-radius:2px;margin-left:3px;border:1px solid #5c4b2e;background:#241c0e;color:#e3c16f;vertical-align:middle}.eld-bt-pf-tag.t0{border-color:#443926;background:#18130c;color:#a89872}.eld-bt-pf-tag.mut{border-color:#f0c960;background:linear-gradient(90deg,#47330c,#6e4d12);color:#fff6cc;font-weight:bold}.eld-bt-bar-num{min-width:44px;text-align:right;color:#bfb086;font-variant-numeric:tabular-nums}.eld-bt-mini-btn{cursor:pointer;touch-action:manipulation;font-size:9px;padding:1px 4px;border-radius:2px;border:1px solid #5c4b2e;background:#1e1810;color:#c9a24a;white-space:nowrap}.eld-bt-mini-btn.dragon-on{border-color:#d9534f;background:#2d1410;color:#ffab91}.eld-bt-mini-btn.man-on{border-color:#66c2a5;background:#132620;color:#b2f2dd}.eld-bt-cap-badge{display:inline-block;margin-top:3px;font-size:9px;color:#ffd54f;background:#2b210e;border:1px solid #b59245;border-radius:2px;padding:1px 5px;cursor:pointer}.eld-bt-log{background:#0e0b07;border:1px solid #2e2618;border-radius:3px;padding:6px 8px;max-height:98px;overflow-y:auto;font-size:10.5px;line-height:1.45;color:#c9b98f;margin-bottom:8px}.eld-bt-log div{margin-bottom:2px;border-bottom:1px dotted #1f1a11;padding-bottom:2px}.eld-bt-ctrl{border-top:1px solid #3d3421;padding-top:7px}.eld-bt-ctrl-hdr{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#a6956c;margin-bottom:5px;gap:4px;flex-wrap:wrap}.eld-bt-skills{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}.eld-bt-btn{cursor:pointer;touch-action:manipulation;background:#1d170f;border:1px solid #5c4b2e;border-radius:2px;color:#e3d6ae;font-family:inherit;font-size:10.5px;padding:5px 6px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:4px}.eld-bt-btn:disabled{opacity:.4;cursor:not-allowed}.eld-bt-btn.aoe-atk{border-color:#7a4b2a;background:#21160e}.eld-bt-btn.cap-btn{background:#291f0d;border-color:#c9a24a;color:#ffe082;font-weight:bold;justify-content:center}.eld-bt-btn.bond-btn{background:linear-gradient(90deg,#2b151e,#381d26,#2b151e);border-color:#d96b8a;color:#ffd6e3;font-weight:bold;justify-content:center}.eld-bt-tag-scope{font-size:9px;padding:0 3px;border-radius:2px;margin-right:3px;border:1px solid #4a3d26;color:#b9a878}.eld-bt-tag-scope.aoe{border-color:#9e472a;color:#ffab91;background:#2b150e}.eld-bt-items{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.eld-bt-ptgt{cursor:pointer;background:#1a1c14;border:1px solid #5a663b;border-radius:2px;color:#d4e0a8;font-family:inherit;font-size:10px;padding:3px 6px}.eld-bt-ibtn{cursor:pointer;background:#141812;border:1px solid #3d5236;border-radius:2px;color:#b5d6a7;font-family:inherit;font-size:10px;padding:3px 7px}.eld-bt-ibtn.atk-item{background:#241410;border-color:#7a3b2e;color:#ffab91}.eld-bt-ibtn.buf-item{background:#181624;border-color:#5b4d82;color:#d1c4e9}.eld-bt-rbtn{cursor:pointer;background:#1f1311;border:1px solid #5e312b;border-radius:2px;color:#e09b92;font-family:inherit;font-size:10px;padding:3px 7px;margin-left:auto}.eld-bt-end{background:#14100a;border:1px solid #8a7243;border-radius:3px;padding:8px}.eld-bt-end-title{font-size:12.5px;font-weight:bold;color:#f3d27a;margin-bottom:4px}.eld-bt-end-body{font-size:10.5px;line-height:1.5;color:#d6c69c;white-space:pre-wrap;background:#0d0a07;border:1px solid #2b2316;padding:6px;border-radius:2px;margin-bottom:7px;max-height:150px;overflow-y:auto}.eld-bt-end-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eld-bt-sbtn{cursor:pointer;padding:6px 8px;border-radius:2px;font-family:inherit;font-size:11px;text-align:center;border:1px solid #8a7243;background:#261e12;color:#f0e4c3}.eld-bt-sbtn.primary{background:#3b2b14;border-color:#c9a24a;color:#fff;font-weight:bold}';stEl.textContent+='.eld-bt-u-tag.mounted{color:#ffe699;background:#2e220c;border-color:#d4af37;}.eld-bt-btn.mount-btn{border-color:#c9a24a;background:linear-gradient(90deg,#2a1f0d,#3d2b10);color:#fff2c2;font-weight:bold;}.eld-bt-btn.mount-combo{border-color:#e6a84c;background:linear-gradient(90deg,#38220d,#593212);color:#fff6d1;font-weight:bold;}.eld-bt-mbar{margin:5px 0;padding:5px 7px;background:#120f0a;border:1px solid #594828;border-radius:3px;font-size:10px;}.eld-bt-mbar-hd{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;color:#ffe082;font-weight:bold;flex-wrap:wrap;}.eld-bt-mchip{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:2px;font-size:9.5px;cursor:pointer;border:1px solid #4a3d26;background:#1a150e;color:#bfb086;user-select:none;}.eld-bt-mchip.on{border-color:#d4af37;background:#2d220d;color:#fff2c2;font-weight:bold;}.eld-bt-mchip.rid{border-color:#4d7a6e;background:#12241d;color:#a8ebd8;}.eld-bt-u-tag.edrg{color:#ffab91;background:#2d1410;border-color:#d9534f;}';stEl.textContent+='body.eld-pc-mode .eld-bt-wrap{max-width:640px;padding:14px;font-size:13px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body.eld-pc-mode .eld-bt-title{font-size:15.5px}body.eld-pc-mode .eld-bt-u-name,body.eld-pc-mode .eld-bt-btn{font-size:12.5px}body.eld-pc-mode .eld-bt-u-sub,body.eld-pc-mode .eld-bt-bar-row,body.eld-pc-mode .eld-bt-ctrl-hdr,body.eld-pc-mode .eld-bt-log{font-size:11.5px}body.eld-pc-mode .eld-bt-log{max-height:130px}body.eld-pc-mode .eld-bt-ibtn,body.eld-pc-mode .eld-bt-rbtn,body.eld-pc-mode .eld-bt-sbtn{font-size:12px;padding:5px 9px}body.eld-pc-mode .eld-bt-end-body{font-size:12px;max-height:200px}body.eld-skin-frost .eld-bt-wrap{background:linear-gradient(180deg,#121d2b 0%,#090f17 100%);border-color:#73a5cc;color:#d6e6f5}body.eld-skin-frost .eld-bt-head{border-bottom-color:#2d4a66}body.eld-skin-frost .eld-bt-title{color:#eef7ff}body.eld-skin-frost .eld-bt-env,body.eld-skin-frost .eld-bt-u,body.eld-skin-frost .eld-bt-log{background:#0e1824;border-color:#2c4b68}body.eld-skin-frost .eld-bt-btn,body.eld-skin-frost .eld-bt-sbtn{background:#152536;border-color:#4b799e;color:#e6f4ff}body.eld-skin-crimson .eld-bt-wrap{background:linear-gradient(180deg,#1f0e15 0%,#0d0609 100%);border-color:#a84458;color:#ead0d8}body.eld-skin-crimson .eld-bt-head{border-bottom-color:#4d1d2b}body.eld-skin-crimson .eld-bt-title{color:#ffe6ee}body.eld-skin-crimson .eld-bt-env,body.eld-skin-crimson .eld-bt-u,body.eld-skin-crimson .eld-bt-log{background:#180a10;border-color:#4d1d2b}body.eld-skin-crimson .eld-bt-btn,body.eld-skin-crimson .eld-bt-sbtn{background:#290f18;border-color:#8a3346;color:#ffe4ec}';doc.head.appendChild(stEl);var _bs=doc.getElementById('eld-bt-scale-css');if(_bs)doc.head.appendChild(_bs);}
-try{doc.documentElement.dataset.eldBtVer='7.7.5';}catch(e){}
+function ensureBtCss(){var SID='eld-battle-system-style';if(doc.getElementById(SID))return;var stEl=doc.createElement('style');stEl.id=SID;stEl.textContent='.eld-bt-wrap{width:100%;max-width:440px;margin:10px auto;background:linear-gradient(180deg,#16120b 0%,#0b0906 100%);border:1px solid #6b5836;border-radius:4px;padding:10px;font-family:Georgia,"Songti SC",serif;color:#d6c69c;font-size:11px;box-shadow:0 4px 12px rgba(0,0,0,.55);user-select:none}.eld-bt-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid #3d3421}.eld-bt-title{font-size:13px;font-weight:bold;color:#f0e4c3;letter-spacing:1.5px}.eld-bt-env{font-size:10px;color:#a6956c;background:#1e1810;border:1px solid #4a3d26;border-radius:2px;padding:2px 6px}.eld-bt-legion{background:#120e09;border:1px solid #4a3d26;border-radius:3px;padding:6px 8px;margin-bottom:8px}.eld-bt-legion-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;margin-bottom:4px;gap:4px;flex-wrap:wrap}.eld-bt-legion-bar{display:flex;height:8px;background:#1c1710;border:1px solid #3d3421;border-radius:2px;overflow:hidden}.eld-bt-legion-ally{background:#3a8a55}.eld-bt-legion-enemy{background:#b8382e}.eld-bt-arena{display:grid;grid-template-columns:1fr 34px 1fr;gap:6px;align-items:stretch;margin-bottom:8px}.eld-bt-col{display:flex;flex-direction:column;gap:5px;min-width:0}.eld-bt-col-hdr{font-size:10px;color:#8a7a55;text-align:center;padding-bottom:2px;border-bottom:1px dashed #2e2618}.eld-bt-vs-col{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}.eld-bt-vs-line{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#6b5836,transparent)}.eld-bt-vs-badge{position:relative;z-index:1;width:28px;height:28px;background:#1e150e;border:1px solid #c9a24a;transform:rotate(45deg);display:flex;align-items:center;justify-content:center}.eld-bt-vs-badge span{transform:rotate(-45deg);font-size:10px;font-weight:bold;color:#f3d27a}.eld-bt-rnd{position:relative;z-index:1;margin-top:10px;font-size:9px;color:#a6956c;background:#120f0a;padding:1px 3px;border:1px solid #3d3421;border-radius:2px}.eld-bt-unit{background:#130f0a;border:1px solid #3d3421;border-radius:3px;padding:5px 6px;position:relative}.eld-bt-unit.ally-main{border-color:#8a7243;background:#19140d}.eld-bt-unit.ally-sel{border-color:#e3c16f;box-shadow:0 0 6px rgba(227,193,111,.35)}.eld-bt-unit.enemy-card{cursor:pointer}.eld-bt-unit.locked{border-color:#d9534f;background:#1c110e}.eld-bt-unit.charging{border-color:#ff9800;background:#24160a}.eld-bt-unit.dead{opacity:.42}.eld-bt-unit.benched{opacity:.5;border-style:dashed}.eld-bt-u-top{display:flex;justify-content:space-between;align-items:center;gap:3px;margin-bottom:2px}.eld-bt-u-name{font-weight:bold;color:#f0e4c3;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eld-bt-u-tag{font-size:9px;padding:0 4px;border-radius:2px;background:#211a0f;border:1px solid #4a3d26;color:#c9a24a;white-space:nowrap}.eld-bt-u-tag.boss{color:#ff8a80;border-color:#7a231d;background:#29110f}.eld-bt-u-tag.elite{color:#ffd54f;border-color:#8a6d24;background:#261e0d}.eld-bt-u-tag.blood{color:#ff9aa6;border-color:#7a2632;background:#291015}.eld-bt-u-tag.partner{color:#ffd6e3;border-color:#c95f80;background:#301420}.eld-bt-mode{font-size:9.5px;padding:1px 6px;border-radius:2px;font-weight:bold;border:1px solid #5c4b2e;background:#211a0f;color:#e3c16f}.eld-bt-mode.spar{border-color:#4d8a6e;background:#10241b;color:#9be0c2}.eld-bt-mode.endure{border-color:#4a8db8;background:#0e1d29;color:#b8e2ff}.eld-bt-btn.def-btn{border-color:#4a8db8;background:#101c26;color:#c2e6ff}.eld-bt-btn.parry-btn{border-color:#d4af37;background:linear-gradient(90deg,#2b200d,#402d10);color:#fff2c2;font-weight:bold}.eld-bt-u-tag.sh-dur{color:#b8e2ff;border-color:#3a6a8a;background:#0e1d29}.eld-bt-u-tag.sh-guard{color:#9ee8ff;border-color:#4fc3f7;background:#0d2536;font-weight:bold}.eld-bt-u-tag.sh-parry{color:#ffe680;border-color:#e6b84c;background:#36250c;font-weight:bold}.eld-bt-empty-box{background:#1c120d;border:1px dashed #b85d43;border-radius:3px;padding:8px;text-align:center;color:#f0b8a8;font-size:10.5px;line-height:1.5}.eld-bt-mini-btn.tog-blood{border-color:#d9534f;background:#331214;color:#ff9aa6;font-weight:bold}.eld-bt-mini-btn.tog-meta{border-color:#9b6be8;background:#1f1333;color:#e0c2ff;font-weight:bold}.eld-bt-mini-btn.tog-pup{border-color:#78a8d8;background:#101f30;color:#c2e4ff;font-weight:bold}.eld-bt-mini-btn.tog-pup-cd{border-color:#b84a4a;background:#2b1114;color:#ff9aa6;font-weight:bold}.eld-bt-feats{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px;font-size:9px}.eld-bt-fchip{padding:0 4px;border-radius:2px;background:#1e1810;border:1px solid #5c4b2e;color:#e3c16f}.eld-bt-away{font-size:9.5px;color:#8a7f6b;background:#100d09;border:1px dashed #332b1e;border-radius:2px;padding:3px 7px;margin-bottom:6px}.eld-bt-u-sub{font-size:9.5px;color:#8a7a55;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eld-bt-bar-row{display:flex;align-items:center;gap:4px;font-size:9px;margin-top:2px}.eld-bt-bar-bg{flex:1;height:6px;background:#1e1911;border:1px solid #332b1c;border-radius:2px;overflow:hidden;display:flex;position:relative}.eld-bt-bar-hp{height:100%;background:linear-gradient(90deg,#962b23,#cf4236);flex-shrink:0;transition:width .18s ease}.eld-bt-bar-sh{height:100%;background:linear-gradient(90deg,#d8f1ff,#ffffff);box-shadow:inset 1px 0 0 rgba(12,16,24,.45),0 0 4px rgba(215,242,255,.6);flex-shrink:0;transition:width .18s ease}.eld-bt-bar-sh.thorn{background:linear-gradient(90deg,#dcffe6,#ffffff);box-shadow:inset 1px 0 0 rgba(12,16,24,.45),0 0 5px rgba(135,235,165,.75)}.eld-bt-sh-num{color:#e8f8ff;font-weight:bold;margin-left:2px;font-size:8.5px}.eld-bt-bar-mp{height:100%;background:#3273b5;flex-shrink:0}.eld-bt-pf-tag{font-size:8px;padding:0 3px;border-radius:2px;margin-left:3px;border:1px solid #5c4b2e;background:#241c0e;color:#e3c16f;vertical-align:middle}.eld-bt-pf-tag.t0{border-color:#443926;background:#18130c;color:#a89872}.eld-bt-pf-tag.mut{border-color:#f0c960;background:linear-gradient(90deg,#47330c,#6e4d12);color:#fff6cc;font-weight:bold}.eld-bt-bar-num{min-width:44px;text-align:right;color:#bfb086;font-variant-numeric:tabular-nums}.eld-bt-mini-btn{cursor:pointer;touch-action:manipulation;font-size:9px;padding:1px 4px;border-radius:2px;border:1px solid #5c4b2e;background:#1e1810;color:#c9a24a;white-space:nowrap}.eld-bt-mini-btn.dragon-on{border-color:#d9534f;background:#2d1410;color:#ffab91}.eld-bt-mini-btn.man-on{border-color:#66c2a5;background:#132620;color:#b2f2dd}.eld-bt-cap-badge{display:inline-block;margin-top:3px;font-size:9px;color:#ffd54f;background:#2b210e;border:1px solid #b59245;border-radius:2px;padding:1px 5px;cursor:pointer}.eld-bt-log{background:#0e0b07;border:1px solid #2e2618;border-radius:3px;padding:6px 8px;max-height:98px;overflow-y:auto;font-size:10.5px;line-height:1.45;color:#c9b98f;margin-bottom:8px}.eld-bt-log div{margin-bottom:2px;border-bottom:1px dotted #1f1a11;padding-bottom:2px}.eld-bt-ctrl{border-top:1px solid #3d3421;padding-top:7px}.eld-bt-ctrl-hdr{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#a6956c;margin-bottom:5px;gap:4px;flex-wrap:wrap}.eld-bt-skills{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}.eld-bt-btn{cursor:pointer;touch-action:manipulation;background:#1d170f;border:1px solid #5c4b2e;border-radius:2px;color:#e3d6ae;font-family:inherit;font-size:10.5px;padding:5px 6px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:4px}.eld-bt-btn:disabled{opacity:.4;cursor:not-allowed}.eld-bt-btn.aoe-atk{border-color:#7a4b2a;background:#21160e}.eld-bt-btn.cap-btn{background:#291f0d;border-color:#c9a24a;color:#ffe082;font-weight:bold;justify-content:center}.eld-bt-btn.bond-btn{background:linear-gradient(90deg,#2b151e,#381d26,#2b151e);border-color:#d96b8a;color:#ffd6e3;font-weight:bold;justify-content:center}.eld-bt-tag-scope{font-size:9px;padding:0 3px;border-radius:2px;margin-right:3px;border:1px solid #4a3d26;color:#b9a878}.eld-bt-tag-scope.aoe{border-color:#9e472a;color:#ffab91;background:#2b150e}.eld-bt-items{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.eld-bt-ptgt{cursor:pointer;background:#1a1c14;border:1px solid #5a663b;border-radius:2px;color:#d4e0a8;font-family:inherit;font-size:10px;padding:3px 6px}.eld-bt-ibtn{cursor:pointer;background:#141812;border:1px solid #3d5236;border-radius:2px;color:#b5d6a7;font-family:inherit;font-size:10px;padding:3px 7px}.eld-bt-ibtn.atk-item{background:#241410;border-color:#7a3b2e;color:#ffab91}.eld-bt-ibtn.buf-item{background:#181624;border-color:#5b4d82;color:#d1c4e9}.eld-bt-rbtn{cursor:pointer;background:#1f1311;border:1px solid #5e312b;border-radius:2px;color:#e09b92;font-family:inherit;font-size:10px;padding:3px 7px;margin-left:auto}.eld-bt-end{background:#14100a;border:1px solid #8a7243;border-radius:3px;padding:8px}.eld-bt-end-title{font-size:12.5px;font-weight:bold;color:#f3d27a;margin-bottom:4px}.eld-bt-end-body{font-size:10.5px;line-height:1.5;color:#d6c69c;white-space:pre-wrap;background:#0d0a07;border:1px solid #2b2316;padding:6px;border-radius:2px;margin-bottom:7px;max-height:150px;overflow-y:auto}.eld-bt-end-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.eld-bt-sbtn{cursor:pointer;padding:6px 8px;border-radius:2px;font-family:inherit;font-size:11px;text-align:center;border:1px solid #8a7243;background:#261e12;color:#f0e4c3}.eld-bt-sbtn.primary{background:#3b2b14;border-color:#c9a24a;color:#fff;font-weight:bold}';stEl.textContent+='.eld-bt-u-tag.mounted{color:#ffe699;background:#2e220c;border-color:#d4af37;}.eld-bt-btn.mount-btn{border-color:#c9a24a;background:linear-gradient(90deg,#2a1f0d,#3d2b10);color:#fff2c2;font-weight:bold;}.eld-bt-btn.mount-combo{border-color:#e6a84c;background:linear-gradient(90deg,#38220d,#593212);color:#fff6d1;font-weight:bold;}.eld-bt-mbar{margin:5px 0;padding:5px 7px;background:#120f0a;border:1px solid #594828;border-radius:3px;font-size:10px;}.eld-bt-mbar-hd{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px;color:#ffe082;font-weight:bold;flex-wrap:wrap;}.eld-bt-mchip{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:2px;font-size:9.5px;cursor:pointer;border:1px solid #4a3d26;background:#1a150e;color:#bfb086;user-select:none;}.eld-bt-mchip.on{border-color:#d4af37;background:#2d220d;color:#fff2c2;font-weight:bold;}.eld-bt-mchip.rid{border-color:#4d7a6e;background:#12241d;color:#a8ebd8;}.eld-bt-u-tag.edrg{color:#ffab91;background:#2d1410;border-color:#d9534f;}';stEl.textContent+='body.eld-pc-mode .eld-bt-wrap{max-width:640px;padding:14px;font-size:13px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body.eld-pc-mode .eld-bt-title{font-size:15.5px}body.eld-pc-mode .eld-bt-u-name,body.eld-pc-mode .eld-bt-btn{font-size:12.5px}body.eld-pc-mode .eld-bt-u-sub,body.eld-pc-mode .eld-bt-bar-row,body.eld-pc-mode .eld-bt-ctrl-hdr,body.eld-bt-mode .eld-bt-log{font-size:11.5px}body.eld-pc-mode .eld-bt-log{max-height:130px}body.eld-pc-mode .eld-bt-ibtn,body.eld-pc-mode .eld-bt-rbtn,body.eld-bt-mode .eld-bt-sbtn{font-size:12px;padding:5px 9px}body.eld-pc-mode .eld-bt-end-body{font-size:12px;max-height:200px}body.eld-skin-frost .eld-bt-wrap{background:linear-gradient(180deg,#121d2b 0%,#090f17 100%);border-color:#73a5cc;color:#d6e6f5}body.eld-skin-frost .eld-bt-head{border-bottom-color:#2d4a66}body.eld-skin-frost .eld-bt-title{color:#eef7ff}body.eld-skin-frost .eld-bt-env,body.eld-skin-frost .eld-bt-u,body.eld-skin-frost .eld-bt-log{background:#0e1824;border-color:#2c4b68}body.eld-skin-frost .eld-bt-btn,body.eld-skin-frost .eld-bt-sbtn{background:#152536;border-color:#4b799e;color:#e6f4ff}body.eld-skin-crimson .eld-bt-wrap{background:linear-gradient(180deg,#1f0e15 0%,#0d0609 100%);border-color:#a84458;color:#ead0d8}body.eld-skin-crimson .eld-bt-head{border-bottom-color:#4d1d2b}body.eld-skin-crimson .eld-bt-title{color:#ffe6ee}body.eld-skin-crimson .eld-bt-env,body.eld-skin-crimson .eld-bt-u,body.eld-skin-crimson .eld-bt-log{background:#180a10;border-color:#4d1d2b}body.eld-skin-crimson .eld-bt-btn,body.eld-skin-crimson .eld-bt-sbtn{background:#290f18;border-color:#8a3346;color:#ffe4ec}';doc.head.appendChild(stEl);var _bs=doc.getElementById('eld-bt-scale-css');if(_bs)doc.head.appendChild(_bs);}
+try{doc.documentElement.dataset.eldBtVer='7.7.6';}catch(e){}
 function _btUi(pc){doc.body.classList.toggle('eld-pc-mode',!!pc);}
 function _btSkin(sk){doc.body.classList.remove('eld-skin-frost','eld-skin-crimson');if(sk==='frost'||sk==='crimson')doc.body.classList.add('eld-skin-'+sk);}
 var _curBtSc=1,_lastBtCss='__INIT__',_btRsTm=null,_btLastH=0;
@@ -300,6 +300,11 @@ function recordSkillUse(st,u,sk,logs){
   st.profBattleCnt[bKey]=(st.profBattleCnt[bKey]||0)+1;
   var th=getProfThresholds(sk.mp||0),baseT=getNpcBaseTier(u),floorCnt=baseT>0?th[baseT-1]:0;
   var store=loadProfStore();if(!store[oKey])store[oKey]={};
+  if(!st.profBase||typeof st.profBase!=='object')st.profBase={};
+  if(!st.profBase[oKey])st.profBase[oKey]={};
+  if(!Object.prototype.hasOwnProperty.call(st.profBase[oKey],sk.name)){
+    st.profBase[oKey][sk.name]=(typeof store[oKey][sk.name]==='number')?store[oKey][sk.name]:null;
+  }
   var oldCnt=Math.max(typeof store[oKey][sk.name]==='number'?store[oKey][sk.name]:0,floorCnt);
   var oldT=oldCnt>=th[3]?4:(oldCnt>=th[2]?3:(oldCnt>=th[1]?2:(oldCnt>=th[0]?1:0)));
   var newCnt=oldCnt+1;
@@ -317,6 +322,40 @@ function recordSkillUse(st,u,sk,logs){
     if(logs)logs.push('🌟 【技能突破】'+note);
   }else if(logs){
     logs.push('📈 【熟练+1】['+u.name+'] 【'+sk.name+'】('+newCnt+'/'+nxtTh+'·'+(newT>=4?('✦'+gRec.mutNm):PROF_TIERS[newT])+')');
+  }
+}
+function rollbackBattleProf(st){
+  if(!st)return;
+  var base=st.profBase;
+  if(base&&typeof base==='object'&&Object.keys(base).length){
+    var store=loadProfStore(),changed=false;
+    Object.keys(base).forEach(function(oKey){
+      var bMap=base[oKey];if(!bMap||typeof bMap!=='object')return;
+      Object.keys(bMap).forEach(function(skNm){
+        var orig=bMap[skNm];
+        if(orig===null||orig===undefined){
+          if(store[oKey]&&Object.prototype.hasOwnProperty.call(store[oKey],skNm)){delete store[oKey][skNm];changed=true;}
+        }else{
+          if(!store[oKey])store[oKey]={};
+          if(store[oKey][skNm]!==orig){store[oKey][skNm]=orig;changed=true;}
+        }
+      });
+      if(store[oKey]&&!Object.keys(store[oKey]).length)delete store[oKey];
+    });
+    if(changed)saveProfStore(store);
+    return;
+  }
+  if(st.profGains&&typeof st.profGains==='object'){
+    var store2=loadProfStore(),changed2=false;
+    Object.keys(st.profGains).forEach(function(k){
+      var g=st.profGains[k];if(!g||!g.gained||!g.ownerKey||!g.skillName)return;
+      if(store2[g.ownerKey]&&typeof store2[g.ownerKey][g.skillName]==='number'){
+        var nv=Math.max(0,store2[g.ownerKey][g.skillName]-g.gained);
+        if(nv<=0)delete store2[g.ownerKey][g.skillName];else store2[g.ownerKey][g.skillName]=nv;
+        changed2=true;
+      }
+    });
+    if(changed2)saveProfStore(store2);
   }
 }
 function skEffMp(u,sk){if(!sk)return 0;var mp=sk.mp;var _pfM=getSkillProf(u,sk);if(mp>0&&_pfM&&_pfM.mpMul&&_pfM.mpMul!==1)mp=Math.max(1,Math.round(mp*_pfM.mpMul));if(sk.type==='武器'&&u.wDur>0&&u.wDur<30)mp=Math.ceil(mp*1.2);else if(sk.type==='防具'&&u.aDur>0&&u.aDur<30)mp=Math.ceil(mp*1.2);else if(sk.type==='马铠'&&u.bDur>0&&u.bDur<30)mp=Math.ceil(mp*1.2);if(getBranch(u)==='血魅惑心'&&/魅惑|催眠|迷梦|拭忆|飞吻/.test(sk.name))mp=Math.max(1,Math.round(mp*0.85));var isSp=/魔法|大魔法|咒术|神术|圣技|龙息/.test(sk.type);
@@ -866,8 +905,8 @@ var m=String(str||'').trim().match(/^([^{]+)\{([^}]+)\}$/);if(!m)return null;
 var p=splitPipeSafe(m[2]),lvM=(p[1]||'').match(/(\d+)/),lv=lvM?parseInt(lvM[1],10):1;
 var rj=splitRaceJob(p[2]||'',tag==='骑'?'魔兽':'战士'),race=rj.race,job=rj.job,vit=calcVitals(lv,job,race);
 var fm=(p[6]||'').match(/(-?\d+)\s*\/\s*\d+/),fv=fm?parseInt(fm[1],10):0;
-var hm=(p[7]||'').match(/(-?\d+)\s*\/\s*(\d+)/),mm=(p[8]||'').match(/(-?\d+)\s*\/\s*(\d+)/);
-var hp=hm?Math.max(0,parseInt(hm[1],10)):vit.hp,mhp=hm?parseInt(hm[2],10):vit.hp,mp=mm?Math.max(0,parseInt(mm[1],10)):vit.mp,mmp=mm?parseInt(mm[2],10):vit.mp;
+var hm=(p[7]||'').match(/(-?\d+)\s*\/\s*(\d+)/),mm=(p[8]||'').match(/(-?\d+)\s*\/\s*(\d+)/),xm=(p[9]||'').match(/(\d+)\s*\/\s*(\d+)/);
+var hp=hm?Math.max(0,parseInt(hm[1],10)):vit.hp,mhp=hm?parseInt(hm[2],10):vit.hp,mp=mm?Math.max(0,parseInt(mm[1],10)):vit.mp,mmp=mm?parseInt(mm[2],10):vit.mp,mCurExp=xm?parseInt(xm[1],10):0;
 var saddleSeg='',accSeg='',offSeg='',featArr=[],spiritArr=[],presRaw='',injUntil='',injDaysLeft=0;
 for(var si=10;si<p.length;si++){
 var sg=p[si];
@@ -889,7 +928,7 @@ var mHasVow=/定情|誓约/.test((p[3]||'')+' '+(p[4]||'')+' '+(p[5]||'')+' '+sa
 var mHunter=!isHoly(job)&&!isVampire(race,mName)&&/赛蕾娜|血猎|狩魔人|绯月狩王|见习夜哨/.test(mName+' '+race);
 var mSunSafe=/遮阳伞|暗影潜行斗篷|夜雾防晒|防晒|绯月蕾丝/.test(mA+' '+(p[5]||''))||(isVampire(race,mName)&&lv>=38);
 var mSaddle=parseSaddle(saddleSeg,(!saddleSeg&&!isDragon(race)&&(realTag==='骑'||/战马|骏马|夜魇|亚龙|飞龙|地行龙|人马/.test(race+' '+mName)))?mA:'');
-return mkU({id:realTag+'_'+mName+'_'+Math.random().toString(36).slice(2,6),name:mName,roleTag:realTag,favor:fv,lv:lv,race:race,job:job,weapon:mW,offhand:offSeg||'无',armor:mA,saddle:mSaddle,acc:accSeg||'无',feats:featArr,spirits:parseSpirits(spiritArr,'',''),silentLeft:featArr.some(function(x){return x.indexOf('法术默发')!==-1;})?2:0,skills:(p[5]||'').split(/[、,，/]/).map(function(x){return x.trim();}).filter(Boolean),hp:hp,maxHp:mhp,mp:mp,maxMp:mmp,present:!isAway,awayLoc:awayLoc,injuredLock:(injDaysLeft>0),injuredUntil:injUntil,injuredDaysLeft:injDaysLeft,active:!isAway&&injDaysLeft<=0&&((realTag!=='仆')||explicitHere)&&hp>0,acted:false,isHunter:mHunter,sunSafe:mSunSafe,mpLocked:mMpLocked,hasVow:mHasVow,status:hp>0?'alive':'dead'});
+return mkU({id:realTag+'_'+mName+'_'+Math.random().toString(36).slice(2,6),name:mName,roleTag:realTag,favor:fv,lv:lv,curExp:mCurExp,race:race,job:job,weapon:mW,offhand:offSeg||'无',armor:mA,saddle:mSaddle,acc:accSeg||'无',feats:featArr,spirits:parseSpirits(spiritArr,'',''),silentLeft:featArr.some(function(x){return x.indexOf('法术默发')!==-1;})?2:0,skills:(p[5]||'').split(/[、,，/]/).map(function(x){return x.trim();}).filter(Boolean),hp:hp,maxHp:mhp,mp:mp,maxMp:mmp,present:!isAway,awayLoc:awayLoc,injuredLock:(injDaysLeft>0),injuredUntil:injUntil,injuredDaysLeft:injDaysLeft,active:!isAway&&injDaysLeft<=0&&((realTag!=='仆')||explicitHere)&&hp>0,acted:false,isHunter:mHunter,sunSafe:mSunSafe,mpLocked:mMpLocked,hasVow:mHasVow,status:hp>0?'alive':'dead'});
 }
 function pName(){try{var c=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();if(c&&c.name1)return c.name1;}catch(e){}return'旅者';}
 function rawMes(id){try{var c=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();if(c&&Array.isArray(c.chat)&&id>=0&&c.chat[id]&&typeof c.chat[id].mes==='string')return c.chat[id].mes;}catch(e){}return'';}
@@ -902,6 +941,7 @@ var i=line.search(/[：:]/);if(i===-1)return;var k=line.slice(0,i).trim(),v=line
 if(k==='等级'){var lm=v.match(/Lv\.?\s*(\d+)/i);if(lm)r.等级=parseInt(lm[1],10);var rest=v.replace(/^Lv\.?\s*\d+\s*·?\s*/i,'').trim();if(rest){var rj=splitRaceJob(rest,'未认证');r.种族=rj.race;r.职业=rj.job;}}
 else if(k==='生命'){var hm=v.match(/(-?\d+)\s*\/\s*(\d+)/);if(hm)r.生命={当前:parseInt(hm[1],10),上限:parseInt(hm[2],10)};}
 else if(k==='魔力'){var mm=v.match(/(-?\d+)\s*\/\s*(\d+)/);if(mm)r.魔力={当前:parseInt(mm[1],10),上限:parseInt(mm[2],10)};}
+else if(k==='经验'){var xm=v.match(/(\d+)\s*\/\s*(\d+)/);if(xm){r.经验=parseInt(xm[1],10);r.升级所需=parseInt(xm[2],10);}}
 else if(k==='爵位'||k==='尊位'||k==='血爵'||k==='位格'||k==='梦阶'||k==='冥阶')r.爵位=v;
 else if(k==='武器'){var _sw0=splitWeaponAndOffhand(v,r.副手);r.武器=_sw0.weapon;if(_sw0.offhand&&_sw0.offhand!=='无')r.副手=_sw0.offhand;}else if(k==='副手'||k==='盾牌')r.副手=v;else if(k==='防具')r.防具=v;else if(k==='马铠')r.马铠=v;else if(k==='饰品')r.饰品=v;else if(k==='时间')r.时间=v;else if(k==='所在'||k==='所在地')r.所在地=v;else if(k==='状态')r.状态=v;
 else if(k==='技能')r.技能=v.split(/[、,，;；]/).map(function(s){return s.trim();}).filter(Boolean);
@@ -922,7 +962,7 @@ if(!st){try{var cd=mvu.getMvuData({type:'chat'});if(cd&&cd.stat_data&&typeof cd.
 }
 if(!st)st={等级:1,经验:0,升级所需:10,生命:{当前:100,上限:100},魔力:{当前:15,上限:15},种族:'纯血人族',职业:'未认证',武器:'空手',防具:'无',技能:['【基础】全力挥击(3MP)'],专长:[],副职:[],随身物品:[],伴侣:[],队友:[],仆从:[],奴隶:[],坐骑:[],时间:'',所在地:'',状态:'健康'};
 var sp=parseSP(rawMes(mesId))||parseSP(rawMes(mesId-1));
-if(sp){['等级','种族','职业','爵位','生命','魔力','武器','副手','防具','马铠','饰品','不动资产','时间','所在地','状态'].forEach(function(k){if(sp[k]!==undefined)st[k]=sp[k];});if(Array.isArray(sp.灵体))st.灵体=sp.灵体;if(Array.isArray(sp.技能)&&sp.技能.length)st.技能=sp.技能;if(Array.isArray(sp.专长))st.专长=sp.专长;if(Array.isArray(sp.副职))st.副职=sp.副职;['随身物品','伴侣','队友','仆从','奴隶','坐骑'].forEach(function(k){if(Array.isArray(sp[k]))st[k]=sp[k];});}
+if(sp){['等级','经验','升级所需','种族','职业','爵位','生命','魔力','武器','副手','防具','马铠','饰品','不动资产','时间','所在地','状态'].forEach(function(k){if(sp[k]!==undefined)st[k]=sp[k];});if(Array.isArray(sp.灵体))st.灵体=sp.灵体;if(Array.isArray(sp.技能)&&sp.技能.length)st.技能=sp.技能;if(Array.isArray(sp.专长))st.专长=sp.专长;if(Array.isArray(sp.副职))st.副职=sp.副职;['随身物品','伴侣','队友','仆从','奴隶','坐骑'].forEach(function(k){if(Array.isArray(sp[k]))st[k]=sp[k];});}
 return st;
 }
 function mkLeg(str,def){var p=str.split(/[|｜]/).map(function(x){return x.trim();}),cnt=parseInt((p[1]||'20').replace(/\D/g,''),10)||20,lv=parseInt((p[2]||'1').replace(/\D/g,''),10)||1,job=p[3]||'战士',legRace=p[4]||'',uh=Math.round(calcVitals(lv,job,legRace).hp*0.65);return{name:p[0]||def,count:cnt,maxCount:cnt,lv:lv,job:job,race:legRace,unitHp:uh,hp:cnt*uh,maxHp:cnt*uh};}
@@ -1229,7 +1269,8 @@ var plFeats=Array.isArray(s.专长)?s.专长.slice():[],plCrafts=Array.isArray(s
 var hasAlc2=plCrafts.some(function(x){return /炼金|药剂/.test(x)&&/匠师|大师|宗师/.test(x);});
 var hasTec2=plCrafts.some(function(x){return /技师|魔导匠|魔导大师|魔导宗师/.test(x)&&/匠师|大师|宗师/.test(x);});
 var isPup=/傀儡术士/.test(s.种族||''),pupCd=/傀儡反噬虚弱/.test(s.状态||'');
-var al=[mkU({id:'player_main',name:pName(),roleTag:'主',lv:lv,race:s.种族||'纯血人族',job:jb,weapon:s.武器||'空手',offhand:s.副手||'无',armor:s.防具||'无',barding:s.马铠||'无',acc:s.饰品||'无',skills:Array.isArray(s.技能)&&s.技能.length?s.技能.slice():['【基础】全力挥击(3MP)'],feats:plFeats,silentLeft:plFeats.some(function(x){return String(x).indexOf('法术默发')!==-1;})?2:0,hp:hp,maxHp:mhp,mp:mp,maxMp:mmp,origHp:hp,origMp:mp,isPuppeteer:isPup,puppetCd:pupCd,puppetMode:(isPup&&!pupCd)?'puppet':'body',bombMaster:(hasAlc2&&hasTec2),active:true,manual:true,acted:false,isHunter:isPlHunter,posAngel:plPosAngel,posDemon:plPosDemon,spirits:plSpirits,spiritAura:plSpAura,cloneT:0,cloneUsed:false,sunSafe:plSunSafe,sunImmune:plSunImmune,status:hp>0?'alive':'dead'})];
+var pCurExp=parseInt(String(s.经验!=null?s.经验:0),10)||0;
+var al=[mkU({id:'player_main',name:pName(),roleTag:'主',lv:lv,curExp:pCurExp,race:s.种族||'纯血人族',job:jb,weapon:s.武器||'空手',offhand:s.副手||'无',armor:s.防具||'无',barding:s.马铠||'无',acc:s.饰品||'无',skills:Array.isArray(s.技能)&&s.技能.length?s.技能.slice():['【基础】全力挥击(3MP)'],feats:plFeats,silentLeft:plFeats.some(function(x){return String(x).indexOf('法术默发')!==-1;})?2:0,hp:hp,maxHp:mhp,mp:mp,maxMp:mmp,origHp:hp,origMp:mp,isPuppeteer:isPup,puppetCd:pupCd,puppetMode:(isPup&&!pupCd)?'puppet':'body',bombMaster:(hasAlc2&&hasTec2),active:true,manual:true,acted:false,isHunter:isPlHunter,posAngel:plPosAngel,posDemon:plPosDemon,spirits:plSpirits,spiritAura:plSpAura,cloneT:0,cloneUsed:false,sunSafe:plSunSafe,sunImmune:plSunImmune,status:hp>0?'alive':'dead'})];
 var awayNames=[];
 [['伴侣','侣'],['队友','友'],['仆从','仆'],['奴隶','奴'],['坐骑','骑']].forEach(function(x){
 (Array.isArray(s[x[0]])?s[x[0]]:[]).forEach(function(str){
@@ -1302,7 +1343,7 @@ else if(_zone==='underwater'){initLog.push('🌊 【水下独立战区】人鱼/
 var _shellCnt=0;itemsRaw.forEach(function(it){var sm=String(it||'').match(/重型魔导舰炮弹(?:\s*[×xX*]\s*(\d+))?/);if(sm)_shellCnt+=(parseInt(sm[1],10)||1);});
 var iPh=(ps.mode==='lethal'?(ps.initPhase||'front'):'front');
 var _tMod=getTerrainMod(s,ps);if(_tMod)initLog.push('🌐 地域/天象词条：'+_tMod.lbl);
-var stObj={round:1,env:ps.env,terrainMod:_tMod,mode:ps.mode,zone:_zone,ship:_ship,shipSunkPending:false,specialShells:_shellCnt,bagRawText:itemTxt,holdBack:false,gameTime:String(s.时间||''),initPhase:iPh,ambushStrikeReady:false,ambushTargetId:'',ambushNote:'',mountedId:'',mounts:{},mountPick:{},targetRounds:ps.targetRounds,awayNames:awayNames,timePhase:tp,allies:al,enemies:ps.enemies,enemyLegion:ps.enemyLegion,allyLegion:ps.allyLegion,lockId:ps.enemies.length?ps.enemies[0].id:(ps.enemyLegion?'enemy_legion':''),ctrlId:'player_main',potionTargetId:'player_main',potions:bag,usedPotions:[],bondUsed:false,profBattleCnt:{},profGains:{},profBreakthroughs:[],logs:initLog,replay:[],_logCursor:initLog.length,includeReplay:true,ended:false,outcome:''};
+var stObj={round:1,env:ps.env,terrainMod:_tMod,mode:ps.mode,zone:_zone,ship:_ship,shipSunkPending:false,specialShells:_shellCnt,bagRawText:itemTxt,holdBack:false,gameTime:String(s.时间||''),initPhase:iPh,ambushStrikeReady:false,ambushTargetId:'',ambushNote:'',mountedId:'',mounts:{},mountPick:{},targetRounds:ps.targetRounds,awayNames:awayNames,timePhase:tp,allies:al,enemies:ps.enemies,enemyLegion:ps.enemyLegion,allyLegion:ps.allyLegion,lockId:ps.enemies.length?ps.enemies[0].id:(ps.enemyLegion?'enemy_legion':''),ctrlId:'player_main',potionTargetId:'player_main',potions:bag,usedPotions:[],bondUsed:false,profBase:{},profBattleCnt:{},profGains:{},profBreakthroughs:[],logs:initLog,replay:[],_logCursor:initLog.length,includeReplay:true,ended:false,outcome:''};
 var rawMtLine=(ps.initMount&&ps.initMount!=='无')?ps.initMount:(/骑乘中|骑乘着|正在骑乘|马上|龙背上/.test(s.状态||'')?'__AUTO__':'');
 if(rawMtLine){
 var mtSpecs=rawMtLine==='__AUTO__'?['__AUTO__']:rawMtLine.split(/[;；]/).map(function(x){return x.trim();}).filter(Boolean);
@@ -2435,6 +2476,150 @@ st.enemies.forEach(function(e){if(e.hp===0||e.status==='captured'){var rt=e.rank
 if(st.enemyLegion){var ud=Math.floor(Math.max(0,st.enemyLegion.maxCount-st.enemyLegion.count)/5);if(ud>0){var ld=st.enemyLegion.lv-u.lv,lm=ld<-5?0:ld<=0?1:Math.min(8,Math.pow(2,ld));tot+=Math.round(req*nRt*lm*ud);}}
 return tot;
 }
+var _BT_BR_MS={
+'盾剑壁垒':[[5,'【战技】举盾猛击(14MP)'],[15,'【战技】不动铁壁阵(22MP·群)'],[25,'【奥义】狮心壁垒反击剑(62MP·群)']],
+'重刃破甲':[[5,'【战技】裂地碎甲劈(18MP)'],[15,'【战技】重岳崩山砸(24MP)'],[25,'【奥义】陨岳裂空斩(62MP·群)']],
+'长柄控距':[[5,'【战技】长锋横扫阵(16MP·群)'],[15,'【战技】回马贯阵枪(22MP)'],[25,'【奥义】苍穹裂阵长枪舞(64MP·群)']],
+'灵巧轻刃':[[5,'【战技】燕返双连闪(14MP)'],[15,'【战技】灵剑破隙舞(22MP)'],[25,'【奥义】绯刃千影绝舞(62MP)']],
+'苍穹狙击':[[5,'【战技】追风穿心矢(16MP)'],[15,'【战技】贯风星坠矢(24MP)'],[25,'【奥义】星辉贯云矢(64MP)']],
+'荒野驯猎':[[5,'【战技】裂风狩兽箭(14MP)'],[15,'【战技】百兽共鸣合击(22MP·群)'],[25,'【奥义】荒野兽王围猎矢(64MP·群)']],
+'机巧弩铳':[[5,'【战技】连发穿甲齐射(16MP)'],[15,'【战技】爆裂齿轮箭雨(24MP·群)'],[25,'【奥义】星轨魔导炮轰击(66MP·群)']],
+'暗影绝杀':[[5,'【战技】瞬影封喉刃(18MP)'],[15,'【战技】影袭连斩(22MP)'],[25,'【奥义】无光终幕影杀(66MP)']],
+'毒刃机关':[[5,'【战技】蚀骨毒雾弹(16MP·群)'],[15,'【战技】千毒引爆刃(22MP)'],[25,'【奥义】万毒绝息灭杀阵(65MP·群)']],
+'决斗剑舞':[[5,'【战技】绯影华尔兹(14MP)'],[15,'【战技】双刃绝命交错(22MP)'],[25,'【奥义】月下玫瑰剑舞曲(64MP)']],
+'元素轰炸':[[5,'【魔法】爆炎火雨(18MP·群)'],[15,'【魔法】炽雷天罚阵(24MP·群)'],[25,'【大魔法】炼狱星火天坠(75MP·群)']],
+'冰霜控场':[[5,'【魔法】凛冬冰棺锁(20MP)'],[15,'【魔法】霜晶碎裂爆(24MP·群)'],[25,'【大魔法】绝对零度永冻域(72MP·群)']],
+'秘法护阵':[[5,'【魔法】星辰奥术盾(18MP·群)'],[15,'【魔法】风障折射星环(22MP·群)'],[25,'【大魔法】太古星穹圣域阵(72MP·群)']],
+'血魅惑心':[[5,'【咒术】猩红蚀心咒(16MP)'],[15,'【咒术】迷梦魅惑领域(22MP·群)'],[25,'【奥义】绯月惑心盛宴(68MP·群)']],
+'封印削弱':[[5,'【咒术】沉默禁魔印(16MP)'],[15,'【咒术】失序律令枷锁(24MP)'],[25,'【奥义】太古律法终焉封(70MP·群)']],
+'死灵唤骨':[[5,'【咒术】蚀魂腐骨咒(18MP)'],[15,'【咒术】骸骨尖刺牢笼(24MP·群)'],[25,'【奥义】灾厄凋零咏叹(70MP·群)']],
+'晨曦纯愈':[[5,'【神术】晨露圣光愈(16MP)'],[15,'【神术】生命圣泉咏叹(26MP·群)'],[25,'【奥义】神圣复苏圣咏(65MP·群)']],
+'圣盾结界':[[5,'【神术】圣辉穹顶盾(20MP·群)'],[15,'【神术】白百合绝对结界(28MP·群)'],[25,'【奥义】天穹圣域大庇护(68MP·群)']],
+'战牧惩戒':[[5,'【神术】破魔战锤光击(16MP)'],[15,'【神术】净世圣光贯枪(26MP)'],[25,'【奥义】炽阳圣裁天罚锤(70MP·群)']]
+};
+var _BT_DK_MS={
+'龙骑士':[[6,'【魔法】龙炎疾风枪(22MP·群)'],[12,'【战技】龙翼回旋御壁(16MP)'],[18,'【战技】苍穹坠龙闪(32MP)'],[25,'【奥义】双龙贯天终焉枪(75MP·群)'],[40,'【奥义】弑龙星陨贯心枪(78MP·单)']],
+'圣·龙骑士':[[6,'【圣技】金焰龙息疾风斩(26MP·群)'],[12,'【圣技】圣焰龙翼御壁(18MP)'],[18,'【圣技】苍穹圣裁坠龙闪(36MP)'],[25,'【奥义】白荆棘圣龙终焉贯(85MP·群)'],[40,'【奥义】白荆棘圣陨灭龙枪(88MP·单)']]
+};
+var _BT_HOLY_MS={
+'圣·战士':[[6,'【圣技】英灵圣盾壁垒(24MP)'],[20,'【奥义】圣王天罚终焉剑(80MP·群)']],
+'圣·游侠':[[6,'【圣技】天穹圣矢风暴(28MP·群)'],[20,'【奥义】圣王天罚终焉剑(80MP·群)']],
+'圣·刺客':[[6,'【圣技】白夜绝影连舞(28MP·群)'],[20,'【奥义】圣王天罚终焉剑(80MP·群)']],
+'圣·法师':[[6,'【圣技】极光审判雷链(30MP·群)'],[20,'【奥义】圣王天罚终焉剑(80MP·群)']],
+'圣·咒术师':[[6,'【圣技】神圣锁链封印(28MP)'],[20,'【奥义】圣王天罚终焉剑(80MP·群)']],
+'圣·祭司':[[6,'【圣技】晨曦圣辉结界(32MP·群)'],[20,'【奥义】圣王天罚终焉剑(80MP·群)']]
+};
+var _BT_RACE_MS=[
+[/烬火贵裔|灰烬圣裔/,[[12,'【狱血技】千炉赤铁壁(18MP)'],[25,'【狱血奥义】天炉星陨锻灭破(48MP·群)']],true],
+[/冥灯烛裔|渡魂灯灵/,[[12,'【狱血技】暗砂往生缚(20MP)'],[25,'【狱血奥义】万灯归烬镇魂域(50MP·群)']],true],
+[/夜光菌灵|绯伞菌灵|炭灰菌灵/,[[12,'【狱血技】凝霜赤菌圣露(18MP·疗)'],[25,'【狱血奥义】绯梦巨伞永夜绽(46MP·群)']],true],
+[/三尾狱犬裔|刻耳柏洛斯裔/,[[12,'【狱血技】冥门禁离锁链(18MP)'],[25,'【狱血奥义】刻耳柏洛斯焚门狩(50MP)']],true],
+[/猫裔/,[[5,'【通用】猫步疾影(6MP)'],[15,'【战技】影爪瞬连斩(20MP)'],[30,'【奥义】暗夜猫影乱舞(65MP·群)']]],
+[/犬裔/,[[5,'【通用】猎犬破绽嗅探(6MP)'],[15,'【战技】狂牙冲锋斩(20MP)'],[30,'【奥义】忠诚守望狂哮(65MP·群)']]],
+[/兔裔/,[[5,'【通用】瞬跃脱身(6MP)'],[15,'【神术】灵草急救微光(18MP)'],[30,'【神术】月兔庇护圆阵(30MP·群)']]],
+[/赤狐/,[[5,'【咒术】沙海蜃景迷雾(16MP·群)'],[15,'【魔法】烈焰九尾狐火(26MP·群)'],[30,'【奥义】赤砂幻蜃焚天(70MP·群)']]],
+[/雪狐/,[[5,'【魔法】寒雾镜花盾(18MP)'],[15,'【魔法】雪华冰封阵(26MP·群)'],[30,'【奥义】极夜银狐永冻(70MP·群)']]],
+[/鹿裔/,[[5,'【神术】灵泉甘露愈(16MP)'],[15,'【魔法】迷雾林风障(20MP·群)'],[30,'【神术】森鹿圣泉复苏(65MP·群)']]],
+[/熊裔/,[[5,'【战技】狂熊震地击(16MP·群)'],[15,'【战技】霜蹄霸体战吼(22MP)'],[30,'【奥义】战歌裂山重劈(68MP·群)']]],
+[/狮裔/,[[5,'【战技】烈阳狮吼斩(18MP)'],[15,'【战技】金狮破阵重斩(24MP)'],[30,'【奥义】沙海狮王天罚(68MP·群)']]],
+[/蛮牛/,[[5,'【战技】磐岩铁壁冲撞(16MP)'],[15,'【防具】山岳不动壁垒(22MP)'],[30,'【奥义】雪崩蛮牛踏阵(68MP·群)']]],
+[/矮人/,[[5,'【战技】熔炉重锤震(16MP·群)'],[15,'【战技】山岭符文破甲(24MP)'],[30,'【奥义】地热星陨锻魂锤(70MP·群)']]],
+[/暗精灵/,[[5,'【战技】黑曜毒影连刃(18MP)'],[15,'【魔法】地渊星蚀寒域(26MP·群)'],[30,'【奥义】暗月蛛网终焉幕(78MP·群)']]],
+[/森精灵|精灵/,[[5,'【神术】月华净化术(22MP)'],[15,'【魔法】翡翠荆棘囚笼(24MP)'],[30,'【奥义】世界树星陨裁决(80MP·群)']]],
+[/人鱼/,[[5,'【神术】海妖安魂治愈曲(24MP·群)'],[15,'【魔法】深海潮汐漩涡(24MP·群)'],[30,'【奥义】海渊安魂曲狂潮(80MP·群)']]],
+[/哈比|羽翼/,[[5,'【魔法】裂风俯冲翼斩(18MP)'],[15,'【魔法】云崖风暴羽刃(24MP·群)'],[30,'【奥义】苍穹飓风绝杀(68MP·群)']]],
+[/人马/,[[5,'【战技】苍风贯阵长矛突(18MP)'],[15,'【魔法】疾蹄狂风连突(24MP·群)'],[30,'【奥义】万蹄风神裂穹破(76MP·群)']]],
+[/霜焰|辉金/,[[5,'【龙息】霜焰融爆息(22MP·群)'],[15,'【龙技】霜焰守护壁(18MP)'],[30,'【奥义】晨曦霜焰天坠(78MP·群)']]],
+[/雷炎/,[[5,'【龙息】雷炎超载息(24MP·群)'],[15,'【龙技】熔穹雷翼俯冲(22MP)'],[30,'【奥义】灭世熔雷天罚(80MP·群)']]],
+[/极夜|冰雷/,[[5,'【龙息】极夜超导息(24MP·群)'],[15,'【龙技】暗冰风暴翼(22MP·群)'],[30,'【奥义】极夜永冻雷域(80MP·群)']]],
+[/堕落魔龙/,[[5,'【龙息】深渊黑焰息(26MP·群)'],[15,'【咒术】深渊重力碾压(28MP)'],[30,'【奥义】灭世魔龙天灾(85MP·群)']]],
+[/红龙/,[[5,'【魔法】真红龙息(24MP·群)'],[15,'【魔法】熔金烈阳爆(36MP·群)'],[30,'【奥义】红莲天坠(75MP·群)']]],
+[/白龙/,[[5,'【魔法】冰晶守护壁(18MP)'],[15,'【神术】凛冬治愈微光(22MP)'],[30,'【魔法】绝对零度雪雾(30MP·群)']]],
+[/黑龙/,[[5,'【魔法】黑曜暗雷轰击(22MP·群)'],[15,'【咒术】深渊重力碾压(28MP)'],[30,'【奥义】灭世雷狱狂潮(70MP·群)']]],
+[/上位魔裔|永夜魔王/,[[5,'【魔法】暗影雷暴(24MP·群)'],[15,'【魔法】暗星陨落(45MP·群)'],[30,'【奥义】永夜终焉乐章(90MP·群)']]],
+[/魅魔/,[[5,'【咒术】魅惑低语(15MP)'],[15,'【咒术】紫雾迷梦咒(18MP·群)'],[30,'【奥义】永夜幻梦终曲(65MP·群)']]],
+[/血族|吸血鬼/,[[5,'【咒术】猩红血契汲取(22MP)'],[15,'【咒术】绯月蝠影突袭(24MP)'],[30,'【奥义】永夜血海盛宴(72MP·群)']]],
+[/魔狼/,[[5,'【战技】狂狼连牙突(18MP)'],[15,'【战技】苍狼裂月劈(24MP·群)'],[30,'【奥义】永夜狼王狂噬(70MP·群)']]],
+[/哥布林/,[[4,'【咒术】浊气图腾战吼(16MP·群)'],[10,'【战技】绿皮督军连斩(22MP)'],[25,'【奥义】哥布林王征伐令(65MP·群)']]],
+[/史莱姆/,[[5,'【神术】生命凝胶治愈(18MP)'],[15,'【魔法】虹光酸蚀洪流(22MP·群)'],[30,'【奥义】混沌凝胶吞天(75MP·群)']]],
+[/不死|冥裔|骷髅/,[[5,'【咒术】白骨牢笼(18MP)'],[15,'【咒术】亡灵天灾呼唤(28MP·群)'],[30,'【奥义】冥府死灵帝域(75MP·群)']]],
+[/食尸鬼/,[[4,'【咒术】剧毒腐爪(16MP)'],[10,'【战技】猩红血骨刃(20MP)'],[25,'【奥义】深渊噬界狂宴(65MP)']]],
+[/豺狼人/,[[4,'【战技】嗜血狂袭(16MP)'],[10,'【战技】荒原群狼围猎(24MP·群)'],[25,'【奥义】血颚酋长狂戮(65MP·群)']]],
+[/食人魔/,[[5,'【战技】震地巨棒扫(18MP·群)'],[15,'【魔法】双头熔岩暴怒(26MP·群)'],[30,'【奥义】泰坦荒野崩碎(70MP·群)']]],
+[/狗头人/,[[4,'【战技】地穴毒箭连射(16MP)'],[10,'【魔法】地火晶爆术(24MP·群)'],[25,'【奥义】拟龙炎脉崩塌(65MP·群)']]],
+[/怨灵|幽魂/,[[5,'【咒术】寒渊穿甲触(18MP)'],[15,'【咒术】百鬼夜行哀嚎(26MP·群)'],[30,'【奥义】幽冥摄魂风暴(72MP·群)']]],
+[/拉弥亚|蛇尾/,[[5,'【咒术】麻痹蛇毒雾(18MP·群)'],[15,'【咒术】绯瞳魅惑凝视(16MP)'],[30,'【奥义】巨蟒剧毒绞域(70MP·群)']]],
+[/阿剌克涅|蛛网/,[[5,'【咒术】剧毒麻痹丝(18MP)'],[15,'【咒术】千丝缚魂网(20MP)'],[30,'【奥义】织命星穹毒网(70MP·群)']]],
+[/人偶/,[[5,'【防具】星辉偏折力场(18MP)'],[15,'【魔法】过载星能齐射(28MP·群)'],[30,'【奥义】太古泰坦歼灭炮(78MP·群)']]],
+[/花灵/,[[5,'【咒术】致幻花雾(18MP·群)'],[15,'【神术】花露生命滋养(24MP·群)'],[30,'【奥义】万花妖林盛放(72MP·群)']]],
+[/梦魇/,[[5,'【咒术】噩梦缠身(16MP)'],[15,'【魔法】幽紫梦魇领域(24MP·群)'],[30,'【奥义】永眠幻狱终焉(70MP·群)']]],
+[/火灵/,[[5,'【魔法】烈焰护体环(18MP)'],[15,'【魔法】熔岩喷发(26MP·群)'],[30,'【奥义】炎核超新星(72MP·群)']]],
+[/冰元素/,[[5,'【魔法】极寒冻雾(18MP·群)'],[15,'【魔法】冰晶守护壁(18MP)'],[30,'【奥义】绝对零度永寂(72MP·群)']]],
+[/海怪/,[[5,'【魔法】高压水炮(16MP)'],[15,'【魔法】深海潮汐漩涡(24MP·群)'],[30,'【奥义】利维坦海啸吞天(78MP·群)']]],
+[/星裔|星民/,[[5,'【魔法】反重力星环(16MP)'],[15,'【魔法】流光星陨箭(24MP·群)'],[30,'【大魔法】太古星穹圣域阵(72MP·群)']]],
+[/云羊/,[[5,'【神术】绵云缓冲盾(16MP·群)'],[15,'【神术】星露云茶甘霖(24MP·群)'],[30,'【奥义】蓬松云海庇护幕(68MP·群)']]],
+[/绯铃角魔/,[[5,'【神术】绯铃花露愈(16MP)'],[15,'【咒术】双生铃心共鸣(20MP)'],[30,'【奥义】漫山绯铃盛花域(68MP·群)']]],
+[/雪兔/,[[5,'【神术】雪酿暖梦愈(16MP)'],[15,'【魔法】寒月雪米护幕(20MP)'],[30,'【奥义】极北雪兔酩酊舞(66MP·群)']]],
+[/森林妖精|林妖精/,[[5,'【神术】妖精泣露急救(15MP)'],[15,'【战技】怪力橡果重拳(14MP)'],[30,'【奥义】林海妖精狂怒拳(65MP)']]],
+[/荒野|幻想魔兽|魔兽|狮鹫|奇美拉/,[[5,'【战技】狂狼连牙突(18MP)'],[15,'【魔法】风暴羽刃(24MP·群)'],[25,'【奥义】百兽霸主咆哮(68MP·群)']]]
+];
+function simLevelUp(u,gainExp){
+var lv=Number(u&&u.lv)||1,exp=(Number(u&&u.curExp)||0)+(Number(gainExp)||0),mult=expMult(u.job,u.race);
+while(lv<100){var req=mult*lv*lv;if(req<=0||exp<req)break;exp-=req;lv++;}
+return {oldLv:Number(u&&u.lv)||1,newLv:lv,remExp:exp,nextReq:mult*lv*lv};
+}
+function hasOwnedSkill(u,skStr){
+var core=String(skStr||'').replace(/^【[^】]+】/,'').replace(/[（(][^）)]*[）)]$/,'').trim();
+if(!core)return false;
+return (Array.isArray(u&&u.skills)?u.skills:[]).some(function(s){return String(s||'').indexOf(core)!==-1;});
+}
+function collectUnitMilestones(u){
+var rv=String(u&&u.race||''),jb=baseJob(u&&u.job||''),brM=String(u&&u.job||'').match(/[（(]([^）)]+)[）)]/),br=brM?brM[1].trim():'',list=[];
+function pushAll(arr,det){arr.forEach(function(it){list.push({lv:it[0],sk:it[1],det:!!det});});}
+if(/龙之子/.test(rv)||jb==='龙之子'||jb==='圣·龙之子'){
+var isHD=(jb==='圣·龙之子'||/圣·龙之子/.test(rv));
+pushAll(isHD?[[5,'【圣技】圣龙真影吐息(20MP·群)'],[12,'【龙技】圣翼瞬掠突(16MP)'],[18,'【圣技】圣龙覆甲壁(20MP)'],[25,'【圣技】圣裁龙爪贯星破(26MP)'],[35,'【奥义】圣龙真影天罚息(74MP·群)'],[50,'【奥义】圣龙双源·旧约终焉(88MP·群)']]:[[5,'【龙息】半龙真影吐息(18MP·群)'],[12,'【龙技】龙翼瞬掠突(16MP)'],[18,'【龙技】龙鳞覆甲壁(18MP)'],[25,'【龙技】龙爪碎岳绝击(24MP)'],[35,'【奥义】太古真影灭世息(68MP·群)'],[50,'【奥义】双源龙皇·苍穹破(84MP·群)']],true);
+return {list:list,needBranch:false};
+}
+if(isObsidianInfernal(rv,jb)){
+pushAll([[5,'【魔皇技】赤曜焚甲斩(16MP)'],[12,'【魔皇技】血契噬魂锁(22MP)'],[18,'【魔皇技】熔海崩雷狱(32MP·群)'],[25,'【魔皇技】渎圣赤火裁决(42MP)'],[35,'【奥义】太古曜角灭世炎(68MP·群)'],[50,'【终焉奥义】赤曜焚冠天倾破(85MP·群)']],true);
+return {list:list,needBranch:false};
+}
+if(/亚龙|飞龙|地行龙/.test(rv)||jb==='亚龙血脉'){
+var wa=/极夜|冰雷/.test(rv)?[[5,'【龙息】极夜超导息(24MP·群)'],[15,'【龙技】暗冰风暴翼(22MP·群)'],[25,'【奥义】极夜永冻雷域(80MP·群)']]:/雷炎/.test(rv)?[[5,'【龙息】雷炎超载息(24MP·群)'],[15,'【龙技】熔穹雷翼俯冲(22MP)'],[25,'【奥义】灭世熔雷天罚(80MP·群)']]:/霜焰|霜烬/.test(rv)?[[5,'【龙息】残霜余烬息(22MP·群)'],[15,'【龙技】逐星俯冲(18MP)'],[25,'【奥义】晨曦霜焰天坠(78MP·群)']]:/霜雪|白/.test(rv)?[[5,'【龙息】寒霜冰息(18MP·群)'],[15,'【龙技】冰晶翼风暴(22MP·群)'],[25,'【奥义】绝对零度冰息(65MP·群)']]:/暗雷|黑/.test(rv)?[[5,'【龙息】暗雷震荡息(18MP·群)'],[15,'【龙技】雷霆裂地爪(22MP)'],[25,'【奥义】紫电雷狱咆哮(66MP·群)']]:[[5,'【龙息】炽焰龙息(18MP·群)'],[15,'【龙技】爆炎俯冲爪(22MP)'],[25,'【奥义】炼狱红莲龙息(65MP·群)']];
+pushAll(wa,true);
+return {list:list,needBranch:false};
+}
+if(_BT_DK_MS[jb])pushAll(_BT_DK_MS[jb],true);
+if(br&&_BT_BR_MS[br])pushAll(_BT_BR_MS[br],false);
+if(_BT_HOLY_MS[jb])pushAll(_BT_HOLY_MS[jb],true);
+for(var ri=0;ri<_BT_RACE_MS.length;ri++){if(_BT_RACE_MS[ri][0].test(rv)){pushAll(_BT_RACE_MS[ri][1],!!_BT_RACE_MS[ri][2]);break;}}
+var isBase6=/^(?:圣·)?(?:战士|游侠|刺客|法师|咒术师|祭司)$/.test(jb);
+return {list:list,needBranch:(isBase6&&!br)};
+}
+function buildLevelUpHintLine(u,gainExp,isPlayer){
+var sim=simLevelUp(u,gainExp),ms=collectUnitMilestones(u);
+var newSk=[],missDet=[];
+ms.list.forEach(function(it){
+if(hasOwnedSkill(u,it.sk))return;
+if(it.lv>sim.oldLv&&it.lv<=sim.newLv)newSk.push('Lv.'+it.lv+' '+it.sk);
+else if(it.det&&it.lv<=sim.oldLv)missDet.push('Lv.'+it.lv+' '+it.sk);
+});
+if(sim.newLv>sim.oldLv){
+var nv=calcVitals(sim.newLv,u.job,u.race);
+var head='- '+(isPlayer?'主角':'伙伴')+' ['+u.name+']：预计 Lv.'+sim.oldLv+' → Lv.'+sim.newLv+'（余 '+sim.remExp+'/'+sim.nextReq+' EXP'+(isPlayer?('｜血蓝上限重算回满 '+nv.hp+'/'+nv.hp+' · '+nv.mp+'/'+nv.mp):'')+'）';
+var tail=[];
+if(newSk.length)tail.push('跨门槛免卷轴领悟里程碑技能：'+newSk.join('、')+(newSk.length>1?'（同级职业与血脉按规则择一或兼领）':''));
+if(ms.needBranch&&sim.oldLv<5&&sim.newLv>=5)tail.push('已达 Lv.5 职业分支觉醒门槛，请同步输出 [JobAuth] 对象：'+u.name+'｜场所：职业分支觉醒 [/JobAuth] 择定分支并领悟 Lv.5 专属技');
+if(missDet.length)tail.push('另检测到此前漏领里程碑技（可一并补写入 /技能）：'+missDet.join('、'));
+if(!tail.length)tail.push('请按世界书更新等级与血蓝上限');
+return head+'｜'+tail.join('；');
+}
+if(isPlayer&&missDet.length){
+return '- 主角 ['+u.name+']（当前 Lv.'+u.lv+' '+u.job+'）：检测到此前漏领对应里程碑技能（免卷轴，若非主动放弃请一并补写入 /技能）：'+missDet.join('、');
+}
+return '';
+}
 function debuffTxt(u){var a=[];if(u.poison)a.push('☠️尸毒/中毒');if(u.bleed)a.push('🩸重度出血');return a.length?'（⚠️'+a.join('、')+'）':'';}
 function mkReport(st){
 var p=st.allies[0],tm={win:'【战斗结算 · 彻底击溃/斩杀胜利】',capture_win:'【战斗结算 · 击败并制服俘虏】',escape:'【战斗结算 · 脱离战场撤退】',defeat:'【战斗结算 · 主角重伤战败】',ship_sunk:'【海战结算 · ⚓💀 船毁人亡（GAME OVER）】',puppet_broken:'【战斗结算 · 🎭 替身傀儡碎裂脱身（真身免死反噬）】',spar_win:'【切磋结算 · 点到为止胜利】',spar_lose:'【切磋结算 · 点到为止惜败】',endure_win:'【接招结算 · 成功接下 '+st.targetRounds+' 招！】',endure_fail:'【接招结算 · 未能撑满 '+st.targetRounds+' 招】'};
@@ -2453,9 +2638,12 @@ if(st.mode!=='lethal'){L.push('切磋/接招结算提示：无打怪 EXP 与战�
 else if(st.outcome==='win'||st.outcome==='capture_win'){
 if(!st.loot)st.loot=genLoot(st);
 L.push('系统预估经验结算（按世界书跨阶公式）：');
-var pr=expMult(p.job,p.race)*p.lv*p.lv;
-L.push('- '+p.name+'（Lv.'+p.lv+'，升级需 '+pr+'）：'+(p.acted?'+'+calcExp(p,st)+' EXP':'+0 EXP（高阶队友代打，未亲自出手或承担风险）'));
-st.allies.slice(1).forEach(function(a){if(a.active||a.acted){if(/炼金傀儡|魔导偶/.test((a.race||'')+' '+(a.name||'')))L.push('- 参战造物 ['+a.name+']（Lv.'+a.lv+'）：+0 EXP（炼金造物不通过战斗升级，须由魔导技师改造升阶）');else if(a.hp===0)L.push('- 参战伙伴 ['+a.name+']（Lv.'+a.lv+'）：+0 EXP（战斗中生命归零重伤倒地，强制无经验并休养3天）');else L.push('- 参战伙伴 ['+a.name+']（Lv.'+a.lv+'，升级需 '+(expMult(a.job,a.race)*a.lv*a.lv)+'）：+'+calcExp(a,st)+' EXP');}});
+var pr=expMult(p.job,p.race)*p.lv*p.lv,pGain=p.acted?calcExp(p,st):0;
+L.push('- '+p.name+'（Lv.'+p.lv+'，升级需 '+pr+'）：'+(p.acted?'+'+pGain+' EXP':'+0 EXP（高阶队友代打，未亲自出手或承担风险）'));
+var lvHints=[];
+var pHint=buildLevelUpHintLine(p,pGain,true);if(pHint)lvHints.push(pHint);
+st.allies.slice(1).forEach(function(a){if(a.active||a.acted){if(/炼金傀儡|魔导偶/.test((a.race||'')+' '+(a.name||'')))L.push('- 参战造物 ['+a.name+']（Lv.'+a.lv+'）：+0 EXP（炼金造物不通过战斗升级，须由魔导技师改造升阶）');else if(a.hp===0)L.push('- 参战伙伴 ['+a.name+']（Lv.'+a.lv+'）：+0 EXP（战斗中生命归零重伤倒地，强制无经验并休养3天）');else{var aGain=calcExp(a,st);L.push('- 参战伙伴 ['+a.name+']（Lv.'+a.lv+'，升级需 '+(expMult(a.job,a.race)*a.lv*a.lv)+'）：+'+aGain+' EXP');var aHint=buildLevelUpHintLine(a,aGain,false);if(aHint)lvHints.push(aHint);}}});
+if(lvHints.length)L.push('🎓 【升级领悟 · 里程碑技能领悟提醒（请严格同步至 /等级 /经验 /升级所需 /生命 /魔力 与 /技能）】：\n'+lvHints.join('\n'));
 var ms=(st.loot.gold?st.loot.gold+'金':'')+(st.loot.silver?(st.loot.gold?' ':'')+st.loot.silver+'银':'');
 if(ms||st.loot.items.length){L.push('战利品自动结算（请严格同步至 /财富 与 /随身物品）：');if(ms)L.push('- 缴获货币：+'+ms);if(st.loot.items.length)L.push('- 搜刮素材与道具：'+st.loot.items.join('、'));}
 }
@@ -2521,7 +2709,7 @@ function tryReloadRawBattle(){
   var bm=String(txt||'').match(/\[BattleStart\]([\s\S]*?)\[\/BattleStart\]/i);
   var nextRaw=bm?bm[1].trim():raw;
   var np=parseBattle(nextRaw);
-  if((np.enemies&&np.enemies.length)||np.enemyLegion){raw=nextRaw;ps=np;st=initSt(mesId,np,nextRaw);save();render();return true;}
+  if((np.enemies&&np.enemies.length)||np.enemyLegion){rollbackBattleProf(st);raw=nextRaw;ps=np;st=initSt(mesId,np,nextRaw);save();render();return true;}
   return false;
 }
 if((!st.enemies||!st.enemies.length)&&!st.enemyLegion){[500,1500,3000].forEach(function(ms){setTimeout(function(){if((!st.enemies||!st.enemies.length)&&!st.enemyLegion)tryReloadRawBattle();},ms);});}
@@ -2783,7 +2971,7 @@ if(Math.abs(_curBtSc-1)>0.005)_btReqResize();
 el.onclick=function(ev){
 var te=ev.target.closest('[data-act]');if(!te)return;var act=te.getAttribute('data-act');
 if(act==='reload-raw'){tryReloadRawBattle();return;}
-if(act==='reset'){try{topWin.localStorage.removeItem(key);}catch(e){}st=initSt(mesId,parseBattle(raw),raw);render();return;}
+if(act==='reset'){var _hadProf=!!(st&&((st.profBase&&Object.keys(st.profBase).length)||(st.profGains&&Object.keys(st.profGains).length)));rollbackBattleProf(st);try{topWin.localStorage.removeItem(key);}catch(e){}st=initSt(mesId,parseBattle(raw),raw);if(_hadProf)st.logs.push('↺ 已重置本场战斗，并精确回滚本战累计的技能熟练度。');save();render();return;}
 if(act==='toggle-replay'){st.includeReplay=(st.includeReplay===false);commit();return;}
 if(act==='fill-only'||act==='fill-send'){if(!fillBox(mkReport(st),act==='fill-send'))alert('未找到酒馆输入框，请手动复制战果。');return;}
 if(st.ended)return;
