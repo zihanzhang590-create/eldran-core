@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.10",
-  "tag": "v7.7.10",
+  "version": "7.8.0",
+  "tag": "v7.8.0",
   "updated_at": "2026-12-30",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 93,
-    "data_v": "7710",
-    "prose_v": "7710",
+    "core_ver": 94,
+    "data_v": "7800",
+    "prose_v": "7800",
     "battle_ver": "3.17.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.10完整版",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.8.0完整版",
     "worldbook_entries": 653,
     "worldbook_max_uid": 652,
     "total_location_images": 509,
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": true,
       "size": 984893,
-      "sha256": "0ee2aaa1d05549a91089ffcda2b32eb0e1f990f39e80084e9b3a889d1e272d9c",
-      "bytes": 984893
+      "sha256": "984c2f0094cc3ee1298aba52d2eb83e34c45b7d65f200e759fd384b65cccece7",
+      "bytes": 1005108
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": true,
       "size": 268757,
-      "sha256": "35d4fe2f5b60e8cb0d3bb014fb10f24e9b9dfb348f28b4c0f07a2ec1af9456ca",
-      "bytes": 268757
+      "sha256": "e6b5af26970224f2989f08c688b2dcbba2d69ef92d8ba90a80f4d895d0daff34",
+      "bytes": 271323
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": true,
       "size": 459016,
-      "sha256": "0f83683f2636abcff51d85596e8e277f5593073e43b74f73c21cbb6f92f2c5d9",
-      "bytes": 459016
+      "sha256": "5b9b48d80935c8fc172f44bdff033197774e3d1784f31ef9a11bb563092d3484",
+      "bytes": 464795
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": true,
       "size": 376555,
-      "sha256": "c2000d73c5975aec8fc6426c832e7e5479fc1fe9861150befe78f1fbc638307c",
-      "bytes": 376555
+      "sha256": "0c4f1e06b56de048756c7d4f335bf2c59e610ae59bf3bfccf49af5a11a7f284e",
+      "bytes": 376551
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": true,
       "size": 397581,
-      "sha256": "364d72f43fa652ec31e318f161c261971fe4042f988e0df56f2523e4dbc61655",
-      "bytes": 397581
+      "sha256": "785186078b1fd278eac059dde60f29d528d13744b4bd4967325e3596ac66b346",
+      "bytes": 397576
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": true,
       "size": 13947,
-      "sha256": "1d284543bb75a19955a1494d0d64f9c3e938df3a3cb6e4533b4acba19ffec634",
-      "bytes": 13947
+      "sha256": "fbc83f1288f4063a2ed7ddcb57a04391b255f41524145090803180d53c97a9ae",
+      "bytes": 21456
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.10",
+      "ver": "7.8.0",
       "auto_update": false,
       "prompt_user": true,
       "size": 2400714,
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.8.0",
+      "date": "2026-12-30",
+      "summary": "全卡「黑金锐锋」UI 视觉大一统 + 根治 TT 关闭聊天再继续聊天状态栏无法显示 BUG（零正则改动 · ver 94）：① 根治 TT/SillyTavern 关聊重进后 #chat 重建观察器死锁、样式/悬浮球未自愈、繁体卡名与重进空窗拦截、事件大小写错配，并新增 ctx.chat / MVU stat_data 状态栏兜底恢复与「重新处理变量」原地重绘捕获；② 状态栏主卡升级四角鎏金角花、25%刻度高光血/蓝/经验条与折叠胶囊左缘色锋；③ 政务/工坊/地牢/航海总弹窗统一 3px 锐角金框＋领地设施状态左锋条＋地牢三幕进度节点＋远洋遇险率仪表条；④ 第 0 楼开局铭刻升级鎏金角框与 12 套阵营色竖锋卡片；⑤ 双环暗金悬浮 BGM 球（播放态金芒律动）＋手札弹窗与抵达/系统提示条全面统一，三皮肤与 PC/手机全适配"
+    },
     {
       "ver": "7.7.10",
       "date": "2026-12-30",
