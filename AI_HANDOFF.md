@@ -1,20 +1,27 @@
-# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.8.1 · 2026-12-30）
+# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.8.2 · 2026-12-30）
 
-## 1. 当前线上基线（V7.8.1）
-- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.8.1`）
+## 1. 当前线上基线（V7.8.2）
+- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.8.2`）
 - **版本号与热更元数据**：
-  - `version: "7.8.1"` ｜ `tag: "v7.8.1"` ｜ `core_ver: 95` ｜ `data_v: "7810"` ｜ `prose_v: "7810"` ｜ `battle_ver: "3.17.1"` ｜ `min_shell_ver: 67`
+  - `version: "7.8.2"` ｜ `tag: "v7.8.2"` ｜ `core_ver: 96` ｜ `data_v: "7820"` ｜ `prose_v: "7820"` ｜ `battle_ver: "3.17.2"` ｜ `min_shell_ver: 67`
   - **零正则结构改动铁律**：26 条正则结构绝不增删改名，保持 `min_shell_ver: 67`，存量热更底包玩家刷新酒馆即可自动无痛升级（无需重导 PNG）。
   - **PNG 内置世界书防递归铁律**：导出 PNG 时 `character_book.entries[*].extensions` 必须同时写入下划线 `prevent_recursion: true`（及 `UID 531` 的 `exclude_recursion: true`）与驼峰兼容字段，严防 SillyTavern `convertCharacterBook` 导入后关闭防递归。
 - **核心体量**：
   - **世界书**：`worldbook.json`（**653 条**，UID `0–652`；常驻 7 条含玩家档案 `UID 121` 与防重名防火墙 `UID 531`）
-  - **具名 NPC 与四画风立绘**：**335 位具名 NPC（334 位已实装 1,918 张立绘；新增 `UID 652` 苏凝雪立绘暂留待后续 DSH 精绘）**
-    - 四画风：`💎 RM 精绘` / `🌟 NAI 5·B(自己)` / `✨ NAI 5·A` / `🎨 NAI 4.5`（32 位男性与 8 只亚龙切 RM 自动回落 5·B；苏茜 6 图、三红娘 5 图及 12 位纯人外各 4 图经 `eldran-assets-8` + `eldran-assets-7` 通道全画风零裂图展示）
+  - **具名 NPC 与四画风立绘**：**335 位具名 NPC（334 位已实装 1,920 张立绘；新增 `UID 652` 苏凝雪立绘暂留待后续 DSH 精绘）**
+    - 四画风：`💎 RM 精绘` / `🌟 NAI 5·B(自己)` / `✨ NAI 5·A` / `🎨 NAI 4.5`（32 位男性与 8 只亚龙切 RM 自动回落 5·B；苏茜 6 图、三红娘 5 图、莎拉 9 图及 12 位纯人外各 4 图经 `eldran-assets-8` + `eldran-assets-7` 通道全画风零裂图展示）
   - **场景、地图与音乐**：**509 张实景 + 18 张岁时庆典大景 + 4 张 1600×900 高清底图 + 7 首 BGM**（艾大陆重绘版图 / 镜海白城维涅齐亚 / 世界总览海图 / 炽渊炼狱红黑底图；7 首 BGM 默认开启加权智能切歌）
   - **种族与职业**：62 种族 / 81 可选血脉 / 6 常规职业 × 19 标准分支 + 龙骑士/圣·龙骑士 + 龙之子/圣·龙之子 + 亚龙血脉 + 曜角太古真魔（1.8× 独立魔皇阶）+ 炼狱四族（2.0× 六职+三阶狱血技）
   - **八类不动资产**：帝国庄园 / 化外自治领 / 商行 / 舰船 / 独立海湾港口 / 暗夜血堡 / 极北龙巢 / 魔物魔巢 + 栏D 6 大独立门店
 
 ## 2. 最近版本核心改动速记
+- **V7.8.2（2026-12-30）**：
+  - **🕊️ 零触发【故交名录】（`core.js` ver 96 + `worldbook.json` UID 5 · 零正则改动）**：自动扫描 `ctx.chat` 历史 `[StatusPanel]` `在场人物：` 中未入五栏（伴侣/队友/仆从/奴隶/坐骑）的离场 NPC 与最后好感值，状态栏顶栏新增 `🕊️ 故交` 按钮直开黑金锐锋名录弹窗（搜索/重扫/立绘预览/置顶/手改好感/删除/「💬 唤起记忆」）；通过 `setExtensionPrompt('eld_acquaintances_v1', txt, 1, 1, false, 0)`（`scan=false`）及 `TavernHelper.injectPrompts({should_scan:false})` 注入超轻量好感备忘，**0% 二次误触发世界书人物词条**，并接入 `FateVault` 冷备。
+  - **🛡️ 统一游戏周防重刷结算锁（`core.js` + `st.js`）**：新增共享 `topWin.__eldWeekLock`（按游戏周键 `y + '_' + (dayIdx - wi)` 落盘与冷备），全面封堵独立门店「📊 本周结账 / 🌟 本周大客户单」、状态栏周一领钱条「💰 一键领钱」与领地周结算的无限反复刷钱漏洞；跨入口自动联动防重领，移除无限 `↺ 重置提醒` 改为 60 秒二次确认 `↩ 误点撤销`。
+  - **🔧 TRANS-AM 等第三方预设文尾行动选项漏码 & 状态栏吞没自愈（`core.js` + `UID 5`）**：针对 `</ta_choices>[StatusPanel]` 无空行粘连导致 CommonMark 围栏闭合失败、正文末尾露 ```` ```html ```` 并吞没状态栏的问题，在 `UID 5` 增补强空行防粘连铁律，并在 `core.js` 新增 `cleanLeakedFences` 清理孤立漏码与增强 `tryRecoverStatusFromContext` 剥离漏出 `<pre>` 后自动重建状态栏。
+  - **✨ 开局捏人全维实时说明条（`cc.js` + `cc.css`）**：自由捏人界面新增可折叠「📖 8种宝石加成速查」与宝石镶嵌、武/盾/甲附魔铭文、19 标准职业分支、开局技能、先天资质与后天专长的实时效果速览条，选中即现准确数值与机制说明。
+  - **🖼️ 莎拉纯增 2 张新立绘（`eldran-assets-7@131c60c2` + `core.js` · 总立绘 1,920 张）**：无损新增 `portraits/莎拉_ex1.webp`（💎 典藏特写）与 `portraits/莎拉_ex2.webp`（💎 赤刃立绘），不覆盖原有 7 图，莎拉支持 9 图自由切换。
+  - **🐉 龙骑士/圣·龙骑士技能名去枪化（`bt.js` V3.17.2 + `cc.js` + `core.js` + `UID 5/15/180`）**：将原枪矛绑定技能名统一升级为全兵器自适应命名（`龙锋破阵突 / 圣焰龙锋破阵 / 龙炎疾风破 / 双龙贯天终焉破 / 弑龙星陨贯心破 / 白荆棘圣陨灭龙破`），底层正则与键名 100% 兼容老存档旧枪名。
 - **V7.8.1（2026-12-30）**：
   - **战斗面板 V3.17.1【专长】奥术超魔三连修 + 窄屏技能熟练度徽章防截断（`bt.js` V3.17.1 + `core.js` ver 95 · 零正则改动）**：
     - ① **封堵物理平A/战技白嫖超魔穿盾破免漏洞**：新增统一判定 `isSpellSkill` / `isArcaneMetaSkill`，`calcDmg`（`_metaHit`）与 `hitUnit`（`bypassSh`）全面校验 `isArcaneMetaSkill`，物理战技与纯治疗/护盾/辅助技不再白嫖穿盾/破免，也不再误耗 `metaOn`（`⚡超魔ON` 保留给下一记进攻法术）；
@@ -106,10 +113,11 @@
   - V7.3.0 帝都七圣庄园 14 昼夜实景：`bc733588db1498cfa39e9400596be5258af57908`
 - **`zihanzhang590-create/eldran-assets-5`**（V7.4.0 34 新 NPC 170 张立绘）：`f1a3af630641ae870006e0a680cb84c4f208d19a`
 - **`zihanzhang590-create/eldran-assets-6`**（V7.4.0 246 旧女 RM+自己 492 张）：`72a63eaf20691b65a43b90fc6fc6cfd9e078103d`
-- **`zihanzhang590-create/eldran-assets-7`**（活跃仓 · 约 10.9 MB）：
+- **`zihanzhang590-create/eldran-assets-7`**（活跃仓 · 约 11.1 MB）：
   - V7.6.0 48 张昼夜实景（18 细分地标昼夜+12 旧地标夜景）：`308e41167b88cd67faf258a3a82955b445c23463`
   - V7.7.0 苏茜(×2)与三红娘(×1)立绘 + 3 首新 BGM（含全部 48 实景）：`6ace9bdfb00088d9a871beca5900426ae8461ecd`
   - V7.7.5 首楼实机高清展示图（`showcase/battle_panel.png` + `showcase/fishing_panel.png`）：`cd665d3d1915cf74e1c43c21a209bde7da097ec9`
+  - V7.8.2 莎拉典藏增补立绘 2 张（`portraits/莎拉_ex1.webp` + `portraits/莎拉_ex2.webp`）：`131c60c2597930c169459f3b8ebc5430c6f26da4`
 - **`zihanzhang590-create/eldran-assets-8`**（V7.7.5 14 NPC 双画风 56 张立绘 · 约 4.4 MB）：`09a7766128f68f2ad589f5b947ea2c2576da8b97`（`portraits_rm/` 30 张含三红娘精修×2+原稿×2 + `portraits_ziji/` 26 张）
 - （后续新大陆大更新素材可继续向 `eldran-assets-7` 或 `eldran-assets-8` 追加至 ~45MB 上限后再开新仓，永远锁 40 位 SHA！）
 

@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.8.1",
-  "tag": "v7.8.1",
+  "version": "7.8.2",
+  "tag": "v7.8.2",
   "updated_at": "2026-12-30",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 95,
-    "data_v": "7810",
-    "prose_v": "7810",
-    "battle_ver": "3.17.1",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.8.1完整版",
+    "core_ver": 96,
+    "data_v": "7820",
+    "prose_v": "7820",
+    "battle_ver": "3.17.2",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.8.2完整版",
     "worldbook_entries": 653,
     "worldbook_max_uid": 652,
     "total_location_images": 509,
@@ -20,7 +20,7 @@
     ],
     "preserve_user_min_uid": 9000,
     "total_portrait_chars": 334,
-    "total_portrait_images": 1918,
+    "total_portrait_images": 1920,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": true,
-      "size": 901817,
-      "sha256": "280bd0aef3672896cacec0f0e1cfd9762c22de4d7f4930bba3085bb155f6fa75",
-      "bytes": 1006004
+      "size": 927278,
+      "sha256": "9e4d47ff21db9aca733024227741dc2b2db0bab29b3635bfd98cbd091b24fc5b",
+      "bytes": 1032745
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": true,
-      "size": 189408,
-      "sha256": "b2e40862117f7cf9970bed86ca30e03fb32a63df3a90f2ac0bc43af8c32157ca",
-      "bytes": 272926
+      "size": 191063,
+      "sha256": "e7f78832cbcb293d93bf701ef59b4110e3804d59f2e6ef1f6f8998091602af2b",
+      "bytes": 275897
     },
     "st": {
       "file": "st.js",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": true,
-      "size": 375558,
-      "sha256": "bd93c51309809e98f65deb33de90bd50a24b41df21fcf1f00321886cf616318b",
-      "bytes": 464795
+      "size": 378029,
+      "sha256": "bd5d9e5d588a070f75a81644114f694bb641b74bb3d728bf3001ff1971d9e94b",
+      "bytes": 467590
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": true,
-      "size": 319336,
-      "sha256": "e4c49c5a1efbf11380d04490ba32ff172c5e9b68b1b80b306dad67453ae0ae1d",
-      "bytes": 377964
+      "size": 319591,
+      "sha256": "459bc6ac7b10eab98f6fa70a8d4752807600dff0f2bf0e0b522f22ca25ec5257",
+      "bytes": 378369
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": true,
-      "size": 260579,
-      "sha256": "3448f0af6d31bcaf473a8fb463c3bc53097ba6d53321da1bc58946729b401298",
-      "bytes": 397576
+      "size": 270737,
+      "sha256": "837a5280a66d2246111ecb5aadb4a381eff65845f7d94fc772a408287d10b0b5",
+      "bytes": 413324
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": true,
-      "size": 21456,
-      "sha256": "93bba0ecbaf6397d6eec6345cd17d58812118742568ccf2e70c8572db3b779c6",
-      "bytes": 21456
+      "size": 22657,
+      "sha256": "ab851c2ac1767306b19fa061fd78c4dbba86f24048adeec38fa864f4ab8b79d3",
+      "bytes": 22657
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.8.1",
+      "ver": "7.8.2",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1373591,
-      "sha256": "53fed0f9f3f7edb0fc3de575b398bd2b9f32ff77d89b8c5439decbe0486ec3e7",
-      "bytes": 2400714
+      "size": 1373788,
+      "sha256": "8ce3ee94416cc0ee3bdb4e674418eaacdb3d9d71dbfb4412c01db9d205662332",
+      "bytes": 2401215
     }
   },
   "asset_repos": {
@@ -162,12 +162,18 @@
       "status": "active",
       "locked_commits": {
         "v760_locations_48_subblds_and_nights": "308e41167b88cd67faf258a3a82955b445c23463",
-        "v770_portraits_suxi_sanhong_and_bgm_3": "6ace9bdfb00088d9a871beca5900426ae8461ecd"
+        "v770_portraits_suxi_sanhong_and_bgm_3": "6ace9bdfb00088d9a871beca5900426ae8461ecd",
+        "v782_portraits_sarah_extra_2": "131c60c2597930c169459f3b8ebc5430c6f26da4"
       },
-      "notes": "含 V7.6.0 48 张昼夜实景（18 细分地标昼夜+12 旧地标夜景）、V7.7.0 3 首新 BGM（abyss-lostark/gufeng-yinyou/yunhai-yuezhang）及苏茜(×2)、三红娘(×1) 专属全身立绘，全量锁 40 位 SHA 6ace9bdfb00088d9a871beca5900426ae8461ecd（总仓约 10.9 MB）。"
+      "notes": "含 V7.6.0 48 张昼夜实景（18 细分地标昼夜+12 旧地标夜景）、V7.7.0 3 首新 BGM（abyss-lostark/gufeng-yinyou/yunhai-yuezhang）、苏茜(×2)与三红娘(×1) 专属全身立绘、V7.7.5 展示图及 V7.8.2 莎拉典藏增补立绘(×2: 莎拉_ex1/ex2，锁 131c60c2597930c169459f3b8ebc5430c6f26da4)。"
     }
   },
   "changelog": [
+    {
+      "ver": "7.8.2",
+      "date": "2026-12-30",
+      "summary": "零触发【故交名录】（setExtensionPrompt scan=false 持久化未入五栏离场NPC好感，0%误触发世界书，状态栏顶栏直开＋命途冷备） · 统一游戏周防重刷结算锁（独立门店结账/大客户单、状态栏周一领钱条与领地周结算联动锁止＋60s防误点撤销） · 修复 TRANS-AM 等预设文尾行动选项粘连导致 ```html 漏码与状态栏吞没 · 捏人面板补齐8种宝石速查与宝石/铭文/技能/分支/资质/专长全维实时说明条 · 莎拉纯增2张新立绘（9图切换·全卡1,920立绘） · 龙骑士/圣·龙骑士技能名去枪化全兵器自适应并100%兼容老存档（core.js ver 96 · 战斗 V3.17.2 · 零正则改动）"
+    },
     {
       "ver": "7.8.1",
       "date": "2026-12-30",
