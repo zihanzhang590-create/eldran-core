@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.8.0",
-  "tag": "v7.8.0",
+  "version": "7.8.1",
+  "tag": "v7.8.1",
   "updated_at": "2026-12-30",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 94,
-    "data_v": "7800",
-    "prose_v": "7800",
-    "battle_ver": "3.17.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.8.0完整版",
+    "core_ver": 95,
+    "data_v": "7810",
+    "prose_v": "7810",
+    "battle_ver": "3.17.1",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.8.1完整版",
     "worldbook_entries": 653,
     "worldbook_max_uid": 652,
     "total_location_images": 509,
@@ -39,58 +39,58 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": true,
-      "size": 984893,
-      "sha256": "984c2f0094cc3ee1298aba52d2eb83e34c45b7d65f200e759fd384b65cccece7",
-      "bytes": 1005108
+      "size": 901817,
+      "sha256": "280bd0aef3672896cacec0f0e1cfd9762c22de4d7f4930bba3085bb155f6fa75",
+      "bytes": 1006004
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": true,
-      "size": 268757,
-      "sha256": "e6b5af26970224f2989f08c688b2dcbba2d69ef92d8ba90a80f4d895d0daff34",
-      "bytes": 271323
+      "size": 189408,
+      "sha256": "b2e40862117f7cf9970bed86ca30e03fb32a63df3a90f2ac0bc43af8c32157ca",
+      "bytes": 272926
     },
     "st": {
       "file": "st.js",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": true,
-      "size": 459016,
-      "sha256": "5b9b48d80935c8fc172f44bdff033197774e3d1784f31ef9a11bb563092d3484",
+      "size": 375558,
+      "sha256": "bd93c51309809e98f65deb33de90bd50a24b41df21fcf1f00321886cf616318b",
       "bytes": 464795
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": true,
-      "size": 376555,
-      "sha256": "0c4f1e06b56de048756c7d4f335bf2c59e610ae59bf3bfccf49af5a11a7f284e",
-      "bytes": 376551
+      "size": 319336,
+      "sha256": "e4c49c5a1efbf11380d04490ba32ff172c5e9b68b1b80b306dad67453ae0ae1d",
+      "bytes": 377964
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": true,
-      "size": 397581,
-      "sha256": "785186078b1fd278eac059dde60f29d528d13744b4bd4967325e3596ac66b346",
+      "size": 260579,
+      "sha256": "3448f0af6d31bcaf473a8fb463c3bc53097ba6d53321da1bc58946729b401298",
       "bytes": 397576
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": true,
-      "size": 13947,
-      "sha256": "fbc83f1288f4063a2ed7ddcb57a04391b255f41524145090803180d53c97a9ae",
+      "size": 21456,
+      "sha256": "93bba0ecbaf6397d6eec6345cd17d58812118742568ccf2e70c8572db3b779c6",
       "bytes": 21456
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.8.0",
+      "ver": "7.8.1",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2400714,
+      "size": 1373591,
       "sha256": "53fed0f9f3f7edb0fc3de575b398bd2b9f32ff77d89b8c5439decbe0486ec3e7",
       "bytes": 2400714
     }
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.8.1",
+      "date": "2026-12-30",
+      "summary": "战斗面板 V3.17.1 奥术超魔三连修（封堵物理战技白嫖穿盾破免/法系奥义全接入与群攻溅射覆盖/治疗护盾不误耗）+ 手机窄屏技能熟练度徽章防截断与超魔亮紫⚡MP高亮（core.js ver 95 · 零正则改动）"
+    },
     {
       "ver": "7.8.0",
       "date": "2026-12-30",

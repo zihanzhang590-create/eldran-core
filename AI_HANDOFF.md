@@ -1,9 +1,9 @@
-# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.8.0 · 2026-12-30）
+# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.8.1 · 2026-12-30）
 
-## 1. 当前线上基线（V7.8.0）
-- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.8.0`）
+## 1. 当前线上基线（V7.8.1）
+- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.8.1`）
 - **版本号与热更元数据**：
-  - `version: "7.8.0"` ｜ `tag: "v7.8.0"` ｜ `core_ver: 94` ｜ `data_v: "7800"` ｜ `prose_v: "7800"` ｜ `battle_ver: "3.17.0"` ｜ `min_shell_ver: 67`
+  - `version: "7.8.1"` ｜ `tag: "v7.8.1"` ｜ `core_ver: 95` ｜ `data_v: "7810"` ｜ `prose_v: "7810"` ｜ `battle_ver: "3.17.1"` ｜ `min_shell_ver: 67`
   - **零正则结构改动铁律**：26 条正则结构绝不增删改名，保持 `min_shell_ver: 67`，存量热更底包玩家刷新酒馆即可自动无痛升级（无需重导 PNG）。
   - **PNG 内置世界书防递归铁律**：导出 PNG 时 `character_book.entries[*].extensions` 必须同时写入下划线 `prevent_recursion: true`（及 `UID 531` 的 `exclude_recursion: true`）与驼峰兼容字段，严防 SillyTavern `convertCharacterBook` 导入后关闭防递归。
 - **核心体量**：
@@ -15,6 +15,11 @@
   - **八类不动资产**：帝国庄园 / 化外自治领 / 商行 / 舰船 / 独立海湾港口 / 暗夜血堡 / 极北龙巢 / 魔物魔巢 + 栏D 6 大独立门店
 
 ## 2. 最近版本核心改动速记
+- **V7.8.1（2026-12-30）**：
+  - **战斗面板 V3.17.1【专长】奥术超魔三连修 + 窄屏技能熟练度徽章防截断（`bt.js` V3.17.1 + `core.js` ver 95 · 零正则改动）**：
+    - ① **封堵物理平A/战技白嫖超魔穿盾破免漏洞**：新增统一判定 `isSpellSkill` / `isArcaneMetaSkill`，`calcDmg`（`_metaHit`）与 `hitUnit`（`bypassSh`）全面校验 `isArcaneMetaSkill`，物理战技与纯治疗/护盾/辅助技不再白嫖穿盾/破免，也不再误耗 `metaOn`（`⚡超魔ON` 保留给下一记进攻法术）；
+    - ② **法系【奥义】全面接入超魔 + 修复 AOE 溅射丢超魔**：法师/祭司/咒术师/机械天使（三红娘）/真龙与太古真魔等法系【奥义】（如【三红天穹歼灭辉】【炽阳圣裁天罚锤】【炼狱星火天坠】等）正常吃超魔 `+40% MP / +35% 伤 / 穿盾破免`，并将 `metaOn` 清理移至 AOE 余波结算之后（敌方 AI 同步对齐）；
+    - ③ **手机窄屏熟练度徽章零裁切 + 超魔紫字高亮**：重构技能按钮左侧 flex 布局（`.eld-bt-sk-main` + `.eld-bt-sk-nm`），窄屏仅截断长技能名、熟练度徽章与蓝耗永远完整展示；开启 `⚡超魔ON` 时受加成的进攻法术蓝耗以亮紫粗体 `⚡XXMP` 醒目高亮。
 - **V7.8.0（2026-12-30）**：
   - **根治 TT / SillyTavern「关闭聊天 ➔ 再继续聊天」状态栏无法显示 BUG（`core.js` ver 94 · 零正则改动）**：重构 `ensureChatObserver`（`#chat` 卸载重建自动重绑 + `subtree: true` 同步防回环，捕获 MVU 重新处理变量的 `.mes_text` 原地重绘）；修复 `eventSource` 监听大小写错配并补齐 `chatLoaded` 与 MVU 变量事件；`isCurrentCard()` 兼容繁体 `紅玫瑰與白荊棘` 与重进缓存空窗；`ensureStatusCss()` 与悬浮球支持关聊清理后瞬间自愈；新增 `tryRecoverStatusFromContext()` 从 `ctx.chat` / MVU `stat_data` 兜底恢复状态栏。
   - **全卡「黑金锐锋」UI 视觉大一统（`core.js` ver 94 + `st.js` + `cc.css` · 零正则改动）**：
