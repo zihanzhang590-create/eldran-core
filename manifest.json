@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.7.9",
-  "tag": "v7.7.9",
-  "updated_at": "2026-12-29",
+  "version": "7.7.10",
+  "tag": "v7.7.10",
+  "updated_at": "2026-12-30",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 92,
-    "data_v": "7790",
-    "prose_v": "7790",
+    "core_ver": 93,
+    "data_v": "7710",
+    "prose_v": "7710",
     "battle_ver": "3.17.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.9完整版",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.7.10完整版",
     "worldbook_entries": 653,
     "worldbook_max_uid": 652,
     "total_location_images": 509,
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": true,
-      "size": 978465,
-      "sha256": "791e446847899e85f0c45a7c1c3b3b6541a04949459666e9c2725370a1e53855",
-      "bytes": 978465
+      "size": 984893,
+      "sha256": "0ee2aaa1d05549a91089ffcda2b32eb0e1f990f39e80084e9b3a889d1e272d9c",
+      "bytes": 984893
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": true,
-      "size": 268141,
-      "sha256": "909037ca627ea93cde72d50d82531d930e8c12ca7ea9d43ee2e949714eb0b18d",
-      "bytes": 268141
+      "size": 268757,
+      "sha256": "35d4fe2f5b60e8cb0d3bb014fb10f24e9b9dfb348f28b4c0f07a2ec1af9456ca",
+      "bytes": 268757
     },
     "st": {
       "file": "st.js",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": true,
-      "size": 459013,
-      "sha256": "dd87ddeab316beca04d480c33f3626e652c53ba69404e01141ce31a6710bcbd7",
-      "bytes": 459013
+      "size": 459016,
+      "sha256": "0f83683f2636abcff51d85596e8e277f5593073e43b74f73c21cbb6f92f2c5d9",
+      "bytes": 459016
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": true,
-      "size": 376553,
-      "sha256": "906f6e1ab63a8b467e6e991261c1e22f28c666a0582a7cb40842d328af9c762b",
-      "bytes": 376553
+      "size": 376555,
+      "sha256": "c2000d73c5975aec8fc6426c832e7e5479fc1fe9861150befe78f1fbc638307c",
+      "bytes": 376555
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": true,
-      "size": 397576,
-      "sha256": "d0249682e88c64f465d565b460b6640356e601d23fefe3e68d75e59e6ace97c4",
-      "bytes": 397576
+      "size": 397581,
+      "sha256": "364d72f43fa652ec31e318f161c261971fe4042f988e0df56f2523e4dbc61655",
+      "bytes": 397581
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": true,
-      "size": 13946,
-      "sha256": "b10a579ef275700c8bc5ff4ce73a8bf29b48ff7143234b0bfef8dbb597e11095",
-      "bytes": 13946
+      "size": 13947,
+      "sha256": "1d284543bb75a19955a1494d0d64f9c3e938df3a3cb6e4533b4acba19ffec634",
+      "bytes": 13947
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.7.9",
+      "ver": "7.7.10",
       "auto_update": false,
       "prompt_user": true,
       "size": 2400714,
@@ -168,6 +168,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.7.10",
+      "date": "2026-12-30",
+      "summary": "文末变量更新提示美化：core.js 新增运行时单行西幻铭印增强器（零改动 26 条正则），将每轮文末「（本轮变量已更新）」自动渲染为严格单行的细金双翼「✦ 命途星盘已铭刻 ✦」（完美兼容黑金/霜雪/绯红三皮肤与 PC/手机三态，新旧楼层及简繁体通用，ver 93）"
+    },
     {
       "ver": "7.7.9",
       "date": "2026-12-29",
