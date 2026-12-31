@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.9.0",
-  "tag": "v7.9.0",
+  "version": "7.9.1",
+  "tag": "v7.9.1",
   "updated_at": "2026-12-31",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 97,
-    "data_v": "7900",
-    "prose_v": "7900",
-    "battle_ver": "3.18.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.9.0完整版",
+    "core_ver": 98,
+    "data_v": "7910",
+    "prose_v": "7910",
+    "battle_ver": "3.18.1",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.9.1完整版",
     "worldbook_entries": 653,
     "worldbook_max_uid": 652,
     "total_location_images": 509,
@@ -39,47 +39,47 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": true,
-      "size": 942070,
-      "sha256": "9e872450cc17e8001a3fe3c264bc08633600a90333b28a4750c727c82eba56fd",
-      "bytes": 1049460
+      "size": 948541,
+      "sha256": "4b658db1498103b3cc3e411ecd83d2806ab686ac7c2010534801af61788433d8",
+      "bytes": 1056229
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": true,
-      "size": 191963,
-      "sha256": "a81ad1e5121d1f612109509d636b2e447065d61fe58dcbd6b8eba254a1853a00",
-      "bytes": 277849
+      "size": 192844,
+      "sha256": "9a67248a9bdc86d2035618fe4a00510282553182f7dbe3c918ba39c7bfd2f556",
+      "bytes": 279546
     },
     "st": {
       "file": "st.js",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": true,
-      "size": 402410,
-      "sha256": "82b80368ec746930bff96486c142043b1f6d276a9cffbba2b1ee5e410420fc14",
-      "bytes": 497436
+      "size": 403881,
+      "sha256": "1ce2db5b59b922c11cd8c7df3e27056714a9e4482e5168e2b5a19ce965f4abae",
+      "bytes": 499219
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": true,
-      "size": 332689,
-      "sha256": "420474f5d4e819d31936609a1591f0f7ab05791bf89740284aa37befe6e69768",
-      "bytes": 393542
+      "size": 333016,
+      "sha256": "37cd9ac345a43b853d85e815de0cd1f94916dbd8391914225c595e0774f6d6d5",
+      "bytes": 393933
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": true,
-      "size": 272623,
-      "sha256": "bbb929ed2c6f7b759b5a2574fb51625dda07f1732ed7aa061c377a54c258a1ff",
-      "bytes": 416829
+      "size": 273482,
+      "sha256": "0bbeb5720fb8a54217a0e1c5e23a3d26ae443b361722e2a832d371b162ba549f",
+      "bytes": 417839
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": true,
       "size": 22657,
       "sha256": "ab851c2ac1767306b19fa061fd78c4dbba86f24048adeec38fa864f4ab8b79d3",
@@ -87,12 +87,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.9.0",
+      "ver": "7.9.1",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1388232,
-      "sha256": "a14486a9ee8ccaf12c384d42072c3699137d9c71ffcd90b05fc045e027039f0e",
-      "bytes": 2441528
+      "size": 1389732,
+      "sha256": "613144a0ad2ab76adbd83a50a80be24eb8d67ae40dffdea4f6baf147b4cea357",
+      "bytes": 2445321
     }
   },
   "asset_repos": {
@@ -169,6 +169,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.9.1",
+      "date": "2026-12-31",
+      "summary": "五大线上热修：修复手机端「故交名录」弹窗顶出屏幕顶部 · 修复主角战败死亡后点击「🔥残魂坠入炼狱」被 st.ended 拦截无反应 · 根治行囊物品存入私库因关窗自动回滚而被吞 · 统一 UID 5 `/随身物品` 唯一键名防记忆变量污染并全模块双向兼容 · 根治预设思维链提及 `[BattleStart]` 贪婪吞没正文与状态栏（自动还原被吞正文与状态栏） · 新增开局捏人/手札一键切换「🔄 额外模型解析模式」（停用正文读 UID 5 省 ~4,600 Token，前端纯 MVU 自动渲染黑金锐锋状态栏） · 精简补齐人族白荆棘教廷「一约六相」信仰（UID 219）与人龙五重信仰死结（UID 190），0 常驻 Token 增量（core.js ver 98 · 战斗 V3.18.1 · 零正则改动）"
+    },
     {
       "ver": "7.9.0",
       "date": "2026-12-31",

@@ -1,4 +1,4 @@
-/* @eld-ver:7.9.0 */
+/* @eld-ver:7.9.1 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=document,topDoc=topWin.document||document;
@@ -988,7 +988,7 @@ else if(k==='专长')r.专长=(!v||v==='无'||v==='空')?[]:v.split(/[、,，;�
 else if(k==='副职')r.副职=(!v||v==='无'||v==='空')?[]:v.split(/[、,，;；]/).map(function(s){return s.trim();}).filter(Boolean);
 else if(k==='不动资产'){r.不动资产=(!v||v==='无'||v==='空')?[]:v.split(/[;；]/).map(function(s){return s.trim();}).filter(Boolean);}
 else if(k==='灵体'){r.灵体=(!v||v==='无'||v==='空')?[]:v.split(/[;；]/).map(function(s){return s.trim();}).filter(Boolean);}
-else if(k==='行囊'){var bg=[];if(v&&v!=='空'&&v!=='无')v.split(/[、,，]/).forEach(function(it){it=it.trim();if(!it)return;var q=it.match(/^(.+?)\s*[×xX*]\s*(\d+)$/);if(q){for(var c=0;c<Math.min(99,parseInt(q[2],10)||1);c++)bg.push(q[1].trim());}else bg.push(it);});r.随身物品=bg;}
+else if(k==='行囊'||k==='随身物品'||k==='背包'){var bg=[];if(v&&v!=='空'&&v!=='无')v.split(/[、,，]/).forEach(function(it){it=it.trim();if(!it)return;var q=it.match(/^(.+?)\s*[×xX*]\s*(\d+)$/);if(q){for(var c=0;c<Math.min(99,parseInt(q[2],10)||1);c++)bg.push(q[1].trim());}else bg.push(it);});r.随身物品=bg;}
 else if(/^(?:伴侣|队友|仆从|血仆|供血仆|影侍|灵侍|属从|眷属|奴隶|血奴|梦奴|死仆|押犯|俘虏|坐骑|夜兽|梦兽|骨兽|眷兽)$/.test(k)){var rk=k==='伴侣'?'伴侣':(k==='眷属'?'队友':/^(?:仆从|血仆|供血仆|影侍|灵侍|属从)$/.test(k)?'仆从':/^(?:奴隶|血奴|梦奴|死仆|押犯|俘虏)$/.test(k)?'奴隶':/^(?:坐骑|夜兽|梦兽|骨兽|眷兽)$/.test(k)?'坐骑':'队友');if(!v||v==='无'||v==='空')r[rk]=[];else{var a=v.match(/[^;；\n{}]+\{[^}]+\}/g);r[rk]=(a&&a.length)?a.map(function(s){return s.trim();}):[];}}
 });
 return typeof r.等级!=='undefined'?r:null;
@@ -3113,6 +3113,14 @@ if(act==='reload-raw'){tryReloadRawBattle();return;}
 if(act==='reset'){var _hadProf=!!(st&&((st.profBase&&Object.keys(st.profBase).length)||(st.profGains&&Object.keys(st.profGains).length)));rollbackBattleProf(st);try{topWin.localStorage.removeItem(key);}catch(e){}st=initSt(mesId,parseBattle(raw),raw);if(_hadProf)st.logs.push('↺ 已重置本场战斗，并精确回滚本战累计的技能熟练度。');save();render();return;}
 if(act==='toggle-replay'){st.includeReplay=(st.includeReplay===false);commit();return;}
 if(act==='fill-only'||act==='fill-send'){if(!fillBox(mkReport(st),act==='fill-send'))alert('未找到酒馆输入框，请手动复制战果。');return;}
+if(act==='inferno-descent'){
+var pNameD=(st.allies&&st.allies[0]&&st.allies[0].name)||'旅者';
+var pSpD=(st.allies&&st.allies[0]&&Array.isArray(st.allies[0].spirits)&&st.allies[0].spirits.length)?st.allies[0].spirits.map(function(x){return x.name||x;}).join('、'):'无';
+var desTxt=mkReport(st)+'\n\n【🔥 死亡坠狱 · 魂归炽渊炼狱】'+pNameD+' 在死斗中生命归零，选择不读档——残魂被地核赤渊的位面引力拖入里世界【炽渊炼狱 · 暗砂渡口（魂灯镇）】！\n- 规则确认（2A+4A）：随身装备与随身物品随魂带入，状态栏挂载【残魂虚弱】（直到破界还阳或在灰烬熔炉重塑狱裔之躯后解除）；表界活体同伴留守原处等待/寻救，唯独缔结【终生真契】的灵体（'+pSpD+'）随灵魂一同坠入炼狱！\n- 请顺势描写残魂坠落墨黑灰河岸、在暗绯与惨白引魂提灯雾中苏醒并遇见灰河摆渡少女【烬灯】或往生账房大执事【冥织】的开篇，并将 /所在地 更新为「炽渊炼狱·暗砂渡口」、/生命 设为 30% 残魂态、/状态 加入「残魂虚弱」。';
+if(!fillBox(desTxt,true))alert('未找到酒馆输入框，请手动复制坠狱指令。');
+else{st.logs.push('🔥 【残魂坠狱指令已发送】魂归炽渊炼狱 · 暗砂渡口！');commit();}
+return;
+}
 if(st.ended)return;
 if(act==='lock'){var f=st.enemies.find(function(e){return e.id===te.getAttribute('data-id')&&e.status==='alive'&&e.hp>0;});if(f){st.lockId=f.id;commit();}return;}
 if(act==='lock-legion'){if(st.enemyLegion&&st.enemyLegion.count>0){st.lockId='enemy_legion';commit();}return;}
@@ -3191,13 +3199,7 @@ imA.mp-=15;imA.infernoFormUsed=true;imA.infernoFormT=3;imA.stun=false;imA.slowed
 st.logs.push('🔥 【赤曜真魔解放】['+imA.name+'] 黑曜魔角与魔尾爆燃太古赤金真火！3 回合内全伤 +28%、噬魂吸血翻倍至 16%、暴击 +12% 且免疫常规控制！');
 commit();return;
 }
-if(act==='inferno-descent'){
-var pNameD=(st.allies&&st.allies[0]&&st.allies[0].name)||'旅者';
-var pSpD=(st.allies&&st.allies[0]&&Array.isArray(st.allies[0].spirits)&&st.allies[0].spirits.length)?st.allies[0].spirits.map(function(x){return x.name||x;}).join('、'):'无';
-var desTxt=mkReport(st)+'\n\n【🔥 死亡坠狱 · 魂归炽渊炼狱】'+pNameD+' 在死斗中生命归零，选择不读档——残魂被地核赤渊的位面引力拖入里世界【炽渊炼狱 · 暗砂渡口（魂灯镇）】！\n- 规则确认（2A+4A）：随身装备与行囊随魂带入，状态栏挂载【残魂虚弱】（直到破界还阳或在灰烬熔炉重塑狱裔之躯后解除）；表界活体同伴留守原处等待/寻救，唯独缔结【终生真契】的灵体（'+pSpD+'）随灵魂一同坠入炼狱！\n- 请顺势描写残魂坠落墨黑灰河岸、在暗绯与惨白引魂提灯雾中苏醒并遇见灰河摆渡少女【烬灯】或往生账房大执事【冥织】的开篇，并将 /所在地 更新为「炽渊炼狱·暗砂渡口」、/生命 设为 30% 残魂态、/状态 加入「残魂虚弱」。';
-if(!fillBox(desTxt,true))alert('未找到酒馆输入框，请手动复制坠狱指令。');
-return;
-}
+
 if(act==='dk-manifest'){
 var dkA=getCurActor(),dkBj=baseJob(dkA.job||'');
 var _isDcB=(dkBj==='龙之子'||dkBj==='圣·龙之子');
@@ -3454,6 +3456,8 @@ function hash(s){var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i
 var rawEl=doc.getElementById('eld-bt-raw'),rootEl=doc.getElementById('eld-bt-root');
 if(!rawEl||!rootEl)return;
 var raw=(rawEl.value||rawEl.textContent||'').trim();
+if(raw.indexOf('[BattleStart]')!==-1){var _liB=raw.lastIndexOf('[BattleStart]');if(_liB>=0)raw=raw.slice(_liB+13).replace(/\[\/BattleStart\][\s\S]*$/i,'').trim();}
+if(/<\/think>/i.test(raw)){raw=raw.replace(/^[\s\S]*?<\/think>/i,'').trim();}
 var mesId=-1;
 try{var ctx=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();if(ctx&&Array.isArray(ctx.chat))mesId=ctx.chat.length-1;}catch(e){}
 try{window.parent.postMessage({type:'eld_bt_bgm',active:true},'*');}catch(_e){}renderUI(rootEl,'eld_bt_v18_'+mesId+'_'+hash(raw),raw,mesId);
