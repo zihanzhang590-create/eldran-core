@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.11.0",
-  "tag": "v7.11.0",
+  "version": "7.12.0",
+  "tag": "v7.12.0",
   "updated_at": "2026-12-31",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 101,
-    "data_v": "7110",
-    "prose_v": "7110",
-    "battle_ver": "3.19.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.11.0完整版",
+    "core_ver": 102,
+    "data_v": "7120",
+    "prose_v": "7120",
+    "battle_ver": "3.20.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.12.0完整版",
     "worldbook_entries": 659,
     "worldbook_max_uid": 658,
     "total_location_images": 509,
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": true,
-      "size": 987158,
-      "sha256": "220d36f55c178fbd9f2fe8e6140a67a7f33b429d4b2a7e0005ecd6977350c70f",
-      "bytes": 1096833
+      "size": 1004627,
+      "sha256": "983bf42b0af84ac801ab0772a46d9515bed71d36f5a3eed498540807b706c99d",
+      "bytes": 1114903
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": true,
-      "size": 195281,
-      "sha256": "5fd132e614b873c2298aa5d4d8d5c03fc9e6def2d189479782989010b2e3cd42",
-      "bytes": 284314
+      "size": 196309,
+      "sha256": "8b50c9d4146592a763d0deff8e9c845e7ef28bb69a07b0efe09fa2ab692337da",
+      "bytes": 286375
     },
     "st": {
       "file": "st.js",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": true,
-      "size": 429789,
-      "sha256": "cf347a78d83732f31b6187ac86c8e3b3abcaa256934c41ab5b899041e66f77b5",
-      "bytes": 532653
+      "size": 437078,
+      "sha256": "a2323f44ab4b1f8663c5c2b0004ce50c073656ab523ddc9cf40c4e7357dece63",
+      "bytes": 540293
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": true,
-      "size": 334029,
-      "sha256": "e0e2a2835daa3dc8b6b8ca256d2a15f594c4387049b3eed0bb2fb4c2a962966b",
-      "bytes": 394974
+      "size": 341671,
+      "sha256": "c71a7940247dff44bdf6720d6178d81d54edc80ad4bdc0910ef2fb86581d6f9b",
+      "bytes": 403057
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": true,
-      "size": 273487,
-      "sha256": "2e04b9dcd32ad6555873645b6bb1f177077fad5e478c45a620baed76ebca1d07",
-      "bytes": 417844
+      "size": 274245,
+      "sha256": "7edc6e980ef0602298b6dd8e669d4387401a16b52010ff333c12886d936c054d",
+      "bytes": 418602
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": true,
       "size": 22658,
-      "sha256": "76826ed437271cb1890d4c9eadb0f2e6772b1b385705952ec421612c2bb9d12f",
+      "sha256": "fbca87192a0ffbcc48b05354b306db3c428ed7105cf43fc3d33440618807d21c",
       "bytes": 22658
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.11.0",
+      "ver": "7.12.0",
       "auto_update": false,
       "prompt_user": true,
       "size": 1407350,
@@ -170,6 +170,17 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.12.0",
+      "date": "2026-12-31",
+      "summary": "全卡沉浸美学与交互 8 连升级（手机 2×4 黑金指令盘 · 状态栏极简模式/隐马铠/彩色声望 · 对话卡锁脸+好感心标 · 战斗 V3.20.0 飘字震屏+Buff胶囊 · 实景天气粒子 · 正文字号行距首字下沉 · 立绘收藏夹与 RM vs 自己双画风对比 · 弹窗固定底栏发送条）＋ 战斗面板捏人姓名透传修复（零正则改动）",
+      "highlights": [
+        "🔧 战斗面板自定义姓名修复（bt.js V3.20.0 + cc.js + core.js）：彻底解决战斗面板只显酒馆人设卡名字的问题，优先读取开局捏人面板输入的角色姓名（新老存档均自动回溯生效）。",
+        "📱 手机 2×4 黑金快捷指令盘 ＋ 📊 状态栏极简模式/隐马铠/五维彩色声望胶囊 ＋ 🎭 对话立绘锁脸与实时 ♥ 好感心标：全方位优化每回合高频视觉与移动端单手触控体验。",
+        "💥 战斗面板 V3.20.0 伤害/真伤/治疗飘字、暴击微震屏与 Buff 剩余回合胶囊（顶栏可一键开关特效）。",
+        "🌦️ 实景天气微粒子（雪/雨/火星/星尘）＋ 📖 正文字号/行距/烫金首字下沉 ＋ 💎 立绘鉴赏室「❤️ 我的收藏」与「⚖️ RM vs 自己」同屏对比 ＋ 📌 弹窗固定底栏一键发送条。"
+      ]
+    },
     {
       "version": "7.11.0",
       "date": "2026-12-31",
