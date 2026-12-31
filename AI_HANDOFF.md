@@ -1,9 +1,9 @@
-# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V7.13.0 · 2026-12-31）
+# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V8.0.0 · 2026-12-31）
 
-## 1. 当前线上基线（V7.13.0）
-- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v7.13.0`）
+## 1. 当前线上基线（V8.0.0）
+- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v8.0.0`）
 - **版本号与热更元数据**：
-  - `version: "7.13.0"` ｜ `tag: "v7.13.0"` ｜ `core_ver: 103` ｜ `data_v: "7130"` ｜ `prose_v: "7130"` ｜ `battle_ver: "3.21.0"` ｜ `min_shell_ver: 67`
+  - `version: "8.0.0"` ｜ `tag: "v8.0.0"` ｜ `core_ver: 104` ｜ `data_v: "8000"` ｜ `prose_v: "8000"` ｜ `battle_ver: "3.22.0"` ｜ `min_shell_ver: 67`
   - **零正则结构改动铁律**：26 条正则结构绝不增删改名，保持 `min_shell_ver: 67`，存量热更底包玩家刷新酒馆即可自动无痛升级（无需重导 PNG）。
   - **PNG 内置世界书防递归铁律**：导出 PNG 时 `character_book.entries[*].extensions` 必须同时写入下划线 `prevent_recursion: true`（及 `UID 531` 的 `exclude_recursion: true`）与驼峰兼容字段，严防 SillyTavern `convertCharacterBook` 导入后关闭防递归。
 - **核心体量**：
@@ -15,6 +15,18 @@
   - **八类不动资产 + 宗教信仰第二权力轨道 + 十大种族领地军制生态**：帝国庄园 / 化外自治领 / 商行 / 舰船 / 独立海湾港口 / 暗夜血堡 / 极北龙巢 / 魔物魔巢 + 栏D 6 大独立门店 + CK3 式六阶奉献等级与【⛪ 圣殿教务】
 
 ## 2. 最近版本核心改动速记
+- **V8.0.0（2026-12-31）**：
+  - **🛡️ 悬浮窗退卡清场与手机收起键根治（`core.js` ver 104 + `st.js`）**：
+    - 根治手机端（≤520px）`@media` 中 `#eld-float-bgm .eld-bar{display:grid !important}` 覆盖 `.collapsed` 导致点击 `—` 按钮无法收起悬浮窗的顽疾（改为 `#eld-float-bgm.collapsed .eld-bar{display:none !important}` + `:not(.collapsed)`，按钮升级为 `<button>` 并显 `— 收起`）；
+    - 重写 `isCurrentCard()` 切断退出至欢迎页/切至他卡时残留 `ctx.name2` 与旧 `#chat` DOM 的误判；新增 `hideAllEldOverlays()` 离开本卡瞬间 `display:none !important` 隐藏悬浮窗并关闭手札/工坊/详情/故交/灯箱全部浮层；`eventSource`（`__eldCoreHookVer=104`）与 1.5s 守卫无条件清场；顺手统一 `st.js` 速查/驿鸽/热更三窗 `.eld-cf-x` 关闭键与底栏。
+  - **📖 全图鉴与速查同步补齐（`core.js` + `st.js` + `hb.js`）**：
+    - 修复 `core.js` `showFeatGuide()` 硬编码过滤 `x.k==='先天资质'` 与漏列 `奇技与双持专长` 导致的图鉴缺失，完整收录 6 正统资质 + 7 奇诡双刃剑资质 + 20 专长（5 大流派）+ 不占槽炼狱血脉特性；修复 `showFeatDetail()` 奇诡资质识别；补齐 `KNOWN_ITEM_INFO` 教廷圣物/破幻星镜/黑曜星门；同步刷新 `st.js` `_WIKI_DATA` 0T 规则速查与 `hb.js` `V7.0新志`（恢复 V7.12.0 标题并补齐 V7.13.0/V8.0.0）/`⚔️ 战斗星盘`/`⚒️ 遗兵工坊`。
+  - **📊 技能熟练度五阶渐深血条式进度条（`core.js` + `bt.js` V3.22.0）**：
+    - 状态栏技能折叠列表（主角与伙伴）、技能详情弹窗（附五阶色阶梯）与战斗面板技能按钮全线升级为 `当前阶 ━━━ 下一阶` 血条式渐深进度条（本阶相对进度，五阶色彩由浅入深：`初学`浅翠青 ➔ `娴熟`深碧翠 ➔ `精通`秘蓝靛 ➔ `化境`幽深紫 ➔ `✦极意`炽金流光）。
+  - **📜 旅者编年史防重复/防乱编 ＋ 一键核对重建（`core.js` + `st.js`）**：
+    - 拦截第 0 楼捏人门扉默认 `Lv.1 纯血人族 未认证` 及 `getLatestStat()` 空兜底/切页瞬态帧，快照改严格单调累进（`v:2` · `maxLv/seenTitles/seenEsts/seenPtns`）＋ 语义键去重；老存档自动清洗去重，手账编年史标题栏新增 `🧹 核对重建` 一键按 `ctx.chat` 真实 `[StatusPanel]` 楼层重排。
+  - **🕊️ 手机端故交名录弹窗卡出顶部根治（`core.js`）**：
+    - 为 `#eld-acq-modal` 补齐 `!important` 视口锁死、顶部安全区留白（`max(60px, safe-area + 52px)`）、内卡内部滚动与底部常驻 `收 起 并 关 闭` 按钮、触控+点击+Esc 统一处理、`applyUiScale` 安全钳制及 `visualViewport` / `body transform` 根节点防顶出兜底。
 - **V7.13.0（2026-12-31）**：
   - **🛡️ 战斗面板 V3.21.0「双向主动替友挡刀 × 濒危瞬间暂停抢救」系统（`bt.js`）**：
     - ① **常驻主动【🛡️ 替友挡刀】**：行动区防御旁新增常驻按钮，友军卡片新增一键 `🛡️护` 指定目标，主角与所有 `🎮手动` 队友均可互相护佑（主角保队友 / 队友 A 保队友 B / 队友保主角）；本回合 100% 拦截单体攻势、70% 分摊 AOE 余波，以守护者自身防具/盾牌或 40% 护佑架势硬接并回 +5% MP；
