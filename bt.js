@@ -1,4 +1,4 @@
-/* @eld-ver:7.8.2 */
+/* @eld-ver:7.9.0 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=document,topDoc=topWin.document||document;
@@ -42,7 +42,7 @@ if(/白龙|银龙|霜雪/.test(s)&&!/红龙|炽焰/.test(s)){res=['【龙技】�
 if(/黑龙|暗雷/.test(s)){res=['【龙技】雷牙猛扑(8MP)'];if(lv>=5)res.push('【龙息】暗雷震荡息(18MP·群)');if(lv>=15)res.push('【龙技】雷霆裂地爪(22MP)');if(lv>=25)res.push('【奥义】紫电雷狱咆哮(70MP·群)');return res;}
 res=['【龙技】灼爪扑袭(8MP)'];if(lv>=5)res.push('【龙息】炽焰龙息(18MP·群)');if(lv>=15)res.push('【龙技】爆炎俯冲爪(22MP)');if(lv>=25)res.push('【奥义】炼狱红莲龙息(72MP·群)');return res;
 }
-function getUnitActiveSkills(u){if(!u)return[];if(u.dragonForm&&isDragon(u.race))return getDragonFormSkills(u);var arr=Array.isArray(u.skills)?u.skills.slice():[];if(hasIntactShield(u)&&u.shSkill){var _sn=u.shSkill.split('(')[0];if(!arr.some(function(x){return String(x||'').indexOf(_sn)!==-1;}))arr.push(u.shSkill);}return arr;}
+function getUnitActiveSkills(u){if(!u)return[];if(u.dragonForm&&isDragon(u.race))return getDragonFormSkills(u);var arr=Array.isArray(u.skills)?u.skills.slice():[];if(hasIntactShield(u)&&u.shSkill){var _sn=u.shSkill.split('(')[0];if(!arr.some(function(x){return String(x||'').indexOf(_sn)!==-1;}))arr.push(u.shSkill);}if(u.offKind&&u.offSkill&&!isTwoHandWeapon(u.weapon)){var _on=u.offSkill.split('(')[0];if(!arr.some(function(x){return String(x||'').indexOf(_on)!==-1;}))arr.push(u.offSkill);}if(hasFeat(u,'探囊取物')){if(!arr.some(function(x){return String(x||'').indexOf('妙手空空')!==-1;}))arr.push('【奇技】妙手空空(6MP)');}return arr;}
 function expMult(j,r){var bj=baseJob(j),rc=String(r||'');if(isObsidianInfernal(rc,bj))return 18;if(isInfernoRace(rc,bj))return 20;if(bj==='圣·龙之子')return (/霜焰|霜烬|雷炎|极夜|冰雷|深渊魔龙/.test(rc)?40:30);if(bj==='龙之子')return (/深渊魔龙/.test(rc)?30:(/霜焰|霜烬|雷炎|极夜|冰雷/.test(rc)?25:20));if(bj==='圣·龙骑士')return 40;if(isHoly(bj)||/堕落魔龙/.test(rc))return 30;if(isDualDragon(rc))return 25;return bj==='龙骑士'?20:10;}
 function calcVitals(lv,j,r){if(isObsidianInfernal(r,j)){var oi=VIT['曜角太古真魔'];return{hp:oi[0]+lv*oi[1],mp:oi[2]+lv*oi[3]};}var t=VIT[baseJob(j)]||VIT['未认证'];var hp=t[0]+lv*t[1],mp=t[2]+lv*t[3];if(isInfernoRace(r,j)){hp=Math.round(hp*1.25);mp=Math.round(mp*1.25);}return{hp:hp,mp:mp};}
 function baseAtk(lv,j,r){if(isObsidianInfernal(r,j))return 19+9*lv;j=baseJob(j);var v=0;if(j==='圣·龙骑士'||j==='圣·龙之子')v=22+10*lv;else if(j==='龙之子')v=18+8.5*lv;else if(/^圣·(战士|游侠|刺客)/.test(j))v=20+9*lv;else if(/^圣·(祭司|法师|咒术师)/.test(j))v=16+7*lv;else if(j==='龙骑士')v=17+8*lv;else if(/^(战士|游侠|刺客|魔兽|野兽|亚龙血脉)/.test(j))v=12+6*lv;else if(/^(法师|咒术师)/.test(j))v=8+3*lv;else v=10+4*lv;return isInfernoRace(r,j)?Math.round(v*1.2*10)/10:v;}
@@ -117,6 +117,31 @@ function hasIntactShield(u){
   if(!u||!u.hasShield||u.shUnworn||(u.dragonForm&&isDragon(u.race))||isWyvern(u.race))return false;
   if(isTwoHandWeapon(u.weapon))return false;
   return u.shUnbrk||(u.shPool>0&&u.shDur>0);
+}
+function parseOffhandMeta(raw,mainW){
+  var s=String(raw||'').trim();
+  var empty={offKind:'',offRaw:'无',offTier:'',offFollow:0,offElem:'',offResonance:false,offLifesteal:false,offPoison:false,offBleed:false,offMagB:0,offSkill:''};
+  if(!s||/^(无|空|空手|无盾|未装备)$/.test(s)||isShieldItem(s)||/未穿戴|已卸下|未佩戴|未持/.test(s))return empty;
+  if(isTwoHandWeapon(mainW))return empty;
+  var isRelic=/【(?:圣遗|准圣遗)(?:·传家)?】/.test(s),isHell=/【狱(?:·传家)?】/.test(s),isEpic=/【(?:史诗|禁忌)(?:·传家)?】/.test(s),isMag=/【魔导(?:·传家)?】/.test(s),isFine=/【精铸(?:·传家)?】/.test(s);
+  var tier=isRelic?'圣遗':(isHell?'狱':(isEpic?'史诗':(isMag?'魔导':(isFine?'精铸':'凡铁'))));
+  var clean=s.replace(/[（(][^）)]*[）)]/g,'');
+  var kind='';
+  if(/手弩|轻弩|短弩|连弩|手铳|魔铳|银弹铳|火铳/.test(clean))kind='xbow';
+  else if(/魔导书|圣典|法典|秘法典|魔典|真言典|圣约录|宝珠|水晶球|巫偶|圣徽|法珠|星镜/.test(clean))kind='tome';
+  else if(/短刃|短剑|副匕|匕首|副刃|手斧|钩爪|袖剑|短镰|短刀|小刀|折刃|双持|长剑|细剑|弯刀|刺剑/.test(clean))kind='blade';
+  if(!kind)return empty;
+  var flMap={'凡铁':0.25,'精铸':0.27,'魔导':0.30,'史诗':0.32,'狱':0.34,'圣遗':0.34};
+  var mgMap={'凡铁':0.08,'精铸':0.09,'魔导':0.11,'史诗':0.14,'狱':0.16,'圣遗':0.16};
+  var el=/烈焰|火|炎|赤曜/.test(s)?'fire':(/极寒|冰|霜/.test(s)?'ice':(/雷|电/.test(s)?'thunder':(/水|潮/.test(s)?'water':'')));
+  var sk=kind==='blade'?'【副手】双刃合击(10MP)':(kind==='xbow'?'【副手】副手速射(8MP)':'【副手】法典回流(0MP)');
+  return {offKind:kind,offRaw:s,offTier:tier,offFollow:kind==='blade'?(flMap[tier]||0.25):(kind==='xbow'?0.20:0),offElem:el,offResonance:/协奏共鸣/.test(s),offLifesteal:/嗜血饮刃/.test(s),offPoison:/毒/.test(s),offBleed:/流血|锯齿|裂影/.test(s),offMagB:kind==='tome'?(mgMap[tier]||0.08):0,offSkill:sk};
+}
+function isNightOrDarkEnv(st){
+  if(!st)return false;
+  if(st.timePhase==='night')return true;
+  var es=String(st.env||'')+' '+String((st.stat&&st.stat.所在地)||'');
+  return /地下|地牢|地窟|暗窟|洞穴|永夜|地渊|冥|炼狱|灰烬|墓穴|夜/.test(es);
 }
 function isMagicStrike(a,sk){
   if(sk&&(/魔法|大魔法|咒术|神术|龙息/.test(sk.type||'')||/火球|火雨|雷链|吐息|龙息|天坠|神罚|冰棺|永冻|漩涡|迷雾|星陨|射线|光束|暗星|咒|印|瘟|腐骨/.test(sk.name||'')))return true;
@@ -372,7 +397,7 @@ return false;
 }
 function isArcaneMetaSkill(u,sk){return !!(sk&&!sk.isUtil&&!sk.isHeal&&!sk.isShield&&isSpellSkill(u,sk));}
 function skEffMp(u,sk){if(!sk)return 0;var mp=sk.mp;var _pfM=getSkillProf(u,sk);if(mp>0&&_pfM&&_pfM.mpMul&&_pfM.mpMul!==1)mp=Math.max(1,Math.round(mp*_pfM.mpMul));if(sk.type==='武器'&&u.wDur>0&&u.wDur<30)mp=Math.ceil(mp*1.2);else if(sk.type==='防具'&&u.aDur>0&&u.aDur<30)mp=Math.ceil(mp*1.2);else if(sk.type==='马铠'&&u.bDur>0&&u.bDur<30)mp=Math.ceil(mp*1.2);if(getBranch(u)==='血魅惑心'&&/魅惑|催眠|迷梦|拭忆|飞吻/.test(sk.name))mp=Math.max(1,Math.round(mp*0.85));var isSp=isSpellSkill(u,sk),isMetaSp=isArcaneMetaSkill(u,sk);
-var _awM=getArmorWeight(u);if(isSp&&_awM==='cloth')mp=Math.max(1,Math.round(mp*0.92));else if(isSp&&_awM==='heavy'&&isNonHeavyJob(u))mp=Math.ceil(mp*1.25);if(isSp&&getHellWpnKind(u)==='mage')mp=Math.max(1,Math.round(mp*0.75));if(isSp&&hasFeat(u,'星辉魔导脉'))mp=Math.max(1,Math.round(mp*0.85));
+var _awM=getArmorWeight(u);if(isSp&&_awM==='cloth')mp=Math.max(1,Math.round(mp*0.92));else if(isSp&&_awM==='heavy'&&isNonHeavyJob(u))mp=Math.ceil(mp*1.25);if(isSp&&getHellWpnKind(u)==='mage')mp=Math.max(1,Math.round(mp*0.75));if(isSp&&hasFeat(u,'星辉魔导脉'))mp=Math.max(1,Math.round(mp*0.85));if(isSp&&u.offKind==='tome'&&!isTwoHandWeapon(u.weapon))mp=Math.max(1,Math.round(mp*0.90));
 var totMpCut=(u.accMod?u.accMod.mpCut:0)+(u.raceSyn?u.raceSyn.mpCut:0);if(isSp&&totMpCut>0)mp=Math.max(1,Math.round(mp*(1-Math.min(0.35,totMpCut))));if(isSp&&u.silentLeft>0&&!sk.isUtil)mp=Math.max(1,Math.round(mp*0.65));if(isMetaSp&&u.metaOn)mp=Math.ceil(mp*1.4);return mp;}
 function skDisabledByEq(u,sk){if(!sk)return false;if(u.isPuppeteer&&u.puppetMode==='body'&&!/^(基础|通用|武器|防具)$/.test(sk.type))return true;if(sk.type==='武器'&&(u.wUnworn||u.wDur<=0||isCrossClassWeapon(u.job,u.weapon,u.race)))return true;if(sk.type==='防具'&&(u.aUnworn||u.aDur<=0))return true;
 if(sk.type==='盾技'&&!hasIntactShield(u))return true;if(sk.type==='马铠'&&(!isCentaur(u)||!u.barding||/^(?:无|无甲|空)$/.test(String(u.barding).trim())||u.bUnworn||u.bDur<=0))return true;return false;}
@@ -598,7 +623,7 @@ var mm=s.match(/[（(\[【][^）)\]】]*?(\d+)\s*(?:MP|魔力|蓝)[^）)\]】]*?
 var bt=mm?mm[0]:'',sc=/群|全体|范围|aoe/i.test(bt)?'群':(/单/i.test(bt)?'单':'');
 var nm=s.replace(/^[\s*•·\-]*【[^】]+】/,'').replace(/[（(\[【][^）)\]】]*(?:MP|魔力|蓝|熟练|使用\d+次|初学|娴熟|精通|化境|极意)[^）)\]】]*[）)\]】]/gi,'').replace(/\s*\d+\s*(?:MP|魔力|蓝)\s*/gi,'').trim()||s;
 var mp=mm?parseInt(mm[1],10):(typeof KMP[nm]==='number'?KMP[nm]:(/奥义|大魔法|终焉/.test(tp)?60:/圣技|龙息/.test(tp)?18:/战技|龙技|魔法|咒术|神术|武器|防具|魔皇技|狱血技/.test(tp)?12:/通用/.test(tp)?6:3));
-var isSanct=(nm==='晨曦圣辉结界'),isU=/魔力感知|疾步闪避|暗影潜行|影幕隐匿|星辉增幅|疾风护身架势|猫步疾影|猎犬破绽嗅探|瞬跃脱身|矿道陷阱布置|夜视侦察/.test(nm);
+var isSanct=(nm==='晨曦圣辉结界'),isU=/魔力感知|疾步闪避|暗影潜行|影幕隐匿|星辉增幅|疾风护身架势|迅影步法|猫步疾影|猎犬破绽嗅探|瞬跃脱身|矿道陷阱布置|夜视侦察|法典回流|妙手空空/.test(nm);
 var isH=isSanct||/治愈|圣愈|急救|泉涌|微光|安神咒|甘露|甘霖|暖愈|复苏|治疗|净化|净毒|清毒|回春|滋养|圣光愈|圣泉咏叹|霜华愈|赤菌圣露|永夜绽|虚伪祈愈/.test(nm);
 var isS=!isU&&!/反击剑|撞击/.test(nm)&&(isSanct||/护盾|护盾墙|圣壁|盾天幕|焦盾震|缓冲盾|护壁|覆甲壁|御壁|镜花盾|灵盾|壁垒|守护|庇护|偏折|架势|结界|力场|护体环|驱影环|霸体战吼|林风障|圆阵|铁壁阵|奥术盾|穹顶盾|星穹圣域阵|千炉赤铁壁|永夜绽/.test(nm));
 var forceS=(nm==='暖流守护结界'||nm==='神圣锁链封印'||nm==='震荡破防击'||nm==='星陨突刺'||nm==='炽昼驱影环'||/^(?:弑龙星陨贯心[枪破]|白荆棘圣陨灭龙[枪破])$/.test(nm)||tp==='防具'||tp==='马铠');
@@ -902,8 +927,9 @@ return {tier:tier,mp:mp,kind:'demon',name:dNm,mult:dMult,pen:dPen,drain:dDrain,s
 }
 function mkU(o){
 var _wo=splitWeaponAndOffhand(o&&o.weapon,o&&o.offhand);if(o){o.weapon=_wo.weapon;o.offhand=_wo.offhand;}
-var wm=parseEqMeta(o&&o.weapon),am=parseEqMeta(o&&o.armor),bm=parseEqMeta(o&&o.barding),shM=parseShieldMeta(o&&o.offhand,o&&o.feats),acM=parseAccessories(o&&o.acc),rSyn=getRaceJobSyn(o&&o.race,o&&o.job),_spList=(o&&Array.isArray(o.spirits))?o.spirits:[],_spAura=calcSpiritAura(_spList);
-return Object.assign({favor:0,shield:0,spirits:_spList,spiritAura:_spAura,spiritComboCd:0,spiritGuardUsed:false,spiritVulnT:0,spiritVulnPct:0,thorns:false,shieldArcane:false,poison:false,bleed:false,burnT:0,frostT:0,frozen:false,freezeCd:0,supercondT:0,armorBreakT:0,mutThorns:0,thornsBonus:0,offhand:shM.raw,hasShield:shM.hasShield,shTier:shM.tier,shShape:shM.shape,shPoolMax:shM.poolMax,shPool:shM.pool,shDur:shM.dur,shDurStart:shM.dur,shUnbrk:shM.unbrk,shUnworn:shM.unworn,shParryB:shM.parryB,shRefRate:shM.refRate,shBreakKeep:shM.breakKeep,shSkill:shM.skill,guardStance:'',parryStreak:0,unbalancedT:0,shWallT:0,guardBreakImm:0,shieldBashBoost:false,dotRate:0.05,healCut:false,slowed:false,stun:false,stunCd:0,noRegen:false,noRegenT:0,halfDrainT:0,sunBurn:false,sunBurnT:0,defending:false,present:true,awayLoc:'',charging:false,dragonForm:false,manual:false,turnDone:false,evade:0,boost:1,marked:false,atkBuff:false,spdBuff:false,oilPsn:false,oilHoly:false,oilSilver:false,isHunter:false,sunSafe:false,sunImmune:false,psnImm:0,wUnworn:wm.unworn,wDur:wm.dur,wDurStart:wm.dur,wUnbrk:wm.unbrk,wLoss:wm.loss,wIsIron:wm.isIron,wHits:0,wHighHits:0,aUnworn:am.unworn,aDur:am.dur,aDurStart:am.dur,aUnbrk:am.unbrk,aLoss:am.loss,aIsHeavy:am.isHeavy,aHits:0,barding:'',bUnworn:bm.unworn,bDur:bm.dur,bDurStart:bm.dur,bUnbrk:bm.unbrk,bLoss:bm.loss,bHits:0,acidHit:false,feats:[],elemAura:'',elemAuraT:0,bloodOn:false,metaOn:false,dkFormT:0,dkFormUsed:false,drgRes:false,silentLeft:0,freePotUsed:false,freeInterrupt:false,isPuppeteer:false,puppetMode:'body',puppetCd:false,origHp:0,origMp:0,bombMaster:false,acc:'',accMod:acM,raceSyn:rSyn,deathSaveUsed:false,mpLocked:false},o);
+var wm=parseEqMeta(o&&o.weapon),am=parseEqMeta(o&&o.armor),bm=parseEqMeta(o&&o.barding),shM=parseShieldMeta(o&&o.offhand,o&&o.feats),offM=parseOffhandMeta(o&&o.offhand,o&&o.weapon),acM=parseAccessories(o&&o.acc),rSyn=getRaceJobSyn(o&&o.race,o&&o.job),_spList=(o&&Array.isArray(o.spirits))?o.spirits:[],_spAura=calcSpiritAura(_spList);
+if(o&&Array.isArray(o.feats)&&o.feats.some(function(x){return String(x||'').indexOf('铜臭嗅觉')!==-1;})&&o.maxHp>20){o.maxHp=Math.max(20,Math.round(o.maxHp*0.92));if(o.hp>o.maxHp)o.hp=o.maxHp;}
+return Object.assign({favor:0,shield:0,spirits:_spList,spiritAura:_spAura,spiritComboCd:0,spiritGuardUsed:false,spiritVulnT:0,spiritVulnPct:0,thorns:false,offKind:offM.offKind,offRaw:offM.offRaw,offTier:offM.offTier,offFollow:offM.offFollow,offElem:offM.offElem,offResonance:offM.offResonance,offLifesteal:offM.offLifesteal,offPoison:offM.offPoison,offBleed:offM.offBleed,offMagB:offM.offMagB,offSkill:offM.offSkill,offCd:0,stealCd:0,shieldCounter:0,overloadCrit:false,firstStealDone:false,shieldArcane:false,poison:false,bleed:false,burnT:0,frostT:0,frozen:false,freezeCd:0,supercondT:0,armorBreakT:0,mutThorns:0,thornsBonus:0,offhand:shM.raw,hasShield:shM.hasShield,shTier:shM.tier,shShape:shM.shape,shPoolMax:shM.poolMax,shPool:shM.pool,shDur:shM.dur,shDurStart:shM.dur,shUnbrk:shM.unbrk,shUnworn:shM.unworn,shParryB:shM.parryB,shRefRate:shM.refRate,shBreakKeep:shM.breakKeep,shSkill:shM.skill,guardStance:'',parryStreak:0,unbalancedT:0,shWallT:0,guardBreakImm:0,shieldBashBoost:false,dotRate:0.05,healCut:false,slowed:false,stun:false,stunCd:0,noRegen:false,noRegenT:0,halfDrainT:0,sunBurn:false,sunBurnT:0,defending:false,present:true,awayLoc:'',charging:false,dragonForm:false,manual:false,turnDone:false,evade:0,boost:1,marked:false,atkBuff:false,spdBuff:false,oilPsn:false,oilHoly:false,oilSilver:false,isHunter:false,sunSafe:false,sunImmune:false,psnImm:0,wUnworn:wm.unworn,wDur:wm.dur,wDurStart:wm.dur,wUnbrk:wm.unbrk,wLoss:wm.loss,wIsIron:wm.isIron,wHits:0,wHighHits:0,aUnworn:am.unworn,aDur:am.dur,aDurStart:am.dur,aUnbrk:am.unbrk,aLoss:am.loss,aIsHeavy:am.isHeavy,aHits:0,barding:'',bUnworn:bm.unworn,bDur:bm.dur,bDurStart:bm.dur,bUnbrk:bm.unbrk,bLoss:bm.loss,bHits:0,acidHit:false,feats:[],elemAura:'',elemAuraT:0,bloodOn:false,metaOn:false,dkFormT:0,dkFormUsed:false,drgRes:false,silentLeft:0,freePotUsed:false,freeInterrupt:false,isPuppeteer:false,puppetMode:'body',puppetCd:false,origHp:0,origMp:0,bombMaster:false,acc:'',accMod:acM,raceSyn:rSyn,deathSaveUsed:false,mpLocked:false},o);
 }
 function parseGameDateObj(s){var m=String(s||'').match(/(?:(\d+)年)?(\d+)月(\d+)日/);if(!m)return null;return{y:m[1]?parseInt(m[1],10):412,m:parseInt(m[2],10),d:parseInt(m[3],10)};}
 function gameDateToDays(o){if(!o)return 0;var md=[0,31,28,31,30,31,30,31,31,30,31,30,31],tot=o.y*365+o.d;for(var i=1;i<o.m;i++)tot+=(md[i]||30);return tot;}
@@ -1423,7 +1449,9 @@ else if(/刺客/.test(pl0.job||'')){sChance+=20;sParts.push('刺客潜行+20%');
 if((Array.isArray(pl0.skills)&&pl0.skills.some(function(x){return /暗影潜行|影幕隐匿|猫步疾影/.test(x);}))||/暗影潜行|夜雾|夜行/.test(pl0.armor||'')||/猫裔|暗精灵|魅魔|血族/.test(pl0.race||'')){sChance+=15;sParts.push('隐匿/夜裔+15%');}
 if(hasFeat(pl0,'影隼灵瞳')||hasFeat(pl0,'破绽洞察')){sChance+=10;sParts.push('敏锐专长+10%');}
 if(tp==='night'){sChance+=10;sParts.push('暗夜+10%');}
-if(pl0.aIsHeavy||/重甲|板甲|重胸甲|塔盾/.test(pl0.armor||'')){if(/轻盈/.test(pl0.armor||'')){sChance-=5;sParts.push('轻盈重甲-5%');}else{sChance-=25;sParts.push('重甲-25%');}}
+if(pl0.aIsHeavy||/重甲|板甲|重胸甲|塔盾/.test(pl0.armor||'')){if(/疾步迅影|轻盈/.test(pl0.armor||'')){sChance-=5;sParts.push('迅影/轻盈重甲-5%');}else{sChance-=25;sParts.push('重甲-25%');}}
+if(/疾步迅影/.test(pl0.armor||'')){sChance+=12;sParts.push('疾步迅影+12%');}
+if(hasFeat(pl0,'三只手')){sChance+=12;sParts.push('三只手+12%');}
 if(/发条侦察雀/.test(itemTxt)){sChance+=10;sParts.push('侦察雀+10%');}
 if(/消音猎靴/.test(itemTxt+' '+(pl0.armor||''))){sChance+=10;sParts.push('消音猎靴+10%');}
 if(getMountInfo(stObj,pl0).mounted||isGiant(pl0)){sChance-=30;sParts.push('骑乘/巨躯-30%');}
@@ -1477,6 +1505,11 @@ if(a.boost&&a.boost>1)_addB+=(a.boost-1);
 if(t.marked)_addB+=0.15;
 if(t.unbalancedT>0)_addB+=0.15;
 if(a.shieldBashBoost&&(!sk||!isMagicStrike(a,sk))){var _sbT=a.shTier==='圣遗'||a.shTier==='狱'?0.30:(a.shTier==='史诗'?0.25:(a.shTier==='魔导'?0.20:0.15));_addB+=_sbT;}
+if(a.shieldCounter>0&&(!sk||!isMagicStrike(a,sk))){_addB+=0.30;}
+if(a.offKind==='tome'&&!isTwoHandWeapon(a.weapon)&&a.offMagB>0&&useMag(a,sk)){_addB+=a.offMagB;}
+if(hasFeat(a,'魔力过载脉')&&sk&&/魔法|大魔法|咒术/.test(sk.type||'')){_addB+=0.18;}
+if(hasFeat(a,'夜行孤蝠')){if(isNightOrDarkEnv(st))_addB+=0.15;else if(st&&st.timePhase==='sun')r*=0.90;}
+if(hasFeat(a,'花言巧语')&&!useMag(a,sk)){r*=0.92;}
 if(isHoly(a.job)&&isDark(t.race,t.name)&&!isInfernoRace(t.race,t.job))r*=1.35;
 if(a.oilHoly&&isDark(t.race,t.name)&&!isInfernoRace(t.race,t.job))_addB+=0.30;
 if(a.oilSilver&&isNightCreature(t.race,t.name))_addB+=0.30;
@@ -1626,6 +1659,8 @@ if(_hwA==='warrior'&&t.defending){dmg*=2.0;}
 if(_hwA==='assassin'&&t.maxHp>0&&(t.hp/t.maxHp)<0.45)dmg*=1.35;
 if(_hwA==='mage'&&sk&&/魔法|大魔法|咒术|神术|圣技|奥义/.test(sk.type||''))dmg*=1.18;
 if(_hwA==='warlock'){var _dc=0;if(t.poison)_dc++;if(t.bleed)_dc++;if(t.burnT>0)_dc++;if(t.frostT>0)_dc++;if(t.slowed)_dc++;if(t.bloodFearT>0||t.bloodFearHalfT>0)_dc++;if(t.antiHealT>0)_dc++;if(_dc>0)dmg*=(1+Math.min(0.30,_dc*0.10));}
+if(a.shieldCounter>0&&(!sk||!isMagicStrike(a,sk))&&effAMit(t)>0){dmg=dmg*(1-effAMit(t)*0.65)/Math.max(0.15,1-effAMit(t));}
+if(hasIntactShield(t)){var _shPermRed=t.shShape==='塔盾'?0.12:(t.shShape==='圆盾'?0.05:0.08);dmg*=(1-_shPermRed);}
 if(st.mode==='lethal'&&t.lv>=20&&a.lv-t.lv<10&&(!sk||!/奥义|大魔法/.test(sk.type||''))){
 var _sCap=Math.round((t.maxHp||100)*0.58);
 if(dmg>_sCap)dmg=_sCap+(dmg-_sCap)*0.35;
@@ -1641,13 +1676,16 @@ if(hasFeat(u,'命运眷顾者'))innEv+=0.06;
 if(u.accMod&&u.accMod.evade>0)innEv+=u.accMod.evade;if(u.raceSyn&&u.raceSyn.evade>0)innEv+=u.raceSyn.evade;
 var _uAwE=getArmorWeight(u);if(_uAwE==='light')innEv+=0.06;else if(_uAwE==='heavy'){innEv-=0.05;if(isNonHeavyJob(u))innEv-=0.12;}
 if(/反重力星纹|浮空星羽礼披/.test((u.armor||'')+' '+(u.acc||'')))innEv+=0.06;
+if(/疾步迅影/.test(u.armor||''))innEv+=0.08;
+if(hasFeat(u,'夜行孤蝠')){if(isNightOrDarkEnv(st))innEv+=0.10;else if(st&&st.timePhase==='sun')innEv-=0.06;}
+if(hasFeat(u,'三只手')&&_uAwE==='heavy')innEv-=0.05;
 var uMt0=getMountInfo(st,u);if(uMt0.mounted)innEv+=uMt0.evade;
 if(st&&st.zone==='underwater'){var _aqE=hasWaterGear(u,st);if(_aqE===1)innEv=Math.max(0,innEv-0.10);else if(_aqE===0)innEv=Math.max(0,innEv-0.25);}
 var _srcHW=src?getHellWpnKind(src):'';var covEv=(src&&_srcHW!=='ranger'&&!(opts&&opts.isAoe)&&!isRangedStrike(src,opts&&opts.sk))?getRangedCoverEvade(st,u):0;
 if(covEv>0)innEv+=covEv;
 var skEv=(u.evade>0?0.6:(u.spdBuff?0.35:0));
 var _tmEvP=(st&&st.terrainMod&&st.terrainMod.evPen)?st.terrainMod.evPen:0;
-var evc=u.frozen?0:Math.max(0,Math.min(0.75,Math.max(skEv,innEv)-(u.frostT>0?0.20:0)-_tmEvP-(_srcHW==='ranger'?0.20:0)));
+var evc=(u.frozen||hasFeat(u,'嗜痛狂徒'))?0:Math.max(0,Math.min(0.75,Math.max(skEv,innEv)-(u.frostT>0?0.20:0)-_tmEvP-(_srcHW==='ranger'?0.20:0)));
 if(evc>0&&rollChance(u,evc)){var usedCov=(covEv>0&&innEv>=skEv);if(u.evade>0)u.evade--;return{ev:true,ab:0,ac:0,fb:0,rf:0,guarded:'',covEv:usedCov};}
 if(u.evade>0)u.evade--;
 }
@@ -1687,7 +1725,7 @@ if(src&&d>0&&u.guardStance&&hasIntactShield(u)&&!(opts&&opts.noThorns)){
         src.unbalancedT=1;
         if(src.charging&&(hasFeat(u,'铁壁弹反')||src.lv-u.lv<10))src.charging=false;
         var _pMp=Math.max(2,Math.round((u.maxMp||0)*0.08));if(u.maxMp>0)u.mp=Math.min(u.maxMp,u.mp+_pMp);
-        if(hasFeat(u,'以盾为刃'))u.shieldBashBoost=true;
+        if(hasFeat(u,'以盾为刃'))u.shieldBashBoost=true;u.shieldCounter=1;if(/反震壁垒/.test(u.offhand||'')){var _rbD=Math.max(2,Math.round(d*0.18));if(src.hp>0){if(st&&st.mode!=='lethal'&&src.hp-_rbD<=0){src.hp=1;src.status='yielded';}else{src.hp=Math.max(0,src.hp-_rbD);if(!src.hp)src.status='dead';}}src.slowed=true;_refD+=_rbD;}
         u.parryStreak=(u.parryStreak||0)+1;
         u.guardStance='';u.defending=false;
         if(logs)logs.push('⚡🛡️ 【持盾弹反成功！（胜率'+Math.round(_pCh*100)+'%）】['+u.name+'] 精准格开 ['+src.name+'] 攻势（本体0伤·盾耐久余'+u.shDur+'%），反震 '+_refD+' 伤并令其【失衡+15%易伤】、自身回 +'+_pMp+' MP'+(src.hp===0?'（反杀！）':'！'));
@@ -1741,7 +1779,8 @@ if(src&&d>0&&u.guardStance&&hasIntactShield(u)&&!(opts&&opts.noThorns)){
             if(logs)logs.push('🛡️⚔️ 【绝境反击】['+u.name+'] 持盾反手重击 ['+src.name+'] 造成 '+_cr0.ac+' 伤并叠加 '+_cSh0+' 护盾'+(src.hp===0?'（反杀！）':'！'));
             u._countering=false;
           }
-          return{ev:false,ab:_fEff,ac:0,fb:0,rf:0,rfTag:'',guarded:'',shBlocked:true};
+          u.shieldCounter=1;var _blkRb=0;if(/反震壁垒/.test(u.offhand||'')&&src&&src.hp>0){_blkRb=Math.max(2,Math.round(d*0.18));if(st&&st.mode!=='lethal'&&src.hp-_blkRb<=0){src.hp=1;src.status='yielded';}else{src.hp=Math.max(0,src.hp-_blkRb);if(!src.hp)src.status='dead';}src.slowed=true;if(logs)logs.push('🛡️💥 【反震壁垒】['+u.name+'] 盾面灵纹反震 ['+src.name+'] '+_blkRb+' 伤并削弱其攻势！');}
+return{ev:false,ab:_fEff,ac:0,fb:0,rf:_blkRb,rfTag:_blkRb?'反震壁垒':'',guarded:'',shBlocked:true};
         }else if(logs){
           logs.push('💥🛡️ 【破盾溢出】['+u.name+'] 盾牌挡下 '+_fEff+' 后碎裂，剩余 '+d+' 伤害穿透本体！');
         }
@@ -1752,6 +1791,8 @@ if(src&&d>0&&u.guardStance&&hasIntactShield(u)&&!(opts&&opts.noThorns)){
 var ab=0,ac=d,hadTh=u.shield>0&&u.thorns,hadThB=u.shield>0?(u.thornsBonus||0):0,hadMutTh=u.shield>0?(u.mutThorns||0):0,hadArc=u.shield>0&&u.shieldArcane,rf=0,rfTag='',bypassSh=!!(src&&src.metaOn&&isArcaneMetaSkill(src,opts&&opts.sk));
 if(u.shield>0&&!bypassSh){var shMul=(src&&hasFeat(src,'重甲压制')&&(src.aIsHeavy||effAMit(src)>=0.45))?2:1;if(src&&isInfernoRace(src.race,src.job)&&isHolyOrAngel(u))shMul*=1.5;var effShD=d*shMul;if(u.hellThorns&&src&&src.hp>0&&d>0){var hrf=Math.max(3,Math.round(d*0.25));src.hp=Math.max(st&&st.mode!=='lethal'?1:0,src.hp-hrf);if(logs)logs.push('🔥 【赤焰反甲】['+u.name+'] 护盾反噬 ['+src.name+'] '+hrf+' 点熔火真伤！');}if(u.shield>=effShD){u.shield-=effShD;ab=d;ac=0;}else{ab=Math.round(u.shield/shMul);ac=Math.max(0,d-ab);u.shield=0;u.thorns=false;u.mutThorns=0;u.thornsBonus=0;if(hadArc&&src&&src.hp>0){var arf=Math.max(2,Math.round(d*0.15));if(st&&st.mode!=='lethal'&&src.hp-arf<=0){src.hp=1;src.status='yielded';}else{src.hp=Math.max(0,src.hp-arf);if(!src.hp)src.status='dead';}rf+=arf;}u.shieldArcane=false;}}
 if(ac>0&&!(u.dragonForm&&isDragon(u.race))&&!u.aUnworn&&!u.aUnbrk&&u.aDur>0){u.aHits=(u.aHits||0)+1;}
+if(ac>0&&!u.aUnworn&&u.aDur>0&&/魔导汲盾/.test(u.armor||'')){var _msMp=Math.max(2,Math.round((u.maxMp||0)*0.04));if(u.maxMp>0)u.mp=Math.min(u.maxMp,u.mp+_msMp);var _msSh=0;if(src&&isMagicStrike(src,opts&&opts.sk)){_msSh=Math.max(4,Math.round((u.maxHp||100)*0.08));u.shield=(u.shield||0)+_msSh;}if(logs&&(_msMp>0||_msSh>0))logs.push('💠 【魔导汲盾】['+u.name+'] 受击汲取 +'+_msMp+'MP'+(_msSh?' 并凝结 '+_msSh+' 点法术护盾':'')+'！');}
+if(ac>0&&hasFeat(u,'嗜痛狂徒')){var _ptSh=Math.max(3,Math.round(ac*0.18)),_ptMp=Math.max(2,Math.round((u.maxMp||0)*0.06));u.shield=(u.shield||0)+_ptSh;if(u.maxMp>0)u.mp=Math.min(u.maxMp,u.mp+_ptMp);if(logs)logs.push('🩸 【嗜痛狂徒】['+u.name+'] 痛感狂涌：转伤为 '+_ptSh+' 护盾并回 +'+_ptMp+' MP！');}
 if(ac>0&&isCentaur(u)&&u.barding&&!/^(?:无|无甲|空)$/.test(String(u.barding).trim())&&!u.bUnworn&&!u.bUnbrk&&u.bDur>0){u.bHits=(u.bHits||0)+1;}
 if(ac>0){
 var _skH=opts&&opts.sk,_isHbCap=!!(st&&st.mode==='lethal'&&st.holdBack&&src&&String(src.id||'').indexOf('en_')!==0&&String(u.id||'').indexOf('en_')===0&&(!_skH||!/奥义|大魔法/.test(_skH.type)));
@@ -1866,9 +1907,9 @@ if(u.supercondT>0)u.supercondT--;if(u.armorBreakT>0)u.armorBreakT--;if(u.unbalan
 if(u.psnImm>0)u.psnImm--;
 if(u.dkFormT>0)u.dkFormT--;if(u.infernoFormT>0)u.infernoFormT--;if(u.bloodFearT>0)u.bloodFearT--;if(u.bloodFearHalfT>0)u.bloodFearHalfT--;if(u.antiHealT>0){u.antiHealT--;if(u.antiHealT<=0)u.antiHealPct=0;}if(u.hellCleanseT>0)u.hellCleanseT--;
 if(u.cloneT>0)u.cloneT--;
-if(u.spiritComboCd>0)u.spiritComboCd--;
+if(u.spiritComboCd>0)u.spiritComboCd--;if(u.offCd>0)u.offCd--;if(u.stealCd>0)u.stealCd--;
 if(u.spiritVulnT>0){u.spiritVulnT--;if(u.spiritVulnT<=0)u.spiritVulnPct=0;}
-var _infMpMul=(st.terrainMod&&st.terrainMod.k==='inferno'&&!isInfernoRace(u.race,u.job)&&!hasHellArmor(u))?0.5:1;if(hasFeat(u,'星辉魔导脉')&&u.mp<u.maxMp){var rmp=Math.max(1,Math.round(u.maxMp*0.05*_infMpMul));u.mp=Math.min(u.maxMp,u.mp+rmp);}
+var _infMpMul=(st.terrainMod&&st.terrainMod.k==='inferno'&&!isInfernoRace(u.race,u.job)&&!hasHellArmor(u))?0.5:1;if(hasFeat(u,'星辉魔导脉')&&u.mp<u.maxMp){var rmp=Math.max(1,Math.round(u.maxMp*0.05*_infMpMul));u.mp=Math.min(u.maxMp,u.mp+rmp);}if(hasFeat(u,'夜行孤蝠')&&isNightOrDarkEnv(st)&&u.mp<u.maxMp){var rmpN=Math.max(1,Math.round(u.maxMp*0.05*_infMpMul));u.mp=Math.min(u.maxMp,u.mp+rmpN);}
 if(u.accMod&&u.accMod.mpReg>0&&u.mp<u.maxMp){var rmp2=Math.max(1,Math.round(u.maxMp*u.accMod.mpReg));u.mp=Math.min(u.maxMp,u.mp+rmp2);}
 if(getArmorWeight(u)==='cloth'&&u.mp<u.maxMp){var rmpC=Math.max(1,Math.round(u.maxMp*0.03*_infMpMul));u.mp=Math.min(u.maxMp,u.mp+rmpC);}
 if(isLoneWolf(st,u)&&u.hp>0&&u.hp<u.maxHp){var lhp=Math.max(3,Math.round(u.maxHp*0.05));u.hp=Math.min(u.maxHp,u.hp+lhp);logs.push('🐺 【孤狼死斗】['+u.name+'] 回合末战意自愈 +'+lhp+' HP。');}
@@ -1917,9 +1958,13 @@ if(sk&&sk.isSelfMelt&&!elTrig&&te.lv-a.lv<10){var smMul=hasFeat(a,'元素共鸣'
 if(elTrig&&hasFeat(a,'元素共鸣')&&sk&&sk.mp>0){var refMp=Math.max(1,Math.round(sk.mp*0.2));a.mp=Math.min(a.maxMp,a.mp+refMp);ex.push('✨共鸣返蓝+'+refMp);}
 var r1RangeCrit=(st.round===1&&st.initPhase==='front'&&isRangerJob(a)&&!isRangedUnit(te))?0.10:0;
 var critRate=0.08+r1RangeCrit+(getArmorWeight(a)==='light'?0.03:0)+(_pfSk?_pfSk.critB:0)+((_pfSk&&_pfSk.tier>=4&&_pfSk.mut&&_pfSk.mut.critB)?_pfSk.mut.critB:0)+((a.spiritAura&&a.spiritAura.critB>0)?a.spiritAura.critB:((a.posDemon||/灵体恶魔/.test(a.race||''))?0.12:0))+(hasFeat(a,'影隼灵瞳')?0.12:0)+(hasFeat(a,'命运眷顾者')?0.06:0)+(hasFeat(a,'致命要害')?0.15:0)+(sk&&sk.isHighCrit?0.12:0)+(a.accMod?a.accMod.critR:0)+(a.raceSyn?a.raceSyn.critR:0)+(getHellWpnKind(a)==='ranger'?0.15:0)+(a.infernoFormT>0?0.12:0);
-var isCrit=usedBlood||rollChance(a,Math.min(0.85,critRate));
+if(hasFeat(a,'魔力过载脉')&&sk&&/魔法|大魔法|咒术/.test(sk.type||''))critRate+=0.08;
+var _usedOvCrit=!!a.overloadCrit;if(_usedOvCrit)a.overloadCrit=false;
+var isCrit=_usedOvCrit||usedBlood||rollChance(a,Math.min(0.85,critRate));
+if(_usedOvCrit)ex.push('⚡过载必暴');
+if(a.shieldCounter>0&&(!sk||!isMagicStrike(a,sk))){ex.push('🛡️盾势反击+30%·穿甲35%');a.shieldCounter=0;}
 if(isCrit&&te.lv-a.lv<10){try{if(topWin.__eldSfx)topWin.__eldSfx.play('crit');}catch(_e){}var cMul=(hasFeat(a,'致命要害')?1.85:(usedBlood?1.65:1.5))+(a.accMod?a.accMod.critDmg:0)+(getHellWpnKind(a)==='ranger'?0.25:0);if(te.accMod&&te.accMod.critDef>0)cMul=1+(cMul-1)*(1-te.accMod.critDef);
-if(getArmorWeight(te)==='heavy')cMul=1+(cMul-1)*0.85;cMul=+(cMul.toFixed(2));d=Math.round(d*cMul);ex.push('💥暴击×'+cMul);if(a.accMod&&a.accMod.critMp&&a.maxMp>0){var cmg=Math.max(2,Math.round(a.maxMp*0.1));a.mp=Math.min(a.maxMp,a.mp+cmg);ex.push('✨暴回蓝+'+cmg);}}
+if(getArmorWeight(te)==='heavy')cMul=1+(cMul-1)*0.85;if(hasIntactShield(te)){cMul=1+(cMul-1)*0.5;ex.push('🛡️盾抗暴');}cMul=+(cMul.toFixed(2));d=Math.round(d*cMul);ex.push('💥暴击×'+cMul);if(a.accMod&&a.accMod.critMp&&a.maxMp>0){var cmg=Math.max(2,Math.round(a.maxMp*0.1));a.mp=Math.min(a.maxMp,a.mp+cmg);ex.push('✨暴回蓝+'+cmg);}}
 if(sk&&/弑龙星陨贯心[枪破]|白荆棘圣陨灭龙[枪破]/.test(sk.name)){var _dkMU2=getMountInfo(st,a);if(_dkMU2&&_dkMU2.mounted)ex.push('🐉骑龙贯心+15%');if(te.shield>0){te.shield=0;ex.push('💥龙破碎盾');}}
 var r=hitUnit(te,d,anti,a,st,logs,{sk:sk});
 if(sm2.tag)ex.push(sm2.tag);
@@ -1933,7 +1978,7 @@ if((isSilverWeapon(a.weapon)||a.oilSilver)&&isNightCreature(te.race,te.name)){te
 if(/银辉蚀血/.test((a.weapon||'')+' '+(sk?sk.name:''))&&isNightCreature(te.race,te.name)){te.halfDrainT=Math.max(te.halfDrainT||0,1);ex.push('蚀血吸血减半');}
 if(/炽昼/.test((a.weapon||'')+' '+(sk?sk.name:''))&&isVampire(te.race,te.name)){te.sunBurn=true;ex.push('☀️破夜幕');}
 var sniperBld=(ab==='苍穹狙击'&&sk&&/狙击|贯穿|穿心|贯云/.test(sk.name));
-if(st.mode==='lethal'&&isPsn&&r.ac>0&&te.status==='alive'&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)&&te.lv-a.lv<10){te.poison=true;if(ab==='毒刃机关'||ab==='死灵唤骨')te.dotRate=0.07;if(ab==='毒刃机关')te.healCut=true;ex.push(ab==='毒刃机关'?'☠️强毒7%':'☠️中毒');}
+if(st.mode==='lethal'&&isPsn&&r.ac>0&&te.status==='alive'&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)&&!hasFeat(te,'试药怪胎')&&te.lv-a.lv<10){te.poison=true;if(ab==='毒刃机关'||ab==='死灵唤骨')te.dotRate=0.07;if(ab==='毒刃机关')te.healCut=true;ex.push(ab==='毒刃机关'?'☠️强毒7%':'☠️中毒');}
 if(st.mode==='lethal'&&(isBld||sniperBld)&&r.ac>0&&te.status==='alive'&&te.hp>0&&isFlesh(te)&&te.lv-a.lv<10){te.bleed=true;if(ab==='毒刃机关')te.dotRate=0.07;ex.push('🩸流血');}
 if(ab==='冰霜控场'&&r.ac>0&&te.status==='alive'&&te.hp>0&&te.lv-a.lv<10&&getArmorWeight(te)!=='heavy'&&!(hasFeat(te,'重甲压制')&&(te.aIsHeavy||effAMit(te)>=0.45))){te.slowed=true;ex.push('❄️迟缓');}
 if(te.status==='alive'&&te.hp>0&&te.lv-a.lv<10&&sk&&!r.elemResisted){
@@ -2016,7 +2061,7 @@ if(_pfSk&&_pfSk.tier>=4&&_pfSk.mut&&te.lv-a.lv<10){
   if(_mt.breakChg&&te.charging&&rollChance(a,_mt.breakChg)){te.charging=false;ex.push('💥极意破招');}
   if(_mt.armorBreak&&te.status==='alive'&&te.hp>0){te.armorBreakT=2;ex.push('🪓极意破防-15%甲');}
   if(_mt.extraArrow&&te.status==='alive'&&te.hp>0){var _eaD=Math.max(2,Math.round(d*_mt.extraArrow));var _eaR=hitUnit(te,_eaD,anti,a,st,logs,{sk:sk,noThorns:true});if(!_eaR.ev)ex.push('🏹追风连矢-'+_eaR.ac);}
-  if(_mt.toxBoost&&st.mode==='lethal'&&te.status==='alive'&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)){
+  if(_mt.toxBoost&&st.mode==='lethal'&&te.status==='alive'&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)&&!hasFeat(te,'试药怪胎')){
     var _wasP=!!te.poison;te.poison=true;te.dotRate=Math.max(te.dotRate||0.05,0.07);
     if(_wasP){var _tbD=Math.max(2,Math.round(te.maxHp*0.07));var _tbR=hitUnit(te,_tbD,false,a,st,logs,{sk:sk,noThorns:true});ex.push('☠️蚀骨引爆-'+_tbR.ac);}
   }
@@ -2046,7 +2091,7 @@ if(te.status==='alive'&&te.hp>0&&(_canFast2||(sk&&sk.isDouble))){
   var d2=calcDmg(st,a,te,_chaseSk,_chaseSc);var c2=rollChance(a,Math.min(0.85,critRate));if(c2&&te.lv-a.lv<10)d2=Math.round(d2*(hasFeat(a,'致命要害')?1.85:1.5));
   var r2=hitUnit(te,d2,anti,a,st,logs,{sk:_chaseSk});
   if(!r2.ev){
-    if(st.mode==='lethal'&&isPsn&&r2.ac>0&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)&&te.lv-a.lv<10)te.poison=true;
+    if(st.mode==='lethal'&&isPsn&&r2.ac>0&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)&&!hasFeat(te,'试药怪胎')&&te.lv-a.lv<10)te.poison=true;
     if(st.mode==='lethal'&&isBld&&r2.ac>0&&te.hp>0&&isFlesh(te)&&te.lv-a.lv<10)te.bleed=true;
     var _f2Ex=[];
     if(c2)_f2Ex.push('暴击');
@@ -2067,10 +2112,53 @@ var hGain=Math.max(5,Math.round(a.maxHp*0.15)),mGain=Math.max(3,Math.round(a.max
 a.hp=Math.min(a.maxHp,a.hp+hGain);a.mp=Math.min(a.maxMp,a.mp+mGain);a.boost=Math.max(a.boost||1,1.25);
 logs.push('🩸 【嗜血追猎】['+a.name+'] 斩敌回涌 +'+hGain+'HP / +'+mGain+'MP，下次攻击 +25%！');
 }
+if(r.ac>0&&a.hp>0&&!a.dragonForm&&!a.wUnworn&&a.wDur>0&&(!sk||!sk.isAoe)&&/嗜血饮刃/.test(a.weapon||'')&&!(a.noRegen||a.noRegenT>0)){
+  var _lsR=te.bleed?0.24:0.12;if(a.halfDrainT>0)_lsR*=0.5;
+  var _lsV=Math.max(1,Math.round(r.ac*_lsR));a.hp=Math.min(a.maxHp,a.hp+_lsV);
+  logs.push('🩸 【嗜血饮刃】['+a.name+'] 饮血回复 +'+_lsV+' HP'+(te.bleed?'（流血双倍！）':'。'));
+}
+if(r.ac>0&&hasFeat(a,'三只手')&&!a.firstStealDone&&String(a.id||'').indexOf('en_')!==0&&te){
+  a.firstStealDone=true;
+  var _stSilv=Math.max(5,Math.round((te.lv||1)*4+6+Math.random()*12));
+  st.stolenSilver=(st.stolenSilver||0)+_stSilv;
+  logs.push('🤏 【三只手·顺手牵羊】['+a.name+'] 交错一瞬顺走 ['+te.name+'] 钱袋 +'+_stSilv+' 银币（计入战后战利品）！');
+}
+if(hasFeat(a,'魔力过载脉')&&sk&&/魔法|大魔法|咒术/.test(sk.type||'')&&sk.mp>=18&&a.hp>0&&Math.random()<0.20){
+  var _ovLoss=Math.max(3,Math.round(a.maxHp*0.05));
+  a.hp=Math.max(1,a.hp-_ovLoss);a.overloadCrit=true;
+  logs.push('⚡💥 【魔力过载反噬】['+a.name+'] 魔脉暴走自损 -'+_ovLoss+' HP，换取下一次攻击【必定暴击】！');
+}
+if(te.status==='alive'&&te.hp>0&&!aoe&&!a.dragonForm&&!isTwoHandWeapon(a.weapon)&&(a.offKind==='blade'||a.offKind==='xbow')&&(!sk||(!sk.isAoe&&!sk.isOffhandSkill&&/基础|战技|武器|龙技/.test(sk.type||'')))){
+  var _offSc=a.offFollow||0.25;
+  if(a.offResonance)_offSc*=1.25;
+  if(hasFeat(a,'双刃协奏'))_offSc*=1.15;
+  var _offSk={name:(a.offKind==='xbow'?'副手冷枪':'副手轻斩'),type:'武器',mp:0,mult:1,elem:a.offElem||'',isOffhandSkill:true};
+  var _offD=calcDmg(st,a,te,_offSk,_offSc);
+  var _offEx=[];
+  if(a.offElem&&te.elemAura&&te.lv-a.lv<10){
+    if((te.elemAura==='ice'&&a.offElem==='fire')||(te.elemAura==='fire'&&a.offElem==='ice')){
+      _offD=Math.round(_offD*(hasFeat(a,'元素共鸣')?1.50:1.25));te.elemAura='';te.elemAuraT=0;_offEx.push('🔥主副跨属·融化爆发');
+    }else if((te.elemAura==='water'&&a.offElem==='thunder')||(te.elemAura==='thunder'&&a.offElem==='water')){
+      te.elemAura='';te.elemAuraT=0;_offEx.push('⚡主副跨属·感电连锁');
+      st.enemies.filter(function(o){return o.id!==te.id&&o.status==='alive'&&o.hp>0;}).forEach(function(o){hitUnit(o,Math.max(2,Math.round(_offD*0.35)),false,a,st);});
+    }
+  }
+  var _offR=hitUnit(te,_offD,anti,a,st,logs,{sk:_offSk,noEvade:(a.offKind==='xbow')});
+  if(!_offR.ev){
+    var _abnP=a.offResonance?0.80:0.40;
+    if(a.offElem==='fire'&&te.hp>0&&Math.random()<_abnP){te.burnT=Math.max(te.burnT||0,2);_offEx.push('🔥灼烧');}
+    if(a.offElem==='ice'&&te.hp>0&&Math.random()<_abnP){te.frostT=Math.max(te.frostT||0,2);_offEx.push('❄️寒霜');}
+    if(a.offPoison&&te.hp>0&&isFlesh(te)&&!(te.psnImm>0)&&!hasFeat(te,'试药怪胎')&&Math.random()<_abnP){te.poison=true;_offEx.push('☠️毒刃');}
+    if(a.offBleed&&te.hp>0&&isFlesh(te)&&Math.random()<_abnP){te.bleed=true;_offEx.push('🩸流血');}
+    if(a.offLifesteal&&_offR.ac>0&&!(a.noRegen||a.noRegenT>0)){var _ols=Math.max(1,Math.round(_offR.ac*(te.bleed?0.24:0.12)));a.hp=Math.min(a.maxHp,a.hp+_ols);_offEx.push('🩸吸血+'+_ols);}
+    if(hasFeat(a,'双刃协奏')&&sk&&sk.mp>0){var _dbMp=Math.max(1,Math.round(skEffMp(a,sk)*0.15));a.mp=Math.min(a.maxMp,a.mp+_dbMp);_offEx.push('🎵双刃返蓝+'+_dbMp);}
+    logs.push((a.offKind==='xbow'?'🏹 【副手冷枪连携】':'⚔️ 【副手轻斩连携】')+'['+a.name+'] 顺手补击 ['+te.name+'] 造成 '+_offR.ac+' 伤'+(_offEx.length?'（'+_offEx.join('·')+'）':'')+(te.hp===0?'（击杀！）':'。'));
+  }
+}
 a.bloodOn=false;
 if(aoe){
 var ot=st.enemies.filter(function(o){return o.id!==te.id&&o.status==='alive'&&o.hp>0;}),sp=sk?ot:ot.slice(0,2);
-var spRate=Math.min(0.85,(ab==='元素轰炸'?0.75:0.6)+((_pfSk&&_pfSk.tier>=4&&_pfSk.mut&&_pfSk.mut.aoeBoost)?_pfSk.mut.aoeBoost:0));sp.forEach(function(o){var sr=hitUnit(o,calcDmg(st,a,o,sk,spRate),anti,a,st,logs,{sk:sk});if(sr.ev||o.status!=='alive'||o.hp<=0||o.lv-a.lv>=10)return;if(st.mode==='lethal'&&isPsn&&sr.ac>0&&isFlesh(o)&&!(o.psnImm>0)){o.poison=true;if(ab==='毒刃机关'||ab==='死灵唤骨')o.dotRate=0.07;if(ab==='毒刃机关')o.healCut=true;}if(sk){if(sk.isBurn)o.burnT=Math.max(o.burnT||0,2);if(sk.isSupercond)o.supercondT=2;if(sk.isFrost){var hFo=(o.frostT>0);o.frostT=2;var fChO=(sk.isStrongFreeze?0.45:(hFo?0.40:0.15))+(getDualKind(a.race)==='icethunder'?0.15:0);if(o.freezeCd<=0&&rollChance(a,Math.min(0.80,fChO))){o.frozen=true;o.charging=false;}}if(sk.isCtrl){o.charging=false;if(!(o.stunCd>0)&&Math.random()<(sk.mp>10?0.6:0.3))o.stun=true;}}});
+var spRate=Math.min(0.85,(ab==='元素轰炸'?0.75:0.6)+((_pfSk&&_pfSk.tier>=4&&_pfSk.mut&&_pfSk.mut.aoeBoost)?_pfSk.mut.aoeBoost:0));sp.forEach(function(o){var sr=hitUnit(o,calcDmg(st,a,o,sk,spRate),anti,a,st,logs,{sk:sk});if(sr.ev||o.status!=='alive'||o.hp<=0||o.lv-a.lv>=10)return;if(st.mode==='lethal'&&isPsn&&sr.ac>0&&isFlesh(o)&&!(o.psnImm>0)&&!hasFeat(o,'试药怪胎')){o.poison=true;if(ab==='毒刃机关'||ab==='死灵唤骨')o.dotRate=0.07;if(ab==='毒刃机关')o.healCut=true;}if(sk){if(sk.isBurn)o.burnT=Math.max(o.burnT||0,2);if(sk.isSupercond)o.supercondT=2;if(sk.isFrost){var hFo=(o.frostT>0);o.frostT=2;var fChO=(sk.isStrongFreeze?0.45:(hFo?0.40:0.15))+(getDualKind(a.race)==='icethunder'?0.15:0);if(o.freezeCd<=0&&rollChance(a,Math.min(0.80,fChO))){o.frozen=true;o.charging=false;}}if(sk.isCtrl){o.charging=false;if(!(o.stunCd>0)&&Math.random()<(sk.mp>10?0.6:0.3))o.stun=true;}}});
 if(sp.length)logs.push('💥 范围余波波及 '+sp.length+' 名其余目标（各受 '+Math.round(spRate*100)+'% 伤害）！');
 if(st.enemyLegion&&st.enemyLegion.count>0){var lk=hitLeg(st.enemyLegion,calcDmg(st,a,{lv:st.enemyLegion.lv,armor:'【凡铁】',race:'杂兵',name:st.enemyLegion.name},sk,1.2));logs.push('🌪️ 范围攻势横扫敌阵，击溃军势 '+lk+' 人！');}
 }else if(!sk&&isCleave(a.weapon)){
@@ -2099,7 +2187,7 @@ function runActorSkill(st,actor,idx,logs){
 var _ask=getUnitActiveSkills(actor);
 var sk=idx>=0?parseSkill(_ask[idx]):null;
 var _pfAct=sk?getSkillProf(actor,sk):null;
-if(sk){if(skDisabledByEq(actor,sk))return false;var costMp=skEffMp(actor,sk);if(actor.mp<costMp)return false;actor.mp-=costMp;}
+if(sk){if(skDisabledByEq(actor,sk))return false;if(/双刃合击|副手速射|法典回流/.test(sk.name)&&(actor.offCd||0)>0)return false;if(/妙手空空/.test(sk.name)&&(actor.stealCd||0)>0)return false;var costMp=skEffMp(actor,sk);if(actor.mp<costMp)return false;actor.mp-=costMp;}
 actor.acted=true;actor.turnDone=true;
 if(sk&&sk.isSanct){if(isSpellSkill(actor,sk)&&actor.silentLeft>0)actor.silentLeft--;castSanct(st,actor,sk,logs);}
 else if(sk&&sk.isUtil){
@@ -2107,12 +2195,15 @@ var _uMut=(_pfAct&&_pfAct.tier>=4&&_pfAct.mut)?_pfAct.mut:null;
 if(/魔力感知|破绽嗅探/.test(sk.name)){fixLock(st);var mk=st.enemies.find(function(e){return e.id===st.lockId&&e.status==='alive';});if(mk){mk.marked=true;if(_uMut&&_uMut.markExtra){var mk2=st.enemies.find(function(e){return e.id!==mk.id&&e.status==='alive'&&e.hp>0;});if(mk2)mk2.marked=true;}logs.push('👁️ ['+actor.name+'] 催动【'+sk.name+'】洞察 ['+mk.name+'] 弱点，对其后续伤害 +15%'+(_uMut?'（✦真视破绽）':'')+'！');}else logs.push('👁️ ['+actor.name+'] 催动【'+sk.name+'】探查战场波动。');}
 else if(/暗影潜行|影幕隐匿|猫步疾影/.test(sk.name)){actor.evade=(_uMut&&_uMut.evade2)?2:1;actor.boost=(_uMut&&_uMut.boostVal)?_uMut.boostVal:1.35;logs.push('👤 ['+actor.name+'] 施展【'+sk.name+'】隐入阴影（'+(_uMut?'✦2次闪避 + 下次攻击+45%':'高额闪避 + 下次攻击 +35%')+'）！');}
 else if(/疾步闪避|疾风护身架势|瞬跃脱身/.test(sk.name)){actor.evade=(_uMut&&_uMut.evade2)?2:1;if(_uMut&&_uMut.boostVal)actor.boost=Math.max(actor.boost||1,_uMut.boostVal);logs.push('💨 ['+actor.name+'] 施展【'+sk.name+'】，'+(_uMut?'✦残影瞬步：获 2 次高额闪避且下次攻+45%':'下一次受击享 60% 闪避')+'！');}
+else if(/迅影步法/.test(sk.name)){actor.evade=Math.max(actor.evade||0,1);var _xySh=Math.max(6,Math.round(actor.maxHp*0.10));actor.shield=(actor.shield||0)+_xySh;logs.push('💨 【疾步迅影】['+actor.name+'] 踏出迅影步法：获 60% 高额闪避 + '+_xySh+' 点风幕护盾！');}
+else if(/法典回流/.test(sk.name)){actor.offCd=3;var _fdMp=Math.max(5,Math.round(actor.maxMp*0.15)),_fdSh=Math.max(8,Math.round(actor.maxHp*0.10));actor.mp=Math.min(actor.maxMp,actor.mp+_fdMp);actor.shield=(actor.shield||0)+_fdSh;logs.push('📖 【副手法典回流】['+actor.name+'] 催动副手法典：瞬回 +'+_fdMp+' MP 并凝结 '+_fdSh+' 点以太护盾（3T冷却）！');}
+else if(/妙手空空/.test(sk.name)){actor.stealCd=2;fixLock(st);var _stE=st.enemies.find(function(e){return e.id===st.lockId&&e.status==='alive'&&e.hp>0;})||st.enemies.find(function(e){return e.status==='alive'&&e.hp>0;});if(_stE){var _is3H=hasFeat(actor,'三只手'),_sGold=Math.max(12,Math.round((_stE.lv||1)*(_is3H?10:6)+15+Math.random()*25));st.stolenSilver=(st.stolenSilver||0)+_sGold;var _stIt='';if(_is3H||Math.random()<0.45){_stIt=(_stE.lv>=12?'中级生命药水':'低级生命药水');if(!st.stolenItems)st.stolenItems=[];st.stolenItems.push(_stIt);}var _stCtrl='';if(_stE.lv-actor.lv<10&&!(_stE.stunCd>0)){_stE.stun=true;_stE.charging=false;_stCtrl='并令其【惊愕失神】1 回合！';}else{_stCtrl='（目标镇定未失神）';}logs.push('🤏 【专长·妙手空空】['+actor.name+'] 疾影探囊，自 ['+_stE.name+'] 身上顺走 +'+_sGold+' 银币'+(_stIt?' 与【'+_stIt+'】':'')+'（计入战后战利品）'+_stCtrl);}else{logs.push('🤏 ['+actor.name+'] 施展妙手空空，但眼前已无目标。');}}
 else{actor.boost=Math.max(actor.boost||1,1.35+(_pfAct?_pfAct.dmgB*0.3:0));logs.push('✨ ['+actor.name+'] 催动【'+sk.name+'】，下次攻击伤害提升 +'+Math.round((actor.boost-1)*100)+'%！');}
 if(_uMut&&_uMut.mpRec&&actor.maxMp>0){var _uMp=Math.max(2,Math.round(actor.maxMp*_uMut.mpRec));actor.mp=Math.min(actor.maxMp,actor.mp+_uMp);logs.push('✨ 【✦极意回蓝】['+actor.name+'] 回复 +'+_uMp+' MP！');}
 }else if(sk&&sk.isHeal){
-var hBr=getBranch(actor),_hPfM=1+(_pfAct?_pfAct.dmgB:0),_hMut=(_pfAct&&_pfAct.tier>=4&&_pfAct.mut)?_pfAct.mut:null,hv=Math.round((magAtk(actor.lv,actor.job,actor.race)*1.4+sk.mp*2.5)*(isHoly(actor.job)?1.35:1)*(hBr==='晨曦纯愈'?1.2:(hBr==='战牧惩戒'?1.15:1))*(1+(actor.raceSyn?actor.raceSyn.healB:0))*_hPfM),clr=/净化|净毒|清毒|大圣愈/.test(sk.name)||!!(_hMut&&_hMut.cleanse1),pImm=(clr&&hBr==='晨曦纯愈');
+var hBr=getBranch(actor),_hPfM=1+(_pfAct?_pfAct.dmgB:0),_hMut=(_pfAct&&_pfAct.tier>=4&&_pfAct.mut)?_pfAct.mut:null,hv=Math.round((magAtk(actor.lv,actor.job,actor.race)*1.4+sk.mp*2.5)*(isHoly(actor.job)?1.35:1)*(hBr==='晨曦纯愈'?1.2:(hBr==='战牧惩戒'?1.15:1))*(1+(actor.raceSyn?actor.raceSyn.healB:0)+(actor.offKind==='tome'&&!isTwoHandWeapon(actor.weapon)?(actor.offMagB||0):0))*_hPfM),clr=/净化|净毒|清毒|大圣愈/.test(sk.name)||!!(_hMut&&_hMut.cleanse1),pImm=(clr&&hBr==='晨曦纯愈');
 var hasSpring=hasFeat(actor,'圣泉余晖');
-function applyH(t0,val){var _tSaH=t0.spiritAura,_isHlS2=/圣|神术/.test((sk.type||'')+' '+(sk.name||'')),_pHm=(_tSaH&&(_tSaH.angN>0||_tSaH.demN>0))?Math.max(0.1,1+(_isHlS2?_tSaH.holyHealNet:_tSaH.healInB)):(t0.posAngel?1.20:(t0.posDemon&&_isHlS2?0.80:1));var _ahCut=(t0.antiHealT>0&&_isHlS2)?(1-(t0.antiHealPct||0.35)):1;var _prHw=(actor&&getHellWpnKind(actor)==='priest')?1.22:1;val=Math.round(val*(1+(t0.accMod?t0.accMod.healIn:0))*_pHm*_ahCut*_prHw);if(actor&&getHellWpnKind(actor)==='priest'&&clr){st.allies.forEach(function(xa){if(xa.active&&xa.hp>0)xa.hellCleanseT=2;});}var ov=Math.max(0,(t0.hp+val)-t0.maxHp);t0.hp=Math.min(t0.maxHp,t0.hp+val);var _ovR=(hasSpring?0.5:0)+((_hMut&&_hMut.overShield)?0.15:0);
+function applyH(t0,val){var _tSaH=t0.spiritAura,_isHlS2=/圣|神术/.test((sk.type||'')+' '+(sk.name||'')),_pHm=(_tSaH&&(_tSaH.angN>0||_tSaH.demN>0))?Math.max(0.1,1+(_isHlS2?_tSaH.holyHealNet:_tSaH.healInB)):(t0.posAngel?1.20:(t0.posDemon&&_isHlS2?0.80:1));var _ahCut=(t0.antiHealT>0&&_isHlS2)?(1-(t0.antiHealPct||0.35)):1;var _prHw=(actor&&getHellWpnKind(actor)==='priest')?1.22:1;val=Math.round(val*(1+(t0.accMod?t0.accMod.healIn:0))*_pHm*_ahCut*_prHw*(hasFeat(t0,'试药怪胎')?0.80:1));if(actor&&getHellWpnKind(actor)==='priest'&&clr){st.allies.forEach(function(xa){if(xa.active&&xa.hp>0)xa.hellCleanseT=2;});}var ov=Math.max(0,(t0.hp+val)-t0.maxHp);t0.hp=Math.min(t0.maxHp,t0.hp+val);var _ovR=(hasSpring?0.5:0)+((_hMut&&_hMut.overShield)?0.15:0);
 if(_ovR>0&&ov>0){t0.shield=(t0.shield||0)+Math.round(ov*Math.min(0.65,_ovR)*(hasFeat(t0,'磐石铁骨')?1.15:1)*(1+(t0.accMod?t0.accMod.shieldB:0)));}
 if(_hMut&&_hMut.healShield){t0.shield=(t0.shield||0)+Math.max(4,Math.round(val*_hMut.healShield));}
 if(hasSpring){t0.psnImm=Math.max(t0.psnImm||0,1);}if(clr){t0.poison=false;t0.bleed=false;if(pImm)t0.psnImm=1;}else if(/急救/.test(sk.name))t0.bleed=false;else if(/安神咒/.test(sk.name)){t0.slowed=false;t0.bloodFearT=0;t0.bloodFearHalfT=0;}}
@@ -2120,10 +2211,34 @@ if(sk.selfOnly){applyH(actor,hv);logs.push('✨ ['+actor.name+'] 催动防具【
 else if(sk.isAoe){var gh=Math.round(hv*0.75);st.allies.forEach(function(x){if(x.active&&x.hp>0)applyH(x,gh);});logs.push('✨ ['+actor.name+'] 施放群疗【'+sk.name+'】，全队恢复 '+gh+' 生命'+(hasSpring?'（圣泉溢疗转盾+免毒）':pImm?'并净毒免毒1回合':'')+'！');}
 else{var lw=st.allies.filter(function(x){return x.active&&x.hp>0;}).sort(function(a,b){return a.hp/a.maxHp-b.hp/b.maxHp;})[0]||actor;applyH(lw,hv);logs.push('✨ ['+actor.name+'] 施放【'+sk.name+'】，为 ['+lw.name+'] 恢复 '+hv+' 生命'+(hasSpring?'（圣泉溢疗转盾+免毒）':pImm?'并净毒免毒1回合':'')+'！');}
 if(isSpellSkill(actor,sk)&&actor.silentLeft>0)actor.silentLeft--;
-}else if(sk&&sk.isShield){
+}else if(sk&&sk.isShield){if(sk.type==='盾技'&&hasIntactShield(actor))actor.shieldCounter=1;
 var sBr=getBranch(actor),_sPfM=1+(_pfAct?_pfAct.dmgB:0),_sMut=(_pfAct&&_pfAct.tier>=4&&_pfAct.mut)?_pfAct.mut:null,sbv=Math.max(baseAtk(actor.lv,actor.job,actor.race),magAtk(actor.lv,actor.job,actor.race)),svBase=Math.round((sbv*1.2+sk.mp*2.2)*(isHoly(actor.job)?1.25:1)*((sBr==='秘法护阵'||sBr==='圣盾结界')?1.2:1)*(hasFeat(actor,'磐石铁骨')?1.15:1)*(1+(actor.raceSyn?actor.raceSyn.shieldB:0))*_sPfM),sv=Math.round(svBase*(1+(actor.accMod?actor.accMod.shieldB:0)));if(isSpellSkill(actor,sk)&&actor.silentLeft>0)actor.silentLeft--;
 if(sk.isAoe){st.allies.forEach(function(x){if(x.active&&x.hp>0){var xsv=Math.round(svBase*(1+Math.max(actor.accMod?actor.accMod.shieldB:0,x.accMod?x.accMod.shieldB:0)));x.shield=(x.shield||0)+xsv;if(sk.isThorn){x.thorns=true;if(_sMut&&_sMut.shThorns)x.thornsBonus=0.05;}else if(_sMut&&_sMut.shThorns){x.mutThorns=Math.max(x.mutThorns||0,0.15);}if(/护盾墙/.test(sk.name))x.shWallT=2;if(/不动圣壁/.test(sk.name))x.guardBreakImm=Math.max(x.guardBreakImm||0,1);if(/圣盾天幕/.test(sk.name)){x.poison=false;x.bleed=false;x.burnT=0;x.frostT=0;}}});if(st.zone==='sea'&&st.ship&&st.ship.hp>0){var _hs=Math.round(sv*0.6);st.ship.shield=(st.ship.shield||0)+_hs;logs.push('⚓🛡️ 群体护盾结界同步覆盖 ['+st.ship.name+'] 船体 +'+_hs+' 护盾！');}logs.push('🛡️ ['+actor.name+'] 展开【'+sk.name+'】，全队获 '+sv+' 护盾'+(sk.isThorn?'（含25%反伤）':'')+'！');}
 else{actor.shield=(actor.shield||0)+sv;if(sk.isThorn){actor.thorns=true;if(_sMut&&_sMut.shThorns)actor.thornsBonus=0.05;}else if(_sMut&&_sMut.shThorns){actor.mutThorns=Math.max(actor.mutThorns||0,0.15);}if(/焦盾震/.test(sk.name))actor.hellThorns=true;if(sBr==='秘法护阵')actor.shieldArcane=true;var _sCln='';if(/圣龙覆甲壁|圣焰龙翼御壁/.test(sk.name)){if(actor.poison){actor.poison=false;_sCln='并净毒';}else if(actor.bleed){actor.bleed=false;_sCln='并止血';}else if(actor.frostT>0){actor.frostT=0;_sCln='并驱寒';}else if(actor.slowed){actor.slowed=false;_sCln='并解迟缓';}}logs.push('🛡️ ['+actor.name+'] 催动【'+sk.name+'】，获 '+sv+' 护盾'+(sk.isThorn?'（含25%反伤）':'')+(_sCln?'，'+_sCln:'')+'！');}
+}else if(sk&&/双刃合击/.test(sk.name)){
+actor.offCd=2;fixLock(st);var _dbT=st.enemies.find(function(e){return e.id===st.lockId&&e.status==='alive'&&e.hp>0;})||st.enemies.find(function(e){return e.status==='alive'&&e.hp>0;});
+if(_dbT){
+  var _d1=calcDmg(st,actor,_dbT,{name:'双刃合击·主刃',type:'战技',mp:10,mult:1.05,isOffhandSkill:true},1);
+  var _r1=hitUnit(_dbT,_d1,false,actor,st,logs,{sk:sk});
+  var _d2Sc=0.55*(actor.offResonance?1.25:1)*(hasFeat(actor,'双刃协奏')?1.15:1);
+  var _d2=calcDmg(st,actor,_dbT,{name:'双刃合击·副刃',type:'武器',mp:0,mult:1,elem:actor.offElem||'',isOffhandSkill:true},_d2Sc);
+  var _dbEx=[];
+  if(actor.offElem&&_dbT.elemAura&&_dbT.lv-actor.lv<10){
+    if((_dbT.elemAura==='ice'&&actor.offElem==='fire')||(_dbT.elemAura==='fire'&&actor.offElem==='ice')){_d2=Math.round(_d2*(hasFeat(actor,'元素共鸣')?1.5:1.25));_dbT.elemAura='';_dbT.elemAuraT=0;_dbEx.push('🔥双刃融化');}
+  }
+  var _r2=(_dbT.hp>0)?hitUnit(_dbT,_d2,false,actor,st,logs,{sk:sk}):{ac:0,ev:false};
+  if(hasFeat(actor,'双刃协奏')){var _dbRmp=Math.max(1,Math.round(skEffMp(actor,sk)*0.15));actor.mp=Math.min(actor.maxMp,actor.mp+_dbRmp);_dbEx.push('🎵返蓝+'+_dbRmp);}
+  logs.push('⚔️⚔️ 【副手·双刃合击】['+actor.name+'] 主副双刃齐挥重创 ['+_dbT.name+'] '+(_r1.ac+_r2.ac)+' 伤（主'+_r1.ac+'+副'+_r2.ac+(_dbEx.length?'·'+_dbEx.join('·'):'')+'｜2T冷却）'+(_dbT.hp===0?'（击杀！）':'！'));
+}else{doAtk(st,actor,sk,false,logs);}
+}else if(sk&&/副手速射/.test(sk.name)){
+actor.offCd=2;fixLock(st);var _xbT=st.enemies.find(function(e){return e.id===st.lockId&&e.status==='alive'&&e.hp>0;})||st.enemies.find(function(e){return e.status==='alive'&&e.hp>0;});
+if(_xbT){
+  var _xbSc=0.95*(actor.offResonance?1.25:1)*(hasFeat(actor,'双刃协奏')?1.15:1);
+  var _xbD=calcDmg(st,actor,_xbT,{name:'副手速射',type:'武器',mp:8,mult:1,elem:actor.offElem||'',isOffhandSkill:true},_xbSc);
+  var _xbR=hitUnit(_xbT,_xbD,false,actor,st,logs,{sk:sk,noEvade:true});
+  var _xbBrk='';if(_xbT.charging&&_xbT.lv-actor.lv<10){_xbT.charging=false;_xbBrk=' 💥精准断咏打断蓄力！';}
+  logs.push('🏹 【副手速射】['+actor.name+'] 拔出副手弩铳无视闪避点射 ['+_xbT.name+'] 造成 '+_xbR.ac+' 伤（2T冷却）'+_xbBrk+(_xbT.hp===0?'（击杀！）':'！'));
+}else{doAtk(st,actor,sk,false,logs);}
 }else{doAtk(st,actor,sk,idx===-2,logs);}
 if(sk)recordSkillUse(st,actor,sk,logs);
 return true;
@@ -2358,7 +2473,7 @@ var oChg=(wasChg&&o.accMod&&o.accMod.critDef>0)?+(1+(chgMult-1)*(1-o.accMod.crit
 var oR=hitUnit(o,Math.round(calcDmg(st,en,o,ch,0.6,true)*oChg),anti,en,st,logs,{sk:ch,isAoe:true});
 if(!oR.ev){
 if(o.hp>0&&o.lv-en.lv<10){
-if(st.mode==='lethal'&&isPsn&&oR.ac>0&&isFlesh(o)&&!(o.psnImm>0)&&!(o.accMod&&o.accMod.psnRes>0&&Math.random()<o.accMod.psnRes))o.poison=true;
+if(st.mode==='lethal'&&isPsn&&oR.ac>0&&isFlesh(o)&&!(o.psnImm>0)&&!hasFeat(o,'试药怪胎')&&!(o.accMod&&o.accMod.psnRes>0&&Math.random()<o.accMod.psnRes))o.poison=true;
 if(ch){if(ch.isBurn)o.burnT=Math.max(o.burnT||0,2);if(ch.isSupercond)o.supercondT=2;if(ch.isFrost){var hFo2=(o.frostT>0);o.frostT=2;if(o.freezeCd<=0&&Math.random()<(ch.isStrongFreeze?0.35:(hFo2?0.30:0.12)))o.frozen=true;}}
 }
 var oGrp=getMountGroup(st,o.id);
@@ -2445,7 +2560,7 @@ else{s+=Math.round(lv*(isB?18:isE?8:3)+rnd(2,10));if(Math.random()<(isB?0.8:isE?
 if(isB&&Math.random()<0.6)add(lv>=10?'中级魔力药水':'低级魔力药水',1);
 });
 if(st.enemyLegion){var wp=Math.max(0,st.enemyLegion.maxCount-st.enemyLegion.count);if(wp>0){s+=wp*rnd(1,3);var cr=Math.floor(wp/6);if(cr>0)add('魔兽碎晶',cr);}}
-var plG=st.allies&&st.allies[0];var gMul=(plG&&plG.accMod?plG.accMod.goldB:0)+(plG&&/聚财/.test((plG.weapon||'')+' '+(plG.acc||''))?0.15:0);if(gMul>0&&s>0)s=Math.round(s*(1+gMul));
+var plG=st.allies&&st.allies[0];var gMul=(plG&&plG.accMod?plG.accMod.goldB:0)+(plG&&/聚财/.test((plG.weapon||'')+' '+(plG.acc||''))?0.15:0)+(plG&&hasFeat(plG,'三只手')?0.25:0)+(plG&&hasFeat(plG,'铜臭嗅觉')?0.20:0);if(gMul>0&&s>0)s=Math.round(s*(1+gMul));if(st.stolenSilver>0)s+=st.stolenSilver;if(Array.isArray(st.stolenItems))st.stolenItems.forEach(function(sn){add(sn,1);});
 return{gold:Math.floor(s/100),silver:s%100,items:Object.keys(it).map(function(k){return it[k]>1?(k+'×'+it[k]):k;})};
 }
 function chkEnd(st){
@@ -2838,11 +2953,11 @@ if(curA.dragonForm&&isDragon(curA.race)){sb='<div style="grid-column:1/-1;font-s
 if(curA.frozen){sb='<button type="button" class="eld-bt-btn" data-act="skip-frozen" style="grid-column:1/-1;border-color:#66c2eb;background:#102230;color:#b8e6ff;justify-content:center;font-weight:bold;">🧊 ['+esc(curA.name)+'] 陷入【冰封冻僵】· 点击跳过本回合解冻</button>';}
 else getUnitActiveSkills(curA).forEach(function(sr,idx){
 var sk=parseSkill(sr),isNonDmg=(sk.isUtil||sk.isHeal||sk.isShield),sT=sk.isUtil?'辅':sk.isHeal?(sk.isAoe?'群治':'治'):sk.isShield?(sk.isAoe?'群盾':'盾'):sk.isAoe?'群':'单';
-var eqDis=skDisabledByEq(curA,sk),eMp=skEffMp(curA,sk),disSk=eqDis||(curA.mp<eMp)||(noAtk&&!isNonDmg);
+var _cdLeft=(/双刃合击|副手速射|法典回流/.test(sk.name)?(curA.offCd||0):(/妙手空空/.test(sk.name)?(curA.stealCd||0):0));var eqDis=skDisabledByEq(curA,sk),eMp=skEffMp(curA,sk),disSk=eqDis||(_cdLeft>0)||(curA.mp<eMp)||(noAtk&&!isNonDmg);
 var _pfB=getSkillProf(curA,sk);
 var _pfTag=_pfB.tier>=4?'<span class="eld-bt-pf-tag mut">✦极意</span>':(_pfB.tier>=1?'<span class="eld-bt-pf-tag">'+_pfB.label[0]+_pfB.tier+'·'+_pfB.count+'/'+_pfB.next+'</span>':(_pfB.count>0?'<span class="eld-bt-pf-tag t0">'+_pfB.count+'/'+_pfB.next+'</span>':''));
 var _pfTip=_pfB.tier>=4?('✦'+_pfB.mut.nm+'（熟练度'+_pfB.count+'次·威力+35%）'):('熟练度 '+_pfB.label+'（'+_pfB.count+'/'+_pfB.next+'次）');
-var badTag=eqDis?(isCrossClassWeapon(curA.job,curA.weapon,curA.race)&&sk.type==='武器'?'[跨职禁用]':'[不可用]'):(isSurpLock&&!isNonDmg?'[受惊禁攻]':(isEnd&&!isNonDmg?'[禁攻]':''));
+var badTag=_cdLeft>0?('[CD'+_cdLeft+'T]'):(eqDis?(isCrossClassWeapon(curA.job,curA.weapon,curA.race)&&sk.type==='武器'?'[跨职禁用]':'[不可用]'):(isSurpLock&&!isNonDmg?'[受惊禁攻]':(isEnd&&!isNonDmg?'[禁攻]':'')));
 var _metaBoosted=!!(curA.metaOn&&isArcaneMetaSkill(curA,sk)&&eMp>0);
 var _mpCol=_metaBoosted?'#e0c2ff':((eMp<sk.mp)?'#8be9b5':'#6ba4d9');
 var _isUlt=(sk.type==='奥义'||sk.type==='大魔法'||sk.mp>=50),_skCls=_isUlt?' ult-btn':sk.isHeal?' heal-btn':sk.isShield?' shd-btn':(sk.isAoe?' aoe-atk':''),_scCls=_isUlt?' ult':(sk.isAoe?' aoe':''),_mpCol2=_metaBoosted?'#e0c2ff':(_isUlt?'#ffe082':_mpCol);sb+='<button type="button" class="eld-bt-btn'+_skCls+'" data-act="attack" data-sk="'+idx+'" title="'+esc(_pfTip+(_metaBoosted?' · ⚡奥术超魔生效中（蓝耗+40%·伤害+35%·穿盾破免）':''))+'"'+(disSk?' disabled':'')+'><span class="eld-bt-sk-main"><span class="eld-bt-tag-scope'+_scCls+'">'+sT+'</span><span class="eld-bt-sk-nm">'+esc(sk.name)+'</span>'+_pfTag+(badTag?'<span style="flex-shrink:0;color:#ff9aa6;font-size:8.5px;">'+badTag+'</span>':'')+'</span><span style="color:'+_mpCol2+';font-size:9.5px;white-space:nowrap;flex-shrink:0;font-weight:'+(_isUlt||_metaBoosted?'bold':'normal')+';">'+(_metaBoosted?'⚡':'')+eMp+'MP</span></button>';
@@ -3312,7 +3427,7 @@ maybeFinishRound();commit();return;
 }
 if(act==='potion'){
 var pn=te.getAttribute('data-item'),df=POTS[pn];if(!df||!st.potions[pn])return;
-var me=getCurActor();if(!me||me.frozen||(me.isPuppeteer&&me.puppetMode==='puppet'))return;st.potions[pn]--;st.usedPotions.push(pn);var isPotPro=hasFeat(me,'药剂专家'),freePot=(isPotPro&&!me.freePotUsed);me.acted=true;if(freePot){me.freePotUsed=true;me.turnDone=false;}else me.turnDone=true;var potHScale=isPotPro?1.4:1,potDScale=(isPotPro?1.3:1)*(me.bombMaster?1.2:1)*(st.mode==='lethal'&&st.holdBack?0.35:1);
+var me=getCurActor();if(!me||me.frozen||(me.isPuppeteer&&me.puppetMode==='puppet'))return;st.potions[pn]--;st.usedPotions.push(pn);var isPotPro=hasFeat(me,'药剂专家'),freePot=(isPotPro&&!me.freePotUsed);me.acted=true;if(freePot){me.freePotUsed=true;me.turnDone=false;}else me.turnDone=true;var potHScale=(isPotPro?1.4:1)*(hasFeat(me,'试药怪胎')?1.3:1),potDScale=(isPotPro?1.3:1)*(me.bombMaster?1.2:1)*(st.mode==='lethal'&&st.holdBack?0.35:1);
 if(df.t==='heal'){var tg=potTgt();if(df.hp>0){var _pSaH=tg.spiritAura,_isHlP=/圣光|圣水/.test(pn),_pHmP=(_pSaH&&(_pSaH.angN>0||_pSaH.demN>0))?Math.max(0.1,1+(_isHlP?_pSaH.holyHealNet:_pSaH.healInB)):(tg.posAngel?1.20:(tg.posDemon&&_isHlP?0.80:1));tg.hp=Math.min(tg.maxHp,tg.hp+Math.round(df.hp*potHScale*(1+(tg.accMod?tg.accMod.healIn:0))*_pHmP));}if(df.mp>0)tg.mp=Math.min(tg.maxMp,tg.mp+Math.round(df.mp*potHScale));if(df.clr==='curse'){tg.poison=false;tg.bleed=false;tg.burnT=0;tg.frostT=0;tg.frozen=false;tg.stun=false;tg.slowed=false;tg.noRegen=false;tg.noRegenT=0;}else if(df.clr==='all'){tg.poison=false;tg.bleed=false;}else if(df.clr==='bleed')tg.bleed=false;st.logs.push((tg.id===me.id?'🧪 ['+me.name+'] 使用【'+pn+'】':'🧪 ['+me.name+'] 为 ['+tg.name+'] 使用【'+pn+'】')+'（生命 '+tg.hp+'/'+tg.maxHp+'，魔力 '+tg.mp+'/'+tg.maxMp+'）。');}
 else if(df.t==='shield'){var tgS=potTgt(),shV=Math.max(15,Math.round(tgS.maxHp*(df.pct||0.25)*potHScale));tgS.shield=(tgS.shield||0)+shV;var _shPNote='';if(st.zone==='sea'&&st.ship&&st.ship.hp>0){var _shPS=Math.round(shV*0.6);st.ship.shield=(st.ship.shield||0)+_shPS;_shPNote='（同步覆盖船体 +'+_shPS+' 护盾）';}st.logs.push('🛡️ ['+me.name+'] 使用【'+pn+'】，['+tgS.name+'] 立即凝结 '+shV+' 点岩肤护盾'+_shPNote+'！');}
 else if(df.t==='buff'){if(df.k==='atk'){me.atkBuff=true;st.logs.push('🔥 ['+me.name+'] 饮下【'+pn+'】，本战物理与战技伤害 +25%！');}else if(df.k==='drgRes'){me.drgRes=true;st.logs.push('🐉 ['+me.name+'] 饮下【'+pn+'】，本战所受龙息与吐息伤害减免 25%！');}else{me.spdBuff=true;st.logs.push('💨 ['+me.name+'] 饮下【'+pn+'】，本战闪避率提升至 35%！');}}
