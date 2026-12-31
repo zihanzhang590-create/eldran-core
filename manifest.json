@@ -2,18 +2,18 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.10.1",
-  "tag": "v7.10.1",
+  "version": "7.11.0",
+  "tag": "v7.11.0",
   "updated_at": "2026-12-31",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 100,
-    "data_v": "7101",
-    "prose_v": "7101",
+    "core_ver": 101,
+    "data_v": "7110",
+    "prose_v": "7110",
     "battle_ver": "3.19.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.10.1完整版",
-    "worldbook_entries": 658,
-    "worldbook_max_uid": 657,
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.11.0完整版",
+    "worldbook_entries": 659,
+    "worldbook_max_uid": 658,
     "total_location_images": 509,
     "preserve_user_uids": [
       121
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": true,
-      "size": 962471,
-      "sha256": "1d7d78a2c7754c8704e457070fdd7b52375b669210fd67976723e2684dba90f3",
-      "bytes": 1070674
+      "size": 987158,
+      "sha256": "220d36f55c178fbd9f2fe8e6140a67a7f33b429d4b2a7e0005ecd6977350c70f",
+      "bytes": 1096833
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": true,
-      "size": 194272,
-      "sha256": "fc2ae11aaf44f630cec4c11f9a3ff5c32dd1efa35df36fe343a6ef554239c6ed",
-      "bytes": 282293
+      "size": 195281,
+      "sha256": "5fd132e614b873c2298aa5d4d8d5c03fc9e6def2d189479782989010b2e3cd42",
+      "bytes": 284314
     },
     "st": {
       "file": "st.js",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": true,
-      "size": 405740,
-      "sha256": "a2ff5e7be5393e3a0f827f2aa552c06ebe15be1132b961d6647f49f3dbc99ddf",
-      "bytes": 501797
+      "size": 429789,
+      "sha256": "cf347a78d83732f31b6187ac86c8e3b3abcaa256934c41ab5b899041e66f77b5",
+      "bytes": 532653
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": true,
       "size": 334029,
-      "sha256": "232b400cd4271d19b6dab57a8c80041ff32fd0098a9dc1e6eb130240573f4c71",
+      "sha256": "e0e2a2835daa3dc8b6b8ca256d2a15f594c4387049b3eed0bb2fb4c2a962966b",
       "bytes": 394974
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": true,
       "size": 273487,
-      "sha256": "c7e881cc2e8f95d7ea524a993886c11604d88dff28979cd51ea26c2c0c610359",
+      "sha256": "2e04b9dcd32ad6555873645b6bb1f177077fad5e478c45a620baed76ebca1d07",
       "bytes": 417844
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": true,
       "size": 22658,
-      "sha256": "b8ba58251c80f9d2ea98c10a13c42eabd84cfa2f552e0d1ca445ffedcda944d8",
+      "sha256": "76826ed437271cb1890d4c9eadb0f2e6772b1b385705952ec421612c2bb9d12f",
       "bytes": 22658
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.10.1",
+      "ver": "7.11.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1403086,
-      "sha256": "cfb61004c454045425f1975930b3d4c2841c0da83e8b8c90c9eac8cc17867510",
-      "bytes": 2472381
+      "size": 1407350,
+      "sha256": "ae7d0c8ea5aa29a2cc6ef314fc51c18dced2276bbffed6ce95e7c888054b7b2e",
+      "bytes": 2480873
     }
   },
   "asset_repos": {
@@ -170,6 +170,16 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.11.0",
+      "date": "2026-12-31",
+      "summary": "CK3式宗教信仰与帝国方略系统 · 圣辉币/炼狱赤币独立三币栏与透明汇率防混记 · 地点自动识别切换正文美化与悬浮球展开行一键切换（世界书 659 条 · 核心 ver 101 · 零正则改动）",
+      "highlights": [
+        "📍 地点自动正文美化 × 悬浮球展开行一键切换：自动模式下实时识别最新所在地自动切色（圣都金 / 魔族魅魔紫 / 极北龙域蓝 / 血族与炼狱红，三红预设优先保持三红赤红共鸣），支持关闭自动切换；悬浮球展开行新增一键循环正文主题按钮，无需点进手札即可秒切全屏。",
+        "⛪ 全新【⛪ 圣殿教务】宗教信仰大模块（UID 658 + st.js + core.js）：实装独立于世俗爵位的 CK3 式六阶奉献等级（Lv.-1 绝罚 ~ Lv.5 尘世圣范·活圣者），支持四大宗派立誓、周防重刷弥撒/义诊/布施/教廷周俸、教廷内府 9 款分阶圣职神装，以及 Lv.3+ 枢机议会 6 大帝国宗教方略表决！",
+        "🪙/✝️/🔥 三币独立展示与防混记铁律：状态栏财富格独立展示金币/银币、✝️ 圣辉币（1=2金）与 🔥 炼狱赤币（灰烬钱庄官方平价 1=1金，表界暗市 10% 跨界费），配套三币透明换汇柜台与 UID 5 防混记规范，根治 AI 把赤币误记入金币栏。"
+      ]
+    },
     {
       "version": "7.10.1",
       "date": "2026-12-31",
