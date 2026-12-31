@@ -2,18 +2,18 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.9.1",
-  "tag": "v7.9.1",
+  "version": "7.10.0",
+  "tag": "v7.10.0",
   "updated_at": "2026-12-31",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 98,
-    "data_v": "7910",
-    "prose_v": "7910",
-    "battle_ver": "3.18.1",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.9.1完整版",
-    "worldbook_entries": 653,
-    "worldbook_max_uid": 652,
+    "core_ver": 99,
+    "data_v": "7100",
+    "prose_v": "7100",
+    "battle_ver": "3.19.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.10.0完整版",
+    "worldbook_entries": 658,
+    "worldbook_max_uid": 657,
     "total_location_images": 509,
     "preserve_user_uids": [
       121
@@ -27,7 +27,7 @@
     "total_inferno_npcs_pending_portraits": 0,
     "total_holy_dragon_npcs_pending_portraits": 0,
     "total_portrait_styles": 4,
-    "total_named_npcs": 335,
+    "total_named_npcs": 340,
     "total_bgm_tracks": 7
   },
   "cdn_order": [
@@ -39,47 +39,47 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": true,
-      "size": 948541,
-      "sha256": "4b658db1498103b3cc3e411ecd83d2806ab686ac7c2010534801af61788433d8",
-      "bytes": 1056229
+      "size": 961716,
+      "sha256": "fb5ed816ef32203fa27eeaec9110eb10653e6fdf7bba5733a414a9ce33b27a66",
+      "bytes": 1069813
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": true,
-      "size": 192844,
-      "sha256": "9a67248a9bdc86d2035618fe4a00510282553182f7dbe3c918ba39c7bfd2f556",
-      "bytes": 279546
+      "size": 193662,
+      "sha256": "9313b2ff251c512fe18366bf2660809b98a71143390634924c68c3ad2bedfc85",
+      "bytes": 281243
     },
     "st": {
       "file": "st.js",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": true,
-      "size": 403881,
-      "sha256": "1ce2db5b59b922c11cd8c7df3e27056714a9e4482e5168e2b5a19ce965f4abae",
-      "bytes": 499219
+      "size": 405734,
+      "sha256": "c82daba959be70e125c3b5c24afdfb372a150f52920f10ac1bb854aaa50a8524",
+      "bytes": 501780
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": true,
-      "size": 333016,
-      "sha256": "37cd9ac345a43b853d85e815de0cd1f94916dbd8391914225c595e0774f6d6d5",
-      "bytes": 393933
+      "size": 334029,
+      "sha256": "26c366f26ea9bbad4b74d133d2bd1e17116690d3b48262199f1baca60dc44208",
+      "bytes": 394974
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": true,
-      "size": 273482,
-      "sha256": "0bbeb5720fb8a54217a0e1c5e23a3d26ae443b361722e2a832d371b162ba549f",
-      "bytes": 417839
+      "size": 273487,
+      "sha256": "5976470690a614777cc56de91ba9f0f269041c84255ddb36f60c8c93bfd4f556",
+      "bytes": 417844
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": true,
       "size": 22657,
       "sha256": "ab851c2ac1767306b19fa061fd78c4dbba86f24048adeec38fa864f4ab8b79d3",
@@ -87,12 +87,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.9.1",
+      "ver": "7.10.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1389732,
-      "sha256": "613144a0ad2ab76adbd83a50a80be24eb8d67ae40dffdea4f6baf147b4cea357",
-      "bytes": 2445321
+      "size": 1403086,
+      "sha256": "cfb61004c454045425f1975930b3d4c2841c0da83e8b8c90c9eac8cc17867510",
+      "bytes": 2472381
     }
   },
   "asset_repos": {
@@ -149,7 +149,8 @@
       "repo": "zihanzhang590-create/eldran-assets-5",
       "v740_portraits_commit": "f1a3af630641ae870006e0a680cb84c4f208d19a",
       "v740_portraits_chars": 34,
-      "v740_portraits_images": 170
+      "v740_portraits_images": 170,
+      "commit": "a0c069434e556e14c872bc04712f39a580dc9858"
     },
     "eldran-assets-6": {
       "repo": "zihanzhang590-create/eldran-assets-6",
@@ -169,6 +170,11 @@
     }
   },
   "changelog": [
+    {
+      "ver": "7.10.0",
+      "date": "2026-12-31",
+      "summary": "平衡真实伤害神兵（新增【史诗】星隙裂界细剑与【狱】赤曜断律重戟，25%伤害转无视甲盾紫金真实伤害，不吃暴击翻倍且受跨10级反无双约束） · 全卡正文整体美化 × 🩸三红（TRANS-AM）专属赤红联动（零正则改动，自动识别 <ta_zh>/<ta_hub>/<bbs_start> 并完美兼容中英/中日每句双语包裹不碎框，手札支持自动联动/三红炽红/黑金/霜雪/星紫/关闭 6档切换） · 原 UID 623 恶毒芭芭拉更名「莫妮娅」（同步 eldran-assets-5 5张立绘防撞名） · 深度联网调研新增 5 位超饱满新角色：闪耀祈礼偶像·芭芭拉（UID 653）、星辉岁主侍僧·菲比（UID 654）、酒酿金蜜大史莱姆母后·珀蜜拉（Lv.32·2.15m）、星海深渊水母史莱姆·汐璃（Lv.28）、熔岩焦糖史莱姆女骑士·炽糖（Lv.35），世界书扩至 658 条 / 340 具名 NPC（core.js ver 99 · 战斗 V3.19.0 · 零正则改动）"
+    },
     {
       "ver": "7.9.1",
       "date": "2026-12-31",

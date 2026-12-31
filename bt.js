@@ -1,4 +1,4 @@
-/* @eld-ver:7.9.1 */
+/* @eld-ver:7.10.0 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=document,topDoc=topWin.document||document;
@@ -1966,7 +1966,23 @@ if(a.shieldCounter>0&&(!sk||!isMagicStrike(a,sk))){ex.push('🛡️盾势反击+
 if(isCrit&&te.lv-a.lv<10){try{if(topWin.__eldSfx)topWin.__eldSfx.play('crit');}catch(_e){}var cMul=(hasFeat(a,'致命要害')?1.85:(usedBlood?1.65:1.5))+(a.accMod?a.accMod.critDmg:0)+(getHellWpnKind(a)==='ranger'?0.25:0);if(te.accMod&&te.accMod.critDef>0)cMul=1+(cMul-1)*(1-te.accMod.critDef);
 if(getArmorWeight(te)==='heavy')cMul=1+(cMul-1)*0.85;if(hasIntactShield(te)){cMul=1+(cMul-1)*0.5;ex.push('🛡️盾抗暴');}cMul=+(cMul.toFixed(2));d=Math.round(d*cMul);ex.push('💥暴击×'+cMul);if(a.accMod&&a.accMod.critMp&&a.maxMp>0){var cmg=Math.max(2,Math.round(a.maxMp*0.1));a.mp=Math.min(a.maxMp,a.mp+cmg);ex.push('✨暴回蓝+'+cmg);}}
 if(sk&&/弑龙星陨贯心[枪破]|白荆棘圣陨灭龙[枪破]/.test(sk.name)){var _dkMU2=getMountInfo(st,a);if(_dkMU2&&_dkMU2.mounted)ex.push('🐉骑龙贯心+15%');if(te.shield>0){te.shield=0;ex.push('💥龙破碎盾');}}
+var _hasTrueD=(!a.dragonForm&&!a.wUnworn&&a.wDur>0&&/裂界真伤/.test(a.weapon||'')&&!(st.mode==='lethal'&&te.lv-a.lv>=10));
+var _trueAmt=0;
+if(_hasTrueD&&d>3){
+  var _tMitT=effAMit(te);var _unmitBase=Math.round((d/(isCrit?cMul:1))/Math.max(0.15,1-_tMitT));
+  _trueAmt=Math.max(2,Math.round(_unmitBase*0.25));
+  if(st.mode==='lethal'&&st.holdBack&&String(a.id||'').indexOf('en_')!==0)_trueAmt=Math.max(1,Math.round(_trueAmt*0.35));
+  d=Math.max(1,Math.round(d*0.75));
+}
 var r=hitUnit(te,d,anti,a,st,logs,{sk:sk});
+if(_trueAmt>0&&!r.ev&&!r.parried&&te.status==='alive'&&te.hp>0){
+  var _isCapLock=(st.mode==='lethal'&&st.holdBack&&String(a.id||'').indexOf('en_')!==0&&String(te.id||'').indexOf('en_')===0);
+  var _tDeal=_trueAmt;
+  if(st.mode!=='lethal'&&te.hp-_tDeal<=0){_tDeal=Math.max(0,te.hp-1);te.hp=1;te.status='yielded';}
+  else if(_isCapLock&&te.hp-_tDeal<=1){_tDeal=Math.max(0,te.hp-1);te.hp=1;te.status='captured';}
+  else{te.hp=Math.max(0,te.hp-_tDeal);if(!te.hp)te.status='dead';}
+  r.ac+=_tDeal;r.trueDmg=_tDeal;ex.push('⚡✦裂界真伤+'+_tDeal+'(无视甲盾)');
+}
 if(sm2.tag)ex.push(sm2.tag);
 if(sk&&/龙翼瞬掠突|圣翼瞬掠突/.test(sk.name)){a.evade=1;ex.push('🪽瞬掠闪避');}
 if(sk&&/弑龙星陨贯心[枪破]|白荆棘圣陨灭龙[枪破]/.test(sk.name)&&!r.ev&&!r.parried){if(te.charging){te.charging=false;ex.push('💥断蓄力');}if(/^白荆棘圣陨灭龙[枪破]$/.test(sk.name)&&te.status==='alive'&&te.hp>0&&te.lv-a.lv<10){var _abDur=(_pfSk&&_pfSk.tier>=4&&_pfSk.mut&&_pfSk.mut.armorBreak3)?3:2;te.armorBreakT=Math.max(te.armorBreakT||0,_abDur);ex.push('⚡圣陨碎甲'+_abDur+'T');}}
