@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.10.0",
-  "tag": "v7.10.0",
+  "version": "7.10.1",
+  "tag": "v7.10.1",
   "updated_at": "2026-12-31",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 99,
-    "data_v": "7100",
-    "prose_v": "7100",
+    "core_ver": 100,
+    "data_v": "7101",
+    "prose_v": "7101",
     "battle_ver": "3.19.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.10.0完整版",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.10.1完整版",
     "worldbook_entries": 658,
     "worldbook_max_uid": 657,
     "total_location_images": 509,
@@ -19,8 +19,8 @@
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 334,
-    "total_portrait_images": 1920,
+    "total_portrait_chars": 340,
+    "total_portrait_images": 1944,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": true,
-      "size": 961716,
-      "sha256": "fb5ed816ef32203fa27eeaec9110eb10653e6fdf7bba5733a414a9ce33b27a66",
-      "bytes": 1069813
+      "size": 962471,
+      "sha256": "1d7d78a2c7754c8704e457070fdd7b52375b669210fd67976723e2684dba90f3",
+      "bytes": 1070674
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": true,
-      "size": 193662,
-      "sha256": "9313b2ff251c512fe18366bf2660809b98a71143390634924c68c3ad2bedfc85",
-      "bytes": 281243
+      "size": 194272,
+      "sha256": "fc2ae11aaf44f630cec4c11f9a3ff5c32dd1efa35df36fe343a6ef554239c6ed",
+      "bytes": 282293
     },
     "st": {
       "file": "st.js",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": true,
-      "size": 405734,
-      "sha256": "c82daba959be70e125c3b5c24afdfb372a150f52920f10ac1bb854aaa50a8524",
-      "bytes": 501780
+      "size": 405740,
+      "sha256": "a2ff5e7be5393e3a0f827f2aa552c06ebe15be1132b961d6647f49f3dbc99ddf",
+      "bytes": 501797
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": true,
       "size": 334029,
-      "sha256": "26c366f26ea9bbad4b74d133d2bd1e17116690d3b48262199f1baca60dc44208",
+      "sha256": "232b400cd4271d19b6dab57a8c80041ff32fd0098a9dc1e6eb130240573f4c71",
       "bytes": 394974
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": true,
       "size": 273487,
-      "sha256": "5976470690a614777cc56de91ba9f0f269041c84255ddb36f60c8c93bfd4f556",
+      "sha256": "c7e881cc2e8f95d7ea524a993886c11604d88dff28979cd51ea26c2c0c610359",
       "bytes": 417844
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": true,
-      "size": 22657,
-      "sha256": "ab851c2ac1767306b19fa061fd78c4dbba86f24048adeec38fa864f4ab8b79d3",
-      "bytes": 22657
+      "size": 22658,
+      "sha256": "b8ba58251c80f9d2ea98c10a13c42eabd84cfa2f552e0d1ca445ffedcda944d8",
+      "bytes": 22658
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.10.0",
+      "ver": "7.10.1",
       "auto_update": false,
       "prompt_user": true,
       "size": 1403086,
@@ -170,6 +170,15 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.10.1",
+      "date": "2026-12-31",
+      "summary": "340/340 全员立绘圆满满编(+24张至1,944 · 0留空)：接入 eldran-assets-8@d99aa795 实装苏凝雪/芭芭拉/菲比/珀蜜拉/汐璃/炽糖全 6 位新角色「RM 精绘 + 自己」双画风 24 张立绘（零正则改动，刷新酒馆无痛热更）",
+      "highlights": [
+        "🖼️ 全员 340/340 具名 NPC 立绘 100% 满编（1,944 张 · 0 留空）：接入 eldran-assets-8@d99aa795，一次性补齐北境质女小公主【苏凝雪】（UID 652）、《原神》闪耀祈礼偶像【芭芭拉】（UID 653）、《鸣潮》星辉岁主侍僧【菲比】（UID 654）以及酒酿金蜜母后【珀蜜拉】、星海深渊水母【汐璃】、熔岩焦糖女骑士【炽糖】（UID 655–657）共 6 位角色 × 2 画风（RM 精绘 #1/#2 + 自己·新绘 #1/#2）× 2 稿 = 24 张 640×936 WebP 全身精绘！",
+        "✨ 精准灯箱与简称联动：补齐【苏凝雪】帝国阵营归属与「凝雪」简称立绘触发，优化 eldran-assets-8 通道点击任意稿件在立绘灯箱中精准直达当前稿，零正则改动刷新即用。"
+      ]
+    },
     {
       "ver": "7.10.0",
       "date": "2026-12-31",
