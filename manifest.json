@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "7.12.0",
-  "tag": "v7.12.0",
+  "version": "7.13.0",
+  "tag": "v7.13.0",
   "updated_at": "2026-12-31",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 102,
-    "data_v": "7120",
-    "prose_v": "7120",
-    "battle_ver": "3.20.0",
-    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.12.0完整版",
+    "core_ver": 103,
+    "data_v": "7130",
+    "prose_v": "7130",
+    "battle_ver": "3.21.0",
+    "worldbook_name": "红玫瑰与白荆棘_世界书_V7.13.0完整版",
     "worldbook_entries": 659,
     "worldbook_max_uid": 658,
     "total_location_images": 509,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": true,
-      "size": 1004627,
-      "sha256": "983bf42b0af84ac801ab0772a46d9515bed71d36f5a3eed498540807b706c99d",
-      "bytes": 1114903
+      "size": 1010363,
+      "sha256": "875a6e309d292cceb40f664d421c026279fd7e27cfa2e7871430e912110ce048",
+      "bytes": 1120639
     },
     "hb": {
       "file": "hb.js",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": true,
       "size": 196309,
-      "sha256": "8b50c9d4146592a763d0deff8e9c845e7ef28bb69a07b0efe09fa2ab692337da",
+      "sha256": "a3d3f0160a1b8bf4dba0f885ab5aa8249d833e292c01af2a27daab04648b9aed",
       "bytes": 286375
     },
     "st": {
       "file": "st.js",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": true,
-      "size": 437078,
-      "sha256": "a2323f44ab4b1f8663c5c2b0004ce50c073656ab523ddc9cf40c4e7357dece63",
-      "bytes": 540293
+      "size": 446624,
+      "sha256": "c96f0a767571f4bc481802716eb835421c9c297e55754dd333ecdb9431672e32",
+      "bytes": 552618
     },
     "bt": {
       "file": "bt.js",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": true,
-      "size": 341671,
-      "sha256": "c71a7940247dff44bdf6720d6178d81d54edc80ad4bdc0910ef2fb86581d6f9b",
-      "bytes": 403057
+      "size": 352727,
+      "sha256": "2b41d88dbea705169971aa56cc3ad191aede303a4bb46745ee142bd98f3601ba",
+      "bytes": 415121
     },
     "cc": {
       "file": "cc.js",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": true,
       "size": 274245,
-      "sha256": "7edc6e980ef0602298b6dd8e669d4387401a16b52010ff333c12886d936c054d",
+      "sha256": "1fb63b3bfb93f9635601ca10c7436d65b03421ee8092342f7443bf7613a8ec1d",
       "bytes": 418602
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": true,
       "size": 22658,
-      "sha256": "fbca87192a0ffbcc48b05354b306db3c428ed7105cf43fc3d33440618807d21c",
+      "sha256": "d9ef19816d8289f664b763ea969ae4110706db82c61a383ce82913a54f8444f9",
       "bytes": 22658
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "7.12.0",
+      "ver": "7.13.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1407350,
-      "sha256": "ae7d0c8ea5aa29a2cc6ef314fc51c18dced2276bbffed6ce95e7c888054b7b2e",
-      "bytes": 2480873
+      "size": 1407604,
+      "sha256": "dee9221a36d3a1f44af9f3c412aa8bd8585f1a2495c14c74b977737fe24d8468",
+      "bytes": 2481544
     }
   },
   "asset_repos": {
@@ -170,6 +170,16 @@
     }
   },
   "changelog": [
+    {
+      "version": "7.13.0",
+      "date": "2026-12-31",
+      "summary": "战斗双向替友挡刀与濒危暂停抢救（V3.21.0）＋ 亡灵去粮饷魂火军制与十大种族领地生态适配引擎（世界书 659 条 · 核心 ver 103 · 零正则改动）",
+      "highlights": [
+        "🛡️ 战斗面板 V3.21.0 常驻「替友挡刀」：行动栏常驻挡刀键 + 友军卡片「🛡️护」一键指定守护对象（默认保最低血量），支持主角护队友、也支持手动队友 A 护 B；施放后进入防御减伤（无盾 40% / 持盾按盾防）、回魔 5%，并拦截本回合针对受护目标的单体攻击及 70% AOE/军阵伤害。",
+        "🚨 战斗面板 V3.21.0 「危急截击」致命前暂停抢救弹窗：当队友面临致命或重创危急打击且存在可手动抢救者时，敌方回合当场暂停并弹出截击卡片，可自选挺身挡刀者（85% 承伤）或放手不救（每回合限 1 次，顶栏支持「🚨截击/⚪免截」开关）；所有舍身挡刀均计入战报「🛡️【舍身挡刀高光】」。",
+        "💀 十大种族领地军制生态引擎（st.js + UID 223/561）：按主角种族与领地名自动识别（也支持领地总览下拉手动切换并持久化），含亡灵（0 耗粮、魂火维系军饷×0.30、💀 唤灵起骸招募×0.65、士气下限 20、免疫倦怠）、构装、元素、炼狱（免王冠税、锻造+15%、支持炼狱赤币独立入账切换）、森灵、史莱姆、海洋、游牧、地渊、魅魔十大生态，彻底消除亡灵骷髅发军饷吃粮食等出戏体验。"
+      ]
+    },
     {
       "version": "7.12.0",
       "date": "2026-12-31",
@@ -481,5 +491,7 @@
         "新增空条馄饨、莎拉、娜娜（世界书 511 条）"
       ]
     }
-  ]
+  ],
+  "released_at": "2026-12-31",
+  "release_notes": "V7.13.0：战斗面板 V3.21.0 双向「🛡️ 替友挡刀」+「🚨 危急截击」致命前暂停抢救弹窗（支持主角保队友/手动队友A保B）＋ 全 10 类种族与领地军制生态适配引擎（亡灵0粮魂火维系-70%·构装/元素/炼狱赤币/森灵/史莱姆/海洋/游牧/地渊/魅魔全面去出戏化）"
 }
