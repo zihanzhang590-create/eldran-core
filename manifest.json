@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.4.3",
-  "tag": "v8.4.3",
+  "version": "8.4.4",
+  "tag": "v8.4.4",
   "updated_at": "2027-01-01",
   "min_shell_ver": 67,
   "runtime": {
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": true,
       "size": 1212812,
-      "sha256": "f7bd43b0137f01bc99294dec42309ab80fbf2c0f400c12ab46235a21b62581c7",
-      "bytes": 1213166
+      "sha256": "1d579b1bd4f3019448bc623b67ff3b361600f5f3319227745451965161cbd9fc",
+      "bytes": 1216050
     },
     "hb": {
       "file": "hb.js",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": true,
       "size": 301236,
-      "sha256": "e15cf60a4827558c6f9a4a2c6a66b92774c5284255ada97b52f67471ce888536",
-      "bytes": 301236
+      "sha256": "201711a509aff518be08378dc283c5b06d826a10593250ec561254d6e2964dea",
+      "bytes": 302015
     },
     "st": {
       "file": "st.js",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": true,
       "size": 592566,
-      "sha256": "82b755ad5469f7fcb5019e87f87538d7a45d575a8992a93eaf97997adbf8a7b2",
+      "sha256": "62118eac88dc378f0112fd30104aac7474e4e205311c1997e601fd81719664ad",
       "bytes": 592566
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": true,
       "size": 423686,
-      "sha256": "03998ba8acf8d1609ccafdaeb5f91a41ecd5f93eb48da9f1addccdd030f80ee9",
+      "sha256": "704115be167a841055524d91f23c7fe0bd593e1d544fcbb53657490b438f17f8",
       "bytes": 423686
     },
     "cc": {
       "file": "cc.js",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": true,
       "size": 419696,
-      "sha256": "4ec7006ed9b80b0fefe03597c06773f5ecd4c17c303c654c713f84c8f10fb3fc",
+      "sha256": "9be578f2e38f64b61eeb528ba2b40dc5a6eb1f03151d230a93bdf43f9e8a18a1",
       "bytes": 419696
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": true,
       "size": 22649,
-      "sha256": "2d21f76eb04ae8bcd24ae8dd82cc4bb8493c67c423546aaa7d0142ee4f4c790e",
+      "sha256": "7d85f7078ad43d23da935c17913a5f50c985c17c740079f398d9b89bb667c491",
       "bytes": 22649
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.4.3",
+      "ver": "8.4.4",
       "auto_update": false,
       "prompt_user": true,
       "size": 2578789,
@@ -180,6 +180,7 @@
     }
   },
   "changelog": [
+    "V8.4.4：修复正则卡 custom-eld- 前缀导致亲眷栏缺失，以及伙伴折叠卡（年龄｜Lv｜种族·职业）顺序导致艾丝特尔等真龙 NPC 未触发龙化双形态技能板与精准职业魔攻核算的 Bug。",
     "🐉 真龙 NPC & 真龙主角 MVU 状态栏新增「👤 人形 / 🐉 龙化」一键切换技能板（core.js ver 113 + bt.js V3.26.2 · 0 Token 零正则改动）：自动识别全部 7 大龙脉真龙（含伴侣/队友/坐骑/仆从/奴隶/亲眷及真龙主角，精准排除亚龙/龙之子/人族龙骑士），切至「🐉 龙化」即显龙鳞减伤、龙爪倍率、双抗 ×0.70、当前等级已解锁龙技与后续解锁预告；每门龙技同步读取 bt.js 独立熟练度（含五阶进度条）并支持点击 ⓘ 查看按龙爪/龙息实时核算的预估伤害与极意异变，战斗中施放龙技后状态栏进度实时刷新。",
     "🔧 根治「老热更卡升级后黄金 3 秒开局丢失真魔开局 / 战斗面板回退旧版」（core.js ver 112）：修复核心自愈引擎 getMf() 漏读存量老壳写入的 topWin.__eldHotUpdateState.manifest 导致误判 cc.js/cc.css/bt.js 为过期并拒收 CDN 的致命缺陷；同步统一全部 6 模块 @eld-ver:8.4.2 与模块级版本基线，新增 upgradeStaleBattleIframes() 实现战斗面板与捏人面板双原地自愈。",
     "💾 全卡统一安全存储层 & 创作者注释自动同步修复（core.js + st.js + bt.js + cc.js）：导出全局配额安全存取器（__eldLsGet/__eldLsSet/__eldLsDel），将全卡 5 个模块共 110+ 处设置/战斗存档/技能熟练度/编年史/立绘置顶/姓名缓存全部接入溢出清冗余与内存兜底；修复 creator_notes 自动同步跳过字符串数组 changelog 仅写 1 行占位文本的问题。",
@@ -195,6 +196,8 @@
     "💖 根治正文 NPC 立绘好感度与 MVU 状态栏不同步（core.js ver 108）：扩展好感检索覆盖全部 8 栏（伴侣/队友/灵体/亲眷/仆从/奴隶/坐骑/在场人物），补全 __eldAcq 同步过滤，并新增 _eldSyncVnFavorBadges() 在每次 MVU 刷新时实时同步已渲染正文立绘好感徽章（彻底根治灵体玛尔菲等角色停留在旧好感问题）。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.4.3 真龙双形态技能板上线：MVU 状态栏为所有真龙伴侣/队友/坐骑/亲眷与真龙主角新增「👤 人形 / 🐉 龙化」一键切换技能板，直显 7 大龙脉 28 门龙化技能的五阶熟练度血条、龙鳞减伤/龙爪倍率/双抗与实时估算伤害详情窗，并与战斗面板熟练度实时双向同步（core.js ver 113 · 战斗 V3.26.2 · 零正则改动）",
-  "released": "2027-01-01"
+  "release_notes": "V8.4.4：修复 SillyTavern 正则卡（custom-eld- 前缀）亲眷栏未渲染，以及伙伴折叠卡（年龄｜Lv｜种族·职业）格式下真龙 NPC（如艾丝特尔）未显示龙化双形态技能板与精准职业数值核算的问题。",
+  "released": "2027-01-01",
+  "core_ver": 114,
+  "data_v": "8440"
 }
