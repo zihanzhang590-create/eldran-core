@@ -1,8 +1,9 @@
-/* @eld-ver:8.0.1 */
+/* @eld-ver:8.1.0 */
 (function(){
 function el(id){return document.getElementById(id);}
 function msg(t,err){var m=el('statusMsg');if(m){m.textContent=t;m.style.color=err?'#d46a5b':'#c9a24a';}}
 function getTopW(){var w=window;try{while(w.parent&&w.parent!==w){if(w.parent.document)w=w.parent;else break;}}catch(e){}return w;}
+function _syncCustomCharName(nm){try{var tw=getTopW(),cx=tw.SillyTavern&&tw.SillyTavern.getContext&&tw.SillyTavern.getContext(),cid=(cx&&cx.chatId)?String(cx.chatId):'',v=String(nm||'').trim();if(v.indexOf('{{user}}')!==-1||/^(?:沿用|沿用人设卡|沿用\s*\{\{user\}\}|留空|无|空)$/.test(v))v='';tw.__eldCharName=v;tw.__eldCharNameChat=cid;if(tw.localStorage){tw.localStorage.removeItem('eld_char_name_last');if(cid){tw.localStorage.removeItem('eld_char_name_'+cid);if(v){tw.localStorage.setItem('eld_char_name_v2_'+cid,v);tw.localStorage.setItem('eld_player_name_'+cid,v);}else{tw.localStorage.removeItem('eld_char_name_v2_'+cid);tw.localStorage.removeItem('eld_player_name_'+cid);}}}}catch(e){}}
 function getFloatBgm(){try{var w=getTopW();return w.__eldBgm||window.__eldBgm||null;}catch(e){return null;}}
 var pb=el('pb'),nb=el('nb'),hbb=el('hbb'),cfb=el('cfb');
 var fb=getFloatBgm();if(fb&&typeof fb.subscribe==='function')fb.subscribe(function(st){if(pb&&pb.isConnected&&st&&st.text)pb.textContent=st.text;});
@@ -1688,11 +1689,11 @@ if(el('archChkWh')&&el('archChkWh').checked){
 try{var tw=getTopW(),cx=tw.SillyTavern&&tw.SillyTavern.getContext&&tw.SillyTavern.getContext();var cid1=String((cx&&cx.chatId)||'def');if(pack.wh){tw.localStorage.setItem('eld_wh_v2_'+cid1,JSON.stringify(pack.wh));notes.push('已恢复双仓/委任');}if(Array.isArray(pack.chron)&&pack.chron.length){tw.localStorage.setItem('eld_chron_'+cid1,JSON.stringify(pack.chron));notes.push('已恢复编年史');}if(Array.isArray(pack.rumors)&&pack.rumors.length){tw.localStorage.setItem('eld_rumors_'+cid1,JSON.stringify(pack.rumors));notes.push('已恢复风闻录');}if(pack.portraits&&typeof pack.portraits==='object'){tw.localStorage.setItem('eld_npc_portraits',JSON.stringify(pack.portraits));if(typeof tw.__eldRefreshPortraits==='function')tw.__eldRefreshPortraits();notes.push('已恢复自定义立绘');}}catch(e){}
 }
 if(pack&&pack.latestPanel&&el('archCarryTxt')&&!el('archCarryTxt').value.trim()){el('archCarryTxt').value=String(pack.latestPanel).trim();notes.push('已带入旧档最新状态栏');}
-if(pack&&pack.content){var _nmM=String(pack.content).match(/姓名\/称号[：:]\s*([^\n\r]+)/);if(_nmM&&_nmM[1]&&_nmM[1].indexOf('{{user}}')===-1){try{var _twU=getTopW(),_cxU=_twU.SillyTavern&&_twU.SillyTavern.getContext&&_twU.SillyTavern.getContext();_twU.localStorage.setItem('eld_player_name_'+String((_cxU&&_cxU.chatId)||'def'),_nmM[1].trim());}catch(e){}}}
+if(pack&&pack.content){var _nmM=String(pack.content).match(/姓名\/称号[：:]\s*([^\n\r]+)/);_syncCustomCharName((_nmM&&_nmM[1])||'');}
 aMsg(notes.length?('✅ 导入完成：'+notes.join(' ｜ ')+' ➔ 现在可直接点下方绿色「🚀 跳过捏人直接续玩」（绝不覆盖世界书）！'):'⚠️ 未检测到可写入的档案正文或表单字段',!notes.length);
 };
 function _parsePanelToInit(spTxt){
-var r={"$meta":{"strictSet":true},"随身物品":[],"不动资产":[],"邻领":[],"伴侣":[],"队友":[],"仆从":[],"奴隶":[],"坐骑":[],"灵体":[],"在场人物":[],"任务":[],"所在地":"罗布尔 · 南门","升级所需":10,"生命":{"当前":100,"上限":100},"魔力":{"当前":15,"上限":15},"声望":{"人族":0,"龙族":0,"魔族":0,"商界":0,"炼狱":0},"状态":"健康","时间":"银辉纪元412年11月7日(周日) · 17:40 · 晴","种族":"纯血人族","爵位":"无","武器":"空手","副手":"无","防具":"无","马铠":"无","饰品":"无","技能":["【基础】全力挥击(3MP)"],"专长":[],"副职":[],"经验":0,"职业":"未认证","财富":{"金币":0,"银币":0},"等级":1};
+var r={"$meta":{"strictSet":true},"随身物品":[],"不动资产":[],"邻领":[],"伴侣":[],"队友":[],"仆从":[],"奴隶":[],"坐骑":[],"灵体":[],"亲眷":[],"在场人物":[],"任务":[],"所在地":"罗布尔 · 南门","升级所需":10,"生命":{"当前":100,"上限":100},"魔力":{"当前":15,"上限":15},"声望":{"人族":0,"龙族":0,"魔族":0,"商界":0,"炼狱":0},"状态":"健康","时间":"银辉纪元412年11月7日(周日) · 17:40 · 晴","种族":"纯血人族","爵位":"无","武器":"空手","副手":"无","防具":"无","马铠":"无","饰品":"无","技能":["【基础】全力挥击(3MP)"],"专长":[],"副职":[],"经验":0,"职业":"未认证","财富":{"金币":0,"银币":0},"等级":1};
 var m=String(spTxt||'').match(/\[StatusPanel\]([\s\S]*?)\[\/StatusPanel\]/i);
 var body=m?m[1]:String(spTxt||'');
 body.split(/\r?\n/).forEach(function(ln){
@@ -1778,7 +1779,7 @@ if(rd&&rd.entry&&rd.entry.content)archContent=String(rd.entry.content);
 }
 if(!archContent&&!carryTxt){aMsg('⚠️ 未检测到已导入的旧档！请先选文件/粘贴档案 JSON，或确认世界书已有「[档案] 旅者初始设定」。',true);rBtn.disabled=false;return;}
 var nmMatch=archContent.match(/姓名\/称号[：:]\s*([^\n\r]+)/);
-if(nmMatch&&nmMatch[1]&&nmMatch[1].indexOf('{{user}}')===-1){try{var twN=getTopW(),cxN=twN.SillyTavern&&twN.SillyTavern.getContext&&twN.SillyTavern.getContext();twN.localStorage.setItem('eld_player_name_'+String((cxN&&cxN.chatId)||'def'),nmMatch[1].trim());}catch(e){}}
+_syncCustomCharName((nmMatch&&nmMatch[1])||'');
 var spM=carryTxt.match(/\[StatusPanel\][\s\S]*?\[\/StatusPanel\]/i);
 var panelStr='',initObj=null,noteExtra='';
 if(spM){
@@ -2166,7 +2167,7 @@ if(/男魅魔/.test(cfg.race)||(/魅魔/.test(cfg.race)&&/男|少年|青年|俊�
 if(/人马/.test(cfg.race))sr.push('【苍风圣原·人马族】高傲独立的风灵演化智慧族群，绝不认凡马为同脉（禁入/坐骑栏），与圣辉帝国签《青铜铁蹄界约》武装中立；擅长长矛/马蹄/马铠与独立马鞍槽。');
 if(/男人马/.test(cfg.race)||(/人马/.test(cfg.race)&&/男|少年|青年|俊美|雄/.test(cfg.bio||'')))sr.push('【罕世男人马·风王备选领袖】流淌百年一遇的金鬃风王血脉，打破圣泉单性诞驹局限，被苍风圣原全族奉为下任领袖备选，备受大族长希波吕忒与全族女战士呵护爱戴并执掌血脉繁衍大权！');
 if(cfg.crafts.length)sr.push('【工艺胸徽】左胸佩戴【'+cfg.craftBadge+'】（'+cfg.crafts.join('、')+'）。');
-try{if(cfg.name){var _twN=getTopW(),_cxN=_twN.SillyTavern&&_twN.SillyTavern.getContext&&_twN.SillyTavern.getContext();var _cidN=String((_cxN&&_cxN.chatId)||'def');_twN.localStorage.setItem('eld_player_name_'+_cidN,String(cfg.name).trim());}}catch(e){}
+_syncCustomCharName(cfg.name||'');
 var lines=['【旅者初始档案 · 开局最高优先级设定】','- 姓名/称号：'+(cfg.name||'沿用 {{user}} 人设卡设定'),'- 种族血脉：'+cfg.race,'- 初始等级：Lv.'+cfg.lv+'（'+td+'）｜生命上限：'+cfg.hp+'｜魔力上限：'+cfg.mp,'- 认证职业：'+cfg.job+'｜爵位尊位：'+cfg.title+'｜初始武器：'+cfg.weapon+(cfg.offhand&&cfg.offhand!=='无'?('｜初始副手：'+cfg.offhand):'')+'｜初始防具：'+cfg.armor+(/人马/.test(cfg.race)?('｜专属马铠：'+cfg.barding):'')+(cfg.acc&&cfg.acc!=='无'?('｜初始饰品：'+cfg.acc):''),
 '- 初始不动资产（/不动资产栏）：'+(cfg.estates&&cfg.estates.length?cfg.estates.map(function(x){return String(x).split('{')[0];}).join('、'):(cfg.estateName||'无')),
 '- 初始周边邻领（/邻领栏）：'+(cfg.neighbors&&cfg.neighbors.length?cfg.neighbors.map(function(x){return x.split('{')[0];}).join('、'):'无'),
@@ -2203,7 +2204,7 @@ if(isSpiritRace(_spRace0)){
 var btnSp=el('startBtn');btnSp.disabled=true;msg('正在铭刻纯灵体降临档案...');
 var _isAngS=/机械天使/.test(_spRace0);
 var _spNm=(el('pName').value.trim())||(_isAngS?'未名机械天使':'未名灵体恶魔');
-try{var _tw=window.parent||window,_cx=_tw.SillyTavern&&_tw.SillyTavern.getContext&&_tw.SillyTavern.getContext(),_cid=(_cx&&_cx.chatId)||'';if(el('pName').value.trim()){_tw.__eldCharName=el('pName').value.trim();if(_tw.localStorage){if(_cid)_tw.localStorage.setItem('eld_char_name_'+_cid,_tw.__eldCharName);_tw.localStorage.setItem('eld_char_name_last',_tw.__eldCharName);}}}catch(e){}
+_syncCustomCharName(el('pName').value.trim());
 var _spBio=(el('pBio').value.trim())||'初临艾尔德兰的无主纯灵体，正于 72 小时离体倒计时内寻觅此生唯一宿主。';
 var _spHl=getRacialHomeland(_spRace0,'未认证');
 var _spPlace=_spHl.place,_spTime=_spHl.time+' · 晴';
@@ -2395,7 +2396,7 @@ var allFeats=aptVal?[aptVal].concat(featArr):featArr;
 var repDVal=isTraitorF?-100:Math.max(-100,Math.min(100,parseInt(el('pRepD').value,10)||0));
 var brVal=(lv>=5&&el('pBranch')&&!el('pBranch').disabled)?el('pBranch').value:'';
 var jobDisplay=brVal?(job+'（'+brVal+'）'):job;
-try{var _twN=window.parent||window,_cxN=_twN.SillyTavern&&_twN.SillyTavern.getContext&&_twN.SillyTavern.getContext(),_cidN=(_cxN&&_cxN.chatId)||'',_rawPN=el('pName').value.trim();if(_rawPN){_twN.__eldCharName=_rawPN;if(_twN.localStorage){if(_cidN)_twN.localStorage.setItem('eld_char_name_'+_cidN,_rawPN);_twN.localStorage.setItem('eld_char_name_last',_rawPN);}}}catch(e){}
+_syncCustomCharName(el('pName').value.trim());
 var cfg={name:el('pName').value.trim(),race:raceVal,lv:lv,hp:vit.hp,mp:vit.mp,job:jobDisplay,baseJob:job,title:titleVal,estates:estates,neighbors:neighbors,estateObj:eo,estateName:eo?eo.n:'',servants:servants,servName:eo?eo.svName:'',weapon:el('pWeapon').value.trim()||'空手',offhand:(el('pOffhand')&&!el('pOffhand').disabled)?(el('pOffhand').value.trim()||'无'):'无',armor:el('pArmor').value.trim()||'无',barding:(/人马/.test(raceVal)&&el('pBarding'))?(el('pBarding').value.trim()||'无'):'无',acc:getJoinedAcc(),skills:skList,feats:allFeats,crafts:ci.list,craftBadge:ci.badge,partners:partners,partnerName:(mo&&mo.kind==='partner')?mo.n:'',allies:allies,allyName:(mo&&mo.kind==='ally')?mo.n:'',mounts:mounts,mountName:(mo&&mo.kind==='mount')?mo.n:'',mountKey:mk,customDragon:(mo&&mo.isCustomDragon)?mo:null,partnerShort:(mo&&mo.kind==='partner')?(mo.shortName||'艾丝特尔'):'',gold:rG+Math.floor(rS/100),silver:rS%100,repH:Math.max(-100,Math.min(100,parseInt(el('pRepH').value,10)||0)),repD:repDVal,repM:Math.max(-100,Math.min(100,parseInt(el('pRepM').value,10)||0)),repC:repCVal,repI:repIVal,items:initItems,bio:el('pBio').value.trim(),slaves:slaves,custPlace:el('pCustPlace')?el('pCustPlace').value.trim():'',custTime:el('pCustTime')?el('pCustTime').value.trim():'',custPlot:el('pCustPlot')?el('pCustPlot').value.trim():''};
 var op=buildOpening(route,cfg);
 if(op&&op.time&&op.time.split(' · ').length<3){
@@ -2404,7 +2405,7 @@ op.time=op.time+' · '+wth;
 }
 var wbOk=await syncWb(cfg,op);if(!wbOk)msg('提示：未检测到主世界书，建议先绑定世界书',true);
 var initScene=(route==='prison')?(isWardenStart?['卡珊德拉(顶层狱长厅 · 联席共治)','2F重犯区在押囚犯']:['卡珊德拉(铁栅外)','米蕾娅(隔壁2F牢房)']):[];
-var initObj={"$meta":{"strictSet":true},"随身物品":cfg.items,"不动资产":cfg.estates,"邻领":cfg.neighbors||[],"伴侣":cfg.partners,"队友":cfg.allies,"仆从":cfg.servants,"奴隶":cfg.slaves||[],"坐骑":cfg.mounts,"灵体":[],"在场人物":initScene,"任务":[],"所在地":op.place,"升级所需":expReq,"生命":{"当前":cfg.hp,"上限":cfg.hp},"魔力":{"当前":cfg.mp,"上限":cfg.mp},"声望":{"人族":cfg.repH,"龙族":cfg.repD,"魔族":cfg.repM,"商界":cfg.repC||0,"炼狱":cfg.repI||0},"状态":initStatus,"时间":op.time,"种族":cfg.race,"爵位":cfg.title,"武器":cfg.weapon,"副手":cfg.offhand||"无","防具":cfg.armor,"马铠":cfg.barding,"饰品":cfg.acc,"技能":cfg.skills,"专长":cfg.feats,"副职":cfg.crafts,"经验":0,"职业":cfg.job,"财富":{"金币":cfg.gold,"银币":cfg.silver},"等级":cfg.lv};
+var initObj={"$meta":{"strictSet":true},"随身物品":cfg.items,"不动资产":cfg.estates,"邻领":cfg.neighbors||[],"伴侣":cfg.partners,"队友":cfg.allies,"仆从":cfg.servants,"奴隶":cfg.slaves||[],"坐骑":cfg.mounts,"灵体":[],"亲眷":[],"在场人物":initScene,"任务":[],"所在地":op.place,"升级所需":expReq,"生命":{"当前":cfg.hp,"上限":cfg.hp},"魔力":{"当前":cfg.mp,"上限":cfg.mp},"声望":{"人族":cfg.repH,"龙族":cfg.repD,"魔族":cfg.repM,"商界":cfg.repC||0,"炼狱":cfg.repI||0},"状态":initStatus,"时间":op.time,"种族":cfg.race,"爵位":cfg.title,"武器":cfg.weapon,"副手":cfg.offhand||"无","防具":cfg.armor,"马铠":cfg.barding,"饰品":cfg.acc,"技能":cfg.skills,"专长":cfg.feats,"副职":cfg.crafts,"经验":0,"职业":cfg.job,"财富":{"金币":cfg.gold,"银币":cfg.silver},"等级":cfg.lv};
 var spO='['+'StatusPanel]',spC='['+'/StatusPanel]',ivO='<'+'Initvar>',ivC='<'+'/Initvar>';
 var panel=[spO,'等级：Lv.'+cfg.lv+' · '+cfg.race+' · '+cfg.job,'爵位：'+cfg.title,'生命：'+cfg.hp+' / '+cfg.hp,'魔力：'+cfg.mp+' / '+cfg.mp,'经验：0 / '+expReq,'武器：'+cfg.weapon+(cfg.offhand&&cfg.offhand!=='无'?(' ＋ '+cfg.offhand):''),'防具：'+cfg.armor,'马铠：'+cfg.barding,'饰品：'+cfg.acc,'技能：'+cfg.skills.join('、'),'专长：'+(cfg.feats.length?cfg.feats.join('、'):'无'),'副职：'+(cfg.crafts.length?cfg.crafts.join('、'):'无'),'财富：'+cfg.gold+'金 '+cfg.silver+'银','声望：人族 '+cfg.repH+'｜龙族 '+cfg.repD+'｜魔族 '+cfg.repM+'｜商界 '+(cfg.repC||0)+'｜炼狱 '+(cfg.repI||0),'状态：'+initStatus,'所在：'+op.place,'时间：'+op.time,'行囊：'+(cfg.items.length?cfg.items.join('、'):'空'),'不动资产：'+(cfg.estates.length?cfg.estates.join('；'):'无'),'邻领：'+(cfg.neighbors&&cfg.neighbors.length?cfg.neighbors.join('；'):'无'),'伴侣：'+(cfg.partners.length?cfg.partners.join('；'):'无'),'队友：'+(cfg.allies.length?cfg.allies.join('；'):'无'),'仆从：'+(cfg.servants.length?cfg.servants.join('；'):'无'),'奴隶：'+(cfg.slaves&&cfg.slaves.length?cfg.slaves.join('；'):'无'),'坐骑：'+(cfg.mounts.length?cfg.mounts.join('；'):'无'),'灵体：无','在场人物：'+(initScene.length?initScene.join('、'):'无'),'任务：无',spC].join('\n');
 var finalMsg=op.text+'\n\n'+panel+'\n\n'+ivO+'\n'+JSON.stringify(initObj,null,2)+'\n'+ivC;
