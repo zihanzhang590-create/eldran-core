@@ -2,18 +2,18 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.1.0",
-  "tag": "v8.1.0",
+  "version": "8.2.0",
+  "tag": "v8.2.0",
   "updated_at": "2027-01-01",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 106,
+    "core_ver": 107,
     "data_v": "8100",
     "prose_v": "8100",
-    "battle_ver": "3.23.0",
-    "worldbook_name": "艾尔德兰_世界书_V8.1.0",
-    "worldbook_entries": 673,
-    "worldbook_max_uid": 672,
+    "battle_ver": "3.24.0",
+    "worldbook_name": "艾尔德兰_世界书_V8.2.0",
+    "worldbook_entries": 674,
+    "worldbook_max_uid": 673,
     "total_location_images": 509,
     "preserve_user_uids": [
       121
@@ -27,7 +27,7 @@
     "total_inferno_npcs_pending_portraits": 0,
     "total_holy_dragon_npcs_pending_portraits": 0,
     "total_portrait_styles": 4,
-    "total_named_npcs": 349,
+    "total_named_npcs": 350,
     "total_bgm_tracks": 7
   },
   "cdn_order": [
@@ -39,47 +39,47 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": true,
-      "size": 1060971,
-      "sha256": "3f6d3863900621de8ae529d125c3c10cad2bcb75c13469cc57fda19abc135298",
-      "bytes": 1173049
+      "size": 1069434,
+      "sha256": "751c881adb59622b6ea75e17f6bb754f65696f684255c954fcb3bcc418799394",
+      "bytes": 1181536
     },
     "hb": {
       "file": "hb.js",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": true,
-      "size": 201463,
-      "sha256": "f19db7e00acb3e140687d91853df0f0ffca35376db2101b79961df5cd90f6952",
-      "bytes": 296194
+      "size": 202442,
+      "sha256": "51039ac60490f0a9e8d043b19d22272605492db94ecf55e7e6551091acdf2d7b",
+      "bytes": 298161
     },
     "st": {
       "file": "st.js",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": true,
-      "size": 463193,
-      "sha256": "28b51a8caa30b78381121241bfa3b746b72247bc078d91b0d7d11ba427cd6977",
-      "bytes": 575806
+      "size": 469149,
+      "sha256": "a8466ed87504d421d785cdca65ac2412948f8cec0f529d56d88f81afa0010591",
+      "bytes": 584859
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": true,
-      "size": 358217,
-      "sha256": "70a8f9dfd8f9f22b31f8fb045c5e13d8fff74fe2b26afbd889b5ef470b5b124b",
-      "bytes": 421212
+      "size": 359692,
+      "sha256": "3548dc11341c5ccab12f5fd71845c0672d0741517484d2dd4b4e53e9909bd3ec",
+      "bytes": 422811
     },
     "cc": {
       "file": "cc.js",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": true,
       "size": 273610,
-      "sha256": "57d61ded4eda71a504c0ca78da244ef606ba1ea111e5750785e068aae354cd97",
+      "sha256": "34e5c6fcba317edb9cc902894953c9bd6bd17d8fcb4dd25e3621191eddacfe6c",
       "bytes": 418001
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": true,
       "size": 22657,
       "sha256": "0af95e32cde0620037e061cdc882a767db97cc54d77684fc33ece37357eba6fe",
@@ -87,12 +87,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.1.0",
+      "ver": "8.2.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1458491,
-      "sha256": "8cec174dfb1684091cc91fd1b3b313adcfd5e08ea00c45aa47e3aa5a1a4f6d92",
-      "bytes": 2552777
+      "size": 1463433,
+      "sha256": "12456243c0c03fc276389d622acb34093291ee4759d0066d511fb5f7ce3fbf27",
+      "bytes": 2563476
     }
   },
   "asset_repos": {
@@ -170,12 +170,11 @@
     }
   },
   "changelog": [
-    "🔥 两位高人气新角色实装（高频热门地标直连）：东海潜龙异种【执炎蛇姬 · 清姬】（Lv.16 法师·430HP/460MP·白袜木履绯樱振袖·Lv.30/高好感执念化龙，逛圣火港/银锚湾/雾松里/银铃旅店/维涅齐亚皆可自然偶遇）＋ 真·傲慢毒舌不洗白的磐岩蛮牛千金【伊丽莎白】（Lv.16 战士·金色螺旋钻头大卷发与蛮牛双角·露肩金红抹胸礼装裙配高开叉白丝，逛金鸢尾贵族区/万国金秤大道/皇家商会/夜宴沙龙/莓霜针线屋即可撞见）。",
-    "🕊️ 圣都白百合孤儿院扩建 × 领养审核 × 🏠 家族亲眷状态栏：扩建现有圣都白百合慈幼所，新增院长「妈妈」特蕾莎（34岁）、知心大姐姐格蕾丝（22岁）与 5 位 18 岁 100% 清白干净身世 Lv.1 零起步待领养少女（含领养后重度病娇极度依赖、怕被抛弃会自伤求 0 距离贴身陪伴的安洁莉卡，及莉迪亚/苏菲/汉娜/露比）；工坊新增「🕊️ 孤儿院」自动核验声望/房产/资产/种族特批，零正则变更写入 /亲眷 并在状态栏「🏠 亲眷」展示。",
-    "🌍 洲际局势风向盘（五大国度级大事件 · 100% 自由不按头）：工坊新增「🌍 洲际局势」掌控五大自主演进暗线（人龙二次圣战 / 永夜黑帆南侵 / 赤曜炼狱裂隙 / 镜海维涅齐亚关税封锁 / 圣都枢机暗变），支持自由站队、斡旋、发战争财或完全旁观。",
-    "🔧 战斗与姓名三项关键修复（bt.js V3.23.0 + core.js ver 106 + cc.js V8.1.0）：① 圣鳞撕裂爪/逆鳞撕裂爪正式纳入流血判定并解除切磋模式限制，与燃烧双 DOT 同回合独立叠跳生效；② 修复战斗技能按钮熟练度进度条因 inline span 缺 display:block 显示为空条的问题；③ 彻底根治跨对话缓存与 NPC 卡片误抓导致玩家名变成其他角色（如安娜贝尔）的问题，升级 eld_char_name_v2_ 自动清毒。"
+    "⚔️ 新具名角色实装「含光」（原名·外貌·白蕾丝长裙·性格与宿命内核 100% 保留 · UID 673）× 帝国「⚔️ 异端狩猎榜」高奉献联动：Lv.22 战士（灵巧轻刃·885HP/240MP），挂接霜花暖穹/极光玻璃村/极光结界塔/冰晶峡谷/审判庭驻所等高频地标；工坊「⛪ 圣殿教务 → ⚔️ 异端狩猎榜」可自由抉择击杀（+320 奉献 / +60 圣辉币 / +150 金）、留手生擒押审（+450 奉献 / +85 圣辉币 / +200 金，附龙族声望扣罚与白龙霜誓报复暗线）或暗中昭雪招入 /队友·/伴侣（龙族声望 +25）。",
+    "🛡️ 战斗誓约残血挡刀 AOE 与护盾扣减顺序双修复（bt.js V3.24.0）：① 严格改为「先扣护盾再扣血」，不再跳过护盾直接掉血；② 面对敌方 AOE 群攻时，誓约残血挡刀（及主动替挡/紧急挡刀）将完整替被护者挡下该次范围伤害（被护者 0 伤）并将挡刀者移出本次 AOE 溅射名单，彻底根治挡刀者被 AOE 二次结算与双方同时掉血问题。",
+    "🔄 根治 TT酒馆退卡再进 MVU 状态面板消失问题（core.js ver 107）：重构为 topWin 域常驻事件转发器（new topWin.Function 委派至活态 __eldCoreOnEv），所有巡检与补渲定时器迁至 topWin 域并在退卡清场/二次进卡时自动触发多阶段补渲，同时放宽对 TT酒馆原生场景的兼容并接入 TavernHelper.getVariables 兜底，退卡再进无需重启客户端即可立即恢复 MVU 面板与悬浮栏。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.1.0 大更新：清姬与伊丽莎白高命中热门地标实装 ＋ 圣都白百合孤儿院 7 人扩建、领养审核与 🏠 家族亲眷状态栏 ＋ 五大洲际国度大事件风向盘 ＋ 圣鳞撕裂爪流血/战斗熟练度条空显示/玩家名串台三项关键修复（核心 ver 106 · 战斗 V3.23.0 · 世界书 673 条 · 零正则改动）",
+  "release_notes": "V8.2.0 更新：新具名角色「含光」与「⚔️ 异端狩猎榜」高奉献联动（+320/+450 奉献点或昭雪招入）＋ 战斗誓约残血挡刀 AOE 与先盾后血修复（bt.js V3.24.0）＋ 根治 TT酒馆退卡再进 MVU 面板不显示（core.js ver 107 · 世界书 674 条 · 350 具名 NPC · 零正则改动）",
   "released": "2027-01-01"
 }

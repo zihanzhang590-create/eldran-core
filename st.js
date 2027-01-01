@@ -1742,13 +1742,13 @@ var _sfxOn=true,_autoBgmOn=true,_offCheckOn=true;
 try{_sfxOn=topWin.localStorage.getItem('eld_sfx_on')!=='0';_autoBgmOn=topWin.localStorage.getItem('eld_auto_bgm')!=='0';_offCheckOn=topWin.localStorage.getItem('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.0.1'):'V8.0.1（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.2.0'):'V8.2.0（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
 +'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
 +'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
-+'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 105 · 战斗 V3.22.1 · 340/340全员满编(1,944立绘·0留空) · 659条世界书 · 509实景 · 7首智能切歌）<br>'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 107 · 战斗 V3.24.0 · 350具名NPC · 674条世界书 · 509实景 · 7首智能切歌）<br>'
 +'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
 +'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
 +'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
@@ -2177,7 +2177,7 @@ if(state.tab==='church'){
     +'</div></div>';
 
   var _chTabs='<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">'
-    +[['devotion','✝️ 信仰晋阶与教务'],['shop','⚖️ 教廷内府与三币换汇'],['council','👑 枢机议会与帝国方略']].map(function(tb){
+    +[['devotion','✝️ 信仰晋阶与教务'],['hunt','⚔️ 异端狩猎榜'],['shop','⚖️ 教廷内府与三币换汇'],['council','👑 枢机议会与帝国方略']].map(function(tb){
       var act=(state.chSub===tb[0]);
       return '<button type="button" class="eld-cf-sbtn" data-ch-sub="'+tb[0]+'" style="border-color:'+(act?'#e6c065':'#4a3d26')+';background:'+(act?'#2b2112':'#14100b')+';color:'+(act?'#fff0c2':'#b8a57a')+';font-weight:'+(act?'bold':'normal')+';">'+tb[1]+'</button>';
     }).join('')+'</div>';
@@ -2219,6 +2219,35 @@ if(state.tab==='church'){
         return '<div style="display:flex;gap:6px;align-items:baseline;padding:3px 6px;margin-bottom:3px;border-radius:2px;font-size:10px;border-left:3px solid '+(cur?'#ffe082':(reach?'#5aa878':'#3d3421'))+';background:'+(cur?'rgba(62,48,20,.65)':'rgba(18,15,11,.65)')+';color:'+(reach?'#f0e2be':'#8c7d60')+';">'
           +'<b style="min-width:112px;">Lv.'+tp[0]+' '+esc(tNm)+'</b><span style="min-width:46px;opacity:.78;">≥'+tp[1]+'</span><span>'+tp[2]+'</span></div>';
       }).join('')+'</div>';
+  }else if(state.chSub==='hunt'){
+    _chBody+='<div class="eld-cf-box" style="border-color:#c95e52;background:linear-gradient(135deg,rgba(42,16,14,.94),rgba(16,11,10,.98));">'
+      +'<div style="font-size:11.5px;font-weight:bold;color:#ffb4a8;margin-bottom:4px;">⚔️ 审判庭 · 异端狩猎榜（高奉献值直冲阶梯 · 自由抉择猎杀或查案）</div>'
+      +'<div style="font-size:9.5px;color:#dfd0a8;line-height:1.55;">由白荆棘教廷审判庭（薇薇安）颁布的高危异端通缉令。执行狩猎交割证物或生擒活口押交圣都，可一次性斩获极高 <b>/信仰/奉献值</b> 与大量 <b>✝️ 圣辉币</b>；亦可自行暗访隐情、为其昭雪平反或放行结伴。</div></div>'
+      +'<div class="eld-cf-box" style="border-color:#e6c065;background:linear-gradient(135deg,rgba(32,26,18,.95),rgba(14,16,24,.97));">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">'
+      +'<span style="font-size:11.5px;font-weight:bold;color:#ffe699;">🏆 顶格通缉 · 「白翼叛徒」含光（Lv.22 · 战士[灵巧轻刃]）</span>'
+      +'<span style="font-size:9.5px;padding:1px 6px;border-radius:2px;border:1px solid #d9534f;background:#331214;color:#ffb4a8;">极高奉献 · 击杀+320 / 生擒+450</span></div>'
+      +'<div style="font-size:9.5px;color:#d6e4f2;line-height:1.55;margin-bottom:6px;">'
+      +'• <b>目标卷宗</b>：前【审判之手】王牌少女，浅金长发、琥珀眼眸、着雪白细棉方领白蕾丝长裙与浅冰蓝腰带、颈悬极光冰晶吊坠。<br>'
+      +'• <b>通缉缘由</b>：北境行动中与霜雪白龙并肩击退残星强敌并结为挚友，后随挚友北行朝拜【极光结界塔】被同僚误判叛逃，现静居极北 <b>【霜花暖穹】</b> 酿酒花房与雪莓林。<br>'
+      +'• <b>悬赏回报</b>：⚔️ 击杀带回证物 <b>+320 奉献值 · +60 圣辉币 · +150 金 · 人族声望+25</b>（龙族-35）；⛓️ 战中留手生擒押交审判庭 <b>+450 奉献值 · +85 圣辉币 · +200 金 · 人族声望+30</b>（龙族-40·白龙反扑）。</div>'
+      +'<div style="display:flex;flex-wrap:wrap;gap:5px;">'
+      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_kill" style="border-color:#d9534f;color:#ffb8b0;">⚔️ 接令追猎击杀（+320奉献 · +60圣辉币）</button>'
+      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_cap" style="border-color:#e6b84c;background:#2e220d;color:#fff2c2;font-weight:bold;">⛓️ 留手生擒押审（+450奉献 · +85圣辉币）</button>'
+      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_save" style="border-color:#6ec9f5;color:#d6f2ff;">🕊️ 暗访隐情 / 昭雪结伴（纯爱救赎线）</button>'
+      +'</div></div>'
+      +'<div class="eld-cf-box" style="border-color:#7d559e;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">'
+      +'<span style="font-size:11px;font-weight:bold;color:#e0c2ff;">🕯️ 重点通缉 · 永黯虚空圣会双首领（克洛维斯 / 维斯塔）</span>'
+      +'<span style="font-size:9.5px;color:#ffe082;">+260 奉献值 · +45 圣辉币 · +120 金</span></div>'
+      +'<div style="font-size:9.5px;color:#cbb98f;line-height:1.5;margin-bottom:5px;">常驻中环废弃【晦日修道院】与圣都下城地下忏悔室，白荆棘教廷头号叛教邪教魁首。</div>'
+      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="clovis" style="border-color:#9e6be8;color:#ebd6ff;">⚔️ 接领晦日修道院清剿令</button></div>'
+      +'<div class="eld-cf-box" style="border-color:#8a4334;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">'
+      +'<span style="font-size:11px;font-weight:bold;color:#ffb8a1;">🩸 净城狩猎 · 猩红渴肉圣龛 / 残星教团暗探</span>'
+      +'<span style="font-size:9.5px;color:#ffe082;">+150 奉献值 · +25 圣辉币 · +80 金</span></div>'
+      +'<div style="font-size:9.5px;color:#cbb98f;line-height:1.5;margin-bottom:5px;">协同审判庭净城小队（薇薇安/诺拉）清剿圣都暗渠邪教密坛与流窜的残星执事。</div>'
+      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="cult" style="border-color:#c95e52;color:#ffd0ca;">⚔️ 接领净城异端清剿令</button></div>';
   }else if(state.chSub==='shop'){
     var _amt=Math.max(1,parseInt(state.chExAmt||10,10)||10);
     _chBody+='<div class="eld-cf-box" style="border-color:#c9a24a;"><div style="font-size:11px;font-weight:bold;color:#ffe299;margin-bottom:5px;">💱 三币透明换汇柜台（独立分账 · 严禁把赤币混记为金币！）</div>'
@@ -3983,6 +4012,52 @@ if(act==='ch-edict'){
     if(topWin.__eldSfx)topWin.__eldSfx.play('epic');
     draw();return;
   }
+}
+if(act==='ch-hunt'){
+  var st=getLatestStat()||{};
+  var _hop=((t.closest('[data-hunt-op]')||t).getAttribute('data-hunt-op'))||'hg_cap';
+  var _fmH=topWin.__eldFaithMeta,_fiH=_fmH?_fmH.calc(st):{sect:'白荆棘正教',lv:0,pts:0};
+  if(_hop==='hg_kill'){
+    state.report=[
+      '【⚔️ 审判庭 · 异端狩猎令（追猎击杀 · 「白翼叛徒」含光）】',
+      '接令身份：'+_fiH.sect+'（当前奉献 Lv.'+_fiH.lv+' · '+_fiH.pts+'点）',
+      '通缉目标：含光（Lv.22 · 纯血人族 · 战士[灵巧轻刃] · 前【审判之手】成员）｜常驻：极北龙域 · 霜花暖穹 / 极光结界塔',
+      '猎杀与结算规则：交锋须严格展开 [BattleStart] 结算（在霜花暖穹境内动武可能惊动霜雪白龙挚友驰援）；成功击杀并携证物（极光冰晶吊坠 / 审判之手银徽）返圣都审判庭交割后，立即结算 /信仰/奉献值 +320、/财富/圣辉币 +60、/财富/金币 +150、/声望/人族 +25（同时 /声望/龙族 -35 并与极北白龙结仇）。',
+      '请承接此异端狩猎令推进极北追踪与对峙剧情，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
+    ].join('\n');
+  }else if(_hop==='hg_cap'){
+    state.report=[
+      '【⛓️ 审判庭 · 异端狩猎令（留手生擒押审 · 「白翼叛徒」含光）】',
+      '接令身份：'+_fiH.sect+'（当前奉献 Lv.'+_fiH.lv+' · '+_fiH.pts+'点）',
+      '通缉目标：含光（Lv.22 · 纯血人族 · 战士[灵巧轻刃] · 前【审判之手】成员）｜常驻：极北龙域 · 霜花暖穹 / 极光结界塔',
+      '生擒与高额奉献规则：交锋须展开 [BattleStart] 并开启【🪢 留手活捉】制服生擒；将含光押解回圣都审判庭（薇薇安 / 抑魔黑曜地牢）归案后，按高危重犯最高规格结算 /信仰/奉献值 +450、/财富/圣辉币 +85、/财富/金币 +200、/声望/人族 +30（若奉献值跨阶同步晋升 /信仰/奉献等级；同时 /声望/龙族 -40 并触发白龙一族反扑）。',
+      '请承接此异端缉捕令推进极北追踪与生擒剧情，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
+    ].join('\n');
+  }else if(_hop==='hg_save'){
+    state.report=[
+      '【🕊️ 极北暗访 · 查明「白翼叛徒」含光冤案（昭雪 / 结伴路线）】',
+      '线索方向：前往极北【冰晶峡谷 · 极光结界塔】与【霜花暖穹】，不为帝国天价赏金与奉献所动，私下结识被同僚误判叛逃的前【审判之手】少女【含光】，品尝她亲手倒上的温热白龙花酿，追查当年残星伏击真相并助其昭雪平反、送还队友遗物（可收为 /队友 或 /伴侣，获白龙一族信赖与 /声望/龙族 +25）。',
+      '请承接此暗访行程描写踏入霜花暖穹与含光初遇或相处的细腻日常，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
+    ].join('\n');
+  }else if(_hop==='clovis'){
+    state.report=[
+      '【🕯️ 审判庭 · 异端狩猎令（清剿永黯虚空圣会双首领）】',
+      '接令身份：'+_fiH.sect+'（当前奉献 Lv.'+_fiH.lv+' · '+_fiH.pts+'点）',
+      '通缉目标：晦日大祭司【克洛维斯】＆ 咏晦盲女【维斯塔】｜据点：中环废弃晦日修道院 / 圣都下城地下忏悔室',
+      '结算回报：清剿或生擒单人交割审判庭可获 /信仰/奉献值 +260、/财富/圣辉币 +45、/财富/金币 +120、/声望/人族 +20（遇敌须展开 [BattleStart] 结算）。',
+      '请承接此异端清剿令推进潜入调查与交锋剧情，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
+    ].join('\n');
+  }else{
+    state.report=[
+      '【🩸 审判庭 · 净城异端清剿令（猩红渴肉圣龛 / 残星教团暗探）】',
+      '接令身份：'+_fiH.sect+'（当前奉献 Lv.'+_fiH.lv+' · '+_fiH.pts+'点）',
+      '行动任务：协同审判庭净城小队（薇薇安 / 诺拉）清剿圣都地下排水道或边境邪教据点，捣毁违禁血肉圣龛与残星执事。',
+      '结算回报：清剿完成结算 /信仰/奉献值 +150、/财富/圣辉币 +25、/财富/金币 +80、/声望/人族 +12（遇敌须展开 [BattleStart] 结算）。',
+      '请承接此净城清剿令推进剧情，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
+    ].join('\n');
+  }
+  if(topWin.__eldSfx)topWin.__eldSfx.play('epic');
+  draw();return;
 }
 
 if(act==='orp-visit'||act==='orp-donate'||act==='orp-chat'||act==='orp-adopt'||act==='orp-adopt-sp'||act==='orp-care'){
