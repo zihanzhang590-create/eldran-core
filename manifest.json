@@ -2,32 +2,32 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.3.1",
-  "tag": "v8.3.1",
+  "version": "8.4.0",
+  "tag": "v8.4.0",
   "updated_at": "2027-01-01",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 109,
+    "core_ver": 110,
     "data_v": "8100",
     "prose_v": "8100",
-    "battle_ver": "3.25.0",
-    "worldbook_name": "艾尔德兰_世界书_V8.3.0",
-    "worldbook_entries": 675,
-    "worldbook_max_uid": 674,
+    "battle_ver": "3.26.0",
+    "worldbook_name": "艾尔德兰_世界书_V8.4.0",
+    "worldbook_entries": 676,
+    "worldbook_max_uid": 675,
     "total_location_images": 509,
     "preserve_user_uids": [
       121
     ],
     "preserve_user_min_uid": 9000,
-    "total_portrait_chars": 341,
-    "total_portrait_images": 1945,
+    "total_portrait_chars": 351,
+    "total_portrait_images": 1991,
     "total_venizia_npcs_pending_portraits": 0,
     "total_festival_images": 18,
     "total_map_images": 4,
     "total_inferno_npcs_pending_portraits": 0,
     "total_holy_dragon_npcs_pending_portraits": 0,
     "total_portrait_styles": 4,
-    "total_named_npcs": 351,
+    "total_named_npcs": 352,
     "total_bgm_tracks": 7
   },
   "cdn_order": [
@@ -39,11 +39,11 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.3.1",
+      "ver": "8.4.0",
       "auto_update": true,
-      "size": 1077292,
-      "sha256": "f15cd52ea14b8c8c9c178d780ce35f9dcda2745803bf2c839cd9ebd32d229957",
-      "bytes": 1189685
+      "size": 1078421,
+      "sha256": "79a0d9cefcb903bfaf90cfc071f0105f9769547241ef1f8ad4a7795e7b334d8d",
+      "bytes": 1191092
     },
     "hb": {
       "file": "hb.js",
@@ -63,11 +63,11 @@
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.3.0",
+      "ver": "8.4.0",
       "auto_update": true,
-      "size": 359766,
-      "sha256": "d8c6f21b9750e7786f74d0b65923941c8bba013622ad2ef1dd23b1b43fd464c4",
-      "bytes": 422969
+      "size": 359783,
+      "sha256": "81e608f46426f7e4db6cc3c5dec0970256472db35578193ef112da9cd6ecf150",
+      "bytes": 423004
     },
     "cc": {
       "file": "cc.js",
@@ -87,12 +87,12 @@
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.3.0",
+      "ver": "8.4.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1467336,
-      "sha256": "98c9c902b4227146dd028b302d09ae0b424c9dc97d20f5bfc34ba9ebabc515a2",
-      "bytes": 2571866
+      "size": 1470552,
+      "sha256": "d94c768fd8507344f2b24bc98a0ebf4426f7865bcb235987e7566ec73a18b079",
+      "bytes": 2578483
     }
   },
   "asset_repos": {
@@ -168,9 +168,19 @@
         "v830_portrait_fiera": "bac89095eefcf3e5aed8e02aea4d59eb76529c1c"
       },
       "notes": "含 V7.6.0 48 张昼夜实景（18 细分地标昼夜+12 旧地标夜景）、V7.7.0 3 首新 BGM（abyss-lostark/gufeng-yinyou/yunhai-yuezhang）、苏茜(×2)与三红娘(×1) 专属全身立绘、V7.7.5 展示图及 V7.8.2 莎拉典藏增补立绘(×2: 莎拉_ex1/ex2，锁 131c60c2597930c169459f3b8ebc5430c6f26da4)。"
+    },
+    "eldran-assets-8": {
+      "owner_repo": "zihanzhang590-create/eldran-assets-8",
+      "status": "active",
+      "locked_commits": {
+        "v840_portraits_rm66_ziji60_and_alternates37": "34ed1113805b190abe024f4e38201f49437344bc"
+      },
+      "notes": "含 V8.4.0 接入的 11 位新角色（清姬/伊丽莎白/特蕾莎/格蕾丝/安洁莉卡/莉迪亚/苏菲/汉娜/露比/含光/菲菈·贝薇娅）RM×2+自己×2 主稿 44 张 + 苏凝雪 RM 娇小软萌返工 2 张（保留旧图未覆盖），累计主稿 RM 66 张、自己 60 张及备选 37 张（共 163 张 WebP），永久锁 40 位 Commit SHA。"
     }
   },
   "changelog": [
+    "🎨 12 位角色共 46 张主稿立绘正式实装上线（eldran-assets-8 永久锁 SHA 34ed1113...）：11 位新角色（菲菈·贝薇娅/含光/清姬/伊丽莎白/特蕾莎/格蕾丝/安洁莉卡/莉迪亚/苏菲/汉娜/露比）RM×2 + 自己×2 全双画风接入（菲菈·贝薇娅同步保留 eldran-assets-7 原设专属立绘共 5 稿）；苏凝雪接入娇小软萌 RM 新版 2 稿（默认优先显示，原有 4 张旧立绘全部保留可切换）。",
+    "🏹 新具名角色实装「提芙娥斯（Tiphos）」（UID 675 · Lv.32 上位魔裔游侠 · 灰烬灾疫密教追猎者）：100% 完整保留原设（146cm 娇小反差曲线、霜雪暗紫渐变长发、黑曜后弯魔角与细长暗鳞魔尾、北境毛领短斗篷+短裤猎装、背负【史诗】枯荣引灾巨弓；孤高外冷内热×精灵贤者遗志×热花茶破防开关），挂接凛冬圣脊雪山/银霜镇/寒带商路/灰烬灾疫密教等高频节点；专属技【武器】灾疫凋零箭(26MP)接入 bt.js V3.26.0 枯萎侵蚀 DOT 并联动【专长】毒血引爆。",
     "⚖️ 铁棘塔典狱署悬赏防重领与在押去重自愈（st.js / core.js ver 109）：修复通缉犯生擒入狱后仍可重复领赏、押解二次插入导致牢房出现两个同名罪犯（如「断指」巴洛）的 Bug；老存档打开典狱署即自动合并去重并回写结案态，已入狱/已击杀通缉犯自动沉底锁榜防重领，新增「已击杀·交证结案」与「前往在押管教查看」快捷入口。",
     "🐉 新具名角色 OC 实装「菲菈·贝薇娅（Fiera·Belva）」（UID 674 · Lv.58 深渊堕落魔龙 · 专属立绘已接入）：100% 完整保留原设（20米深渊魔龙与龙娘双形态、深紫星光及地长发、紫电黑角、星云竖瞳、天然黑曜紫边龙鳞、巨翼滴落深渊原质化紫雾星屑、诚实黑紫龙尾；外冷威严×私下黏人小猫反差），配套 5 门专属深渊原质/星雷龙技接入 bt.js V3.25.0，挂接夜宴王都/紫雾幻谷/界隙天坠湖/星陨悬庭/阿卡迪亚/沉钟暗市/深渊峡谷等高频热门地标。",
     "💖 根治正文 NPC 立绘好感度与 MVU 状态栏不同步（core.js ver 108）：扩展好感检索覆盖全部 8 栏（伴侣/队友/灵体/亲眷/仆从/奴隶/坐骑/在场人物），补全 __eldAcq 同步过滤，并新增 _eldSyncVnFavorBadges() 在每次 MVU 刷新时实时同步已渲染正文立绘好感徽章（彻底根治灵体玛尔菲等角色停留在旧好感问题）。",
@@ -178,6 +188,6 @@
     "📜 含光通缉令去剧透改写 & 伊丽莎白口癖补强：st.js 异端狩猎榜中含光「通缉缘由」改为审判庭严厉恶名指控（不再提前剧透冤案实情），由玩家自行抉择击杀/生擒或点击暗访查证；worldbook.json UID 660 伊丽莎白补充标志性「大小姐三段笑起手」（哦吼吼吼吼——）。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.3.1 修复：铁棘塔典狱署通缉犯悬赏防重领、在押名册老存档自动去重自愈、新增击杀销案与快捷跳转在押管教（core.js ver 109 · st.js 8.3.1 · 零正则改动）",
+  "release_notes": "V8.4.0 更新：新角色「提芙娥斯（Tiphos）」实装（UID 675 · Lv.32 魔裔游侠 · 灾疫凋零箭 DOT 接入 bt.js V3.26.0）＋ 12 位角色 46 张新主稿立绘（11 新角色双画风 + 苏凝雪 RM 娇小返工，旧图全保留，永久锁 eldran-assets-8 SHA 34ed1113...）（core.js ver 110 · 世界书 676 条 · 352 具名 NPC · 351 角色 1991 张立绘 · 零正则改动）",
   "released": "2027-01-01"
 }
