@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.2 */
+/* @eld-ver:8.4.3 */
 var MAP_ELDRAN_V7_COMMIT = '106f4692afea8549213c83d9000cbbe606e207b2';
 var MAP_MIRRORS = [
 'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@' + MAP_ELDRAN_V7_COMMIT + '/maps/eldran_world_map_v7.webp',
@@ -914,6 +914,7 @@ var HB_TABS = [
 {
 k: 'map', t: '📜 V7.0新志',
 html:
+'<div class="hb-sec"><div class="hb-h">V8.4.3 真龙 NPC / 主角「👤人形 / 🐉龙化」双形态一键切换技能板（核心 ver 113 · 战斗 V3.26.2）</div><div class="hb-li">• <b>🐉 真龙双态技能板 & 熟练度实时互通</b>：所有真龙伴侣/队友/坐骑/亲眷与真龙主角在 MVU 状态栏均可一键切换「👤 人形 / 🐉 龙化」，直观查看 7 大龙脉 28 门龙技的五阶熟练度血条、龙鳞减伤/龙爪倍率/双抗与实时估算伤害详情窗，战斗施放龙技后状态栏进度即时刷新。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.2 全卡深度体检与热更/存储根治版（核心 ver 112 · 战斗 V3.26.1 · 世界书 676条 · 352角色 1,997立绘）</div><div class="hb-li">• <b>🔧 老热更卡捏人/战斗回退根治</b>：修复核心自愈引擎 <code>getMf()</code> 漏读老壳 <code>__eldHotUpdateState.manifest</code> 导致老卡黄金3秒开局丢失真魔与战斗回退旧版的致命缺陷，新增战斗 iframe 原地自愈与创作者注释字符串日志自动同步。</div><div class="hb-li">• <b>💾 全卡统一安全存储层 & 大陆世界书域修复</b>：全 5 模块 110+ 处存储写入接入配额自动清理与内存兜底；修复手札大陆世界书域切换异步接口与 TavernHelper v4 <code>enabled</code> 字段错配，清空热更缓存同步清理 IndexedDB；补齐 <code>UID 531</code> 提芙娥斯防重名项。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.1 提芙娥斯6张定稿立绘上线 · 遗迹/门店满配额修复 · 灯箱顶部截断与切卡MVU自愈（核心 ver 111 · 352角色 1,997立绘）</div><div class="hb-li">• <b>🎨 提芙娥斯 6 张定稿立绘上线</b>（RM×4 + 自己×2，<code>eldran-assets-8</code> 锁 SHA <code>63c3f3c5</code>），同步校准 <code>UID 675</code> 146cm 成年娇小丰腴曲线人设；根治遗迹锁骰/门店货源定价点不动、立绘灯箱顶部截断与切卡再进 MVU 渲染失效。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.0 新角色「提芙娥斯」与灾疫凋零箭 DOT · 12 位角色 46 张新立绘全量接入（战斗 V3.26.0 · 世界书 676条）</div><div class="hb-li">• <b>🏹 提芙娥斯实装 + 46 张新立绘</b>：接入菲菈/含光/清姬/伊丽莎白/特蕾莎/格蕾丝/安洁莉卡/莉迪亚/苏菲/汉娜/露比双画风与苏凝雪新版 RM；提芙娥斯专属技【武器】灾疫凋零箭(26MP)实装枯萎侵蚀 DOT 并联动毒血引爆。</div></div>' +

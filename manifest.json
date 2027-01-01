@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.4.2",
-  "tag": "v8.4.2",
+  "version": "8.4.3",
+  "tag": "v8.4.3",
   "updated_at": "2027-01-01",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 112,
-    "data_v": "8420",
+    "core_ver": 113,
+    "data_v": "8430",
     "prose_v": "8100",
-    "battle_ver": "3.26.1",
-    "worldbook_name": "艾尔德兰_世界书_V8.4.2",
+    "battle_ver": "3.26.2",
+    "worldbook_name": "艾尔德兰_世界书_V8.4.3",
     "worldbook_entries": 676,
     "worldbook_max_uid": 675,
     "total_location_images": 509,
@@ -39,55 +39,55 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": true,
-      "size": 1196695,
-      "sha256": "9e477ac1927fa270075c99019baa8468f9ead8ddf183e88b79c16a3b5ac83404",
-      "bytes": 1196695
+      "size": 1212812,
+      "sha256": "f7bd43b0137f01bc99294dec42309ab80fbf2c0f400c12ab46235a21b62581c7",
+      "bytes": 1213166
     },
     "hb": {
       "file": "hb.js",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": true,
-      "size": 300666,
-      "sha256": "ccd03311360a4bd2f00fa7898f5ec8cd457a5e9b33b12c3cbae34b55338442c2",
-      "bytes": 300666
+      "size": 301236,
+      "sha256": "e15cf60a4827558c6f9a4a2c6a66b92774c5284255ada97b52f67471ce888536",
+      "bytes": 301236
     },
     "st": {
       "file": "st.js",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": true,
       "size": 592566,
-      "sha256": "274b1e8e72878773c69049927b25b2b96f0a1a7cb9b8c53dd3b0f52ae7fbbd31",
+      "sha256": "82b755ad5469f7fcb5019e87f87538d7a45d575a8992a93eaf97997adbf8a7b2",
       "bytes": 592566
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": true,
-      "size": 423601,
-      "sha256": "7a53df6f5f2145ddeebf5769e07340c98dd10fea88efd1ae7371fc1ba0f4253c",
-      "bytes": 423601
+      "size": 423686,
+      "sha256": "03998ba8acf8d1609ccafdaeb5f91a41ecd5f93eb48da9f1addccdd030f80ee9",
+      "bytes": 423686
     },
     "cc": {
       "file": "cc.js",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": true,
       "size": 419696,
-      "sha256": "f76368f92f23d96272016564288abd026fe4744799e18efa34dbdeefcf39a491",
+      "sha256": "4ec7006ed9b80b0fefe03597c06773f5ecd4c17c303c654c713f84c8f10fb3fc",
       "bytes": 419696
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": true,
       "size": 22649,
-      "sha256": "74bce91fe31bda8e4f6fe8a5d9223cedeeb0620704188888687e87710c2ce19d",
+      "sha256": "2d21f76eb04ae8bcd24ae8dd82cc4bb8493c67c423546aaa7d0142ee4f4c790e",
       "bytes": 22649
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.4.2",
+      "ver": "8.4.3",
       "auto_update": false,
       "prompt_user": true,
       "size": 2578789,
@@ -180,6 +180,7 @@
     }
   },
   "changelog": [
+    "🐉 真龙 NPC & 真龙主角 MVU 状态栏新增「👤 人形 / 🐉 龙化」一键切换技能板（core.js ver 113 + bt.js V3.26.2 · 0 Token 零正则改动）：自动识别全部 7 大龙脉真龙（含伴侣/队友/坐骑/仆从/奴隶/亲眷及真龙主角，精准排除亚龙/龙之子/人族龙骑士），切至「🐉 龙化」即显龙鳞减伤、龙爪倍率、双抗 ×0.70、当前等级已解锁龙技与后续解锁预告；每门龙技同步读取 bt.js 独立熟练度（含五阶进度条）并支持点击 ⓘ 查看按龙爪/龙息实时核算的预估伤害与极意异变，战斗中施放龙技后状态栏进度实时刷新。",
     "🔧 根治「老热更卡升级后黄金 3 秒开局丢失真魔开局 / 战斗面板回退旧版」（core.js ver 112）：修复核心自愈引擎 getMf() 漏读存量老壳写入的 topWin.__eldHotUpdateState.manifest 导致误判 cc.js/cc.css/bt.js 为过期并拒收 CDN 的致命缺陷；同步统一全部 6 模块 @eld-ver:8.4.2 与模块级版本基线，新增 upgradeStaleBattleIframes() 实现战斗面板与捏人面板双原地自愈。",
     "💾 全卡统一安全存储层 & 创作者注释自动同步修复（core.js + st.js + bt.js + cc.js）：导出全局配额安全存取器（__eldLsGet/__eldLsSet/__eldLsDel），将全卡 5 个模块共 110+ 处设置/战斗存档/技能熟练度/编年史/立绘置顶/姓名缓存全部接入溢出清冗余与内存兜底；修复 creator_notes 自动同步跳过字符串数组 changelog 仅写 1 行占位文本的问题。",
     "🗺️ 修复手札大陆世界书域切换失效与清空热更缓存漏清 IndexedDB（st.js 8.4.2 + hb.js 8.4.2 + worldbook.json UID 531）：修复 wb-dom-set 未兼容异步 getCharWorldbookNames 及漏写 TavernHelper v4 enabled 字段的缺陷；hot-clear-reload 同步清理 eldran_hot_idb_v1；补全 bt.js/cc.js 文本节点 .closest() 防护、hb.js V8.3.0–V8.4.2 新志与 UID 531 防重名墙「提芙娥斯」。",
@@ -191,10 +192,9 @@
     "🏹 新具名角色实装「提芙娥斯（Tiphos）」（UID 675 · Lv.32 上位魔裔游侠 · 灰烬灾疫密教追猎者）：100% 完整保留原设（146cm 娇小反差曲线、霜雪暗紫渐变长发、黑曜后弯魔角与细长暗鳞魔尾、北境毛领短斗篷+短裤猎装、背负【史诗】枯荣引灾巨弓；孤高外冷内热×精灵贤者遗志×热花茶破防开关），挂接凛冬圣脊雪山/银霜镇/寒带商路/灰烬灾疫密教等高频节点；专属技【武器】灾疫凋零箭(26MP)接入 bt.js V3.26.0 枯萎侵蚀 DOT 并联动【专长】毒血引爆。",
     "⚖️ 铁棘塔典狱署悬赏防重领与在押去重自愈（st.js / core.js ver 109）：修复通缉犯生擒入狱后仍可重复领赏、押解二次插入导致牢房出现两个同名罪犯（如「断指」巴洛）的 Bug；老存档打开典狱署即自动合并去重并回写结案态，已入狱/已击杀通缉犯自动沉底锁榜防重领，新增「已击杀·交证结案」与「前往在押管教查看」快捷入口。",
     "🐉 新具名角色 OC 实装「菲菈·贝薇娅（Fiera·Belva）」（UID 674 · Lv.58 深渊堕落魔龙 · 专属立绘已接入）：100% 完整保留原设（20米深渊魔龙与龙娘双形态、深紫星光及地长发、紫电黑角、星云竖瞳、天然黑曜紫边龙鳞、巨翼滴落深渊原质化紫雾星屑、诚实黑紫龙尾；外冷威严×私下黏人小猫反差），配套 5 门专属深渊原质/星雷龙技接入 bt.js V3.25.0，挂接夜宴王都/紫雾幻谷/界隙天坠湖/星陨悬庭/阿卡迪亚/沉钟暗市/深渊峡谷等高频热门地标。",
-    "💖 根治正文 NPC 立绘好感度与 MVU 状态栏不同步（core.js ver 108）：扩展好感检索覆盖全部 8 栏（伴侣/队友/灵体/亲眷/仆从/奴隶/坐骑/在场人物），补全 __eldAcq 同步过滤，并新增 _eldSyncVnFavorBadges() 在每次 MVU 刷新时实时同步已渲染正文立绘好感徽章（彻底根治灵体玛尔菲等角色停留在旧好感问题）。",
-    "⚔️ 根治捏人界面选择武器铭文看不到效果（cc.css / cc.js / core.js 8.3.0）：修复 cc.css @eld-ver 与 cc.js dataset.eldCcVer 滞留 8.0.1 导致热更自愈引擎拒收并卡壳旧版捏人界面的根因；同步放开 0 槽铭文标签悬停/点击预览，切品阶/范例武器即时刷新铭文说明条。"
+    "💖 根治正文 NPC 立绘好感度与 MVU 状态栏不同步（core.js ver 108）：扩展好感检索覆盖全部 8 栏（伴侣/队友/灵体/亲眷/仆从/奴隶/坐骑/在场人物），补全 __eldAcq 同步过滤，并新增 _eldSyncVnFavorBadges() 在每次 MVU 刷新时实时同步已渲染正文立绘好感徽章（彻底根治灵体玛尔菲等角色停留在旧好感问题）。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.4.2 全卡深度体检与稳定加固版：根治老热更卡黄金3秒开局丢失真魔＆战斗回退旧版（修复 core.js getMf 漏读老壳 __eldHotUpdateState.manifest ＋ 新增战斗 iframe 原地自愈 ＋ 创作者注释字符串日志自动同步）＋ 全 5 模块 110+ 处 localStorage 写入统一接入配额清理与内存兜底＋ 修复手札大陆世界书域切换异步接口与 TavernHelper v4 enabled 字段错配＆清空缓存同步清 IndexedDB＋ 补齐 UID 531 提芙娥斯防重名项与全模块文本节点点击防护（core.js ver 112 · 战斗 V3.26.1 · 世界书 676 条 · 352 角色 1,997 张立绘 · 零正则改动）",
+  "release_notes": "V8.4.3 真龙双形态技能板上线：MVU 状态栏为所有真龙伴侣/队友/坐骑/亲眷与真龙主角新增「👤 人形 / 🐉 龙化」一键切换技能板，直显 7 大龙脉 28 门龙化技能的五阶熟练度血条、龙鳞减伤/龙爪倍率/双抗与实时估算伤害详情窗，并与战斗面板熟练度实时双向同步（core.js ver 113 · 战斗 V3.26.2 · 零正则改动）",
   "released": "2027-01-01"
 }
