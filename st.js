@@ -2221,20 +2221,20 @@ if(state.tab==='church'){
       }).join('')+'</div>';
   }else if(state.chSub==='hunt'){
     _chBody+='<div class="eld-cf-box" style="border-color:#c95e52;background:linear-gradient(135deg,rgba(42,16,14,.94),rgba(16,11,10,.98));">'
-      +'<div style="font-size:11.5px;font-weight:bold;color:#ffb4a8;margin-bottom:4px;">⚔️ 审判庭 · 异端狩猎榜（高奉献值直冲阶梯 · 自由抉择猎杀或查案）</div>'
-      +'<div style="font-size:9.5px;color:#dfd0a8;line-height:1.55;">由白荆棘教廷审判庭（薇薇安）颁布的高危异端通缉令。执行狩猎交割证物或生擒活口押交圣都，可一次性斩获极高 <b>/信仰/奉献值</b> 与大量 <b>✝️ 圣辉币</b>；亦可自行暗访隐情、为其昭雪平反或放行结伴。</div></div>'
+      +'<div style="font-size:11.5px;font-weight:bold;color:#ffb4a8;margin-bottom:4px;">⚔️ 审判庭 · 异端狩猎榜（高奉献值直冲阶梯 · 悬赏重犯缉捕）</div>'
+      +'<div style="font-size:9.5px;color:#dfd0a8;line-height:1.55;">由白荆棘教廷审判庭（薇薇安）颁布的高危异端通缉令。执行狩猎交割证物或生擒活口押交圣都，可一次性斩获极高 <b>/信仰/奉献值</b> 与大量 <b>✝️ 圣辉币</b>；若觉卷宗另有蹊跷，亦可自行暗访查证。</div></div>'
       +'<div class="eld-cf-box" style="border-color:#e6c065;background:linear-gradient(135deg,rgba(32,26,18,.95),rgba(14,16,24,.97));">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">'
       +'<span style="font-size:11.5px;font-weight:bold;color:#ffe699;">🏆 顶格通缉 · 「白翼叛徒」含光（Lv.22 · 战士[灵巧轻刃]）</span>'
       +'<span style="font-size:9.5px;padding:1px 6px;border-radius:2px;border:1px solid #d9534f;background:#331214;color:#ffb4a8;">极高奉献 · 击杀+320 / 生擒+450</span></div>'
       +'<div style="font-size:9.5px;color:#d6e4f2;line-height:1.55;margin-bottom:6px;">'
-      +'• <b>目标卷宗</b>：前【审判之手】王牌少女，浅金长发、琥珀眼眸、着雪白细棉方领白蕾丝长裙与浅冰蓝腰带、颈悬极光冰晶吊坠。<br>'
-      +'• <b>通缉缘由</b>：北境行动中与霜雪白龙并肩击退残星强敌并结为挚友，后随挚友北行朝拜【极光结界塔】被同僚误判叛逃，现静居极北 <b>【霜花暖穹】</b> 酿酒花房与雪莓林。<br>'
+      +'• <b>目标卷宗</b>：前【审判之手】外勤剑士，浅金长发、琥珀眼眸、身着雪白细棉方领白蕾丝长裙与浅冰蓝腰带、颈悬极光冰晶吊坠。<br>'
+      +'• <b>通缉缘由</b>：据北境急报，此女于雪原清剿行动中临阵叛变、疑设伏勾结异类致同僚支援小队全员覆灭，更公然通敌投靠极北霜雪古龙、私携审判庭秘物与同僚银徽叛逃入龙域禁地，现踞守极北 <b>【霜花暖穹】</b> 拒不受审。教廷裁定其为十恶不赦的叛教重犯「白翼叛徒」，无论格杀或生擒押审均予顶格重赏。<br>'
       +'• <b>悬赏回报</b>：⚔️ 击杀带回证物 <b>+320 奉献值 · +60 圣辉币 · +150 金 · 人族声望+25</b>（龙族-35）；⛓️ 战中留手生擒押交审判庭 <b>+450 奉献值 · +85 圣辉币 · +200 金 · 人族声望+30</b>（龙族-40·白龙反扑）。</div>'
       +'<div style="display:flex;flex-wrap:wrap;gap:5px;">'
       +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_kill" style="border-color:#d9534f;color:#ffb8b0;">⚔️ 接令追猎击杀（+320奉献 · +60圣辉币）</button>'
       +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_cap" style="border-color:#e6b84c;background:#2e220d;color:#fff2c2;font-weight:bold;">⛓️ 留手生擒押审（+450奉献 · +85圣辉币）</button>'
-      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_save" style="border-color:#6ec9f5;color:#d6f2ff;">🕊️ 暗访隐情 / 昭雪结伴（纯爱救赎线）</button>'
+      +'<button type="button" class="eld-cf-sbtn" data-cf-act="ch-hunt" data-hunt-op="hg_save" style="border-color:#6ec9f5;color:#d6f2ff;">🕊️ 私下暗访 · 查明北境隐情</button>'
       +'</div></div>'
       +'<div class="eld-cf-box" style="border-color:#7d559e;">'
       +'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">'
@@ -4035,9 +4035,9 @@ if(act==='ch-hunt'){
     ].join('\n');
   }else if(_hop==='hg_save'){
     state.report=[
-      '【🕊️ 极北暗访 · 查明「白翼叛徒」含光冤案（昭雪 / 结伴路线）】',
-      '线索方向：前往极北【冰晶峡谷 · 极光结界塔】与【霜花暖穹】，不为帝国天价赏金与奉献所动，私下结识被同僚误判叛逃的前【审判之手】少女【含光】，品尝她亲手倒上的温热白龙花酿，追查当年残星伏击真相并助其昭雪平反、送还队友遗物（可收为 /队友 或 /伴侣，获白龙一族信赖与 /声望/龙族 +25）。',
-      '请承接此暗访行程描写踏入霜花暖穹与含光初遇或相处的细腻日常，并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
+      '【🕊️ 极北暗访 · 查探「白翼叛徒」含光一案隐情】',
+      '行动方向：暂不急于凭圣都通缉令动武，自行前往极北【冰晶峡谷 · 极光结界塔】与【霜花暖穹】一带暗中查访前【审判之手】剑士【含光】的行踪与当年北境支援小队覆灭一案的蛛丝马迹；亲眼见到本人后再凭事实自由抉择立场（揭开真相昭雪结伴，或改意执行缉捕）。',
+      '请承接此暗访行程，先从踏入极北雪线或暗访线索自然切入（严格遵守世界书 UID 673 含光原设演绎），并在文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'
     ].join('\n');
   }else if(_hop==='clovis'){
     state.report=[
