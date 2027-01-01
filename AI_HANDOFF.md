@@ -1,9 +1,9 @@
-# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V8.0.0 · 2026-12-31）
+# AI_HANDOFF.md — 《红玫瑰与白荆棘》SillyTavern 工程交接手册（当前基线：V8.0.1 · 2027-01-01）
 
-## 1. 当前线上基线（V8.0.0）
-- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v8.0.0`）
+## 1. 当前线上基线（V8.0.1）
+- **核心仓库**：`zihanzhang590-create/eldran-core`（`main` / Tag `v8.0.1`）
 - **版本号与热更元数据**：
-  - `version: "8.0.0"` ｜ `tag: "v8.0.0"` ｜ `core_ver: 104` ｜ `data_v: "8000"` ｜ `prose_v: "8000"` ｜ `battle_ver: "3.22.0"` ｜ `min_shell_ver: 67`
+  - `version: "8.0.1"` ｜ `tag: "v8.0.1"` ｜ `core_ver: 105` ｜ `data_v: "8001"` ｜ `prose_v: "8001"` ｜ `battle_ver: "3.22.1"` ｜ `min_shell_ver: 67`
   - **零正则结构改动铁律**：26 条正则结构绝不增删改名，保持 `min_shell_ver: 67`，存量热更底包玩家刷新酒馆即可自动无痛升级（无需重导 PNG）。
   - **PNG 内置世界书防递归铁律**：导出 PNG 时 `character_book.entries[*].extensions` 必须同时写入下划线 `prevent_recursion: true`（及 `UID 531` 的 `exclude_recursion: true`）与驼峰兼容字段，严防 SillyTavern `convertCharacterBook` 导入后关闭防递归。
 - **核心体量**：
@@ -15,6 +15,10 @@
   - **八类不动资产 + 宗教信仰第二权力轨道 + 十大种族领地军制生态**：帝国庄园 / 化外自治领 / 商行 / 舰船 / 独立海湾港口 / 暗夜血堡 / 极北龙巢 / 魔物魔巢 + 栏D 6 大独立门店 + CK3 式六阶奉献等级与【⛪ 圣殿教务】
 
 ## 2. 最近版本核心改动速记
+- **V8.0.1（2027-01-01）**：
+  - **🔧 战斗操作人显示「........格式」根治（`bt.js` V3.22.1 + `core.js` ver 105）**：加固 `_eldValidCustomName` 拦截含 `格式/示例/模板/占位` 与省略号/符号串的占位文本，自动清毒被污染的 `eld_char_name_*` / `eld_player_name_*` / `eld_char_name_last` 缓存；统一读取 `eld_char_name_*` 与 `eld_player_name_*`；聊天扫描跳过第 0 楼降临门扉与 HTML/代码/状态栏块并仅在用户楼层放行裸 `姓名/真名/称呼`；新增世界书 `UID 121` 异步姓名回捞。
+  - **💍 玩家饰品词条归位 ＋ 杜绝敌方伪饰品（`bt.js` V3.22.1）**：修复左侧主角卡片（`i===0`）因 `&& i>0` 且嵌套在 `raceSyn` 内导致的 `💍` 戒指/宝石词条丢失；收窄 `autoEquipEnemy` 至 `(isBoss||isElite) && tierLv>=18` 且标注 `u.autoAcc=true` 不在敌方卡片误显 `💍`；`parseBattle` 剥离夹杂的 `[StatusPanel]`/`<UpdateVariable>` 并跳过 `我方/主角/饰品` 元数据行与与主角同名的非镜像敌方行。
+  - **🎨 主题全文美化失效根治（`core.js` ver 105 + `st.js`）**：将所有 `[data-eld-ptheme]` 规则权重提升至 `body #chat .mes .mes_block .mes_text[data-eld-ptheme...]`（`(1,4,1)` > 酒馆主题 `(1,3,0)`）并补齐 `position/display/padding/margin/border-radius/background/border/box-shadow/color` `!important` 及霜雪/星紫 `::after`/`.eld-dlg`；`__eldProseTheme` 导出 `refreshAll` 且手动选主题时自动恢复 `eld_prose_ui='1'` + `eld-prose-on`；收紧 `applyProseFrame` 仅跳过真正第 0 楼门扉；`scanStatus()` 全楼层扫描应用美化框；顺手修正 `st.js` 云端热更页版本号显示（`ver 105` / `V3.22.1`）。
 - **V8.0.0（2026-12-31）**：
   - **🛡️ 悬浮窗退卡清场与手机收起键根治（`core.js` ver 104 + `st.js`）**：
     - 根治手机端（≤520px）`@media` 中 `#eld-float-bgm .eld-bar{display:grid !important}` 覆盖 `.collapsed` 导致点击 `—` 按钮无法收起悬浮窗的顽疾（改为 `#eld-float-bgm.collapsed .eld-bar{display:none !important}` + `:not(.collapsed)`，按钮升级为 `<button>` 并显 `— 收起`）；
