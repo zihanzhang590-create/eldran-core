@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.4.1",
-  "tag": "v8.4.1",
+  "version": "8.4.2",
+  "tag": "v8.4.2",
   "updated_at": "2027-01-01",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 111,
-    "data_v": "8410",
+    "core_ver": 112,
+    "data_v": "8420",
     "prose_v": "8100",
-    "battle_ver": "3.26.0",
-    "worldbook_name": "艾尔德兰_世界书_V8.4.1",
+    "battle_ver": "3.26.1",
+    "worldbook_name": "艾尔德兰_世界书_V8.4.2",
     "worldbook_entries": 676,
     "worldbook_max_uid": 675,
     "total_location_images": 509,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.4.1",
+      "ver": "8.4.2",
       "auto_update": true,
-      "size": 1081835,
-      "sha256": "5048e03dcd05cad9a44fece97e4886a6d97b21fa5454b34ceed72b4036af624a",
-      "bytes": 1194568
+      "size": 1196695,
+      "sha256": "9e477ac1927fa270075c99019baa8468f9ead8ddf183e88b79c16a3b5ac83404",
+      "bytes": 1196695
     },
     "hb": {
       "file": "hb.js",
-      "ver": "8.3.0",
+      "ver": "8.4.2",
       "auto_update": true,
-      "size": 202442,
-      "sha256": "51039ac60490f0a9e8d043b19d22272605492db94ecf55e7e6551091acdf2d7b",
-      "bytes": 298161
+      "size": 300666,
+      "sha256": "ccd03311360a4bd2f00fa7898f5ec8cd457a5e9b33b12c3cbae34b55338442c2",
+      "bytes": 300666
     },
     "st": {
       "file": "st.js",
-      "ver": "8.4.1",
+      "ver": "8.4.2",
       "auto_update": true,
-      "size": 475951,
-      "sha256": "9121ab345d32f0ba592b4ddf8ed12f896da71970d9a3d6bfad0ec0d3bbe549ae",
-      "bytes": 592668
+      "size": 592566,
+      "sha256": "274b1e8e72878773c69049927b25b2b96f0a1a7cb9b8c53dd3b0f52ae7fbbd31",
+      "bytes": 592566
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.4.0",
+      "ver": "8.4.2",
       "auto_update": true,
-      "size": 359783,
-      "sha256": "81e608f46426f7e4db6cc3c5dec0970256472db35578193ef112da9cd6ecf150",
-      "bytes": 423004
+      "size": 423601,
+      "sha256": "7a53df6f5f2145ddeebf5769e07340c98dd10fea88efd1ae7371fc1ba0f4253c",
+      "bytes": 423601
     },
     "cc": {
       "file": "cc.js",
-      "ver": "8.3.0",
+      "ver": "8.4.2",
       "auto_update": true,
-      "size": 274436,
-      "sha256": "176a67132dbaaef14d3d356c2efeadb7c66c51147a95ddc2c40aa6f7e5bc0ac3",
-      "bytes": 418945
+      "size": 419696,
+      "sha256": "f76368f92f23d96272016564288abd026fe4744799e18efa34dbdeefcf39a491",
+      "bytes": 419696
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "8.3.0",
+      "ver": "8.4.2",
       "auto_update": true,
       "size": 22649,
-      "sha256": "d55cb3f75b292f776aa636658810de7485184d633c3499b5ee49929d0a01e2d1",
+      "sha256": "74bce91fe31bda8e4f6fe8a5d9223cedeeb0620704188888687e87710c2ce19d",
       "bytes": 22649
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.4.1",
+      "ver": "8.4.2",
       "auto_update": false,
       "prompt_user": true,
-      "size": 1470649,
-      "sha256": "23145850ea4eff6fa23fce5aecf9399fbf1c47136f81e011cb70761dc4d13677",
-      "bytes": 2578774
+      "size": 2578789,
+      "sha256": "14c00c1a371c79e6af5a07ae957b375c473f2b3b87cb4c8a6b79ed76afb4c395",
+      "bytes": 2578789
     }
   },
   "asset_repos": {
@@ -180,6 +180,9 @@
     }
   },
   "changelog": [
+    "🔧 根治「老热更卡升级后黄金 3 秒开局丢失真魔开局 / 战斗面板回退旧版」（core.js ver 112）：修复核心自愈引擎 getMf() 漏读存量老壳写入的 topWin.__eldHotUpdateState.manifest 导致误判 cc.js/cc.css/bt.js 为过期并拒收 CDN 的致命缺陷；同步统一全部 6 模块 @eld-ver:8.4.2 与模块级版本基线，新增 upgradeStaleBattleIframes() 实现战斗面板与捏人面板双原地自愈。",
+    "💾 全卡统一安全存储层 & 创作者注释自动同步修复（core.js + st.js + bt.js + cc.js）：导出全局配额安全存取器（__eldLsGet/__eldLsSet/__eldLsDel），将全卡 5 个模块共 110+ 处设置/战斗存档/技能熟练度/编年史/立绘置顶/姓名缓存全部接入溢出清冗余与内存兜底；修复 creator_notes 自动同步跳过字符串数组 changelog 仅写 1 行占位文本的问题。",
+    "🗺️ 修复手札大陆世界书域切换失效与清空热更缓存漏清 IndexedDB（st.js 8.4.2 + hb.js 8.4.2 + worldbook.json UID 531）：修复 wb-dom-set 未兼容异步 getCharWorldbookNames 及漏写 TavernHelper v4 enabled 字段的缺陷；hot-clear-reload 同步清理 eldran_hot_idb_v1；补全 bt.js/cc.js 文本节点 .closest() 防护、hb.js V8.3.0–V8.4.2 新志与 UID 531 防重名墙「提芙娥斯」。",
     "🎨 「提芙娥斯（Tiphos）」6 张定稿立绘正式实装上线（RM×4 + 自己×2，eldran-assets-8 永久锁 SHA 63c3f3c5...），同步校准世界书 UID 675 成年娇小（146cm）+ 丰腴曲线与敞开短斗篷设定（总计 352 位立绘角色 / 1,997 张立绘）。",
     "🛠️ 根治「遗迹三幕锁骰按钮点不动」与「门店货源/定价策略切不动」（core.js ver 111 + st.js 8.4.1）：启动自动清理废弃残留的 eld_hot_mod_hb/st 并将 bt/cc/cc_css 迁移至 IndexedDB 后释放 localStorage 空间（为老玩家腾出 ~2.5–3MB 配额）；同时为遗迹、门店、远洋、典狱署、双仓、垂钓、周锁与故交名录全面接入内存兜底（topWin.__eldLsMem）与配额溢出自动清旧重试，并把遗迹顶部①②③进度格升级为可点击快捷锁骰按钮。",
     "🖼️ 根治手册/图鉴/正文点开人物立绘大图后一半卡在屏幕顶部外（core.js data-v 8410）：移除 syncLbSize() 引发负 top 偏移的反向补偿逻辑，改为纯视口 fixed Grid 布局并挂载至 documentElement 免疫宿主缩放/变换，图片加载后动态限高并保持顶部安全留白 ≥54px；同步加固状态栏头像弹窗。",
@@ -192,6 +195,6 @@
     "⚔️ 根治捏人界面选择武器铭文看不到效果（cc.css / cc.js / core.js 8.3.0）：修复 cc.css @eld-ver 与 cc.js dataset.eldCcVer 滞留 8.0.1 导致热更自愈引擎拒收并卡壳旧版捏人界面的根因；同步放开 0 槽铭文标签悬停/点击预览，切品阶/范例武器即时刷新铭文说明条。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.4.1 更新：提芙娥斯 6 张定稿立绘上线（RM×4+自己×2，锁 SHA 63c3f3c5...）＋ 同步 UID 675 成年娇小丰腴人设 ＋ 根治 localStorage 满配额导致遗迹锁骰/门店货源与定价点不动 ＋ 根治立绘大图顶部截断 ＋ 根治切卡再进 MVU 状态栏正则渲染失效（core.js ver 111 · st.js 8.4.1 · 世界书 676 条 · 352 角色 1,997 张立绘 · 零正则改动）",
+  "release_notes": "V8.4.2 全卡深度体检与稳定加固版：根治老热更卡黄金3秒开局丢失真魔＆战斗回退旧版（修复 core.js getMf 漏读老壳 __eldHotUpdateState.manifest ＋ 新增战斗 iframe 原地自愈 ＋ 创作者注释字符串日志自动同步）＋ 全 5 模块 110+ 处 localStorage 写入统一接入配额清理与内存兜底＋ 修复手札大陆世界书域切换异步接口与 TavernHelper v4 enabled 字段错配＆清空缓存同步清 IndexedDB＋ 补齐 UID 531 提芙娥斯防重名项与全模块文本节点点击防护（core.js ver 112 · 战斗 V3.26.1 · 世界书 676 条 · 352 角色 1,997 张立绘 · 零正则改动）",
   "released": "2027-01-01"
 }
