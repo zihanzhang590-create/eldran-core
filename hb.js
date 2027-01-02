@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.4 */
+/* @eld-ver:8.4.5 */
 var MAP_ELDRAN_V7_COMMIT = '106f4692afea8549213c83d9000cbbe606e207b2';
 var MAP_MIRRORS = [
 'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@' + MAP_ELDRAN_V7_COMMIT + '/maps/eldran_world_map_v7.webp',
@@ -914,6 +914,7 @@ var HB_TABS = [
 {
 k: 'map', t: '📜 V7.0新志',
 html:
+'<div class="hb-sec"><div class="hb-h">V8.4.5 细化全职业技能 MP 倍率曲线 & 重刃破甲双端穿甲对齐（核心 ver 115 · 战斗 V3.26.3）</div><div class="hb-li">• <b>⚔️ 消除 16–35 MP 与 55–64 MP 倍率断层</b>：战斗引擎与状态栏详情窗同步升级为 11 档平滑倍率阶梯（18MP ×2.25 → 24MP ×2.55 → 28MP ×2.85 → 32MP ×3.15 → 62MP武系奥义 ×4.05 → 65–79MP ×4.40 → 80+MP ×4.60），彻底解决重刃破甲分支（裂地碎甲劈/重岳崩山砸/断岳破空斩）蓝耗越高反而同倍率的问题。</div><div class="hb-li">• <b>🛡️ 穿甲词条 1:1 对齐</b>：补齐 <code>bt.js</code> 与 <code>core.js</code> 的 <code>isPierce</code> 穿甲词库（含崩山砸/断岳/裂空/破空/重力碾压/灭世魔龙天灾），状态栏详情窗与实战 50% 穿甲完全同步。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.4 修复正则卡亲眷栏缺失 & 真龙伴侣/队友双形态识别（核心 ver 114 · 战斗 V3.26.2）</div><div class="hb-li">• <b>🏠 亲眷栏 & 全卡 custom-eld- 类名对齐</b>：修复 SillyTavern 正则净化加 <code>custom-</code> 前缀导致状态栏「🏠 亲眷：」栏、部分领地/门店副项未显示的问题，白百合孤儿院与洲际局势入口现已稳定呈现。</div><div class="hb-li">• <b>🐉 真龙 NPC 双形态解析修复</b>：修复伙伴折叠卡「年龄｜Lv｜种族·职业」顺序导致此前仅读取年龄字段而未识别真龙（如艾丝特尔 Lv.20）的问题，同步内置全卡 21 位具名真龙血脉兜底表与精准职业魔攻/物攻核算。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.3 真龙 NPC / 主角「👤人形 / 🐉龙化」双形态一键切换技能板（核心 ver 113 · 战斗 V3.26.2）</div><div class="hb-li">• <b>🐉 真龙双态技能板 & 熟练度实时互通</b>：所有真龙伴侣/队友/坐骑/亲眷与真龙主角在 MVU 状态栏均可一键切换「👤 人形 / 🐉 龙化」，直观查看 7 大龙脉 28 门龙技的五阶熟练度血条、龙鳞减伤/龙爪倍率/双抗与实时估算伤害详情窗，战斗施放龙技后状态栏进度即时刷新。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.2 全卡深度体检与热更/存储根治版（核心 ver 112 · 战斗 V3.26.1 · 世界书 676条 · 352角色 1,997立绘）</div><div class="hb-li">• <b>🔧 老热更卡捏人/战斗回退根治</b>：修复核心自愈引擎 <code>getMf()</code> 漏读老壳 <code>__eldHotUpdateState.manifest</code> 导致老卡黄金3秒开局丢失真魔与战斗回退旧版的致命缺陷，新增战斗 iframe 原地自愈与创作者注释字符串日志自动同步。</div><div class="hb-li">• <b>💾 全卡统一安全存储层 & 大陆世界书域修复</b>：全 5 模块 110+ 处存储写入接入配额自动清理与内存兜底；修复手札大陆世界书域切换异步接口与 TavernHelper v4 <code>enabled</code> 字段错配，清空热更缓存同步清理 IndexedDB；补齐 <code>UID 531</code> 提芙娥斯防重名项。</div></div>' +

@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.4 */
+/* @eld-ver:8.4.5 */
 (function(){
 function el(id){return document.getElementById(id);}
 function msg(t,err){var m=el('statusMsg');if(m){m.textContent=t;m.style.color=err?'#d46a5b':'#c9a24a';}}
@@ -74,7 +74,7 @@ el('cfgBox').style.display='block';setWrapGlass(false);
 function openCfg(){
 showQuickMode();
 }
-try{document.documentElement.dataset.eldCcVer='8.4.4';}catch(e){}
+try{document.documentElement.dataset.eldCcVer='8.4.5';}catch(e){}
 function _ccUi(pc){document.body.classList.toggle('eld-pc-mode',!!pc);}
 function _ccSkin(sk){document.body.classList.remove('eld-skin-frost','eld-skin-crimson');if(sk==='frost'||sk==='crimson')document.body.classList.add('eld-skin-'+sk);}
 var _lastCcSc=-1,_ccRsTm=null,_ccLastH=0;
