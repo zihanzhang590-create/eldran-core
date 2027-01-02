@@ -2,8 +2,8 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.4.5",
-  "tag": "v8.4.5",
+  "version": "8.4.51",
+  "tag": "v8.4.51",
   "updated_at": "2027-01-01",
   "min_shell_ver": 67,
   "runtime": {
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": true,
       "size": 1212812,
-      "sha256": "89ea0a31e90cd180008e2375f1299ec87144775c6f55c6b2d3a9a2f1f88770ce",
-      "bytes": 1216844
+      "sha256": "ff37e620455940a3e5c54f5cc342c577e8d218f0bc6521e15038b66838153637",
+      "bytes": 1226288
     },
     "hb": {
       "file": "hb.js",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": true,
       "size": 301236,
-      "sha256": "79a74fc9ffa56a821e40d9380fe6170ddc493db41faa5e2e0781d207f29c88a8",
-      "bytes": 302891
+      "sha256": "7caf04f90de0c9ba6409d75af7043fd4d91003deb449bb4992cca2ac734b5122",
+      "bytes": 303834
     },
     "st": {
       "file": "st.js",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": true,
       "size": 592566,
-      "sha256": "fce8d9b0eaf8a44f3cd70f2e0452a8caa28ddf8222fe824ca888a5ea8f3f15c3",
-      "bytes": 592566
+      "sha256": "d167912a693317868d2756400665c75c7823877f460bcdc6afcd8a76c27d8574",
+      "bytes": 592567
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": true,
       "size": 423686,
-      "sha256": "eea315b17a68e4a7e174bcb1666abbe1c146c7121d4f2566339b84ef875a6492",
-      "bytes": 423810
+      "sha256": "8e271db898bc6583e58fd5a10585d84295d2b99f0818f1539faae13961773105",
+      "bytes": 423812
     },
     "cc": {
       "file": "cc.js",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": true,
       "size": 419696,
-      "sha256": "7b0551ed3bc3621126c08da80570aa8447cc8370052f536d55d3321063d7cd82",
-      "bytes": 419696
+      "sha256": "fd7bfeb6b7909015b2da5af99202daaaa8dcbc21e9abb76e6f0757667382415f",
+      "bytes": 419698
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": true,
       "size": 22649,
-      "sha256": "95b411afa352f91285e84476a03755bae7e1f2439c077d7e9e5fe854bed86cc7",
-      "bytes": 22649
+      "sha256": "63bcb57a711cbfa07765a758a719c34f83dba8c0a16d008cd611c0ce40e848af",
+      "bytes": 22650
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.4.5",
+      "ver": "8.4.51",
       "auto_update": false,
       "prompt_user": true,
       "size": 2578789,
-      "sha256": "14c00c1a371c79e6af5a07ae957b375c473f2b3b87cb4c8a6b79ed76afb4c395",
-      "bytes": 2578789
+      "sha256": "466fca20d5a944f3385cb4b7fd6978b11646d5858e719b2bad9fed7adb7e5d22",
+      "bytes": 2578923
     }
   },
   "asset_repos": {
@@ -180,6 +180,7 @@
     }
   },
   "changelog": [
+    "V8.4.51：亲眷栏升级为可折叠美化卡（含依赖/好感双条、立绘弹窗与在场徽标），入亲眷自动从「在场」去重（同步世界书 UID 5），手札更名为「版本新志」。",
     "V8.4.5：细化技能 MP 倍率至 11 档阶梯（18MP ×2.25 / 24MP ×2.55 / 32MP ×3.15 / 62MP奥义 ×4.05），并双端同步重刃破甲（崩山砸/断岳/破空/裂空）50% 穿甲特性。",
     "V8.4.4：修复正则卡 custom-eld- 前缀导致亲眷栏缺失，以及伙伴折叠卡（年龄｜Lv｜种族·职业）顺序导致艾丝特尔等真龙 NPC 未触发龙化双形态技能板与精准职业魔攻核算的 Bug。",
     "🐉 真龙 NPC & 真龙主角 MVU 状态栏新增「👤 人形 / 🐉 龙化」一键切换技能板（core.js ver 113 + bt.js V3.26.2 · 0 Token 零正则改动）：自动识别全部 7 大龙脉真龙（含伴侣/队友/坐骑/仆从/奴隶/亲眷及真龙主角，精准排除亚龙/龙之子/人族龙骑士），切至「🐉 龙化」即显龙鳞减伤、龙爪倍率、双抗 ×0.70、当前等级已解锁龙技与后续解锁预告；每门龙技同步读取 bt.js 独立熟练度（含五阶进度条）并支持点击 ⓘ 查看按龙爪/龙息实时核算的预估伤害与极意异变，战斗中施放龙技后状态栏进度实时刷新。",
@@ -197,9 +198,9 @@
     "💖 根治正文 NPC 立绘好感度与 MVU 状态栏不同步（core.js ver 108）：扩展好感检索覆盖全部 8 栏（伴侣/队友/灵体/亲眷/仆从/奴隶/坐骑/在场人物），补全 __eldAcq 同步过滤，并新增 _eldSyncVnFavorBadges() 在每次 MVU 刷新时实时同步已渲染正文立绘好感徽章（彻底根治灵体玛尔菲等角色停留在旧好感问题）。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.4.5：细化全职业技能 MP 倍率阶梯（彻底消除 16–35 MP 全员锁死 ×2.25 与 55–64 MP 武系奥义断崖），并 1:1 对齐战斗与状态栏的重刃破甲穿甲特性（崩山砸/断岳/裂空/破空）。",
+  "release_notes": "V8.4.51：亲眷栏全面升级为可折叠美化卡（支持点名弹立绘、依赖/好感进度条、在场/留守徽标），自动过滤已入亲眷/五栏人物不再重复出现在「在场」，手札「V7.0新志」更名为「版本新志」。",
   "released": "2027-01-01",
-  "core_ver": 115,
-  "data_v": "8450",
+  "core_ver": 116,
+  "data_v": "8451",
   "battle_ver": "3.26.3"
 }
