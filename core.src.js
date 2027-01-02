@@ -1,4 +1,4 @@
-/* @eld-ver:8.5.0 */
+/* @eld-ver:8.5.1 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=topWin.document;if(!doc||!doc.body)return;
@@ -237,7 +237,7 @@ return _eldStLoad;
 
 function initBgm(){
 var _bgmAlive = false;
-try { _bgmAlive = !!(topWin.__eldBgm && topWin.__eldBgm.ver === 118 && topWin.__eldBgm.ownerWin === window && doc.getElementById('eld-float-bgm') && doc.getElementById('eld-float-bgm-style')); } catch (e) { _bgmAlive = false; }
+try { _bgmAlive = !!(topWin.__eldBgm && topWin.__eldBgm.ver === 119 && topWin.__eldBgm.ownerWin === window && doc.getElementById('eld-float-bgm') && doc.getElementById('eld-float-bgm-style')); } catch (e) { _bgmAlive = false; }
 if (_bgmAlive) {
 if (typeof topWin.__eldBgm.sync === 'function') topWin.__eldBgm.sync();
 return;
@@ -773,9 +773,372 @@ _loadHbMod().then(function(mod){ if (mod && typeof mod.openHandbook === 'functio
 }
 var ti = 0, mi = 0, wantPlay = false, isPlaying = false, loadSeq = 0;
 var _hasManualPick = false, _initPicked = false, _manualLockScene = '', _lastSceneKey = '';
+var _userPaused = false, _openingLock = false;
+var _bgmBlobUrls = {}, _bgmCacheMeta = {}, _bgmLocalDirOk = false, _bgmBootReady = false, _bgmDlAbort = null, _bgmDlBusy = false;
+var _BGM_IDB_NAME = 'eldran_bgm_idb_v1', _BGM_IDB_STORE = 'tracks', _BGM_DISMISS_KEY = 'eld_bgm_boot_dismiss', _BGM_OPEN_IDX = 6;
 var statusText = '▶ ' + T[0].n;
 var listeners = [];
 au.volume = 0.65;
+function _bgmIdbOpen() {
+  return new Promise(function (res) {
+    try {
+      if (!topWin.indexedDB) return res(null);
+      var req = topWin.indexedDB.open(_BGM_IDB_NAME, 1);
+      req.onupgradeneeded = function (ev) { try { ev.target.result.createObjectStore(_BGM_IDB_STORE); } catch (e) {} };
+      req.onsuccess = function () { res(req.result); };
+      req.onerror = function () { res(null); };
+    } catch (e) { res(null); }
+  });
+}
+function _bgmIdbGetAll(db) {
+  return new Promise(function (res) {
+    if (!db) return res([]);
+    try {
+      var tx = db.transaction(_BGM_IDB_STORE, 'readonly'), st0 = tx.objectStore(_BGM_IDB_STORE), out = [];
+      var curReq = st0.openCursor();
+      curReq.onsuccess = function (ev) {
+        var c = ev.target.result;
+        if (c) { out.push({ k: c.key, v: c.value }); c.continue(); }
+        else res(out);
+      };
+      curReq.onerror = function () { res(out); };
+    } catch (e) { res([]); }
+  });
+}
+function _bgmIdbPut(db, k, v) {
+  return new Promise(function (res) {
+    if (!db) return res(false);
+    try {
+      var tx = db.transaction(_BGM_IDB_STORE, 'readwrite');
+      tx.objectStore(_BGM_IDB_STORE).put(v, k);
+      tx.oncomplete = function () { res(true); };
+      tx.onerror = function () { res(false); };
+    } catch (e) { res(false); }
+  });
+}
+function _bgmIdbClear(db) {
+  return new Promise(function (res) {
+    if (!db) return res(false);
+    try {
+      var tx = db.transaction(_BGM_IDB_STORE, 'readwrite');
+      tx.objectStore(_BGM_IDB_STORE).clear();
+      tx.oncomplete = function () { res(true); };
+      tx.onerror = function () { res(false); };
+    } catch (e) { res(false); }
+  });
+}
+function _bgmMountBlob(fn, blob) {
+  if (!fn || !blob || !blob.size) return '';
+  try {
+    if (_bgmBlobUrls[fn]) { try { (topWin.URL || URL).revokeObjectURL(_bgmBlobUrls[fn]); } catch (e) {} }
+    var u = (topWin.URL || URL).createObjectURL(blob);
+    _bgmBlobUrls[fn] = u;
+    _bgmCacheMeta[fn] = { src: 'idb', size: blob.size };
+    return u;
+  } catch (e) { return ''; }
+}
+function _bgmIsReady(idx) {
+  var tr = T[idx]; if (!tr) return false;
+  return !!(_bgmBlobUrls[tr.f] || (_bgmCacheMeta[tr.f] && _bgmCacheMeta[tr.f].src === 'local'));
+}
+function _bgmReadyCount() {
+  var c = 0; for (var i = 0; i < T.length; i++) if (_bgmIsReady(i)) c++;
+  return c;
+}
+function _bgmIdbCount() {
+  var c = 0; for (var i = 0; i < T.length; i++) if (_bgmBlobUrls[T[i].f]) c++;
+  return c;
+}
+function _bgmFmtMb(bytes) {
+  if (!bytes || !isFinite(bytes)) return '';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+function _bgmGetRemoteBases(tr) {
+  var bases = (tr && tr.m === 1) ? M7.slice(1) : M.slice(1);
+  var pin = (typeof topWin.__eldBestCdnIdx === 'number' && topWin.__eldBestCdnIdx >= 0 && topWin.__eldBestCdnIdx < bases.length) ? topWin.__eldBestCdnIdx : 0;
+  if (pin > 0) { var first = bases.splice(pin, 1)[0]; bases.unshift(first); }
+  return bases;
+}
+async function _bgmProbeLocalDir() {
+  try {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var tm = setTimeout(function () { try { if (ctrl) ctrl.abort(); } catch (e) {} }, 1500);
+    var r = await fetch('/music/' + T[_BGM_OPEN_IDX].f, { method: 'HEAD', signal: ctrl ? ctrl.signal : undefined });
+    clearTimeout(tm);
+    if (r && r.ok) {
+      var ct = String(r.headers.get('content-type') || '').toLowerCase();
+      if (!ct || ct.indexOf('audio') !== -1 || ct.indexOf('octet-stream') !== -1) {
+        _bgmLocalDirOk = true;
+        for (var i = 0; i < T.length; i++) {
+          if (!_bgmCacheMeta[T[i].f]) _bgmCacheMeta[T[i].f] = { src: 'local', size: 0 };
+        }
+      }
+    }
+  } catch (e) {}
+}
+async function _bgmInitCacheAndBoot() {
+  try {
+    var db = await _bgmIdbOpen();
+    if (db) {
+      var rows = await _bgmIdbGetAll(db);
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r && r.k && r.v && r.v.blob) _bgmMountBlob(r.k, r.v.blob);
+      }
+      try { db.close(); } catch (e) {}
+    }
+  } catch (e) {}
+  await _bgmProbeLocalDir();
+  _bgmBootReady = true;
+  if (isCurrentCard()) _maybeAutoShowBgmBoot();
+}
+function closeLocalBgmModal() {
+  if (_bgmDlAbort) { try { _bgmDlAbort.abort(); } catch (e) {} _bgmDlAbort = null; }
+  _bgmDlBusy = false;
+  var ns = doc.querySelectorAll('#eld-bgm-boot-modal');
+  for (var i = 0; i < ns.length; i++) ns[i].remove();
+}
+function _maybeAutoShowBgmBoot() {
+  if (!_bgmBootReady || !isCurrentCard()) return;
+  if (topWin.__eldBgmBootShown) return;
+  try { if (_eldLsGet(_BGM_DISMISS_KEY) === '1') return; } catch (e) {}
+  if (_bgmReadyCount() >= T.length) { topWin.__eldBgmBootShown = true; return; }
+  topWin.__eldBgmBootShown = true;
+  openLocalBgmModal(false);
+}
+function openLocalBgmModal(isManual) {
+  closeLocalBgmModal();
+  if (!isCurrentCard() && !isManual) return;
+  var order = [_BGM_OPEN_IDX, 0, 1, 2, 3, 4, 5];
+  var ov = doc.createElement('div');
+  ov.id = 'eld-bgm-boot-modal';
+  ov.style.cssText = 'position:fixed !important;inset:0 !important;width:100% !important;height:100% !important;height:100dvh !important;margin:0 !important;padding:12px !important;z-index:2147483120 !important;background:radial-gradient(ellipse at 50% 25%,rgba(28,20,12,0.84),rgba(5,4,3,0.92)) !important;backdrop-filter:blur(5px) !important;display:flex !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;touch-action:manipulation !important;';
+  var trackRowsHtml = order.map(function (idx) {
+    var tr = T[idx], isOpen = (idx === _BGM_OPEN_IDX);
+    return '<div class="eld-bm-row' + (isOpen ? ' open-tr' : '') + '" data-bm-idx="' + idx + '">'
+      + '<div class="eld-bm-nm">' + (isOpen ? '<span class="eld-bm-star">★开局秒播</span>' : '<span class="eld-bm-ic">♪</span>') + '<span>' + esc(tr.n) + '</span></div>'
+      + '<div class="eld-bm-st" data-bm-st="' + idx + '"></div>'
+      + '</div>';
+  }).join('');
+  var dismissedNow = false;
+  try { dismissedNow = (_eldLsGet(_BGM_DISMISS_KEY) === '1'); } catch (e) {}
+  ov.innerHTML =
+    '<style>'
+    + '#eld-bgm-boot-modal,#eld-bgm-boot-modal *{box-sizing:border-box !important;}'
+    + '#eld-bgm-boot-modal .eld-bm-card{width:min(456px,94vw);max-height:88dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#1c160f 0%,#0f0c08 100%);border:1.5px solid #d4af5e;border-radius:10px;color:#f2e4c4;font:12.5px/1.5 Georgia,"Songti SC",serif;box-shadow:0 18px 50px rgba(0,0,0,.92),inset 0 0 0 1px rgba(242,212,132,.18);overflow:hidden;}'
+    + '#eld-bgm-boot-modal .eld-bm-hd{padding:12px 14px 9px;border-bottom:1px solid rgba(212,175,94,.28);background:linear-gradient(180deg,rgba(62,45,18,.42),transparent);display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}'
+    + '#eld-bgm-boot-modal .eld-bm-tt{font-size:14.5px;font-weight:bold;color:#ffe69b;letter-spacing:.8px;}'
+    + '#eld-bgm-boot-modal .eld-bm-sub{font-size:10.5px;color:#cbb992;margin-top:3px;line-height:1.45;}'
+    + '#eld-bgm-boot-modal .eld-bm-x{border:1px solid #6b5836;background:#241c10;color:#f0dfc0;border-radius:4px;padding:3px 9px;font-size:12px;cursor:pointer;flex-shrink:0;}'
+    + '#eld-bgm-boot-modal .eld-bm-bd{padding:10px 14px;overflow-y:auto;flex:1 1 auto;}'
+    + '#eld-bgm-boot-modal .eld-bm-pbar{height:7px;background:#1a150e;border:1px solid #4a3d24;border-radius:4px;overflow:hidden;margin:6px 0 8px;}'
+    + '#eld-bgm-boot-modal .eld-bm-pfill{height:100%;width:0%;background:linear-gradient(90deg,#b88628,#ffe07a);transition:width .18s;}'
+    + '#eld-bgm-boot-modal .eld-bm-list{display:flex;flex-direction:column;gap:4px;}'
+    + '#eld-bgm-boot-modal .eld-bm-row{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px;border-radius:4px;border:1px solid #302617;background:#14100a;font-size:11.5px;}'
+    + '#eld-bgm-boot-modal .eld-bm-row.open-tr{border-color:rgba(232,188,82,.65);background:linear-gradient(90deg,rgba(66,46,16,.55),rgba(20,16,10,.95));}'
+    + '#eld-bgm-boot-modal .eld-bm-nm{display:flex;align-items:center;gap:5px;min-width:0;color:#f0e2c0;}'
+    + '#eld-bgm-boot-modal .eld-bm-star{font-size:9.5px;padding:1px 5px;border-radius:3px;background:#593d0e;border:1px solid #f0c95d;color:#fff0b3;white-space:nowrap;flex-shrink:0;}'
+    + '#eld-bgm-boot-modal .eld-bm-ic{color:#c9a24a;font-size:11px;flex-shrink:0;}'
+    + '#eld-bgm-boot-modal .eld-bm-st{font-size:10.5px;color:#a89670;white-space:nowrap;flex-shrink:0;}'
+    + '#eld-bgm-boot-modal .eld-bm-st.ok{color:#8be9a8;}'
+    + '#eld-bgm-boot-modal .eld-bm-st.dl{color:#ffe082;}'
+    + '#eld-bgm-boot-modal .eld-bm-st.err{color:#ff9482;}'
+    + '#eld-bgm-boot-modal .eld-bm-ft{padding:10px 14px 12px;border-top:1px solid rgba(212,175,94,.24);background:#120e09;display:flex;flex-direction:column;gap:7px;}'
+    + '#eld-bgm-boot-modal .eld-bm-btn{width:100%;padding:8px 10px;border-radius:5px;border:1px solid #6b5836;background:#221b11;color:#f0e0ba;font-family:inherit;font-size:12px;cursor:pointer;transition:filter .15s,border-color .15s;touch-action:manipulation;}'
+    + '#eld-bgm-boot-modal .eld-bm-btn:hover:not(:disabled){filter:brightness(1.12);border-color:#e6c065;}'
+    + '#eld-bgm-boot-modal .eld-bm-btn:disabled{opacity:.55;cursor:wait;}'
+    + '#eld-bgm-boot-modal .eld-bm-btn.gold{background:linear-gradient(180deg,#8a6523,#4f3710);border-color:#f0cb68;color:#fff6d6;font-weight:bold;box-shadow:0 3px 14px rgba(218,172,62,.3);}'
+    + '#eld-bgm-boot-modal .eld-bm-btn.enter{background:linear-gradient(90deg,#7a4f12,#b88326,#7a4f12);border-color:#ffe38a;color:#fffaf0;font-weight:bold;font-size:13px;letter-spacing:.8px;box-shadow:0 0 18px rgba(242,202,92,.42);}'
+    + '#eld-bgm-boot-modal .eld-bm-row2{display:flex;gap:6px;flex-wrap:wrap;}'
+    + '#eld-bgm-boot-modal .eld-bm-row2 .eld-bm-btn{flex:1 1 0;min-width:120px;font-size:11px;padding:6px 8px;}'
+    + '#eld-bgm-boot-modal .eld-bm-opt{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:#b2a07a;}'
+    + '#eld-bgm-boot-modal .eld-bm-opt label{display:inline-flex;align-items:center;gap:4px;cursor:pointer;}'
+    + '#eld-bgm-boot-modal .eld-bm-clr{border:none;background:none;color:#d98a78;font-size:10.5px;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit;}'
+    + 'body.eld-skin-frost #eld-bgm-boot-modal .eld-bm-card{background:linear-gradient(180deg,#101d2d,#09121e);border-color:#72a8d6;color:#e3f1fc;}'
+    + 'body.eld-skin-frost #eld-bgm-boot-modal .eld-bm-tt{color:#bfe4ff;}'
+    + 'body.eld-skin-crimson #eld-bgm-boot-modal .eld-bm-card{background:linear-gradient(180deg,#200b13,#11060a);border-color:#b84a62;color:#f7d7e0;}'
+    + 'body.eld-skin-crimson #eld-bgm-boot-modal .eld-bm-tt{color:#ffd0dc;}'
+    + '</style>'
+    + '<div class="eld-bm-card">'
+    + '<div class="eld-bm-hd"><div><div class="eld-bm-tt">🎵 艾尔德兰原声音乐 · 酒馆本地秒播预载</div><div class="eld-bm-sub">选择性一键将 7 首原声缓存至酒馆浏览器本地（IndexedDB 持久化 · 不占 localStorage 配额 · 离线可用）。缓存后点击下方「进入艾尔德兰」瞬间零延迟奏响<b>《Ⅶ·云海乐章》</b>！</div></div><button type="button" class="eld-bm-x" id="eld-bm-x">✕</button></div>'
+    + '<div class="eld-bm-bd">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#e3cf9d;"><span id="eld-bm-sum">正在检查本地音乐缓存...</span><span id="eld-bm-pct" style="color:#ffe082;font-weight:bold;">0%</span></div>'
+    + '<div class="eld-bm-pbar"><div class="eld-bm-pfill" id="eld-bm-pfill"></div></div>'
+    + '<div class="eld-bm-list">' + trackRowsHtml + '</div>'
+    + '</div>'
+    + '<div class="eld-bm-ft">'
+    + '<button type="button" class="eld-bm-btn enter" id="eld-bm-enter" style="display:none;">✦ 进入艾尔德兰 · 立即奏响《Ⅶ·云海乐章》</button>'
+    + '<button type="button" class="eld-bm-btn gold" id="eld-bm-dl-all">⬇️ 一键下载全部 7 首到酒馆本地（推荐）</button>'
+    + '<div class="eld-bm-row2">'
+    + '<button type="button" class="eld-bm-btn" id="eld-bm-dl-7">✨ 仅缓存开局曲《Ⅶ·云海乐章》</button>'
+    + '<button type="button" class="eld-bm-btn" id="eld-bm-skip">⏭️ 暂不下载，进入捏人</button>'
+    + '</div>'
+    + '<div class="eld-bm-opt"><label><input type="checkbox" id="eld-bm-dismiss"' + (dismissedNow ? ' checked' : '') + '> 下次进卡不再自动弹出</label><button type="button" class="eld-bm-clr" id="eld-bm-clr" style="display:none;">🗑️ 清空本地缓存</button></div>'
+    + '</div></div>';
+  doc.body.appendChild(ov);
+  var sumEl = ov.querySelector('#eld-bm-sum');
+  var pctEl = ov.querySelector('#eld-bm-pct');
+  var pfillEl = ov.querySelector('#eld-bm-pfill');
+  var enterBtn = ov.querySelector('#eld-bm-enter');
+  var dlAllBtn = ov.querySelector('#eld-bm-dl-all');
+  var dl7Btn = ov.querySelector('#eld-bm-dl-7');
+  var skipBtn = ov.querySelector('#eld-bm-skip');
+  var xBtn = ov.querySelector('#eld-bm-x');
+  var disChk = ov.querySelector('#eld-bm-dismiss');
+  var clrBtn = ov.querySelector('#eld-bm-clr');
+  function syncModalUi(customMsg) {
+    if (!ov.isConnected) return;
+    var readyN = _bgmReadyCount(), idbN = _bgmIdbCount(), openReady = _bgmIsReady(_BGM_OPEN_IDX);
+    for (var i = 0; i < T.length; i++) {
+      var stEl = ov.querySelector('[data-bm-st="' + i + '"]');
+      if (!stEl) continue;
+      var tr = T[i], meta = _bgmCacheMeta[tr.f];
+      if (_bgmBlobUrls[tr.f]) {
+        stEl.className = 'eld-bm-st ok';
+        stEl.textContent = '✅ 已缓存本地' + (meta && meta.size ? (' · ' + _bgmFmtMb(meta.size)) : '');
+      } else if (meta && meta.src === 'local') {
+        stEl.className = 'eld-bm-st ok';
+        stEl.textContent = '✅ 酒馆 /music/ 已有';
+      } else if (stEl.getAttribute('data-busy') !== '1') {
+        stEl.className = 'eld-bm-st';
+        stEl.textContent = '○ 未缓存（在线流式）';
+      }
+    }
+    var pct = Math.round((readyN / T.length) * 100);
+    if (pctEl && !_bgmDlBusy) pctEl.textContent = pct + '%';
+    if (pfillEl && !_bgmDlBusy) pfillEl.style.width = pct + '%';
+    if (sumEl) {
+      sumEl.textContent = customMsg || (readyN >= T.length
+        ? '✅ 全部 7 首原声已就绪！点击下方即刻秒播《Ⅶ·云海乐章》'
+        : ('本地已就绪 ' + readyN + ' / ' + T.length + ' 首' + (openReady ? '（《Ⅶ·云海乐章》已可秒播）' : '（优先缓存《Ⅶ·云海乐章》）')));
+    }
+    if (enterBtn) {
+      enterBtn.style.display = (openReady || readyN > 0) ? 'block' : 'none';
+      enterBtn.textContent = openReady
+        ? '✦ 进入艾尔德兰 · 立即奏响《Ⅶ·云海乐章》'
+        : '✦ 进入艾尔德兰 · 奏响《Ⅶ·云海乐章》';
+    }
+    if (dlAllBtn) {
+      dlAllBtn.style.display = (readyN >= T.length) ? 'none' : 'block';
+      dlAllBtn.disabled = _bgmDlBusy;
+      dlAllBtn.textContent = _bgmDlBusy ? '⏳ 正在极速下载到酒馆本地...' : ('⬇️ 一键下载剩余 ' + (T.length - readyN) + ' 首到酒馆本地（推荐）');
+    }
+    if (dl7Btn) {
+      dl7Btn.style.display = openReady ? 'none' : 'block';
+      dl7Btn.disabled = _bgmDlBusy;
+    }
+    if (clrBtn) clrBtn.style.display = (idbN > 0 && !_bgmDlBusy) ? 'inline-block' : 'none';
+  }
+  async function fetchTrackBlob(tr, onProg, signal) {
+    var bases = _bgmGetRemoteBases(tr);
+    var lastErr = null;
+    for (var bi = 0; bi < bases.length; bi++) {
+      var url = bases[bi] + tr.f;
+      try {
+        var r = await fetch(url, { signal: signal, mode: 'cors' });
+        if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+        var total = parseInt(r.headers.get('content-length') || '0', 10) || 0;
+        if (r.body && typeof r.body.getReader === 'function') {
+          var reader = r.body.getReader(), chunks = [], got = 0;
+          while (true) {
+            var step = await reader.read();
+            if (step.done) break;
+            if (step.value) {
+              chunks.push(step.value);
+              got += step.value.byteLength;
+              if (onProg) onProg(got, total);
+            }
+          }
+          var blob = new Blob(chunks, { type: 'audio/mpeg' });
+          if (blob.size < 1024) throw new Error('音频数据过小');
+          return blob;
+        }
+        var b2 = await r.blob();
+        if (!b2 || b2.size < 1024) throw new Error('音频数据过小');
+        if (onProg) onProg(b2.size, b2.size);
+        return b2;
+      } catch (e) {
+        if (signal && signal.aborted) throw e;
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('全部 CDN 线路下载失败');
+  }
+  async function runDownload(indices) {
+    if (_bgmDlBusy) return;
+    var todo = indices.filter(function (i) { return !_bgmIsReady(i); });
+    if (!todo.length) { syncModalUi('✅ 所需曲目已在本地就绪！'); return; }
+    _bgmDlBusy = true;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    _bgmDlAbort = ctrl;
+    syncModalUi('⏳ 正在连接高速节点缓存原声...');
+    var db = await _bgmIdbOpen();
+    var okCnt = 0, failCnt = 0;
+    for (var k = 0; k < todo.length; k++) {
+      if (ctrl && ctrl.signal.aborted) break;
+      var idx = todo[k], tr = T[idx];
+      var stEl = ov.querySelector('[data-bm-st="' + idx + '"]');
+      if (stEl) { stEl.setAttribute('data-busy', '1'); stEl.className = 'eld-bm-st dl'; stEl.textContent = '⏳ 下载中...'; }
+      if (sumEl) sumEl.textContent = '⏳ 正在下载 (' + (k + 1) + '/' + todo.length + ')：' + tr.n;
+      try {
+        var blob = await fetchTrackBlob(tr, function (got, tot) {
+          var subP = tot > 0 ? Math.min(99, Math.round((got / tot) * 100)) : 50;
+          if (stEl) stEl.textContent = '⏳ ' + (tot > 0 ? (subP + '%') : _bgmFmtMb(got));
+          var ovPct = Math.round(((k + subP / 100) / todo.length) * 100);
+          if (pctEl) pctEl.textContent = ovPct + '%';
+          if (pfillEl) pfillEl.style.width = ovPct + '%';
+        }, ctrl ? ctrl.signal : undefined);
+        if (db) await _bgmIdbPut(db, tr.f, { f: tr.f, n: tr.n, blob: blob, size: blob.size, ts: Date.now() });
+        _bgmMountBlob(tr.f, blob);
+        okCnt++;
+        if (stEl) { stEl.removeAttribute('data-busy'); stEl.className = 'eld-bm-st ok'; stEl.textContent = '✅ 已缓存本地 · ' + _bgmFmtMb(blob.size); }
+        if (idx === _BGM_OPEN_IDX && enterBtn) {
+          enterBtn.style.display = 'block';
+          enterBtn.textContent = '✦ 进入艾尔德兰 · 立即奏响《Ⅶ·云海乐章》';
+        }
+      } catch (err) {
+        if (stEl) stEl.removeAttribute('data-busy');
+        if (ctrl && ctrl.signal.aborted) break;
+        failCnt++;
+        if (stEl) { stEl.className = 'eld-bm-st err'; stEl.textContent = '⚠️ 失败（可重试）'; }
+      }
+    }
+    if (db) { try { db.close(); } catch (e) {} }
+    _bgmDlBusy = false;
+    _bgmDlAbort = null;
+    if (ov.isConnected) {
+      var finMsg = failCnt === 0
+        ? ('✅ 本地缓存完成（本次写入 ' + okCnt + ' 首）！点击上方「进入艾尔德兰」瞬间奏响《Ⅶ·云海乐章》')
+        : ('⚠️ 已缓存 ' + okCnt + ' 首，' + failCnt + ' 首网络波动失败，可点击重试或直接进入');
+      syncModalUi(finMsg);
+    }
+  }
+  function saveDismissPref() {
+    try { if (disChk) _eldLsSet(_BGM_DISMISS_KEY, disChk.checked ? '1' : '0'); } catch (e) {}
+  }
+  if (disChk) disChk.onchange = saveDismissPref;
+  if (dlAllBtn) dlAllBtn.onclick = function () { runDownload(order); };
+  if (dl7Btn) dl7Btn.onclick = function () { runDownload([_BGM_OPEN_IDX]); };
+  if (enterBtn) enterBtn.onclick = function () {
+    saveDismissPref();
+    playOpeningTrack(true);
+    closeLocalBgmModal();
+  };
+  if (skipBtn) skipBtn.onclick = function () { saveDismissPref(); closeLocalBgmModal(); };
+  if (xBtn) xBtn.onclick = function () { saveDismissPref(); closeLocalBgmModal(); };
+  if (clrBtn) clrBtn.onclick = async function () {
+    if (_bgmDlBusy) return;
+    var db = await _bgmIdbOpen();
+    if (db) { await _bgmIdbClear(db); try { db.close(); } catch (e) {} }
+    Object.keys(_bgmBlobUrls).forEach(function (k) {
+      try { (topWin.URL || URL).revokeObjectURL(_bgmBlobUrls[k]); } catch (e) {}
+      delete _bgmBlobUrls[k];
+      if (_bgmCacheMeta[k] && _bgmCacheMeta[k].src === 'idb') delete _bgmCacheMeta[k];
+    });
+    syncModalUi('🧹 已清空全部本地 IndexedDB 音乐缓存');
+  };
+  syncModalUi();
+}
 function isAutoBgmOn() {
 try { return _eldLsGet('eld_auto_bgm') !== '0'; } catch (e) { return true; }
 }
@@ -793,9 +1156,10 @@ function setStatus(txt) { statusText = txt; notify(); }
 function hideAllEldOverlays() {
 closeHandbook();
 closeUiPop();
+closeLocalBgmModal();
 try { if (topWin.__eldCraft && typeof topWin.__eldCraft.closeModal === 'function') topWin.__eldCraft.closeModal(); } catch (e) {}
 try { if (topWin.__eldAcq && typeof topWin.__eldAcq.closeModal === 'function') topWin.__eldAcq.closeModal(); } catch (e) {}
-['eld-acq-modal','eld-det-modal','eld-fv-ov','eld-bld-gal-ov','eld-fest-gal-ov','eld-vn-lightbox','eld-sp-portrait-pop','eld-gal-cmp-ov','eld-pt-toast'].forEach(function (id) {
+['eld-acq-modal','eld-det-modal','eld-fv-ov','eld-bld-gal-ov','eld-fest-gal-ov','eld-vn-lightbox','eld-sp-portrait-pop','eld-gal-cmp-ov','eld-pt-toast','eld-bgm-boot-modal'].forEach(function (id) {
   try { var ns = doc.querySelectorAll('#' + id); for (var i = 0; i < ns.length; i++) ns[i].remove(); } catch (e) {}
 });
 }
@@ -811,12 +1175,35 @@ hideAllEldOverlays();
 } else {
 box.style.removeProperty('display');
 notify();
+if (_bgmBootReady) _maybeAutoShowBgmBoot();
 }
 }
 function tryNode(idxM) {
 isPlaying = false;
 if (!wantPlay) return;
-var bases = (T[ti] && T[ti].m === 1) ? M7 : M;
+var tr = T[ti];
+if (idxM < 0) {
+  var bUrl = tr && _bgmBlobUrls[tr.f];
+  if (bUrl) {
+    mi = -1;
+    var seqB = ++loadSeq;
+    syncLoopMode();
+    setStatus('⏳ 本地秒播...');
+    au.src = bUrl;
+    au.load();
+    var pB = au.play();
+    if (pB && typeof pB.catch === 'function') {
+      pB.catch(function (e) {
+        if (seqB !== loadSeq) return;
+        if (e && e.name === 'NotAllowedError') { wantPlay = false; setStatus('▶ 点此出声'); }
+        else if (wantPlay) tryNode(0);
+      });
+    }
+    return;
+  }
+  idxM = 0;
+}
+var bases = (tr && tr.m === 1) ? M7 : M;
 if (idxM >= bases.length) {
 wantPlay = false;
 var ec = (au.error && au.error.code) ? (' (错误' + au.error.code + ')') : '';
@@ -827,7 +1214,7 @@ mi = idxM;
 var seq = ++loadSeq;
 syncLoopMode();
 setStatus(mi === 0 ? '⏳ 读取本地...' : '⏳ 缓冲中(' + mi + ')...');
-au.src = bases[mi] + T[ti].f;
+au.src = bases[mi] + tr.f;
 au.load();
 var p = au.play();
 if (p && typeof p.catch === 'function') {
@@ -871,18 +1258,52 @@ return cand[cand.length - 1];
 au.onended = function () {
 syncLoopMode();
 if (!isAutoBgmOn() || (!wantPlay && !isPlaying)) return;
+_openingLock = false;
 _manualLockScene = '';
 var spE = getSceneSpec(_eldBtBgmActive);
 _lastSceneKey = spE.key;
 ti = pickWeightedTrack(spE.ext, ti, spE.pool);
 isPlaying = false; au.pause(); au.removeAttribute('src');
-wantPlay = true; tryNode(0);
+wantPlay = true; tryNode(-1);
 };
+function playTrack(idx, opts) {
+var o = opts || {};
+if (typeof idx !== 'number' || idx < 0 || idx >= T.length) idx = _BGM_OPEN_IDX;
+if (!o.force && (isPlaying || wantPlay)) {
+  if (ti === idx) return true;
+  if (o.skipIfPlaying) return false;
+}
+if (_eldFadeTm) { clearInterval(_eldFadeTm); _eldFadeTm = null; }
+ti = idx;
+_userPaused = false;
+_initPicked = true;
+if (o.openingLock) {
+  _openingLock = true;
+  _hasManualPick = false;
+} else if (o.manual) {
+  _openingLock = false;
+  _hasManualPick = true;
+}
+var spP = getSceneSpec(_eldBtBgmActive);
+_lastSceneKey = spP.key;
+if (o.manual) _manualLockScene = spP.key;
+isPlaying = false;
+try { au.pause(); } catch (e) {}
+wantPlay = true;
+tryNode(-1);
+return true;
+}
+function playOpeningTrack(force) {
+if (!force && (isPlaying || wantPlay || _userPaused)) return false;
+return playTrack(_BGM_OPEN_IDX, { force: !!force, openingLock: true, skipIfPlaying: !force });
+}
 function togglePlay() {
 syncLoopMode();
 if (isPlaying) {
+_userPaused = true;
 wantPlay = false; isPlaying = false; au.pause(); setStatus('▶ ' + T[ti].n);
 } else {
+_userPaused = false;
 wantPlay = true;
 if (!au.src && !_hasManualPick && !_initPicked && isAutoBgmOn()) {
   _initPicked = true;
@@ -890,8 +1311,8 @@ if (!au.src && !_hasManualPick && !_initPicked && isAutoBgmOn()) {
   _lastSceneKey = sp0.key;
   ti = pickWeightedTrack(sp0.pool, -1);
 }
-if (au.src && au.readyState >= 2) au.play().catch(function () { tryNode(0); });
-else tryNode(0);
+if (au.src && au.readyState >= 2) au.play().catch(function () { tryNode(-1); });
+else tryNode(-1);
 }
 }
 function switchTrackSmooth(newTi) {
@@ -908,7 +1329,7 @@ _eldFadeTm = setInterval(function () {
     clearInterval(_eldFadeTm); _eldFadeTm = null;
     isPlaying = false; au.pause(); au.removeAttribute('src');
     try { au.volume = startVol; } catch (e) {}
-    wantPlay = true; tryNode(0);
+    wantPlay = true; tryNode(-1);
   }
 }, 55);
 }
@@ -920,19 +1341,23 @@ function syncSceneBgm(btOverride) {
 if (typeof btOverride === 'boolean') _eldBtBgmActive = btOverride;
 syncLoopMode();
 if (!isAutoBgmOn() || (!isPlaying && !wantPlay)) return;
+if (_openingLock && !_eldBtBgmActive) return;
+if (_eldBtBgmActive) _openingLock = false;
 var sp = getSceneSpec(_eldBtBgmActive);
 if (sp.key !== _lastSceneKey) { _manualLockScene = ''; _lastSceneKey = sp.key; }
 else if (sp.key === _manualLockScene) return;
 if (sp.pool.indexOf(ti) === -1) switchTrackSmooth(pickWeightedTrack(sp.pool, ti));
 }
 function nextTrack() {
+_openingLock = false;
 _hasManualPick = true;
+_userPaused = false;
 var spN = getSceneSpec(_eldBtBgmActive);
 _manualLockScene = spN.key; _lastSceneKey = spN.key;
 ti = (ti + 1) % T.length;
 var was = isPlaying || wantPlay;
 isPlaying = false; au.pause(); au.removeAttribute('src');
-if (was) { wantPlay = true; tryNode(0); }
+if (was) { wantPlay = true; tryNode(-1); }
 else setStatus('▶ ' + T[ti].n);
 }
 var dragging = false, moved = false, suppressClick = false;
@@ -1069,7 +1494,9 @@ try { wantPlay = false; isPlaying = false; au.pause(); au.removeAttribute('src')
 if (typeof topWin.__eldBgmOff === 'function') { try { topWin.__eldBgmOff(); } catch (e) {} }
 closeHandbook();
 closeUiPop();
-['eld-float-bgm', 'eld-float-bgm-style', 'eld-hb-modal', 'eld-ui-pop', 'eld-ui-modal', 'eld-acq-modal'].forEach(function (id) {
+closeLocalBgmModal();
+Object.keys(_bgmBlobUrls).forEach(function (k) { try { (topWin.URL || URL).revokeObjectURL(_bgmBlobUrls[k]); } catch (e) {} delete _bgmBlobUrls[k]; });
+['eld-float-bgm', 'eld-float-bgm-style', 'eld-hb-modal', 'eld-ui-pop', 'eld-ui-modal', 'eld-acq-modal', 'eld-bgm-boot-modal'].forEach(function (id) {
 var nodes = doc.querySelectorAll('#' + id);
 for (var i = 0; i < nodes.length; i++) nodes[i].remove();
 });
@@ -1077,8 +1504,11 @@ try { if (topWin.__eldAcq && typeof topWin.__eldAcq.clearPrompt === 'function') 
 try { delete topWin.__eldBgm; } catch (e) { topWin.__eldBgm = null; }
 }
 topWin.__eldBgm = {
-ver: 118, ownerWin: window, toggle: togglePlay, next: nextTrack, openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
-getState: function () { return { text: statusText, isPlaying: isPlaying, ti: ti, auto: isAutoBgmOn(), loop: !!au.loop, trackCount: T.length }; },
+ver: 119, ownerWin: window, toggle: togglePlay, next: nextTrack, playTrack: playTrack, playOpeningTrack: playOpeningTrack,
+openLocalModal: openLocalBgmModal, closeLocalModal: closeLocalBgmModal,
+getLocalCacheStats: function () { return { ready: _bgmReadyCount(), idb: _bgmIdbCount(), localDir: _bgmLocalDirOk, total: T.length, openReady: _bgmIsReady(_BGM_OPEN_IDX) }; },
+openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
+getState: function () { return { text: statusText, isPlaying: isPlaying, ti: ti, auto: isAutoBgmOn(), loop: !!au.loop, trackCount: T.length, openTrackIdx: _BGM_OPEN_IDX, openingLock: _openingLock }; },
 getTracks: function () { return T.slice(); },
 isAuto: isAutoBgmOn,
 pickWeighted: pickWeightedTrack,
@@ -1087,12 +1517,13 @@ subscribe: function (fn) { if (typeof fn === 'function') { listeners.push(fn); f
 sync: updateVisibility, syncScene: syncSceneBgm
 };
 updateVisibility();
+_bgmInitCacheAndBoot();
 }
 var scanStatus = (function(){
 function ensureStatusCss() {
 var SID = 'eld-sp-global-style';
 var old = doc.getElementById(SID);
-if (old && old.getAttribute('data-v') === '8500') return;
+if (old && old.getAttribute('data-v') === '8510') return;
 if (old) old.remove();
 var rawRules = [
 ['.eld-sp-card', 'width:100%;max-width:390px;margin:10px auto 6px;background:linear-gradient(180deg,#17130c 0%,#0b0906 100%);border:1px solid #6b5836;border-radius:4px;padding:11px 12px;font-family:Georgia,"Songti SC",serif;color:#c9b98f;font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 0 0 1px #241d11;contain:layout style;'],
@@ -1678,7 +2109,7 @@ return alt === c ? c : (c + ',' + alt);
 }).join(',');
 }
 var cssEl = doc.createElement('style');
-cssEl.id = SID; cssEl.setAttribute('data-v', '8500');
+cssEl.id = SID; cssEl.setAttribute('data-v', '8510');
 cssEl.textContent = rawRules.map(function (r) { return dualSel(r[0]) + '{' + r[1] + '}'; }).join('') + '@keyframes eldHpPulse{0%,100%{opacity:1}50%{opacity:.55}}@keyframes eldWxSnow{0%{background-position:0 0}100%{background-position:40px 240px}}@keyframes eldWxFall{0%{background-position:0 0,30px -40px}100%{background-position:40px 240px,110px 200px}}@keyframes eldWxRain{0%{background-position:0 0}100%{background-position:-60px 260px}}@keyframes eldWxRise{0%{background-position:0 220px,40px 260px}100%{background-position:28px 0,80px 20px}}@keyframes eldWxAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes eldWxSand{0%{background-position:0% 0}100%{background-position:200% 0}}';
 doc.head.appendChild(cssEl);
 var _scSt = doc.getElementById('eld-ui-scale-css'); if (_scSt) doc.head.appendChild(_scSt);
@@ -8067,6 +8498,93 @@ topWin.__eldMvuSplitMode=(function(){
   return {isOn:isOn,set:set};
 })();
 
+topWin.__eldHardMode=(function(){
+  var KEY='eld_hard_mode';
+  var CMT='[规则·常驻] 困难模式（高危挑战与拒绝宝宝巴士强度引导）';
+  var CONTENT=[
+    '【困难模式 · 艾尔德兰真实险境与高危挑战法则】',
+    '1. 拒绝“宝宝巴士”动态喂饭：严禁刻意编排刚好与玩家当前等级持平、人数稀少或轮流送菜的“保姆级”敌人。艾尔德兰遵循客观残酷的世界生态，荒野、遗迹、黑市、边境战区与敌对势力绝不因玩家弱小而手下留情。',
+    '2. 常态多敌协同与越阶强敌压迫：遭遇战应经常出现多敌编队协同（常见 3–6 人配合，含盾卫/射手/施法者/头目，围剿与据点攻防更多）以及高于玩家 2–10 级甚至跨阶的精锐与首领。敌方会包夹、集火脆皮、卡视野、呼叫增援、嗑药或动用附魔武装，绝不站桩送死。',
+    '3. 保留客观生态层次（非全员神仙）：本模式并非把路边小混混全都变成 Lv.50，而是严格按区域危险度与组织规格配敌——安全城镇周边仍有常规低阶盗匪与野兽，但一旦深入险地、高阶地牢、无主荒野或挑衅大势力，便会直面成群精锐、强悍赏金猎手与远超当前承受极限的强敌，倒逼玩家侦察备药、善用策略与伙伴协防，必要时审时度势果断撤退绕行。',
+    '4. 真实代价与硬核成就感：允许出现陷入苦战、重伤、补给耗尽、埋伏突袭或被迫弃物突围的险境；唯有依靠扎实构筑、临场博弈与生死协作拼下的胜利，才最具史诗含金量。'
+  ].join('\n');
+  function isOn(){try{return _eldLsGet(KEY)==='1';}catch(e){return false;}}
+  function _isHardEntry(e){
+    if(!e)return false;
+    var nm=String(e.name||e.comment||'');
+    return Number(e.uid)===676||nm===CMT||nm.indexOf('困难模式')!==-1;
+  }
+  function _patchEntry(e,v){
+    var o=Object.assign({},e);
+    o.enabled=!!v;
+    if('disable' in o||!('enabled' in e))o.disable=!v;
+    if('disabled' in o)o.disabled=!v;
+    if(o.strategy&&typeof o.strategy==='object'){
+      o.strategy=Object.assign({},o.strategy,{type:'constant',keys:[]});
+      o.recursion=Object.assign({prevent_incoming:false,delay_until:null},o.recursion||{},{prevent_outgoing:true});
+    }else{
+      o.constant=true;o.prevent_recursion=true;o.preventRecursion=true;
+    }
+    return o;
+  }
+  function _makeNewEntry(v){
+    return {
+      uid:676,comment:CMT,name:CMT,key:[],keys:[],keysecondary:[],content:CONTENT,
+      enabled:!!v,disable:!v,disabled:!v,constant:true,type:'constant',
+      preventRecursion:true,prevent_recursion:true,excludeRecursion:false,exclude_recursion:false,
+      strategy:{type:'constant',keys:[],keys_secondary:{logic:'and_any',keys:[]},scan_depth:'same_as_global'},
+      recursion:{prevent_incoming:false,prevent_outgoing:true,delay_until:null},
+      position:'after_char',order:13,insertion_order:13,depth:4,probability:100,useProbability:true
+    };
+  }
+  async function _resolvePrimaryBook(th){
+    try{if(th&&typeof th.getCharWorldbookNames==='function'){var cw=await Promise.resolve(th.getCharWorldbookNames('current'));if(cw&&cw.primary)return cw.primary;}}catch(e){}
+    try{if(th&&typeof th.getCurrentCharPrimaryLorebook==='function'){var p=await Promise.resolve(th.getCurrentCharPrimaryLorebook());if(p)return p;}}catch(e){}
+    try{var cx=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();if(cx&&cx.characters&&cx.characterId!=null){var ch=cx.characters[cx.characterId];if(ch&&ch.data&&ch.data.extensions&&ch.data.extensions.world)return ch.data.extensions.world;}}catch(e){}
+    return '';
+  }
+  async function set(on){
+    var v=!!on;
+    try{_eldLsSet(KEY,v?'1':'0');}catch(e){}
+    var resMsg=v?'已勾选【🔥 困难模式】：已记录难度偏好':'已关闭【困难模式】（恢复标准生态体验）';
+    try{
+      var th=topWin.TavernHelper||window.TavernHelper;
+      if(!th)return {ok:true,on:v,synced:false,msg:resMsg};
+      var prim=await _resolvePrimaryBook(th);
+      if(!prim)return {ok:true,on:v,synced:false,msg:resMsg+'（未检测到绑定主世界书）'};
+      var found=false;
+      if(typeof th.updateWorldbookWith==='function'){
+        await Promise.resolve(th.updateWorldbookWith(prim,function(entries){
+          if(!Array.isArray(entries))return entries;
+          var next=entries.map(function(e){if(_isHardEntry(e)){found=true;return _patchEntry(e,v);}return e;});
+          return next;
+        }));
+        if(!found&&v){
+          if(typeof th.createWorldbookEntries==='function'){await Promise.resolve(th.createWorldbookEntries(prim,[_makeNewEntry(true)]));found=true;}
+          else if(typeof th.createLorebookEntries==='function'){await Promise.resolve(th.createLorebookEntries(prim,[_makeNewEntry(true)]));found=true;}
+        }
+        return {ok:true,on:v,synced:true,msg:v?'🔥 已启用世界书常驻条目【困难模式】（UID 676）：正文 AI 将安排更具挑战性的多敌协同与越阶强敌！':'🛡️ 已关闭世界书常驻条目【困难模式】（UID 676），恢复标准冒险难度。'};
+      }
+      var ge=th.getWorldbook||th.getLorebookEntries;
+      var rw=th.replaceWorldbook||th.replaceLorebookEntries;
+      var ce=th.createWorldbookEntries||th.createLorebookEntries;
+      if(typeof ge==='function'&&typeof rw==='function'){
+        var ls=await Promise.resolve(ge.call(th,prim));
+        if(Array.isArray(ls)){
+          var next2=ls.map(function(e){if(_isHardEntry(e)){found=true;return _patchEntry(e,v);}return e;});
+          if(found){await Promise.resolve(rw.call(th,prim,next2));}
+          else if(v&&typeof ce==='function'){await Promise.resolve(ce.call(th,prim,[_makeNewEntry(true)]));found=true;}
+          return {ok:true,on:v,synced:true,msg:v?'🔥 已启用世界书常驻条目【困难模式】（UID 676）！':'🛡️ 已关闭世界书常驻条目【困难模式】（UID 676）。'};
+        }
+      }
+    }catch(err){
+      return {ok:true,on:v,synced:false,msg:resMsg+'（同步世界书异常：'+String(err&&err.message||err)+'）'};
+    }
+    return {ok:true,on:v,synced:false,msg:resMsg};
+  }
+  return {isOn:isOn,set:set,CMT:CMT,CONTENT:CONTENT};
+})();
+
 initBgm();
 var scanT=null;
 
@@ -8124,6 +8642,7 @@ var d=ev&&ev.data;if(!d)return;
 if(d.type==='eld_ask_ui_mode'){try{if(ev.source){ev.source.postMessage({type:'eld_ui_mode',pc:doc.body.classList.contains('eld-pc-mode')},'*');ev.source.postMessage({type:'eld_ui_scale',scale:typeof topWin.__eldGetUiScale==='function'?topWin.__eldGetUiScale():1},'*');}}catch(e){}return;}
 if(d.type==='eld_ask_ui_skin'){try{var _skAsk=doc.body.classList.contains('eld-skin-frost')?'frost':(doc.body.classList.contains('eld-skin-crimson')?'crimson':'gold');if(ev.source)ev.source.postMessage({type:'eld_ui_skin',skin:_skAsk},'*');}catch(e){}return;}
 if(d.type==='eld_bt_bgm'){if(topWin.__eldBgm&&typeof topWin.__eldBgm.syncScene==='function')topWin.__eldBgm.syncScene(!!d.active);return;}
+if(d.type==='eld_play_opening_bgm'){if(topWin.__eldBgm&&typeof topWin.__eldBgm.playOpeningTrack==='function')topWin.__eldBgm.playOpeningTrack(!!d.force);return;}
 if(d.type==='eld_rescan'){[180,600,1400,2600].forEach(function(ms){topWin.setTimeout(function(){if(typeof topWin.__eldCoreScan==='function')topWin.__eldCoreScan();},ms);});return;}
 if(d.type==='eld_auto_send'&&d.prompt){if(typeof topWin.__eldAutoSend==='function')topWin.__eldAutoSend(String(d.prompt),Number(d.delay)||700,{autoSend:d.autoSend!==false,nonce:d.nonce||'',waitMsg0:d.waitMsg0!==false});return;}
 if(d.type!=='eld_iframe_h'||!d.h)return;
@@ -8509,7 +9028,7 @@ if(needNow)scanAll();
 
 /* === V6.7.2 离线版低频只读新版探测（每周至多1次，热更底包模式下自动跳过） === */
 (function(){
-  var CUR_VER=((topWin.__eldHotUpdateState&&topWin.__eldHotUpdateState.manifest&&topWin.__eldHotUpdateState.manifest.version)||(topWin.__eldHotManifest&&topWin.__eldHotManifest.version)||(topWin.__eldManifest&&topWin.__eldManifest.version)||'8.5.0');
+  var CUR_VER=((topWin.__eldHotUpdateState&&topWin.__eldHotUpdateState.manifest&&topWin.__eldHotUpdateState.manifest.version)||(topWin.__eldHotManifest&&topWin.__eldHotManifest.version)||(topWin.__eldManifest&&topWin.__eldManifest.version)||'8.5.1');
   function cmpV(a,b){
     var pa=String(a||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
     var pb=String(b||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
@@ -8557,21 +9076,21 @@ if(needNow)scanAll();
   ];
   var _mem=topWin.__eldHotMem||(topWin.__eldHotMem={});
   var _origGet=topWin.__eldGetModule;
-  var DEF_MOD_VER={core:'8.5.0',st:'8.5.0',hb:'8.5.0',bt:'8.5.0',cc:'8.5.0',cc_css:'8.5.0'};
+  var DEF_MOD_VER={core:'8.5.1',st:'8.5.1',hb:'8.5.1',bt:'8.5.1',cc:'8.5.1',cc_css:'8.5.1'};
   function getMf(){
     var st=topWin.__eldHotUpdateState;
     return (st&&st.manifest)||topWin.__eldHotManifest||topWin.__eldManifest||null;
   }
   function getTag(){
     var mf=getMf(),st=topWin.__eldHotUpdateState;
-    return String((mf&&mf.tag)||(st&&st.latestTag)||'v8.5.0');
+    return String((mf&&mf.tag)||(st&&st.latestTag)||'v8.5.1');
   }
   function getExpectVer(k){
     var mf=getMf();
     var mv=(mf&&mf.modules&&mf.modules[k]&&mf.modules[k].ver)||'';
     if(mv)return String(mv);
     if(DEF_MOD_VER[k])return DEF_MOD_VER[k];
-    return String((mf&&mf.version)||'8.5.0');
+    return String((mf&&mf.version)||'8.5.1');
   }
   function parseModVer(s){
     if(typeof s!=='string'||s.length<100)return '';
@@ -8592,9 +9111,9 @@ if(needNow)scanAll();
     try{
       var chat=doc.getElementById('chat');if(!chat)return;
       var mf=getMf();
-      var ver=String((mf&&mf.version)||'8.5.0');
+      var ver=String((mf&&mf.version)||'8.5.1');
       var locN=(mf&&mf.runtime&&mf.runtime.total_location_images)||509;
-      var wbN=(mf&&mf.runtime&&mf.runtime.worldbook_entries)||676;
+      var wbN=(mf&&mf.runtime&&mf.runtime.worldbook_entries)||677;
       var isOff=false;
       try{isOff=topWin.localStorage.getItem('eld_hot_mode')==='offline';}catch(e){}
       var want='✦ V'+ver+' · '+(isOff?'完整离线版':'云端热更正式版')+'（'+locN+'实景 · '+wbN+'世界书） ✦';

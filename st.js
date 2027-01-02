@@ -1,4 +1,4 @@
-/* @eld-ver:8.5.0 */
+/* @eld-ver:8.5.1 */
 var _ELD_ST_MEM=(topWin.__eldLsMem||(topWin.__eldLsMem={}));
 function _stPurgeBloat(){
 try{['eld_hot_mod_hb','eld_hot_mod_st','eld_hot_mod_bt','eld_hot_mod_cc','eld_hot_mod_cc_css'].forEach(function(bk){try{topWin.localStorage.removeItem(bk);}catch(e){}});}catch(e){}
@@ -772,20 +772,20 @@ var SHOP_PRICES=[
 {id:'vip',n:'限量竞拍',pM:1.65,volM:0.58,repD:-0.1,reqRep:4.0,tip:'价格×1.65 · 需口碑≥4.0★ · 仅适配手作/稀缺货 · 存货消耗最慢(~6%/日)'}
 ];
 var SHOP_RECRUIT_POOL=[
-{id:'rec_mila',n:'交际花掌柜·蜜拉',race:'纯血人族',age:24,wage:6,tier:2,bio:'曾任圣都玫瑰沙龙首席招待，极擅维系贵客与打听风闻',perk:'客单价 +15% · 熟客回头率飙升',revM:1.15,costM:1.00,isCraft:false},
+{id:'rec_mila',n:'交际花掌柜·阿曼达',race:'纯血人族',age:24,wage:6,tier:2,bio:'曾任圣都玫瑰沙龙首席招待，极擅维系贵客与打听风闻',perk:'客单价 +15% · 熟客回头率飙升',revM:1.15,costM:1.00,isCraft:false},
 {id:'rec_borin',n:'矮人匠徒·博林',race:'矮人',age:34,wage:5,tier:1,bio:'铁砧堡出师的稳重锻造手，懂得挑拣精钢与日常修甲',perk:'工匠打理 · 损耗 -6% · 解锁手作渠道',revM:1.08,costM:0.94,isCraft:true},
-{id:'rec_evelyn',n:'半精灵账房·伊芙琳',race:'半精灵',age:26,wage:5,tier:1,bio:'曾在金秤商行实习三年，对账目与客单溢价嗅觉敏锐',perk:'账目零差错 · 客单 +10% · 成本 -4%',revM:1.10,costM:0.96,isCraft:false},
+{id:'rec_evelyn',n:'半精灵账房·艾洛伊',race:'半精灵',age:26,wage:5,tier:1,bio:'曾在金秤商行实习三年，对账目与客单溢价嗅觉敏锐',perk:'账目零差错 · 客单 +10% · 成本 -4%',revM:1.10,costM:0.96,isCraft:false},
 {id:'rec_marcus',n:'退役百夫长·马库斯',race:'纯血人族',age:41,wage:6,tier:2,bio:'北境边军退役老兵，往柜台后一站便无人敢来闹事收保护费',perk:'铁壁护店 · 免疫地痞勒索与盗窃 · 客单 +5%',revM:1.05,costM:1.00,isCraft:false},
-{id:'rec_tina',n:'赤狐买手·缇娜',race:'赤狐兽人',age:22,wage:7,tier:2,bio:'走遍沙海与商道的精明货郎，总能从行商手里压出底价',perk:'进货砍价 -9% · 营收 +9% · 易淘稀缺货',revM:1.09,costM:0.91,isCraft:false},
-{id:'rec_greta',n:'退役施疗药师·格蕾塔',race:'纯血人族',age:46,wage:6,tier:2,bio:'白露溪修道院退下的老药师，配药稳重且深受街坊信赖',perk:'药师亲掌 · 客单 +12% · 解锁手作渠道',revM:1.12,costM:0.95,isCraft:true},
-{id:'rec_violetta',n:'镜海织锦娘·维奥莱塔',race:'纯血人族',age:25,wage:6,tier:2,bio:'维涅齐亚流落大陆的裁缝名手，审美出众极受贵妇追捧',perk:'华服审美 · 客单 +14% · 解锁手作渠道',revM:1.14,costM:0.97,isCraft:true},
-{id:'rec_coco',n:'猫裔茶艺师·可可',race:'猫裔',age:19,wage:4,tier:1,bio:'手脚麻利爱笑的猫耳姑娘，泡茶待客极具亲和力',perk:'客流亲和 +11% · 低薪稳健',revM:1.11,costM:1.00,isCraft:false},
+{id:'rec_tina',n:'赤狐买手·茜娅',race:'赤狐兽人',age:22,wage:7,tier:2,bio:'走遍沙海与商道的精明货郎，总能从行商手里压出底价',perk:'进货砍价 -9% · 营收 +9% · 易淘稀缺货',revM:1.09,costM:0.91,isCraft:false},
+{id:'rec_greta',n:'退役施疗药师·玛尔塔',race:'纯血人族',age:46,wage:6,tier:2,bio:'白露溪修道院退下的老药师，配药稳重且深受街坊信赖',perk:'药师亲掌 · 客单 +12% · 解锁手作渠道',revM:1.12,costM:0.95,isCraft:true},
+{id:'rec_violetta',n:'镜海织锦娘·卡洛塔',race:'纯血人族',age:25,wage:6,tier:2,bio:'维涅齐亚流落大陆的裁缝名手，审美出众极受贵妇追捧',perk:'华服审美 · 客单 +14% · 解锁手作渠道',revM:1.14,costM:0.97,isCraft:true},
+{id:'rec_coco',n:'猫裔茶艺师·麦茶',race:'猫裔',age:19,wage:4,tier:1,bio:'手脚麻利爱笑的猫耳姑娘，泡茶待客极具亲和力',perk:'客流亲和 +11% · 低薪稳健',revM:1.11,costM:1.00,isCraft:false},
 {id:'rec_harold',n:'旧商队镖头·哈罗德',race:'犬裔',age:38,wage:6,tier:1,bio:'跑过十年极北商路的忠厚镖头，懂货源也能守店',perk:'护店稳货 · 进货 -6% · 免失窃',revM:1.06,costM:0.94,isCraft:false},
 {id:'rec_leo',n:'精灵鉴宝学徒·利奥',race:'精灵',age:29,wage:6,tier:2,bio:'阿卡迪亚旁听生，擅长辨认古遗迹残片与宝石成色',perk:'鉴宝慧眼 · 客单 +13% · 成本 -4%',revM:1.13,costM:0.96,isCraft:true}
 ];
 var SHOP_MGRS_LEGACY=[
 {id:'hire_clerk',n:'雇佣·稳重账房老班',wage:4,perk:'账目零差错 · 损耗 -5% · 防偷盗',revM:1.03,costM:0.96,isCraft:false},
-{id:'hire_charm',n:'雇佣·交际花掌柜蜜拉',wage:6,perk:'客单价 +14% · 熟客回头率飙升',revM:1.14,costM:1.00,isCraft:false},
+{id:'hire_charm',n:'雇佣·交际花掌柜阿曼达',wage:6,perk:'客单价 +14% · 熟客回头率飙升',revM:1.14,costM:1.00,isCraft:false},
 {id:'hire_guard',n:'雇佣·退役铁壁护店官',wage:6,perk:'免疫地痞勒索与暗巷打劫 · 治安稳固',revM:1.04,costM:1.00,isCraft:false},
 {id:'hire_sharp',n:'雇佣·精明赤狐买手',wage:7,perk:'进货砍价 -8% · 易淘到低价稀缺货',revM:1.08,costM:0.92,isCraft:false}
 ];
@@ -1668,7 +1668,7 @@ var WARDEN_BOUNTIES=[
 ];
 var DEFAULT_INMATES=[
 {id:'in_valen',nm:'「铁棘旧部」雷克',cell:'2F 重犯区·07号牢',lv:18,crime:'叛将瓦伦死党 · 晨间放风煽动闹事',mood:'桀骜抗拒',hint:'适合【严刑管教/水牢禁闭】杀鸡儆猴，或【提审逼供】挖出城外余党接头点'},
-{id:'in_pirate',nm:'「独眼」巴克（黑帆舵手）',cell:'B1 潮汐水牢·02号栅',lv:15,crime:'海盗劫商 · 嘴硬拒交代沉船赃款',mood:'顽固沉默',hint:'可【审讯提审】逼问赃银下落，或走【死囚收编】令其供出东海暗礁航道'},
+{id:'in_pirate',nm:'「独眼」布鲁诺（黑帆舵手）',cell:'B1 潮汐水牢·02号栅',lv:15,crime:'海盗劫商 · 嘴硬拒交代沉船赃款',mood:'顽固沉默',hint:'可【审讯提审】逼问赃银下落，或走【死囚收编】令其供出东海暗礁航道'},
 {id:'in_noble',nm:'奥托子爵（涉案贵族）',cell:'3F 贵族单间·03号室',lv:12,crime:'走私违禁魔导粉 · 企图行贿脱罪',mood:'心存侥幸',hint:'严办可得清望与卡珊德拉敬重；若走暗箱轨亦可敲诈高额保释罚金（高风险）'},
 {id:'in_mireille',nm:'「断秤算师」米蕾娅',cell:'2F 重犯区·04号牢',lv:11,crime:'疑遭银溪渡税关假账栽赃入狱（冤案）',mood:'冷静克制',hint:'推荐【核卷平反/提审翻案】，助其洗冤不仅立下大功，更能赢得顶级财务鬼才投效！'},
 {id:'in_suningxue',nm:'「雪冠质女」苏凝雪（北境小公主）',cell:'3F 贵族单间·01号室',lv:6,crime:'北境雪冠领寒晶矿税摩擦落败 · 停战抵押质女',mood:'见美色秒滑跪（极度颜控）',hint:'审判庭与卡珊德拉连审三天撬不开的软钉子，见高颜值旅者却会当场狂抖无关鸡毛蒜皮情报；可走【提审套话/核卷保释/担保软禁】领回自家庄园！'}
@@ -1720,6 +1720,7 @@ try{
       var seen={},dedup=[];
       for(var i=0;i<a.length;i++){
         var im=a[i];if(!im||!im.nm){dirty=true;continue;}
+        if(im.id==='in_pirate'&&im.nm.indexOf('巴克')!==-1){im.nm='「独眼」布鲁诺（黑帆舵手）';dirty=true;}
         if(!im.bountyId){var mb=_wdFindBountyByName(im.nm);if(mb){im.bountyId=mb.id;dirty=true;}}
         var dk=im.bountyId?('b:'+im.bountyId):((im.id&&!/^in_\d{10,}$/.test(im.id))?('id:'+im.id):('nm:'+_wdCoreNm(im.nm)));
         if(seen[dk]!==undefined){
@@ -2054,13 +2055,13 @@ var _sfxOn=true,_autoBgmOn=true,_offCheckOn=true;
 try{_sfxOn=_stLsGet('eld_sfx_on')!=='0';_autoBgmOn=_stLsGet('eld_auto_bgm')!=='0';_offCheckOn=_stLsGet('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.5.0'):'V8.5.0（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.5.1'):'V8.5.1（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
 +'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
 +'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
-+'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 118 · 战斗 V3.27.0 · 352具名NPC · 676条世界书 · 2,003张立绘 · 509实景 · 7首智能切歌）<br>'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 119 · 战斗 V3.27.0 · 352具名NPC · 677条世界书 · 2,003张立绘 · 509实景 · 7首本地秒播切歌）<br>'
 +'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
 +'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
 +'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
@@ -2074,6 +2075,7 @@ var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="off-chk-toggle">每周静默提醒：'+(_offCheckOn?'✅开':'⚪关')+'</button>'))
 +'</div><div id="cf-cloud-msg" style="font-size:9.5px;color:#9be0a8;margin-top:5px;"></div></div>'
 +(function(){var _spOn=!!(topWin.__eldMvuSplitMode&&topWin.__eldMvuSplitMode.isOn());return '<div class="eld-cf-box" style="border-color:'+(_spOn?'#a584ff':'#5a4a2c')+';background:#130f1a;">'+'<div style="font-size:11px;font-weight:bold;color:#dfc2ff;margin-bottom:5px;">🔄 MVU 变量解析模式（防变量污染 · 省 ~4,600 正文 Token）</div>'+'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px;">'+'<button type="button" class="eld-cf-sbtn" data-cf-act="mvu-split-toggle" style="border-color:'+(_spOn?'#b584ff':'#8a703c')+';color:'+(_spOn?'#f0e2ff':'#ffe082')+';">'+(_spOn?'🧠 当前：额外模型解析（已停用正文读 UID 5 · 纯MVU渲染状态栏）':'📜 当前：随正文输出（默认 · 正文直读 UID 5）')+'</button>'+'</div><div id="cf-mvu-split-msg" style="font-size:9.5px;color:#cbbde8;line-height:1.55;">• 开启<b>额外模型解析</b>后：自动关闭正文世界书 <b>UID 5</b>（防正文 AI 误写/污染变量且省 ~4,600 Token），由你的额外变量模型写入 MVU，前端自动纯靠 MVU 渲染黑金锐锋状态栏！<br>• 随时可一键切回「随正文输出」并自动恢复开启 UID 5。</div></div>';})()
++(function(){var _hmOn=!!(topWin.__eldHardMode&&topWin.__eldHardMode.isOn());return '<div class="eld-cf-box" style="border-color:'+(_hmOn?'#e85a3c':'#5a4a2c')+';background:'+(_hmOn?'#1d0f0d':'#15110c')+';">'+'<div style="font-size:11px;font-weight:bold;color:'+(_hmOn?'#ffad99':'#ffd59e')+';margin-bottom:5px;">🔥 困难模式 · 世界书常驻条目（UID 676）</div>'+'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px;">'+'<button type="button" class="eld-cf-sbtn" data-cf-act="hard-mode-toggle" style="border-color:'+(_hmOn?'#ff6b4a':'#8a703c')+';color:'+(_hmOn?'#ffe0d6':'#ffe082')+';">'+(_hmOn?'🔥 当前：已开启（高危挑战 · 拒绝宝宝巴士强度）':'🛡️ 当前：标准模式（点击开启困难模式）')+'</button>'+'</div><div id="cf-hard-mode-msg" style="font-size:9.5px;color:#d6c0b2;line-height:1.55;">• 开启后自动启用世界书常驻条目<b>【困难模式】（UID 676）</b>：引导正文 AI 放弃同级喂饭，常态安排多敌协同与越阶强敌压迫（保留区域生态层次，不搞全员满级神仙）。<br>• 开局捏人面板与此处均可随时自由勾选切换。</div></div>';})()
 +(function(){var _pt=(topWin.__eldProseTheme&&topWin.__eldProseTheme.get())||'auto';var _opts=[['auto','✨ 自动联动（三红自动炽红/常规随皮肤）'],['sanhong','🩸 三红炽红敕令'],['gold','⚜️ 黑金典雅'],['frost','❄️ 霜雪清冽'],['violet','✧ 星紫秘法'],['off','⚪ 关闭美化框']];return '<div class="eld-cf-box" style="border-color:#c4455e;background:linear-gradient(135deg,#1a0c11,#130e0b);">'+'<div style="font-size:11px;font-weight:bold;color:#ff9ab0;margin-bottom:5px;">🎨 正文整体美化 × 🩸三红（TRANS-AM）专属赤红联动</div>'+'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px;">'+_opts.map(function(o){return '<button type="button" class="eld-cf-sbtn" data-cf-ptheme="'+o[0]+'" style="border-color:'+(_pt===o[0]?'#ff7597':'#4d373d')+';background:'+(_pt===o[0]?'#3a1420':'#160d10')+';color:'+(_pt===o[0]?'#ffe0e8':'#d2b6be')+';">'+o[1]+'</button>';}).join('')+'</div>'+'<div style="font-size:9.5px;color:#d6b8bf;line-height:1.5;">• <b>自动联动（推荐）</b>：三红预设自动亮起<b>专属赤红敕令框</b>（完美兼容中英/中日双语不碎框）；非三红则按玩家最新所在地自动切色（圣都金 / 魔族紫 / 龙域蓝 / 血族·炼狱红），亦可在<b>悬浮球展开行</b>一键循环切换！</div><div style=\"margin-top:5px;\"><button type=\"button\" class=\"eld-cf-sbtn\" data-cf-locauto=\"1\" style=\"border-color:'+(topWin.__eldProseTheme&&topWin.__eldProseTheme.isLocAuto&&!topWin.__eldProseTheme.isLocAuto()?'#665c4e':'#62b886')+';background:'+(topWin.__eldProseTheme&&topWin.__eldProseTheme.isLocAuto&&!topWin.__eldProseTheme.isLocAuto()?'#171410':'#11241a')+';color:'+(topWin.__eldProseTheme&&topWin.__eldProseTheme.isLocAuto&&!topWin.__eldProseTheme.isLocAuto()?'#aaa08e':'#c8ffe0')+';\">📍 地点自动切换正文美化：'+(topWin.__eldProseTheme&&topWin.__eldProseTheme.isLocAuto&&!topWin.__eldProseTheme.isLocAuto()?'⚪ 已关闭（仅随皮肤/三红）':'✅ 已开启（圣都金/魔族紫/龙域蓝/血族红）')+'</button></div></div>';})()
 +(function(){
   var _tp=(topWin.__eldProseTypo&&topWin.__eldProseTypo.get())||{fs:0,lh:0,dropcap:false};
@@ -2096,13 +2098,14 @@ var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
     +'</div></div>';
 })()
 +'<div class="eld-cf-box" style="border-color:#c9a24a;background:#161108;">'
-+'<div style="font-size:11px;font-weight:bold;color:#ffe082;margin-bottom:5px;">🎵 视听沉浸感开关（7曲加权智能切歌 · 本地音效）</div>'
++'<div style="font-size:11px;font-weight:bold;color:#ffe082;margin-bottom:5px;">🎵 视听沉浸感开关（7曲加权智能切歌 · 本地缓存秒播 · 本地音效）</div>'
 +'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:5px;">'
++'<button type="button" class="eld-cf-sbtn pri" data-cf-act="bgm-local-mgr">📥 本地音乐缓存与秒播管理</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="sfx-toggle" style="border-color:'+(_sfxOn?'#7be094':'#555')+';">🔊 WebAudio 交互音效：'+(_sfxOn?'✅开启':'⚪静音')+'</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="sfx-test">🔔 试听史诗音效</button>'
 +'<button type="button" class="eld-cf-sbtn" data-cf-act="autobgm-toggle" style="border-color:'+(_autoBgmOn?'#ffe082':'#555')+';">🎧 智能自动切歌：'+(_autoBgmOn?'✅开启（播完/换景自动切）':'⚪单曲循环')+'</button>'
 +'</div>'
-+'<div style="font-size:9.5px;color:#c9b98f;line-height:1.55;">• <b>WebAudio 交互音效</b>：锻造出货/大成功、垂钓上钩、3.0% 圣职星盘金光、战斗暴击与合体技均触发纯本地合成音效（0 KB 素材）。<br>• <b>智能自动切歌（默认开启）</b>：涵盖 7 首精选曲目（含新曲《深渊方舟》《古风吟游》《云海乐章》微高权重），曲终自动防连播切换，进入战斗、炼狱/深渊、酒馆/维涅齐亚、圣都/悬庭亦自动柔和淡入淡出切歌；关闭后改为单曲循环。</div></div>'
++'<div style="font-size:9.5px;color:#c9b98f;line-height:1.55;">• <b>本地音乐缓存（IndexedDB 持久化 · 0ms 秒播）</b>：一键将 7 首原声缓存至酒馆本地（不占 localStorage 配额），点击开局即刻零延迟奏响《Ⅶ·云海乐章》并离线可用。<br>• <b>WebAudio 交互音效</b>：锻造出货/大成功、垂钓上钩、3.0% 圣职星盘金光、战斗暴击与合体技均触发纯本地合成音效（0 KB 素材）。<br>• <b>智能自动切歌（默认开启）</b>：涵盖 7 首精选曲目（含新曲《深渊方舟》《古风吟游》《云海乐章》微高权重），曲终自动防连播切换，进入战斗、炼狱/深渊、酒馆/维涅齐亚、圣都/悬庭亦自动柔和淡入淡出切歌；关闭后改为单曲循环。</div></div>'
 +_cartBarH;
 _renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span class="eld-cf-tt">☁️ 云端热更中心与视听设置</span>'+(isModal?'<button type="button" class="eld-cf-x" data-cf-act="close">✕ 关闭</button>':'')+'</div><div class="eld-cf-scroll">'+cBody+'</div>'+(isModal?'<div class="eld-cf-foot"><button type="button" class="eld-cf-foot-btn" data-cf-act="close">收 起 并 关 闭</button></div>':'')+'</div>');
 return;
@@ -4225,6 +4228,18 @@ if(topWin.__eldMvuSplitMode&&typeof topWin.__eldMvuSplitMode.set==='function'){
     draw();var _mEl=host.querySelector('#cf-mvu-split-msg');if(_mEl&&res&&res.msg)_mEl.innerHTML='<span style="color:#9be0a8;">✅ '+esc(res.msg)+'</span>';
   });
 }else{try{_stLsSet('eld_mvu_split_mode',_nextSp?'1':'0');}catch(e){}draw();}
+return;}
+if(act==='hard-mode-toggle'){
+var _curHm=!!(topWin.__eldHardMode&&topWin.__eldHardMode.isOn());
+var _nextHm=!_curHm;
+if(topWin.__eldHardMode&&typeof topWin.__eldHardMode.set==='function'){
+  Promise.resolve(topWin.__eldHardMode.set(_nextHm)).then(function(res){
+    draw();var _hEl=host.querySelector('#cf-hard-mode-msg');if(_hEl&&res&&res.msg)_hEl.innerHTML='<span style="color:#9be0a8;">✅ '+esc(res.msg)+'</span>';
+  });
+}else{try{_stLsSet('eld_hard_mode',_nextHm?'1':'0');}catch(e){}draw();}
+return;}
+if(act==='bgm-local-mgr'){
+if(topWin.__eldBgm&&typeof topWin.__eldBgm.openLocalModal==='function'){topWin.__eldBgm.openLocalModal(true);}
 return;}
 if(act==='sfx-toggle'){
 var _sfOn=true;try{_sfOn=_stLsGet('eld_sfx_on')!=='0';_stLsSet('eld_sfx_on',_sfOn?'0':'1');}catch(e){}
