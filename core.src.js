@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.52 */
+/* @eld-ver:8.5.0 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=topWin.document;if(!doc||!doc.body)return;
@@ -237,7 +237,7 @@ return _eldStLoad;
 
 function initBgm(){
 var _bgmAlive = false;
-try { _bgmAlive = !!(topWin.__eldBgm && topWin.__eldBgm.ver === 117 && topWin.__eldBgm.ownerWin === window && doc.getElementById('eld-float-bgm') && doc.getElementById('eld-float-bgm-style')); } catch (e) { _bgmAlive = false; }
+try { _bgmAlive = !!(topWin.__eldBgm && topWin.__eldBgm.ver === 118 && topWin.__eldBgm.ownerWin === window && doc.getElementById('eld-float-bgm') && doc.getElementById('eld-float-bgm-style')); } catch (e) { _bgmAlive = false; }
 if (_bgmAlive) {
 if (typeof topWin.__eldBgm.sync === 'function') topWin.__eldBgm.sync();
 return;
@@ -766,10 +766,10 @@ var nodes = doc.querySelectorAll('#eld-hb-modal');
 for (var i = 0; i < nodes.length; i++) nodes[i].remove();
 if (topWin.__eldHbEsc) { try { doc.removeEventListener('keydown', topWin.__eldHbEsc); } catch (e) {} topWin.__eldHbEsc = null; }
 }
-function openHandbook(initTabK) {
+function openHandbook(initTabK, focusNodeId) {
 if (topWin.__eldCraft && typeof topWin.__eldCraft.closeModal === 'function') topWin.__eldCraft.closeModal();
-if (doc.getElementById('eld-hb-modal')) { closeHandbook(); return; }
-_loadHbMod().then(function(mod){ if (mod && typeof mod.openHandbook === 'function') mod.openHandbook(initTabK); }).catch(function(e){ alert('手札与舆图加载失败：' + e); });
+if (doc.getElementById('eld-hb-modal')) { closeHandbook(); if (!focusNodeId) return; }
+_loadHbMod().then(function(mod){ if (mod && typeof mod.openHandbook === 'function') mod.openHandbook(initTabK, focusNodeId); }).catch(function(e){ alert('手札与舆图加载失败：' + e); });
 }
 var ti = 0, mi = 0, wantPlay = false, isPlaying = false, loadSeq = 0;
 var _hasManualPick = false, _initPicked = false, _manualLockScene = '', _lastSceneKey = '';
@@ -1077,7 +1077,7 @@ try { if (topWin.__eldAcq && typeof topWin.__eldAcq.clearPrompt === 'function') 
 try { delete topWin.__eldBgm; } catch (e) { topWin.__eldBgm = null; }
 }
 topWin.__eldBgm = {
-ver: 117, ownerWin: window, toggle: togglePlay, next: nextTrack, openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
+ver: 118, ownerWin: window, toggle: togglePlay, next: nextTrack, openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
 getState: function () { return { text: statusText, isPlaying: isPlaying, ti: ti, auto: isAutoBgmOn(), loop: !!au.loop, trackCount: T.length }; },
 getTracks: function () { return T.slice(); },
 isAuto: isAutoBgmOn,
@@ -1092,7 +1092,7 @@ var scanStatus = (function(){
 function ensureStatusCss() {
 var SID = 'eld-sp-global-style';
 var old = doc.getElementById(SID);
-if (old && old.getAttribute('data-v') === '8452') return;
+if (old && old.getAttribute('data-v') === '8500') return;
 if (old) old.remove();
 var rawRules = [
 ['.eld-sp-card', 'width:100%;max-width:390px;margin:10px auto 6px;background:linear-gradient(180deg,#17130c 0%,#0b0906 100%);border:1px solid #6b5836;border-radius:4px;padding:11px 12px;font-family:Georgia,"Songti SC",serif;color:#c9b98f;font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 0 0 1px #241d11;contain:layout style;'],
@@ -1166,6 +1166,14 @@ var rawRules = [
 ['.eld-mc-faith', 'background:linear-gradient(90deg,rgba(48,40,20,.9),rgba(32,27,15,.92));border:1px solid rgba(232,202,118,.52);color:#fff2cc;'],
 ['.eld-mc-red', 'background:linear-gradient(90deg,rgba(56,14,20,.9),rgba(34,10,14,.92));border:1px solid rgba(232,72,88,.55);color:#ffc4cc;'],
 ['.eld-mc-zero', 'opacity:.62;'],
+['.eld-npc-wrow', 'display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px;'],
+['.eld-npc-wpill', 'display:inline-flex;align-items:center;gap:2px;font-size:9px;padding:0.5px 5px;border-radius:2px;line-height:1.45;white-space:nowrap;border:1px solid rgba(212,175,55,.42);background:rgba(38,30,14,.88);color:#ffe8a3;'],
+['.eld-npc-wpill.is-holy', 'border-color:rgba(232,202,118,.58);background:linear-gradient(90deg,rgba(48,40,20,.92),rgba(32,27,15,.94));color:#fff2cc;'],
+['.eld-npc-wpill.is-red', 'border-color:rgba(232,72,88,.58);background:linear-gradient(90deg,rgba(56,14,20,.92),rgba(34,10,14,.94));color:#ffc4cc;'],
+['.eld-npc-wpill.is-empty', 'border-color:rgba(120,108,86,.38);background:rgba(24,20,15,.75);color:#998d75;'],
+['.eld-npc-wbtn', 'display:inline-flex;align-items:center;gap:2px;font-size:9px;padding:0.5px 6px;border-radius:2px;cursor:pointer;line-height:1.45;white-space:nowrap;border:1px solid rgba(123,224,148,.52);background:rgba(18,46,28,.9);color:#c8ffe0;transition:filter .15s;'],
+['.eld-npc-wbtn:hover', 'filter:brightness(1.2);'],
+['.eld-nc-wbox', 'margin-top:8px;padding:6px 8px;border-radius:5px;border:1px solid rgba(212,175,55,.35);background:rgba(26,20,11,.88);display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;'],
 ['.eld-faith-pill', 'display:inline-flex;align-items:center;gap:3px;font-size:9.5px;padding:1px 6px;margin-left:4px;border-radius:2px;cursor:pointer;vertical-align:middle;line-height:1.45;white-space:nowrap;user-select:none;transition:filter .15s;'],
 ['.eld-faith-pill:hover', 'filter:brightness(1.2);'],
 ['#eld-pt-toast', 'position:fixed;bottom:58px;right:14px;z-index:2147483002;padding:6px 12px;border-radius:3px;background:rgba(16,13,10,.95);border:1px solid rgba(218,176,92,.65);color:#f7e8c0;font-size:11.5px;letter-spacing:.3px;box-shadow:0 4px 18px rgba(0,0,0,.6);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;'],
@@ -1173,7 +1181,8 @@ var rawRules = [
 ['.eld-sp-cmp-btn', 'order:2;margin-left:auto;margin-right:4px;font-size:9.5px;padding:1px 6px;border-radius:2px;cursor:pointer;border:1px solid rgba(212,175,55,.45);background:rgba(30,24,14,.85);color:#f0dfae;user-select:none;transition:filter .15s;'],
 ['.eld-sp-cmp-btn:hover', 'filter:brightness(1.18);'],
 ['.eld-sp-cmp-btn.is-cmp', 'border-color:#68d391;background:rgba(16,40,26,.9);color:#c8ffe0;'],
-['body.eld-sp-compact .eld-sp-card .eld-sp-gear, body.eld-sp-compact .eld-sp-card .eld-sp-skrow, body.eld-sp-compact .eld-sp-card .eld-sp-ftrow, body.eld-sp-compact .eld-sp-card .eld-sp-sjrow, body.eld-sp-compact .eld-sp-card .eld-sp-bagrow, body.eld-sp-compact .eld-sp-card .eld-sp-assets, body.eld-sp-compact .eld-sp-card .eld-sp-nbrow, body.eld-sp-compact .eld-sp-card .eld-sp-comp, body.eld-sp-compact .eld-sp-card .eld-sp-taskrow, body.eld-sp-compact .eld-sp-card .eld-sp-bcell, body.eld-sp-compact .eld-sp-card .eld-sp-jcell, body.eld-sp-compact .eld-sp-card .eld-sp-ocell', 'display:none !important;'],
+['body.eld-sp-compact .eld-sp-card .eld-sp-cal, body.eld-sp-compact .eld-sp-card .eld-sp-title-row, body.eld-sp-compact .eld-sp-card .eld-sp-wcell, body.eld-sp-compact .eld-sp-card .eld-sp-acell, body.eld-sp-compact .eld-sp-card .eld-sp-ocell, body.eld-sp-compact .eld-sp-card .eld-sp-bcell, body.eld-sp-compact .eld-sp-card .eld-sp-jcell, body.eld-sp-compact .eld-sp-card .eld-sp-info, body.eld-sp-compact .eld-sp-card .eld-sp-skrow, body.eld-sp-compact .eld-sp-card .eld-sp-bagrow, body.eld-sp-compact .eld-sp-card .eld-sp-row-asset, body.eld-sp-compact .eld-sp-card .eld-sp-row-nbr, body.eld-sp-compact .eld-sp-card .eld-sp-row-ally, body.eld-sp-compact .eld-sp-card .eld-sp-row-serv, body.eld-sp-compact .eld-sp-card .eld-sp-row-slave, body.eld-sp-compact .eld-sp-card .eld-sp-row-mount, body.eld-sp-compact .eld-sp-card .eld-sp-row-spirit, body.eld-sp-compact .eld-sp-card .eld-sp-row-kin, body.eld-sp-compact .eld-sp-card .eld-sp-row-quest', 'display:none !important;'],
+['.eld-nbr-trow', 'display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:5px;padding-top:4px;border-top:1px dashed rgba(212,175,55,.28);font-size:9.5px;'],
 ['.eld-rep-pills', 'display:inline-flex;flex-wrap:wrap;gap:3px;vertical-align:middle;'],
 ['.eld-rep-p', 'display:inline-flex;align-items:center;gap:2px;font-size:9px;padding:0 5px;border-radius:2px;line-height:1.45;border:1px solid #4a3d26;background:rgba(22,18,12,.88);color:#d6c69c;white-space:nowrap;'],
 ['.eld-rep-p.r-hi', 'border-color:#e6c065;background:rgba(46,35,14,.92);color:#fff2bd;'],
@@ -1664,12 +1673,12 @@ var rawRules = [
 ];
 function dualSel(s) {
 return s.split(',').map(function (p) {
-var c = p.trim(), alt = c.replace(/\.eld-(?!(?:pc-mode|skin-frost|skin-crimson|prose-on|vn-off|sp-folded|sp-mini|b-locked|hp-low|sp-qbar|sp-qbtn|sp-ctxbar|sp-ctxbtn|dlg|sys-line|dm-t-|tod-|vn-|live-tag|diff-|arr-|is-injured|is-fav-high|emo-|audit-|onboard-|wx-|sc-cardbtn|sp-pname|pp-|var-seal|drg-)\b)/g, '.custom-eld-');
+var c = p.trim(), alt = c.replace(/\.eld-(?!(?:pc-mode|skin-frost|skin-crimson|prose-on|vn-off|sp-folded|sp-mini|sp-compact|sp-cmp-btn|sp-ocell|sp-row-kin|npc-wrow|npc-wpill|npc-wbtn|nc-wbox|nbr-trow|rep-pills|rep-p|b-locked|hp-low|sp-qbar|sp-qbtn|sp-ctxbar|sp-ctxbtn|dlg|sys-line|dm-t-|tod-|vn-|live-tag|diff-|arr-|is-injured|is-fav-high|emo-|audit-|onboard-|wx-|sc-cardbtn|sp-pname|pp-|var-seal|drg-)\b)/g, '.custom-eld-');
 return alt === c ? c : (c + ',' + alt);
 }).join(',');
 }
 var cssEl = doc.createElement('style');
-cssEl.id = SID; cssEl.setAttribute('data-v', '8452');
+cssEl.id = SID; cssEl.setAttribute('data-v', '8500');
 cssEl.textContent = rawRules.map(function (r) { return dualSel(r[0]) + '{' + r[1] + '}'; }).join('') + '@keyframes eldHpPulse{0%,100%{opacity:1}50%{opacity:.55}}@keyframes eldWxSnow{0%{background-position:0 0}100%{background-position:40px 240px}}@keyframes eldWxFall{0%{background-position:0 0,30px -40px}100%{background-position:40px 240px,110px 200px}}@keyframes eldWxRain{0%{background-position:0 0}100%{background-position:-60px 260px}}@keyframes eldWxRise{0%{background-position:0 220px,40px 260px}100%{background-position:28px 0,80px 20px}}@keyframes eldWxAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes eldWxSand{0%{background-position:0% 0}100%{background-position:200% 0}}';
 doc.head.appendChild(cssEl);
 var _scSt = doc.getElementById('eld-ui-scale-css'); if (_scSt) doc.head.appendChild(_scSt);
@@ -1815,6 +1824,268 @@ try{
   }
 }catch(e){}
 }
+var _eldNpcWallet = (function(){
+var _wRev = 0;
+function _cid(){
+  try{var c=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();if(c&&c.chatId)return String(c.chatId);}catch(e){}
+  return 'def';
+}
+function _storeKey(){ return 'eld_npc_wallet_v1_' + _cid(); }
+function _loadMap(){
+  try{var r=_eldLsGet(_storeKey());return r?(JSON.parse(r)||{}):{};}catch(e){return {};}
+}
+function _saveMap(m){
+  try{_eldLsSet(_storeKey(), JSON.stringify(m||{}));_wRev++;}catch(e){}
+}
+function _normKey(nm){
+  return _eldT2S(String(nm||'')).replace(/^[▸►🥀🌷👤\s]+/,'').replace(/[（({][^）)}]*[）)}]/g,'').trim();
+}
+function _fnv(s){
+  var h=2166136261;
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
+  return h>>>0;
+}
+function getGameDay(){
+  try{
+    var st=(typeof getLatestStat==='function')?getLatestStat():null;
+    var t=String((st&&st.时间)||'');
+    var m=t.match(/(\d+)\s*年\s*(\d+)\s*月\s*(\d+)\s*日/);
+    if(m)return parseInt(m[1],10)*365+parseInt(m[2],10)*30+parseInt(m[3],10);
+    var m2=t.match(/(\d+)\s*月\s*(\d+)\s*日/);
+    if(m2)return 412*365+parseInt(m2[1],10)*30+parseInt(m2[2],10);
+  }catch(e){}
+  return 0;
+}
+function normCoins(w){
+  var g=Math.max(0,parseInt(w&&w.g||0,10)||0);
+  var s=Math.max(0,parseInt(w&&w.s||0,10)||0);
+  var sh=Math.max(0,parseInt(w&&w.sh||0,10)||0);
+  var r=Math.max(0,parseInt(w&&w.r||0,10)||0);
+  if(s>=100){g+=Math.floor(s/100);s=s%100;}
+  return {g:g,s:s,sh:sh,r:r};
+}
+function parseExplicit(rawStr){
+  var s=String(rawStr||'').trim();
+  if(!s)return null;
+  var sub=s;
+  var mTag=s.match(/(?:财富|钱袋|随身钱袋|携币)[：:]\s*([^|｜}\n]+)/);
+  if(mTag)sub=mTag[1].trim();
+  else if(!/(?:\d+\s*(?:金|银|圣辉|奉献|赤币|赤曜))/.test(s))return null;
+  if(/^(?:无|空|0|空空如也)$/.test(sub))return {g:0,s:0,sh:0,r:0,explicit:true};
+  var gm=sub.match(/(\d+)\s*金(?:币)?/);
+  var sm=sub.match(/(\d+)\s*银(?:币)?/);
+  var shm=sub.match(/(\d+)\s*(?:圣辉币|圣辉|奉献币|奉献)/);
+  var rm=sub.match(/(\d+)\s*(?:赤币|赤曜魂币|赤曜币|赤曜)/);
+  if(!gm&&!sm&&!shm&&!rm)return null;
+  var out=normCoins({g:gm?gm[1]:0,s:sm?sm[1]:0,sh:shm?shm[1]:0,r:rm?rm[1]:0});
+  out.explicit=true;
+  return out;
+}
+function isNoWallet(nm,infoTxt){
+  var p=String(nm||'')+' '+String(infoTxt||'');
+  if(/人族|人类|精灵|矮人|亚人|兽人|猫耳|狼族|魔狼族|兔耳|狐妖|魅魔|血族|吸血鬼|龙裔|龙之子|半龙|真龙|巨龙|天使|恶魔|真魔|人鱼|人马|魔裔|妖精|哥布林|狗头人|豺狼人|食人魔|骑士|卫兵|刺客|法师|祭司|盗贼|强盗|海盗|商|领主|爵|教|佣兵|学者|工匠|店长|酒保|贵族|公主|王子|皇|长老|执事|修女|主教|枢机|团长|铁匠|旅者|冒险者|伴侣|队友|仆从|奴隶|亲眷|子眷|孤儿/.test(p))return false;
+  if(/野猪|史莱姆|蜘蛛|沙蝎|巨虫|水母|锯鲨|巨蟹|海蛇|魔鳐|海怪|克拉肯|利维坦|狮鹫|奇美拉|秃鹫|雪怪|腐牙|魔兽|野兽|亚龙|飞龙|地行龙|岩石魔像|魔像|火灵|冰元素|怨灵|食尸鬼|骷髅|骸骨|花灵|阿尔劳涅|战马|驮马|骏马|挽马|独角兽|霜鬃狼|雪熊|荒野狼|夜兽|幽狼|恶狼|巨狼|猛虎|巨熊|黑豹/.test(p))return true;
+  return false;
+}
+function genDefault(nm,lv,infoTxt,fac){
+  var nk=_normKey(nm);
+  if(!nk||isNoWallet(nm,infoTxt))return {g:0,s:0,sh:0,r:0,noWallet:true};
+  var lvN=Math.max(1,parseInt(lv,10)||1);
+  if(!lv){var lm=String(infoTxt||'').match(/Lv\.?\s*(\d+)/i);if(lm)lvN=Math.max(1,parseInt(lm[1],10)||1);}
+  var facC=fac||((topWin.__eldNpcFac&&topWin.__eldNpcFac[nk])||'');
+  var probe=nk+' '+String(infoTxt||'');
+  var h=_fnv(nk+'|v850');
+  var tierMul=1.0;
+  if(/奴隶|乞丐|流民|孤儿|学徒|贫民|杂役|哥布林|狗头人|农夫|渔夫|村姑|幼童|孩童/.test(probe))tierMul=0.32;
+  else if(/公爵|侯爵|伯爵|子爵|男爵|领主|国王|女王|皇帝|女皇|公主|王子|商会|富商|行商|拍卖|钱庄|掌柜|首领|团长|枢机|大主教|院长|真龙|巨龙|馆长|典狱长|亲王|大公|魔王|魔女|总督|宰相|圣女/.test(probe))tierMul=2.65;
+  else if(/精英|队长|骑士|圣骑|法师|刺客|佣兵|赏金|卫兵|警备|猎人|船长|游侠|工匠|铁匠|炼金|盗贼|强盗|海盗|主教|祭司|修女|执事|店主|店长|酒保|管事|管家/.test(probe))tierMul=1.22;
+  var jitter=0.78+((h%45)/100);
+  var baseSilv=Math.round((16+lvN*13+Math.pow(Math.min(lvN,50),1.42)*4.2)*tierMul*jitter);
+  var isHolyF=(facC==='c')||/教廷|圣堂|修女|祭司|圣骑士|主教|枢机|白荆棘|圣女|裁决|异端审判|神官|传教|修道院|圣辉|教会|天使|牧师|神父/.test(probe);
+  var isInfPure=(facC==='i')||/炽渊|炼狱|赤狱|真魔|赤曜|暗砂渡口|焦铜|灰烬熔炉|魂灯|暗炉|血契暗市|魔宫|狱卒|魔将|深渊领主/.test(probe);
+  var isDarkC=!isInfPure&&/恶魔|魅魔|魔族|魔裔|血族|吸血鬼|暗市|黑市|走私|黑帮|盗贼团/.test(probe);
+  var sh=0,r=0;
+  if(isHolyF){
+    sh=Math.max(1,Math.min(60,Math.round((1+lvN*0.22)*(tierMul>=2?2.1:1)*(0.8+(((h>>>4)%40)/100)))));
+  }else if(tierMul>=2&&/骑士|贵族|领主|公爵|伯爵|男爵|商/.test(probe)&&((h>>>12)%3===0)){
+    sh=Math.max(1,Math.min(8,Math.round(1+lvN*0.08)));
+  }
+  if(isInfPure){
+    r=Math.max(2,Math.min(180,Math.round((baseSilv/85)*(0.85+(((h>>>8)%35)/100)))));
+    baseSilv=Math.round(baseSilv*0.55);
+  }else if(isDarkC){
+    r=Math.max(1,Math.min(45,Math.round((1+lvN*0.18)*(0.8+(((h>>>8)%45)/100)))));
+  }
+  var w=normCoins({g:Math.floor(baseSilv/100),s:baseSilv%100,sh:sh,r:r});
+  w.noWallet=false;
+  return w;
+}
+function get(nm,lv,infoTxt,explicitStr,fac){
+  var exp=parseExplicit(explicitStr)||parseExplicit(infoTxt);
+  var nk=_normKey(nm);
+  if(!nk)return exp?Object.assign({noWallet:false},exp):{g:0,s:0,sh:0,r:0,noWallet:true};
+  var mp=_loadMap();
+  var curD=getGameDay();
+  if(mp[nk]){
+    var rec=mp[nk];
+    var tot=(rec.g||0)+(rec.s||0)+(rec.sh||0)+(rec.r||0);
+    if(exp&&(!rec.overrideExp||(curD>0&&rec.updatedDay>0&&curD>rec.updatedDay))){
+      exp.noWallet=false;return exp;
+    }
+    if(tot===0&&rec.drainedDay>0&&curD>0&&(curD-rec.drainedDay)>=7){
+      var fresh=exp||genDefault(nm,lv,infoTxt,fac);
+      if(!fresh.noWallet){
+        mp[nk]={g:fresh.g,s:fresh.s,sh:fresh.sh,r:fresh.r,drainedDay:0,updatedDay:curD,overrideExp:false};
+        _saveMap(mp);
+      }
+      fresh.noWallet=!!fresh.noWallet;
+      return fresh;
+    }
+    var out=normCoins(rec);
+    out.noWallet=false;
+    out.drained=(tot===0);
+    return out;
+  }
+  if(exp){exp.noWallet=false;return exp;}
+  return genDefault(nm,lv,infoTxt,fac);
+}
+function spend(nm,delta,baseInit){
+  var nk=_normKey(nm);if(!nk)return;
+  var mp=_loadMap();
+  var cur=mp[nk]?normCoins(mp[nk]):(baseInit?normCoins(baseInit):genDefault(nm,1,'',''));
+  var curSilv=cur.g*100+cur.s;
+  var subSilv=(parseInt(delta&&delta.g||0,10)||0)*100+(parseInt(delta&&delta.s||0,10)||0);
+  var remSilv=Math.max(0,curSilv-Math.max(0,subSilv));
+  var remSh=Math.max(0,cur.sh-(parseInt(delta&&delta.sh||0,10)||0));
+  var remR=Math.max(0,cur.r-(parseInt(delta&&delta.r||0,10)||0));
+  var curD=getGameDay();
+  var isZero=(remSilv===0&&remSh===0&&remR===0);
+  mp[nk]={g:Math.floor(remSilv/100),s:remSilv%100,sh:remSh,r:remR,drainedDay:isZero?(curD||1):0,updatedDay:curD,overrideExp:true};
+  _saveMap(mp);
+  try{if(typeof topWin.__eldStatusScan==='function')topWin.__eldStatusScan();}catch(e){}
+}
+function add(nm,delta,baseInit){
+  var nk=_normKey(nm);if(!nk)return;
+  var mp=_loadMap();
+  var cur=mp[nk]?normCoins(mp[nk]):(baseInit?normCoins(baseInit):genDefault(nm,1,'',''));
+  var n=normCoins({g:cur.g+(parseInt(delta&&delta.g||0,10)||0),s:cur.s+(parseInt(delta&&delta.s||0,10)||0),sh:cur.sh+(parseInt(delta&&delta.sh||0,10)||0),r:cur.r+(parseInt(delta&&delta.r||0,10)||0)});
+  mp[nk]={g:n.g,s:n.s,sh:n.sh,r:n.r,drainedDay:0,updatedDay:getGameDay(),overrideExp:true};
+  _saveMap(mp);
+  try{if(typeof topWin.__eldStatusScan==='function')topWin.__eldStatusScan();}catch(e){}
+}
+function drain(nm){
+  var nk=_normKey(nm);if(!nk)return;
+  var mp=_loadMap();
+  var curD=getGameDay();
+  mp[nk]={g:0,s:0,sh:0,r:0,drainedDay:curD||1,updatedDay:curD,overrideExp:true};
+  _saveMap(mp);
+  try{if(typeof topWin.__eldStatusScan==='function')topWin.__eldStatusScan();}catch(e){}
+}
+function fmtText(w){
+  if(!w||w.noWallet)return '无钱袋';
+  var pts=[];
+  if(w.g>0)pts.push(w.g+'金');
+  if(w.s>0)pts.push(w.s+'银');
+  if(w.sh>0)pts.push(w.sh+'圣辉币');
+  if(w.r>0)pts.push(w.r+'赤币');
+  return pts.length?pts.join(' '):'空空如也';
+}
+function fmtPillsHtml(w){
+  if(!w||w.noWallet)return '';
+  var h=[];
+  if(w.g>0||w.s>0){
+    h.push('<span class="eld-npc-wpill" title="世俗流通币（1金=100银）">🪙 '+(w.g>0?(w.g+'金'):'')+(w.s>0?((w.g>0?' ':'')+w.s+'银'):'')+'</span>');
+  }
+  if(w.sh>0){
+    h.push('<span class="eld-npc-wpill is-holy" title="白荆棘教廷奉献币（1圣辉币=2金币）">✝️ '+w.sh+'圣辉币</span>');
+  }
+  if(w.r>0){
+    h.push('<span class="eld-npc-wpill is-red" title="炽渊炼狱赤曜魂币（1赤币=1金币）">🔥 '+w.r+'赤币</span>');
+  }
+  if(!h.length)h.push('<span class="eld-npc-wpill is-empty" title="随身钱袋已被掏空或清零（约7个游戏日后自然补充日常零钱）">🪙 空空如也</span>');
+  return h.join('');
+}
+function _nbrStoreKey(){return 'eld_nbr_treasury_v1_'+_cid();}
+function _loadNbrMap(){
+  try{var raw=_eldLsGet(_nbrStoreKey());return raw?(JSON.parse(raw)||{}):{};}catch(e){return {};}
+}
+function _saveNbrMap(mp){
+  try{_eldLsSet(_nbrStoreKey(),JSON.stringify(mp||{}));_wRev++;}catch(e){}
+}
+function parseExplicitTreasury(str){
+  if(!str)return null;
+  var s=String(str);
+  var m=s.match(/(?:府库|国库|财库|库藏|财富|钱袋|随身钱袋|携币)[：:]\s*([^|｜}\n]+)/);
+  if(!m)return null;
+  var body=m[1].trim();
+  if(/^(?:无|空|空空如也|0)$/.test(body))return {g:0,s:0,sh:0,r:0,explicit:true};
+  var gM=body.match(/(\d+)\s*金(?:币)?/),sM=body.match(/(\d+)\s*银(?:币)?/),shM=body.match(/(\d+)\s*(?:圣辉币|圣辉|奉献币)/),rM=body.match(/(\d+)\s*(?:赤币|赤曜币|魂币)/);
+  if(!gM&&!sM&&!shM&&!rM)return null;
+  var out=normCoins({g:gM?gM[1]:0,s:sM?sM[1]:0,sh:shM?shM[1]:0,r:rM?rM[1]:0});
+  out.explicit=true;
+  return out;
+}
+function genEstateTreasury(estNm,rawStr,lordTxt){
+  var probe=String(estNm||'')+' '+String(rawStr||'')+' '+String(lordTxt||'');
+  var nk=_normKey(estNm)||String(estNm||'nbr');
+  var h=_fnv(nk+'|est_v1');
+  var lvM=probe.match(/Lv\.?\s*(\d+)/i);
+  var lvN=lvM?Math.max(1,Math.min(80,parseInt(lvM[1],10)||12)):15;
+  var tierMul=1.0;
+  if(/王庭|皇室|帝国|大公|圣阶|教宗|总堂|主城|王城|太古|赤曜王庭|魔宫/.test(probe))tierMul=6.5;
+  else if(/公爵|侯爵|伯爵|圣庄|圣苑|圣邸|圣冠|龙堡|龙巢|血堡|绯月|大商行|深渊|魔王/.test(probe))tierMul=2.8;
+  else if(/子爵|骑士团|港口|港湾|商行|商会|魔窟|魔巢|自由领|自治领/.test(probe))tierMul=1.55;
+  else if(/哨站|营地|村|盗匪|山寨/.test(probe))tierMul=0.65;
+  var jitter=0.82+((h%37)/100);
+  var baseG=Math.max(25,Math.round((130+lvN*14)*tierMul*jitter));
+  var sRem=(h>>>5)%95;
+  var isHoly=/教廷|白荆棘|圣庄|圣苑|圣邸|圣冠|圣堂|修道院|圣殿|圣龙|圣女|主教|枢机|圣骑|教会|白鸽/.test(probe);
+  var isInf=/炽渊|炼狱|赤狱|赤曜|真魔|魔宫|魔窟|魔巢|深渊|魔族|血堡|血族|绯月|暗市|黑玫|暗夜/.test(probe);
+  var sh=0,r=0;
+  if(isHoly){
+    sh=Math.max(8,Math.min(320,Math.round((18+lvN*1.1)*(tierMul>=2.5?2.2:1.1)*(0.82+(((h>>>7)%36)/100)))));
+  }else if(tierMul>=2.5&&((h>>>9)%2===0)&&!isInf){
+    sh=Math.max(4,Math.min(45,Math.round((6+lvN*0.35)*(0.85+(((h>>>11)%30)/100)))));
+  }
+  if(isInf){
+    r=Math.max(15,Math.min(600,Math.round((baseG*0.38)*(0.82+(((h>>>10)%36)/100)))));
+    if(/炽渊|炼狱|赤狱|赤曜|魔宫|深渊/.test(probe))baseG=Math.round(baseG*0.65);
+  }
+  var res=normCoins({g:baseG,s:sRem,sh:sh,r:r});
+  res.noWallet=false;
+  return res;
+}
+function getEstateTreasury(estNm,rawStr,lordTxt){
+  var exp=parseExplicitTreasury(rawStr)||parseExplicitTreasury(lordTxt);
+  var nk=_normKey(estNm);
+  if(!nk)return exp?Object.assign({noWallet:false},exp):{g:0,s:0,sh:0,r:0,noWallet:false};
+  var mp=_loadNbrMap();
+  if(mp[nk]){
+    var rec=mp[nk];
+    var tot=(rec.g||0)+(rec.s||0)+(rec.sh||0)+(rec.r||0);
+    if(exp&&!rec.overrideExp){exp.noWallet=false;return exp;}
+    var out=normCoins(rec);
+    out.noWallet=false;out.drained=(tot===0);
+    return out;
+  }
+  if(exp){exp.noWallet=false;return exp;}
+  return genEstateTreasury(estNm,rawStr,lordTxt);
+}
+function drainEstate(estNm){
+  var nk=_normKey(estNm);if(!nk)return;
+  var mp=_loadNbrMap();
+  mp[nk]={g:0,s:0,sh:0,r:0,drainedDay:getGameDay()||1,updatedDay:getGameDay(),overrideExp:true};
+  _saveNbrMap(mp);
+  try{if(typeof topWin.__eldStatusScan==='function')topWin.__eldStatusScan();}catch(e){}
+}
+function getSig(){
+  var raw='',nraw='';
+  try{raw=_eldLsGet(_storeKey())||'';nraw=_eldLsGet(_nbrStoreKey())||'';}catch(e){}
+  return _cid()+'_'+_wRev+'_'+raw.length+'_'+_fnv(raw)+'_'+nraw.length+'_'+_fnv(nraw);
+}
+return {get:get,spend:spend,add:add,drain:drain,parseExplicit:parseExplicit,isNoWallet:isNoWallet,fmtText:fmtText,fmtPillsHtml:fmtPillsHtml,getGameDay:getGameDay,getSig:getSig,getEstateTreasury:getEstateTreasury,drainEstate:drainEstate,parseExplicitTreasury:parseExplicitTreasury};
+})();
+topWin.__eldNpcWallet = _eldNpcWallet;
 function parseDur(txt) {
 var s = String(txt || ''), unworn = /未穿戴|已卸下|未佩戴/.test(s);
 if (/破损\s*0%?|耐久\s*0%/.test(s)) return { unworn: unworn, dur: 0 };
@@ -2184,7 +2455,7 @@ function _eldEnhanceCompactAndRep(card){
         _eldApplyCompactMode();
         if(topWin.__eldToast)topWin.__eldToast(_eldIsCompactMode()?'⚡ 状态栏已切换为极简模式':'📜 状态栏已展开为完整模式');
       };
-      var br=hd.querySelector('.eld-sp-brand');
+      var br=qOne(hd,'eld-sp-brand');
       if(br&&br.nextSibling)hd.insertBefore(cb,br.nextSibling);
       else hd.appendChild(cb);
     }
@@ -2193,7 +2464,7 @@ function _eldEnhanceCompactAndRep(card){
     if(info){
       var divs=info.querySelectorAll(':scope > div');
       for(var i=0;i<divs.length;i++){
-        var kEl=divs[i].querySelector('.eld-k'),vEl=divs[i].querySelector('.eld-v');
+        var kEl=qOne(divs[i],'eld-k'),vEl=qOne(divs[i],'eld-v');
         if(kEl&&vEl&&/声望/.test(kEl.textContent||'')){
           var rawR=vEl.getAttribute('data-rraw')||vEl.textContent.trim();
           if(vEl.getAttribute('data-rdone')===rawR)break;
@@ -2519,7 +2790,7 @@ var APT_FEAT_INFO=[
 {re:/元素共鸣/,k:'奥术与元素专长',n:'【专长】元素共鸣',fx:'触发元素克制或元素反应（融化/感电/扩散）时，爆发倍率额外 +25% 并返还本次 20% 耗蓝。',src:'阿卡迪亚星辉大书库 / 首席铭文师奥萝拉秘传。'},
 {re:/奥术超魔/,k:'奥术与元素专长',n:'【专长】奥术超魔',fx:'战斗面板解锁主动开关【⚡超魔】：施法耗蓝 +40%，本回合技能伤害 +35% 且强制穿透元素免疫与敌方护盾。',src:'沉没星辉神殿 / 星陨环礁古代铭板。'},
 {re:/圣泉余晖/,k:'奥术与元素专长',n:'【专长】圣泉余晖',fx:'施放治疗或护盾技时，溢出治疗量的 50% 转化为目标护盾，并附带 1 回合抗毒护佑。',src:'白露溪赛西莉亚 / 月光祭坛芙洛拉指点。'},
-{re:/命运双骰/,k:'幸运与奇策专长',n:'【专长】命运双骰',fx:'战斗中的暴击、闪避、控场判定及工坊造物掷骰，在后台执行两次掷骰取更优值（DND 幸运）。',src:'绷带占卜精灵菲尔“真·大吉卦”奇遇，或魔族行商妮可拉盲盒低概率淘出。'},
+{re:/命运双骰/,k:'幸运与奇策专长',n:'【专长】命运双骰',fx:'战斗中的暴击、闪避、控场判定及工坊造物掷骰，在后台执行两次掷骰取更优值（DND 幸运；总闪避最终生效上限硬封顶 75%，不可叠至 100% 免疫）。',src:'绷带占卜精灵菲尔“真·大吉卦”奇遇，或魔族行商妮可拉盲盒低概率淘出。'},
 {re:/药剂专家/,k:'幸运与奇策专长',n:'【专长】药剂专家',fx:'战斗中使用恢复药水回复量 +40%，投掷炸弹/闪光/酸液伤害 +30%，且每战首次使用消耗品不结束本回合行动。',src:'奥蕾莉亚艾薇琳 / 科洛诺斯诺薇娅指点。'},
 {re:/破绽洞察/,k:'幸运与奇策专长',n:'【专长】破绽洞察',fx:'开战自动标记首名敌方首领/精英（全队对其伤 +15%），且全队对其首次打断蓄力必成功。',src:'圣都冒险者总署二楼档案室 C 级阅卷。'},
 {re:/孤狼死斗/,k:'幸运与奇策专长',n:'【专长】孤狼死斗',fx:'场上我方仅主角 1 人参战（无在场伙伴参战）时，自身全伤害 +20%、受击 -15% 且每回合末自愈 5% 生命。',src:'铁棘塔试炼 / 四大竞技擂台连胜。'},
@@ -3147,7 +3418,7 @@ var rows=[
 '<div class="dm-row"><span class="dm-tag">系别：'+esc(tp)+'</span><span class="dm-tag">耗蓝：'+pf.effMp+' MP'+(pf.effMp!==mp?'（原'+mp+'）':'')+'</span><span class="dm-tag">技能倍率：'+mult+'</span>'+(drgMeta?'<span class="dm-tag" style="border-color:#c96534;color:#ffcf99;">🐉 龙化专属</span>':'')+'</div>',
 drgRow,
 '<div class="dm-row" style="border-color:'+pfBdr+';background:#13100b;"><strong style="color:#ffe699;">⚡ 熟练度 · '+esc(pf.name)+'（'+esc(pf.owner)+'）</strong>'+_eldRenderProfGauge(pf,false)+stepH+'<div style="font-size:10px;color:#d6c69c;">本阶进度：<b>'+pf.cnt+' / '+pf.next+'</b> 次（五阶阈值 '+pf.th.join('/')+'）｜当前效果：威力/疗盾 <b style="color:#9be0a8;">'+pf.dmg+'</b> · 蓝耗 <b>'+pf.mp+'</b></div><div style="font-size:10px;margin-top:3px;color:'+(pf.tier>=4?'#ffe48f':'#a6956c')+';">'+(pf.tier>=4?'✅ 已觉醒异变：':'🔒 4阶异变预览：')+esc(pf.mut)+'</div></div>',
-'<div class="dm-row"><strong>⚡ 实战机制（战斗 V3.26.3 对齐）</strong><div>定位：'+kindStr+'</div>'+exNotes.join('')+'</div>'
+'<div class="dm-row"><strong>⚡ 实战机制（战斗 V3.27.0 对齐）</strong><div>定位：'+kindStr+'</div>'+exNotes.join('')+'</div>'
 ];
 openDetailModal(s,rows.filter(Boolean).join(''));
 }
@@ -4323,7 +4594,7 @@ return '<span class="clickable" data-eld-trait="'+trK+'" data-eld-tctx="'+esc(lv
     var _kinSrc=stK?(stK.亲眷!=null?stK.亲眷:stK.子眷):null;
     var rawKin=Array.isArray(_kinSrc)?_kinSrc.map(function(x){return String(x||'').trim();}):(typeof _kinSrc==='string'?_kinSrc.split(/[;；\n]/).map(function(x){return x.trim();}):[]);
     rawKin=rawKin.filter(function(x){return x&&x!=='无'&&x!=='空';});
-    var kSig='v8451@@'+rawKin.join('||');
+    var kSig='v850@@'+_eldNpcWallet.getSig()+'@@'+rawKin.join('||');
     var kRow=qOne(card,'eld-sp-row-kin');
     if(kRow&&kRow.getAttribute('data-ksig')===kSig)return;
     var _openKin={};
@@ -4345,7 +4616,7 @@ return '<span class="clickable" data-eld-trait="'+trK+'" data-eld-tctx="'+esc(lv
       var nm=m?m[1].trim():s,meta=m?m[2].trim():'';
       var isYan=/安洁莉卡|病娇|重度依赖/.test(nm+' '+meta);
       var segs=meta?meta.split(/[|｜]/).map(function(x){return x.trim();}).filter(Boolean):[];
-      var rel='',lv='',infoParts=[],depP=null,favP=null,hpP=null,mpP=null,stTxtK='',locTxtK='',wpTxtK='',arTxtK='',skTxtK='',extSegs=[];
+      var rel='',lv='',infoParts=[],depP=null,favP=null,hpP=null,mpP=null,stTxtK='',locTxtK='',wpTxtK='',arTxtK='',skTxtK='',wTxtK='',extSegs=[];
       segs.forEach(function(sg){
         var kv;
         if((kv=sg.match(/^关系[：:]\s*(.+)$/))){rel=kv[1].trim();}
@@ -4358,6 +4629,7 @@ return '<span class="clickable" data-eld-trait="'+trK+'" data-eld-tctx="'+esc(lv
         else if((kv=sg.match(/^武器[：:]\s*(.+)$/))){wpTxtK=kv[1].trim();}
         else if((kv=sg.match(/^防具[：:]\s*(.+)$/))){arTxtK=kv[1].trim();}
         else if((kv=sg.match(/^技能[：:]\s*(.+)$/))){skTxtK=kv[1].trim();}
+        else if((kv=sg.match(/^(?:财富|钱袋|随身钱袋|携币)[：:]\s*(.+)$/))){wTxtK=kv[1].trim();}
         else if(/Lv\.?\s*\d+/i.test(sg)){
           var lvm=sg.match(/Lv\.?\s*\d+/i);
           if(!lv&&lvm)lv=lvm[0].replace(/\s+/g,'');
@@ -4401,6 +4673,11 @@ return '<span class="clickable" data-eld-trait="'+trK+'" data-eld-tctx="'+esc(lv
       if(arTxtK)gdH+='<div class="eld-m-box eld-m-abox"><span class="eld-k">防具：</span><span class="eld-m-av">'+esc(arTxtK)+'</span></div>';
       if(skTxtK)gdH+='<div class="eld-m-full eld-m-skbox"><span class="eld-k">技能：</span><span class="eld-vs eld-m-skv">'+esc(skTxtK)+'</span></div>';
       if(extSegs.length)gdH+='<div class="eld-m-full"><span class="eld-k">备注：</span><span style="color:#c7b88e;">'+esc(extSegs.join(' · '))+'</span></div>';
+      var kinLvN=(lv&&lv.match(/(\d+)/))?parseInt(lv.match(/(\d+)/)[1],10):1;
+      var kinW=_eldNpcWallet.get(nm,kinLvN,'亲眷 '+rel+' '+infoParts.join(' ')+' '+meta,wTxtK?'财富:'+wTxtK:'','');
+      if(!kinW.noWallet){
+        gdH+='<div class="eld-m-full eld-npc-wrow"><span class="eld-k">💰 钱袋：</span>'+_eldNpcWallet.fmtPillsHtml(kinW)+'<button type="button" class="eld-npc-wbtn" data-eld-allowance="'+esc(nm)+'" data-eld-arole="亲眷" data-eld-awtxt="'+esc(wTxtK)+'" data-eld-alv="'+kinLvN+'" data-eld-ainfo="'+esc('亲眷 '+rel+' '+infoParts.join(' '))+'">💸 赠予/零花</button></div>';
+      }
       var mCtxK=[lv,infoParts.join(' · ')].filter(Boolean).join(' · ');
       return '<details class="eld-m-card eld-kin-card'+(isYan?' is-yan':'')+'" data-kin-nm="'+esc(nm)+'" data-mpdone="1"'+(_openKin[nm]?' open':'')+'>'
         +'<summary class="eld-m-sum"><span>▸ '+(isYan?'🥀 ':'🌷 ')+nmSum+'</span>'+(rel?('<span class="eld-kin-rel">'+esc(rel)+'</span>'):'')+(lv?('<span class="eld-m-lv">'+esc(lv)+'</span>'):'')+'<span class="eld-pres-badge" data-pres="'+esc(presRaw)+'">'+esc(presRaw)+'</span></summary>'
@@ -4878,6 +5155,27 @@ if (/盟友|友善|亲密|同盟/.test(rt)) rb.style.cssText = 'font-size:9px;pa
 else if (/敌对|交战|死敌|警戒|敌视/.test(rt)) rb.style.cssText = 'font-size:9px;padding:0 5px;border-radius:2px;margin-left:3px;border:1px solid #9e3232;background:#291010;color:#ff9e9e;';
 else rb.style.cssText = 'font-size:9px;padding:0 5px;border-radius:2px;margin-left:3px;border:1px solid #7a6638;background:#211a0d;color:#f3d27a;';
 });
+bottomWrap.querySelectorAll('.eld-ac-nbr, .custom-eld-ac-nbr').forEach(function (nc) {
+try {
+var nSum = nc.querySelector('summary'), nBd = nc.querySelector('.eld-a-body, .custom-eld-a-body');
+if (!nSum || !nBd) return;
+var nNmEl = nSum.querySelector('span');
+var estNm = nNmEl ? (nNmEl.textContent || '').replace(/^🗺️\s*/, '').trim() : '';
+if (!estNm) return;
+var wSig = _eldNpcWallet.getSig();
+var nRawAttr = nc.getAttribute('data-nbrraw') || '';
+var sigKey = estNm + '|' + nRawAttr + '|' + wSig;
+if (nc.getAttribute('data-ntsig') === sigKey && nBd.querySelector('.eld-nbr-trow')) return;
+nc.setAttribute('data-ntsig', sigKey);
+var lordEl = nBd.querySelector('.eld-a-nm, .custom-eld-a-nm');
+var lordTxt = lordEl ? (lordEl.textContent || '').trim() : '';
+var probeTxt = nRawAttr || (nc.textContent || '');
+var tObj = _eldNpcWallet.getEstateTreasury(estNm, probeTxt, lordTxt);
+var tRow = nBd.querySelector('.eld-nbr-trow');
+if (!tRow) { tRow = doc.createElement('div'); tRow.className = 'eld-nbr-trow'; nBd.appendChild(tRow); }
+tRow.innerHTML = '<span style="color:#d4b878;font-weight:bold;">🏦 领地府库（吞并全额缴获）：</span>' + _eldNpcWallet.fmtPillsHtml(tObj);
+} catch (e) {}
+});
 bottomWrap.querySelectorAll('.eld-m-saddle, .custom-eld-m-saddle').forEach(function (sd) {
 if (sd.getAttribute('data-sdone')) return;
 sd.setAttribute('data-sdone', '1');
@@ -4893,7 +5191,7 @@ if (bd.getAttribute('data-pdone')) return;
 bd.setAttribute('data-pdone', '1');
 var rawFull = (bd.getAttribute('data-pres') || bd.textContent || '').trim();
 if (!rawFull || /^\$\d+$/.test(rawFull)) { bd.style.display = 'none'; return; }
-var presSeg = rawFull.split(/[|｜]/).map(function(x){return x.trim();}).filter(function(x){return x && !/^(?:马鞍|饰品|专长|资质|资质与专长|副职|灵体)[：:]/.test(x);})[0] || '';
+var presSeg = rawFull.split(/[|｜]/).map(function(x){return x.trim();}).filter(function(x){return x && !/^(?:马鞍|饰品|专长|资质|资质与专长|副职|灵体|财富|钱袋|随身钱袋|携币)[：:]/.test(x);})[0] || '';
 if (!presSeg) { bd.style.display = 'none'; return; }
 bd.style.cssText = 'display:inline-block;padding:0 4px;border-radius:2px;line-height:1.35;font-size:9px;margin-left:2px;';
 var _injM = rawFull.match(/重伤休养至(\d+月\d+日)/);
@@ -5004,7 +5302,9 @@ if (skv) {
     }
   }
 }
-if (mc.getAttribute('data-mdone')) return;
+var extWrap = qOne(mb, 'eld-m-extwrap');
+var extRaw = extRaw0;
+if (!mc.getAttribute('data-mdone')) {
 mc.setAttribute('data-mdone', '1');
 var wv = qOne(mb, 'eld-m-wv'), av = qOne(mb, 'eld-m-av');
 if (wv) {
@@ -5015,8 +5315,6 @@ if (av) {
 var at = (av.textContent || '').trim();
 if (at && !/^(无甲|粗布短衫|无)$/.test(at)) av.innerHTML = '<span class="eld-m-eqlink" data-eld-item="' + esc(at) + '" data-eld-ctx="' + esc(mCtx) + '" data-eld-cat="arm">' + esc(at) + ' <span class="eld-item-i">ⓘ</span></span>';
 }
-var extWrap = qOne(mb, 'eld-m-extwrap');
-var extRaw = extRaw0;
 if (extWrap) {
 var segs = (extRaw && !/^\$\d+$/.test(extRaw)) ? (function(s){var r=[],c='',d=0;for(var i=0;i<s.length;i++){var ch=s[i];if(ch==='（'||ch==='(')d++;else if((ch==='）'||ch===')')&&d>0)d--;if(d===0&&(ch==='|'||ch==='｜')){if(c.trim())r.push(c.trim());c='';continue;}c+=ch;}if(c.trim())r.push(c.trim());return r;})(extRaw) : [];
 var mSaddle = '', mAcc = '', mFeat = '', mCraft = '', mInj = '', mSpirit = '';
@@ -5052,6 +5350,48 @@ return '<span class="eld-craft-chip" data-eld-craft="' + esc(cp) + '" data-eld-v
 }
 exHtml += '<div class="eld-m-extrow"><span class="eld-k">✨ 灵体：</span>' + (mSpirit && mSpirit !== '无' ? '<span style="color:#e6e0ff;">' + esc(mSpirit) + '</span>' : '<span style="color:#8f846c;">无</span>') + '</div>';
 if (exHtml) { extWrap.innerHTML = exHtml; extWrap.style.display = 'block'; }
+}
+}
+if (!mc.classList.contains('eld-kin-card') && !mc.classList.contains('custom-eld-kin-card')) {
+try {
+  var _wSigM = _eldNpcWallet.getSig() + '@@' + extRaw;
+  if (mc.getAttribute('data-wlsig') !== _wSigM) {
+    mc.setAttribute('data-wlsig', _wSigM);
+    var _wNmE = mc.querySelector('.eld-m-nm, .custom-eld-m-nm');
+    var _wNm = (_wNmE ? _wNmE.textContent : '').trim();
+    var _wTopE = qOne(mb, 'eld-m-top');
+    var _wTopTxt = _wTopE ? _wTopE.textContent.trim() : '';
+    var _wLvM = (mCtx + ' ' + _wTopTxt).match(/Lv\.?\s*(\d+)/i);
+    var _wLv = _wLvM ? parseInt(_wLvM[1], 10) : 1;
+    var _wRowEl = mc.closest ? mc.closest('.eld-sp-rrow, .custom-eld-sp-rrow') : null;
+    var _wRowCls = _wRowEl ? (_wRowEl.className || '') : '';
+    var _wRowLblE = _wRowEl ? qOne(_wRowEl, 'eld-sp-lbl') : null;
+    var _wRowLbl = (_wRowLblE ? _wRowLblE.textContent : '').replace(/[：:\s]+$/g, '').trim();
+    var _isMountRow = /eld-sp-row-mount/.test(_wRowCls) || /坐骑|夜兽/.test(_wRowLbl);
+    var _isFriendlyRow = /eld-sp-row-(?:partner|ally|serv)/.test(_wRowCls) || /伴侣|队友|仆从|血仆/.test(_wRowLbl);
+    var _expWM = extRaw.match(/(?:^|[|｜])\s*(?:财富|钱袋|随身钱袋|携币)[：:]\s*([^|｜]+)/);
+    var _expWStr = _expWM ? _expWM[1].trim() : '';
+    var _wInfo = (_wRowLbl + ' ' + _wTopTxt + ' ' + mCtx + ' ' + extRaw).trim();
+    var _wObj = _eldNpcWallet.get(_wNm, _wLv, _isMountRow ? (_wTopTxt + ' ' + mCtx) : _wInfo, _expWStr ? ('财富:' + _expWStr) : '', '');
+    var _wHost = extWrap || qOne(mb, 'eld-m-gd');
+    if (_wHost) {
+      var _oldW = _wHost.querySelector('.eld-m-wrow');
+      if (_wObj.noWallet) {
+        if (_oldW) _oldW.remove();
+      } else {
+        if (!_oldW) {
+          _oldW = doc.createElement('div');
+          _oldW.className = 'eld-m-extrow eld-npc-wrow eld-m-wrow';
+          _wHost.appendChild(_oldW);
+        }
+        var _roleClean = _wRowLbl.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, '').trim() || '伙伴';
+        var _allowBtn = _isFriendlyRow ? ('<button type="button" class="eld-npc-wbtn" data-eld-allowance="' + esc(_wNm) + '" data-eld-arole="' + esc(_roleClean) + '" data-eld-awtxt="' + esc(_expWStr) + '" data-eld-alv="' + _wLv + '" data-eld-ainfo="' + esc(_wInfo) + '">💸 赠予/零花</button>') : '';
+        _oldW.innerHTML = '<span class="eld-k">💰 钱袋：</span>' + _eldNpcWallet.fmtPillsHtml(_wObj) + _allowBtn;
+        if (extWrap) extWrap.style.display = 'block';
+      }
+    }
+  }
+} catch (_we) {}
 }
 });
 }
@@ -5131,7 +5471,8 @@ if(_bLaw)_aGrid+='<div class="eld-m-full"><span class="eld-a-k">'+esc(_bLawL)+'�
 _bExt.forEach(function(x){var kv=x.match(/^([^：:]{1,10})[：:]([\s\S]+)$/);_aGrid+=kv?('<div class="eld-m-full"><span class="eld-a-k">'+esc(kv[1])+'：</span><span class="eld-a-v">'+esc(kv[2].trim())+'</span></div>'):('<div class="eld-m-full">'+esc(x)+'</div>');});
 out.push('<details class="eld-a-card '+cls+'"><summary class="eld-a-sum"><span>'+ic+' '+esc(nm)+'</span><span class="eld-a-sub">['+esc(ps[0])+']</span></summary><div class="eld-a-body"><div class="eld-a-top"><div><strong class="eld-a-nm">'+esc(nm)+'</strong> <span class="eld-a-k">· '+esc(ps[0])+' · '+esc(ps[1])+'</span></div>'+(_revVal?'<span class="eld-a-rev">'+revIc+' '+esc(_revVal)+'</span>':'')+'</div><div class="eld-a-bar"><span class="eld-a-bl">'+mL+'</span><div class="eld-a-bt"><div class="eld-a-bf" style="width:'+_eldPctS(morP[0],morP[1])+';"></div></div><span class="eld-a-bn">'+morP[0]+'/'+morP[1]+'</span></div>'+_proHtml+'<div class="eld-a-gd">'+_aGrid+'</div></div></details>');
 }else if(kind==='nbr'&&ps.length>=6){
-out.push('<details class="eld-a-card eld-ac-nbr"><summary class="eld-a-sum"><span>🗺️ '+esc(nm)+'</span><span class="eld-a-sub">['+esc(ps[0])+']</span><span class="eld-nbr-rel">'+esc(ps[2].replace(/^关系[：:]/,''))+'</span></summary><div class="eld-a-body"><div class="eld-nbr-sec"><div class="eld-nbr-sh">👑 邻主档案</div><div><strong class="eld-a-nm">'+esc(ps[1].replace(/^领主[：:]/,''))+'</strong></div><div class="eld-a-v">'+esc(ps[2])+'</div></div><div class="eld-nbr-sec"><div class="eld-nbr-sh">🏰 领地概况（'+esc(nm)+' · '+esc(ps[0])+'）</div><div class="eld-a-gd"><div class="eld-a-box">'+esc(ps[3])+'</div><div class="eld-a-box">'+esc(ps[4])+'</div><div class="eld-m-full">'+esc(ps[5])+'</div></div></div></div></details>');
+var _nExt=ps.slice(6).filter(function(x){return x&&!/^(?:府库|国库|财库|库藏|财富)[：:]/.test(x);});
+out.push('<details class="eld-a-card eld-ac-nbr" data-nbrraw="'+esc(it)+'"><summary class="eld-a-sum"><span>🗺️ '+esc(nm)+'</span><span class="eld-a-sub">['+esc(ps[0])+']</span><span class="eld-nbr-rel">'+esc(ps[2].replace(/^关系[：:]/,''))+'</span></summary><div class="eld-a-body"><div class="eld-nbr-sec"><div class="eld-nbr-sh">👑 邻主档案</div><div><strong class="eld-a-nm">'+esc(ps[1].replace(/^领主[：:]/,''))+'</strong></div><div class="eld-a-v">'+esc(ps[2])+'</div></div><div class="eld-nbr-sec"><div class="eld-nbr-sh">🏰 领地概况（'+esc(nm)+' · '+esc(ps[0])+'）</div><div class="eld-a-gd"><div class="eld-a-box">'+esc(ps[3])+'</div><div class="eld-a-box">'+esc(ps[4])+'</div><div class="eld-m-full">'+esc(ps[5])+(_nExt.length?(' · '+esc(_nExt.join(' · '))):'')+'</div></div></div></div></details>');
 }else if(kind==='qst'&&ps.length>=5){
 out.push('<details class="eld-q-card"><summary class="eld-q-sum"><span>📜 '+esc(nm)+'</span><span class="eld-q-prg">'+esc(ps[0].replace(/^进度[：:]/,''))+'</span><span class="eld-q-ddl">⏳ '+esc(ps[4].replace(/^期限[：:]/,''))+'</span></summary><div class="eld-q-body"><div>'+esc(ps[2])+' ｜ '+esc(ps[1])+'</div><div>'+esc(ps[3])+'</div><div>'+esc(ps[4])+'</div></div></details>');
 }else{out.push(esc(it));}
@@ -6989,22 +7330,119 @@ function _eldOpenNpcMiniCard(nm,infoTxt){
     var th=_ELD_FAC_THEME[fac]||_ELD_FAC_THEME.n;
     var urls=_eldGetPortraitUrls(nm);
     var u0=urls[0]||'',fb=esc(urls.slice(1).join('|'));
+    var lvM=String(infoTxt||'').match(/Lv\.?\s*(\d+)/i);
+    var lvN=lvM?parseInt(lvM[1],10):1;
+    var wObj=_eldNpcWallet.get(nm,lvN,infoTxt||'',infoTxt||'',fac);
+    var wTxt=_eldNpcWallet.fmtText(wObj);
+    var hasThief=false;
+    try{
+      var _stP=(typeof getLatestStat==='function')?getLatestStat():null;
+      var _pProbe=String((_stP&&_stP.职业)||'')+' '+((_stP&&Array.isArray(_stP.专长))?_stP.专长.join(' '):String((_stP&&_stP.专长)||''))+' '+((_stP&&Array.isArray(_stP.技能))?_stP.技能.join(' '):String((_stP&&_stP.技能)||''));
+      hasThief=/三只手|妙手空空|探囊|刺客|盗贼|暗影潜行|影幕隐匿/.test(_pProbe);
+    }catch(_e){}
+    var wBoxH=wObj.noWallet
+      ?('<div class="eld-nc-wbox"><span style="color:#998d75;">🐾 野生/非持币生物，无随身钱袋</span></div>')
+      :('<div class="eld-nc-wbox"><span style="color:#c8b88a;font-weight:bold;">💰 随身钱袋：</span>'+_eldNpcWallet.fmtPillsHtml(wObj)+'</div>');
+    var stealStyle=hasThief
+      ?'cursor:pointer;padding:4px 9px;border-radius:4px;border:1px solid #d49bff;background:linear-gradient(90deg,#2d183d,#1e122b);color:#f0d8ff;font-size:11px;font-weight:bold;'
+      :'cursor:pointer;padding:4px 9px;border-radius:4px;border:1px solid #8a6aa8;background:#1f1629;color:#dec4f5;font-size:11px;';
     var m=doc.createElement('div');m.id='eld-det-modal';
     m.style.cssText='position:fixed;inset:0;z-index:2147483100;background:rgba(6,5,3,.78);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;';
-    m.innerHTML='<div style="width:min(360px,94vw);background:#15110b;border:1.5px solid '+th.ac+';border-radius:8px;padding:12px;color:#eadcc0;font-family:Georgia,serif;box-shadow:0 8px 28px rgba(0,0,0,.78);">'
+    m.innerHTML='<div style="width:min(380px,94vw);background:#15110b;border:1.5px solid '+th.ac+';border-radius:8px;padding:12px;color:#eadcc0;font-family:Georgia,serif;box-shadow:0 8px 28px rgba(0,0,0,.78);">'
     +'<div style="display:flex;gap:10px;align-items:flex-start;">'
     +(u0?('<div data-npc-zoom="1" style="flex:0 0 74px;width:74px;height:108px;border-radius:5px;overflow:hidden;border:1px solid '+th.ac+';cursor:pointer;background:#0a0806;"><img referrerpolicy="no-referrer" src="'+esc(u0)+'" data-fb="'+fb+'" style="width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;" onerror="var fb=(this.getAttribute(\'data-fb\')||\'\').split(\'|\').filter(Boolean);if(fb.length)this.src=fb.shift();else this.parentNode.style.display=\'none\';"></div>'):'')
     +'<div style="flex:1;min-width:0;"><div class="dm-tt" style="font-size:14px;font-weight:bold;color:'+th.ac+';margin-bottom:3px;">'+th.ic+' '+esc(nm)+' <span style="font-size:10px;font-weight:normal;padding:1px 5px;border-radius:8px;border:1px solid '+th.bd+';color:'+th.fg+';">'+th.lbl+'</span></div>'
-    +'<div class="dm-bd" style="font-size:11px;line-height:1.55;color:#d8c8a2;word-break:break-word;">'+esc(infoTxt||'当前在场人物（点击下方按钮可直接赏高清立绘或向其搭话）')+'</div></div></div>'
+    +'<div class="dm-bd" style="font-size:11px;line-height:1.55;color:#d8c8a2;word-break:break-word;">'+esc(infoTxt||'当前在场人物（点击下方按钮可直接赏高清立绘、搭话或进行盗贼/劫财交互）')+'</div></div></div>'
+    +wBoxH
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end;">'
-    +(u0?'<button type="button" data-nc-act="zoom" style="cursor:pointer;padding:4px 10px;border-radius:4px;border:1px solid '+th.ac+';background:#261d0f;color:#ffe699;font-size:11px;">🖼️ 赏大图/切画风</button>':'')
-    +'<button type="button" data-nc-act="talk" style="cursor:pointer;padding:4px 10px;border-radius:4px;border:1px solid #72a4cc;background:#112030;color:#d6ecff;font-size:11px;">💬 向其搭话</button>'
-    +'<button type="button" data-nc-act="close" style="cursor:pointer;padding:4px 10px;border-radius:4px;border:1px solid #59492c;background:#1a150d;color:#c9b98f;font-size:11px;">关闭</button></div></div>';
+    +(u0?'<button type="button" data-nc-act="zoom" style="cursor:pointer;padding:4px 9px;border-radius:4px;border:1px solid '+th.ac+';background:#261d0f;color:#ffe699;font-size:11px;">🖼️ 赏大图/切画风</button>':'')
+    +'<button type="button" data-nc-act="talk" style="cursor:pointer;padding:4px 9px;border-radius:4px;border:1px solid #72a4cc;background:#112030;color:#d6ecff;font-size:11px;">💬 向其搭话</button>'
+    +(!wObj.noWallet?'<button type="button" data-nc-act="pickpocket" style="'+stealStyle+'" title="暗中潜近扒窃其随身钱袋（三只手/刺客/妙手空空享高额成功率加成）">🤏 暗中探囊'+(hasThief?'✦':'')+'</button>':'')
+    +(!wObj.noWallet?'<button type="button" data-nc-act="rob" style="cursor:pointer;padding:4px 9px;border-radius:4px;border:1px solid #d96b6b;background:#301414;color:#ffd0d0;font-size:11px;" title="正面威逼劫财或强行开战（战败/活捉将全额缴获其随身钱袋）">🗡️ 拦路劫财</button>':'')
+    +'<button type="button" data-nc-act="close" style="cursor:pointer;padding:4px 9px;border-radius:4px;border:1px solid #59492c;background:#1a150d;color:#c9b98f;font-size:11px;">关闭</button></div></div>';
     m.onclick=function(ev){
       if(ev.target===m){m.remove();return;}
       if(ev.target.closest('[data-npc-zoom]')||ev.target.closest('[data-nc-act="zoom"]')){m.remove();if(u0)topWin.__eldOpenPortraitLightbox(nm,fac,u0,urls.slice(1).join('|'));return;}
       if(ev.target.closest('[data-nc-act="talk"]')){m.remove();fillBox('我走近'+nm+'，微笑着主动搭话问道：“',false);return;}
+      if(ev.target.closest('[data-nc-act="pickpocket"]')){
+        m.remove();
+        var ppTxt='【暗中探囊·扒窃】我借着人群与阴影掩护悄然贴近【'+nm+'】，指尖探向其随身钱袋（当前估算携币：'+wTxt+'）'+(hasThief?'（我具备刺客/盗贼探囊专精与手法加成）':'')+'，试图在不惊动对方的情况下顺走部分钱币。\n（请按双方等级、警觉度与隐匿/三只手资质判定得手或失手：若得手请按对应币种同步增加 /财富 并更新对方钱袋；若被当场察觉则触发质问、报官或输出 [BattleStart] 开战）';
+        fillBox(ppTxt,false);
+        if(topWin.__eldSfx)topWin.__eldSfx.play('click');
+        return;
+      }
+      if(ev.target.closest('[data-nc-act="rob"]')){
+        m.remove();
+        var rbTxt='【拦路劫财】我冷声拦住【'+nm+'】的去路，手按武器示意其乖乖交出随身钱袋与财物（当前估算携币：'+wTxt+'）。\n（若对方慑于威势屈服交财，请按对应币种同步增加 /财富 并记下声望/通缉后果；若对方拔械反抗，请直接输出 [BattleStart]（可在敌方条目附带 |财富:'+wTxt+'），战斗胜利或活捉将全额缴获其随身钱袋！）';
+        fillBox(rbTxt,false);
+        if(topWin.__eldSfx)topWin.__eldSfx.play('click');
+        return;
+      }
       if(ev.target.closest('[data-nc-act="close"]')){m.remove();}
+    };
+    doc.body.appendChild(m);
+  }catch(e){}
+}
+function _eldOpenAllowanceModal(nm,roleLbl,expWStr,lvN,infoTxt){
+  try{
+    var old=doc.getElementById('eld-det-modal');if(old)old.remove();
+    var wObj=_eldNpcWallet.get(nm,lvN||1,infoTxt||'',expWStr?('财富:'+expWStr):'','');
+    var mode='give',coin='g',amt=5;
+    var m=doc.createElement('div');m.id='eld-det-modal';
+    m.style.cssText='position:fixed;inset:0;z-index:2147483100;background:rgba(6,5,3,.78);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;';
+    function renderM(){
+      var cLbl={g:'金币',s:'银币',sh:'圣辉币',r:'赤币'}[coin];
+      var mGive=mode==='give';
+      m.innerHTML='<div style="width:min(380px,94vw);background:#15110b;border:1.5px solid #c9a24a;border-radius:8px;padding:13px 14px;color:#eadcc0;font-family:Georgia,serif;box-shadow:0 8px 28px rgba(0,0,0,.8);">'
+      +'<div style="font-size:13.5px;font-weight:bold;color:#ffe699;margin-bottom:4px;">💸 '+esc(nm)+'（'+esc(roleLbl||'伙伴')+'）· 零花钱与共同开销</div>'
+      +'<div class="eld-nc-wbox" style="margin-top:4px;"><span style="color:#c8b88a;">当前随身钱袋：</span>'+_eldNpcWallet.fmtPillsHtml(wObj)+'</div>'
+      +'<div style="display:flex;gap:5px;margin-top:9px;">'
+      +'<button type="button" data-al-mode="give" style="flex:1;cursor:pointer;padding:5px 6px;border-radius:4px;font-size:11px;border:1px solid '+(mGive?'#7be094':'#4a3d26')+';background:'+(mGive?'#1a3b24':'#1c170f')+';color:'+(mGive?'#d8ffe4':'#b8a77e')+';font-weight:'+(mGive?'bold':'normal')+';">💸 赠予零花钱</button>'
+      +'<button type="button" data-al-mode="share" style="flex:1;cursor:pointer;padding:5px 6px;border-radius:4px;font-size:11px;border:1px solid '+(!mGive?'#72b5e8':'#4a3d26')+';background:'+(!mGive?'#142b3d':'#1c170f')+';color:'+(!mGive?'#d8f0ff':'#b8a77e')+';font-weight:'+(!mGive?'bold':'normal')+';">🤝 共同开销/向其借用</button>'
+      +'</div>'
+      +'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;">'
+      +[['g','🪙 金币'],['s','🥈 银币'],['sh','✝️ 圣辉币'],['r','🔥 赤币']].map(function(x){
+        var act=coin===x[0];
+        return '<button type="button" data-al-coin="'+x[0]+'" style="cursor:pointer;padding:3px 8px;border-radius:3px;font-size:10.5px;border:1px solid '+(act?'#e8c468':'#4a3d26')+';background:'+(act?'#362a12':'#1b160e')+';color:'+(act?'#fff0bd':'#c4b48c')+';">'+x[1]+'</button>';
+      }).join('')
+      +'</div>'
+      +'<div style="display:flex;gap:5px;align-items:center;margin-top:8px;flex-wrap:wrap;">'
+      +'<span style="font-size:11px;color:#c8b88a;">数额：</span>'
+      +[1,5,10,50].map(function(n){
+        return '<button type="button" data-al-amt="'+n+'" style="cursor:pointer;padding:2px 7px;border-radius:3px;font-size:10.5px;border:1px solid '+(amt===n?'#e8c468':'#4a3d26')+';background:'+(amt===n?'#332610':'#1b160e')+';color:#f5e4b8;">'+n+'</button>';
+      }).join('')
+      +'<input id="eld-al-num" type="number" min="1" max="99999" value="'+amt+'" style="width:68px;padding:3px 6px;border-radius:3px;border:1px solid #6b5630;background:#0f0c08;color:#fff2cc;font-size:11px;">'
+      +'<span style="font-size:11px;color:#ffe699;">'+cLbl+'</span></div>'
+      +'<div style="margin-top:8px;"><input id="eld-al-note" type="text" placeholder="备注用途（可选，如：买甜点新衣 / 旅途补给 / 修缮装备）" style="width:100%;box-sizing:border-box;padding:5px 7px;border-radius:4px;border:1px solid #59492c;background:#0f0c08;color:#f0e2c2;font-size:11px;"></div>'
+      +'<div style="display:flex;gap:6px;justify-content:flex-end;margin-top:10px;">'
+      +'<button type="button" data-al-ok="1" style="cursor:pointer;padding:5px 11px;border-radius:4px;border:1px solid #7be094;background:#1b3b24;color:#d6ffe0;font-size:11px;font-weight:bold;">📋 确认并填入输入框</button>'
+      +'<button type="button" data-al-close="1" style="cursor:pointer;padding:5px 10px;border-radius:4px;border:1px solid #59492c;background:#1a150d;color:#c9b98f;font-size:11px;">取消</button>'
+      +'</div></div>';
+    }
+    renderM();
+    m.onclick=function(ev){
+      if(ev.target===m||ev.target.closest('[data-al-close]')){m.remove();return;}
+      var mb=ev.target.closest('[data-al-mode]');if(mb){mode=mb.getAttribute('data-al-mode');renderM();return;}
+      var cb=ev.target.closest('[data-al-coin]');if(cb){coin=cb.getAttribute('data-al-coin');renderM();return;}
+      var ab=ev.target.closest('[data-al-amt]');if(ab){amt=Math.max(1,parseInt(ab.getAttribute('data-al-amt'),10)||1);renderM();return;}
+      if(ev.target.closest('[data-al-ok]')){
+        var numEl=m.querySelector('#eld-al-num'),noteEl=m.querySelector('#eld-al-note');
+        var v=Math.max(1,parseInt(numEl&&numEl.value,10)||amt||1);
+        var note=String(noteEl&&noteEl.value||'').trim();
+        var cLbl={g:'金币',s:'银币',sh:'圣辉币',r:'赤币'}[coin];
+        var dObj={g:0,s:0,sh:0,r:0};dObj[coin]=v;
+        var promptTxt='';
+        if(mode==='give'){
+          _eldNpcWallet.add(nm,dObj,wObj);
+          promptTxt='【赠予零花钱】我取出 '+v+' '+cLbl+'递给【'+nm+'】'+(note?('，笑道：“拿去'+note+'吧。”'):'，笑着让对方留作零花与日常添置。')+'\n（请严格同步更新 /财富 扣除 '+v+' '+cLbl+'，按剧情提升【'+nm+'】好感/依赖，并同步其随身钱袋）';
+        }else{
+          _eldNpcWallet.spend(nm,dObj,wObj);
+          promptTxt='【共同开销 / 向伙伴暂借】我和【'+nm+'】商量着从对方随身钱袋（现携 '+_eldNpcWallet.fmtText(wObj)+'）中取用 '+v+' '+cLbl+(note?('用于'+note):'分摊本次旅途开销')+'。\n（请按剧情与好感度判断对方反应；若同意请按对应币种同步增加 /财富 +'+v+' '+cLbl+' 并扣减其随身钱袋）';
+        }
+        m.remove();
+        fillBox(promptTxt,false);
+        if(topWin.__eldSfx)topWin.__eldSfx.play('coin');
+      }
     };
     doc.body.appendChild(m);
   }catch(e){}
@@ -7509,6 +7947,9 @@ var spPortB=ev.target&&ev.target.closest&&ev.target.closest('[data-sp-portrait]'
 if(spPortB){ev.preventDefault();ev.stopPropagation();if(topWin.__eldSfx)topWin.__eldSfx.play('click');_eldOpenStatusPortraitPop(spPortB.getAttribute('data-sp-portrait')||'',spPortB.getAttribute('data-sp-pdisp')||spPortB.textContent||'',spPortB.getAttribute('data-sp-pinfo')||'');return;}
 var scCardB=ev.target&&ev.target.closest&&ev.target.closest('[data-sc-npc]');
 if(scCardB){ev.preventDefault();ev.stopPropagation();_eldOpenNpcMiniCard(scCardB.getAttribute('data-sc-npc')||'',scCardB.getAttribute('data-sc-info')||'');return;}
+var alwB=((ev.target&&ev.target.nodeType===3)?ev.target.parentElement:ev.target);
+alwB=alwB&&alwB.closest&&alwB.closest('[data-eld-allowance]');
+if(alwB){ev.preventDefault();ev.stopPropagation();if(topWin.__eldSfx)topWin.__eldSfx.play('click');_eldOpenAllowanceModal(alwB.getAttribute('data-eld-allowance')||'',alwB.getAttribute('data-eld-arole')||'伙伴',alwB.getAttribute('data-eld-awtxt')||'',parseInt(alwB.getAttribute('data-eld-alv')||'1',10)||1,alwB.getAttribute('data-eld-ainfo')||'');return;}
 var pdAckB=ev.target&&ev.target.closest&&ev.target.closest('[data-payday-ack]');
 if(pdAckB){ev.preventDefault();ev.stopPropagation();try{var _cxA=topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext();var _ak='eld_payday_ack_'+String((_cxA&&_cxA.chatId)||'def');var _av=pdAckB.getAttribute('data-payday-ack')||'';if(_av){_eldLsSet(_ak,_av);if(topWin.__eldWeekLock)topWin.__eldWeekLock.markClaimed(_av,'allPayday','all');}if(topWin.__eldSfx)topWin.__eldSfx.play('click');scanStatus();}catch(e){}return;}
 var pdUndoB=ev.target&&ev.target.closest&&ev.target.closest('[data-payday-undo]');
@@ -7847,7 +8288,7 @@ try{if(typeof topWin.__eldEnsureChatObs==='function')topWin.__eldEnsureChatObs()
 _eldScheduleBurst([80,350,950,2000,3600]);
 };
 topWin.__eldCoreOnEv=onEv;
-topWin.__eldCoreHookVer=117;topWin.__eldCoreHooked=true;
+topWin.__eldCoreHookVer=118;topWin.__eldCoreHooked=true;
 if(cx&&cx.eventSource&&typeof cx.eventSource.on==='function'){
 if(typeof topWin.__eldCoreEvDispatch!=='function'||topWin.__eldCoreEvDispatch.__eldTopRealm!==1){
   var _oldDisp=topWin.__eldCoreEvDispatch;
@@ -8068,7 +8509,7 @@ if(needNow)scanAll();
 
 /* === V6.7.2 离线版低频只读新版探测（每周至多1次，热更底包模式下自动跳过） === */
 (function(){
-  var CUR_VER=((topWin.__eldHotUpdateState&&topWin.__eldHotUpdateState.manifest&&topWin.__eldHotUpdateState.manifest.version)||(topWin.__eldHotManifest&&topWin.__eldHotManifest.version)||(topWin.__eldManifest&&topWin.__eldManifest.version)||'8.4.52');
+  var CUR_VER=((topWin.__eldHotUpdateState&&topWin.__eldHotUpdateState.manifest&&topWin.__eldHotUpdateState.manifest.version)||(topWin.__eldHotManifest&&topWin.__eldHotManifest.version)||(topWin.__eldManifest&&topWin.__eldManifest.version)||'8.5.0');
   function cmpV(a,b){
     var pa=String(a||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
     var pb=String(b||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
@@ -8116,21 +8557,21 @@ if(needNow)scanAll();
   ];
   var _mem=topWin.__eldHotMem||(topWin.__eldHotMem={});
   var _origGet=topWin.__eldGetModule;
-  var DEF_MOD_VER={core:'8.4.52',st:'8.4.52',hb:'8.4.52',bt:'8.4.52',cc:'8.4.52',cc_css:'8.4.52'};
+  var DEF_MOD_VER={core:'8.5.0',st:'8.5.0',hb:'8.5.0',bt:'8.5.0',cc:'8.5.0',cc_css:'8.5.0'};
   function getMf(){
     var st=topWin.__eldHotUpdateState;
     return (st&&st.manifest)||topWin.__eldHotManifest||topWin.__eldManifest||null;
   }
   function getTag(){
     var mf=getMf(),st=topWin.__eldHotUpdateState;
-    return String((mf&&mf.tag)||(st&&st.latestTag)||'v8.4.52');
+    return String((mf&&mf.tag)||(st&&st.latestTag)||'v8.5.0');
   }
   function getExpectVer(k){
     var mf=getMf();
     var mv=(mf&&mf.modules&&mf.modules[k]&&mf.modules[k].ver)||'';
     if(mv)return String(mv);
     if(DEF_MOD_VER[k])return DEF_MOD_VER[k];
-    return String((mf&&mf.version)||'8.4.52');
+    return String((mf&&mf.version)||'8.5.0');
   }
   function parseModVer(s){
     if(typeof s!=='string'||s.length<100)return '';
@@ -8151,7 +8592,7 @@ if(needNow)scanAll();
     try{
       var chat=doc.getElementById('chat');if(!chat)return;
       var mf=getMf();
-      var ver=String((mf&&mf.version)||'8.4.52');
+      var ver=String((mf&&mf.version)||'8.5.0');
       var locN=(mf&&mf.runtime&&mf.runtime.total_location_images)||509;
       var wbN=(mf&&mf.runtime&&mf.runtime.worldbook_entries)||676;
       var isOff=false;

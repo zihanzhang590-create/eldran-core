@@ -2,16 +2,16 @@
   "schema_version": 1,
   "project": "红玫瑰与白荆棘",
   "repo": "zihanzhang590-create/eldran-core",
-  "version": "8.4.52",
-  "tag": "v8.4.52",
-  "updated_at": "2027-01-01",
+  "version": "8.5.0",
+  "tag": "v8.5.0",
+  "updated_at": "2027-01-02",
   "min_shell_ver": 67,
   "runtime": {
-    "core_ver": 113,
-    "data_v": "8430",
+    "core_ver": 118,
+    "data_v": "8500",
     "prose_v": "8100",
-    "battle_ver": "3.26.2",
-    "worldbook_name": "艾尔德兰_世界书_V8.4.3",
+    "battle_ver": "3.27.0",
+    "worldbook_name": "艾尔德兰_世界书_V8.5.0",
     "worldbook_entries": 676,
     "worldbook_max_uid": 675,
     "total_location_images": 509,
@@ -39,60 +39,60 @@
   "modules": {
     "core": {
       "file": "core.js",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": true,
-      "size": 1212812,
-      "sha256": "eed4435efd342da15f9a2710e4f82cd46177e9f0a53647ee23fd29e9960d337b",
-      "bytes": 750945
+      "size": 765400,
+      "sha256": "2834a5dd7432cdd3fe0a6670bea306f914d8d422eebffe7e4645805a4941e5e6",
+      "bytes": 791308
     },
     "hb": {
       "file": "hb.js",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": true,
-      "size": 301236,
-      "sha256": "09e7a0fa7ecc64f7513c215773f42a6a65c2dc0a95c038ecbd5ae5a92e918b9a",
-      "bytes": 304410
+      "size": 307078,
+      "sha256": "8b79cceb6f8b2cd7c0d0e9e4da75511527ee5e7993b26ebd279c73f16a1961a5",
+      "bytes": 309002
     },
     "st": {
       "file": "st.js",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": true,
-      "size": 592566,
-      "sha256": "01e05ad03e0073fdaa63dce7e2cf3a317de7ac9ea96f8b836cd32e24923b9637",
-      "bytes": 592567
+      "size": 594225,
+      "sha256": "b895f7c4dbc4d43d7c42b9b6996235020814893f38609c0482ee7add1c2f4935",
+      "bytes": 653645
     },
     "bt": {
       "file": "bt.js",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": true,
-      "size": 423686,
-      "sha256": "23c594ff248e41a88a7b1111e513e22dc5c2895627adb7da1f7fe35de2078a86",
-      "bytes": 423812
+      "size": 431923,
+      "sha256": "18f2b166154c4492c93b8fa1c8974c4507e800a9d3df68d62e766ca5be357400",
+      "bytes": 431923
     },
     "cc": {
       "file": "cc.js",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": true,
       "size": 419696,
-      "sha256": "a117f0427714b2ce4520e36bdf6c775f3e41996e576044eae14538d0b2a85285",
-      "bytes": 419698
+      "sha256": "9258d4b44efe9eb58f8c5b8aa901069df4cd197326c7b01ff7a86ef8154eae67",
+      "bytes": 419696
     },
     "cc_css": {
       "file": "cc.css",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": true,
       "size": 22649,
-      "sha256": "5ac3bcdced9739864eb72f63b3e6170c90f65d8a6bb45044eec4c4235b2fcbd4",
-      "bytes": 22650
+      "sha256": "3bf544cb5f2aa220f976b4727f9bb7f004af44b86f3136a9107a7a38a5ebc340",
+      "bytes": 22649
     },
     "worldbook": {
       "file": "worldbook.json",
-      "ver": "8.4.52",
+      "ver": "8.5.0",
       "auto_update": false,
       "prompt_user": true,
-      "size": 2578789,
-      "sha256": "466fca20d5a944f3385cb4b7fd6978b11646d5858e719b2bad9fed7adb7e5d22",
-      "bytes": 2578923
+      "size": 2579301,
+      "sha256": "914c301028703ba5145202911f7d1e91252eca28a5ece022a85d550f8db8f67e",
+      "bytes": 2579467
     }
   },
   "asset_repos": {
@@ -180,6 +180,7 @@
     }
   },
   "changelog": [
+    "V8.5.0：全 NPC 四币钱袋（金/银/圣辉币/赤币）＋独立门店重做（供货渠道解锁指引、货架存货%随天数自动消耗、定制单接单/三轨交付/填入才上锁、口碑与声望驱动招聘、10处精确单城与舆图🏪直达）＋亲眷全系统委任读取＋老板/领主在场限制与一键返程＋邻领四币府库与征伐吞并全额缴获＋战斗 V3.27.0 战利品全额继承/实时窃取与 75% 闪避硬上限＋修复状态栏精简/全览切换。",
     "V8.4.52：core.js 升级纯 ASCII 自解压封装（体积骤降 38%、localStorage 占用省 66%），根治满配额手机端热更刷新死循环并自动释放缓存空间。",
     "V8.4.51：亲眷栏升级为可折叠美化卡（含依赖/好感双条、立绘弹窗与在场徽标），入亲眷自动从「在场」去重（同步世界书 UID 5），手札更名为「版本新志」。",
     "V8.4.5：细化技能 MP 倍率至 11 档阶梯（18MP ×2.25 / 24MP ×2.55 / 32MP ×3.15 / 62MP奥义 ×4.05），并双端同步重刃破甲（崩山砸/断岳/破空/裂空）50% 穿甲特性。",
@@ -199,9 +200,9 @@
     "💖 根治正文 NPC 立绘好感度与 MVU 状态栏不同步（core.js ver 108）：扩展好感检索覆盖全部 8 栏（伴侣/队友/灵体/亲眷/仆从/奴隶/坐骑/在场人物），补全 __eldAcq 同步过滤，并新增 _eldSyncVnFavorBadges() 在每次 MVU 刷新时实时同步已渲染正文立绘好感徽章（彻底根治灵体玛尔菲等角色停留在旧好感问题）。"
   ],
   "released_at": "2027-01-01",
-  "release_notes": "V8.4.52：core.js 升级为纯 ASCII 自解压封装（由 1.22 MB 瘦身至 750 KB 纯 ASCII），彻底解决手机端 localStorage 配额不足导致热更刷新死循环、版本停留在旧版的问题。",
+  "release_notes": "V8.5.0：全 NPC 四币随身钱袋与 7 日防刷；独立门店环环相扣重做（渠道解锁与去哪找谁指引、每日存货%衰减与真实补货、定制单接单/三轨验证/预览不误锁、口碑声望招聘系统、口碑明细、10城精准定位与舆图🏪坐标直达）；亲眷全局接入政务/门店/工坊/驿鸽；老板不在店暂停营业与领主不在领地仅放行领钱/周结/外交；邻领四币府库与征伐吞并全额缴获；战斗 V3.27.0 全额继承/盗窃带出/75% 闪避硬上限；彻底修复状态栏精简/全览切换。",
   "released": "2027-01-01",
-  "core_ver": 117,
-  "data_v": "8452",
-  "battle_ver": "3.26.3"
+  "core_ver": 118,
+  "data_v": "8500",
+  "battle_ver": "3.27.0"
 }

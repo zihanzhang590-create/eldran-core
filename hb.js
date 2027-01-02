@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.52 */
+/* @eld-ver:8.5.0 */
 var MAP_ELDRAN_V7_COMMIT = '106f4692afea8549213c83d9000cbbe606e207b2';
 var MAP_MIRRORS = [
 'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@' + MAP_ELDRAN_V7_COMMIT + '/maps/eldran_world_map_v7.webp',
@@ -914,6 +914,7 @@ var HB_TABS = [
 {
 k: 'map', t: '📜 版本新志',
 html:
+'<div class="hb-sec"><div class="hb-h">V8.5.0 全 NPC 四币钱袋 · 独立门店系统重做 · 亲眷委任与在场限制 · 邻领府库与 75% 闪避硬上限（核心 ver 118 · 战斗 V3.27.0）</div><div class="hb-li">• <b>🏪 独立门店环环相扣重做 & 🗺️ 舆图门店定位</b>：供货渠道改为<b>真实解锁制</b>（仅本地散批初始开放，商行直供/跨区调货/自家手作未解锁带 🔒 并附去哪找谁指引与一键签约/跳转）；实装<b>货架存货% 随游戏天数自动衰减</b>，断货/低库存直接拉低周利且补货真实补满；本周大客户定制单改为<b>接单 ➔ 三轨验证交付 ➔ 填入/发送后才正式上锁</b>（预览直接关闭绝不误锁）；新增<b>📣 发布招聘启事</b>（按店铺口碑与老板声望吸引 1–4 位具名应聘者登门）、<b>ⓘ 口碑增减明细</b>、<b>10 处精确单城坐标</b>（告别「A/B」模糊选址），舆图同步显示 <b>🏪 门店图标</b> 并支持「🧭 一键导航回门店」与舆图直开门店。</div><div class="hb-li">• <b>🏠 亲眷全局委任读取 & 📍 老板/领主在场限制</b>：所有 <b>亲眷</b> NPC 现已完整接入门店店长、领地留守人事（大账房/总管家/守备教头）、工坊赠礼/修缮、驿鸽来信与手账羁绊墙；老板设「亲自看店」但本人不在门店所在城时自动暂停营业（周营收 0 金、禁用开门营业，可一键导航回店或委任/招聘店长代管）；领主不在名下领地时，<b>领钱/周结/查账/公仓变现/邻领外交仍可远程办理</b>，但<b>颁布/废除法律、扩建升阶、金库与私仓实物存取、征兵</b>须一键返领亲办。</div><div class="hb-li">• <b>💰 全 NPC 四币钱袋（金/银/圣辉币/赤币） & 🏦 邻领府库全额吞并</b>：所有具名与非野生 NPC 自动配置四币钱袋，伴侣/队友/仆从/奴隶/坐骑/亲眷折叠卡与在场 <code>🪪</code> 名片实时可查；在场名片内置 <b>🤏 暗中探囊（扒窃）</b> 与 <b>🗡️ 拦路劫财</b>，友好栏新增 <b>💸 赠予/零花</b>；状态栏与外交面板同步展示邻领四币府库，<b>⚔️ 征伐吞并</b> 100% 全额缴获。</div><div class="hb-li">• <b>⚔️ 战斗全额缴获 + 实时盗窃带出 + 75% 闪避硬上限（V3.27.0）</b>：敌方战败 100% 继承四币钱袋（7 游戏日防刷），战中妙手空空/三只手实时扣减敌袋且逃跑也可带走；修复 <code>命运双骰</code> 叠闪避破上限漏洞，<b>全战斗总闪避率硬封顶 75%</b>。</div><div class="hb-li">• <b>⚡ 状态栏「精简 / 全览」切换彻底修复</b>：修复酒馆 <code>.custom-eld-*</code> 前缀隔离导致切换无变化的 Bug，点 <b>⚡ 精简</b> 即刻折叠装备/声望/技能/行囊，点 <b>📜 全览</b> 一键恢复。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.52 核心引擎纯 ASCII 自解压瘦身（根治满缓存热更无限弹窗）（核心 ver 117 · 战斗 V3.26.3）</div><div class="hb-li">• <b>🗜️ 解决热更刷新死循环（-355 KB / 省 66% 存储占用）</b>：将 <code>core.js</code> 主体升级为纯 ASCII <code>gzip+base64</code> 自解压封装，文件由 1.22 MB（UTF-16 占 2.22 MB）骤降至 <b>750 KB 纯 ASCII</b>，无需重下新卡即可突破手机浏览器 5 MB <code>localStorage</code> 配额上限并释放海量缓存空间。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.51 亲眷可折叠美化卡 · 在场自动去重 · 手札更名「版本新志」（核心 ver 116 · 战斗 V3.26.3）</div><div class="hb-li">• <b>🏠 亲眷折叠美化卡</b>：状态栏「🏠 亲眷」条目由平铺原始框全面升级为与伴侣/仆从统一的可折叠 <code>eld-m-card</code> 美卡（支持收起/展开、点名字弹立绘、关系徽章、依赖/好感双进度条、在场/留守徽标与孤儿院直达按钮）。</div><div class="hb-li">• <b>🧹 入亲眷自动去重「在场」</b>：前端自动过滤已入「亲眷 / 伴侣 / 队友 / 仆从 / 奴隶 / 坐骑」六栏的人物不再重复出现在「👥 在场」中，并同步加固世界书 <code>UID 5</code> 防重复规则。</div><div class="hb-li">• <b>📜 手札标签更名</b>：旅者手札更新日志页签由旧称「V7.0新志」更名为「版本新志」。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.5 细化全职业技能 MP 倍率曲线 & 重刃破甲双端穿甲对齐（核心 ver 115 · 战斗 V3.26.3）</div><div class="hb-li">• <b>⚔️ 消除 16–35 MP 与 55–64 MP 倍率断层</b>：战斗引擎与状态栏详情窗同步升级为 11 档平滑倍率阶梯（18MP ×2.25 → 24MP ×2.55 → 28MP ×2.85 → 32MP ×3.15 → 62MP武系奥义 ×4.05 → 65–79MP ×4.40 → 80+MP ×4.60），彻底解决重刃破甲分支（裂地碎甲劈/重岳崩山砸/断岳破空斩）蓝耗越高反而同倍率的问题。</div><div class="hb-li">• <b>🛡️ 穿甲词条 1:1 对齐</b>：补齐 <code>bt.js</code> 与 <code>core.js</code> 的 <code>isPierce</code> 穿甲词库（含崩山砸/断岳/裂空/破空/重力碾压/灭世魔龙天灾），状态栏详情窗与实战 50% 穿甲完全同步。</div></div>' +
@@ -974,23 +975,24 @@ try { doc.removeEventListener('keydown', topWin.__eldHbEsc); } catch (e) {}
 topWin.__eldHbEsc = null;
 }
 }
-function openHandbook(initTabK) {
+function openHandbook(initTabK, focusNodeId) {
 if (topWin.__eldCraft && typeof topWin.__eldCraft.closeModal === 'function') topWin.__eldCraft.closeModal();
 if (doc.getElementById('eld-hb-modal')) {
 closeHandbook();
-return;
+if (!focusNodeId) return;
 }
 var m = doc.createElement('div');
 m.id = 'eld-hb-modal';
 m.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483000;background:rgba(6,5,3,0.82);display:flex;align-items:center;justify-content:center;padding:52px 12px 24px;box-sizing:border-box;margin:0;';
-var activeK = initTabK || 'atlas';
+var activeK = focusNodeId ? 'atlas' : (initTabK || 'atlas');
 function getMapKeyForLyr(lk){ return lk==='world'?'world':(lk==='venizia'?'venizia':(lk==='inferno'?'inferno':'eldran')); }
 var curSt = (typeof topWin.__eldGetStat === 'function') ? topWin.__eldGetStat() : {};
 var curLocRaw = (curSt && curSt.所在地) || '';
 var detAny = eldMapDetectLoc(curLocRaw, '');
-var initLyr = detAny ? detAny.l : (/炽渊炼狱|赤狱|猩红悬宫|灰烬熔炉|暗砂渡口|绯伞菌都|黑曜星门回廊|古星陨焦土|熔岩暗海|无尽血契暗市/.test(curLocRaw)?'inferno':(/维涅齐亚|镜海/.test(curLocRaw)?'venizia':'main'));
+var focusNd = focusNodeId ? MAP_NODES.find(function(x){return x.id===focusNodeId;}) : null;
+var initLyr = focusNd ? focusNd.l : (detAny ? detAny.l : (/炽渊炼狱|赤狱|猩红悬宫|灰烬熔炉|暗砂渡口|绯伞菌都|黑曜星门回廊|古星陨焦土|熔岩暗海|无尽血契暗市/.test(curLocRaw)?'inferno':(/维涅齐亚|镜海/.test(curLocRaw)?'venizia':'main')));
 var bgSt0 = getMapBgState(getMapKeyForLyr(initLyr));
-var ms = {lyr:initLyr,selId:detAny?detAny.id:(initLyr==='venizia'?'ven_grand_canal':'holy_cap'),subBldId:'',nightMode:'auto',festMode:'auto',showRealms:false,showRoutes:true,showSubs:false,showBlds:false,useRelay:false,lblMode:'smart',scale:1,tx:0,ty:0,imgOk:!!(bgSt0.status==='ok'&&bgSt0.okUrl),imgUrl:bgSt0.okUrl||'',imgStat:bgSt0.status||'idle',pickMode:false,pickClicks:0,pickTxt:''};
+var ms = {lyr:initLyr,selId:focusNd?focusNd.id:(detAny?detAny.id:(initLyr==='venizia'?'ven_grand_canal':'holy_cap')),subBldId:'',nightMode:'auto',festMode:'auto',showRealms:false,showRoutes:true,showSubs:false,showBlds:false,useRelay:false,lblMode:'smart',scale:1,tx:0,ty:0,imgOk:!!(bgSt0.status==='ok'&&bgSt0.okUrl),imgUrl:bgSt0.okUrl||'',imgStat:bgSt0.status||'idle',pickMode:false,pickClicks:0,pickTxt:''};
 function ensureCurMapBg(forceRetry){
   var mk = getMapKeyForLyr(ms.lyr);
   var st0 = getMapBgState(mk);
@@ -1016,7 +1018,7 @@ var astHere=[];
 var asS=String(asRaw||'');
 if(nd.kw.test(asS)){var an=asS.split('{')[0].trim();if(an&&an!=='无')astHere.push(an);}
 });
-[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['亲眷','🏠'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
 (Array.isArray(st[rf[0]])?st[rf[0]]:[]).forEach(function(raw){
 var sr=String(raw||''),nm=sr.split('{')[0].trim();if(!nm||nm==='无')return;
 var aw=sr.match(/不在场\s*[（(]([^）)]+)[）)]/);
@@ -1027,6 +1029,15 @@ if(hit)out.push(rf[1]+nm);
 });
 });
 return out;
+}
+function getShopPinsAt(ndId){
+try{
+if(typeof topWin.__eldGetShopMapPins==='function'){
+var allP=topWin.__eldGetShopMapPins()||[];
+return allP.filter(function(p){return p&&p.nodeId===ndId;});
+}
+}catch(e){}
+return [];
 }
 function getPinBadges(nd,st,want){
 var b='';
@@ -1042,6 +1053,7 @@ b+=/门店[·•]|店长[：:]|货源[：:]|定价[：:]/.test(as)?'🏪':/泊�
 break;
 }
 }
+if(b.indexOf('🏪')===-1&&getShopPinsAt(nd.id).length)b+='🏪';
 if(getStationedAt(nd,st).length)b+='👥';
 var qs=Array.isArray(st&&st.任务)?st.任务:[];
 for(var j=0;j<qs.length;j++){if(nd.kw&&nd.kw.test(String(qs[j]||''))){b+='📜';break;}}
@@ -1228,6 +1240,7 @@ var cardH = selNode ? (
 +'<div style="font-size:10px;color:#a89670;">👥 <b>常驻具名人物：</b><span style="color:#e3d6ae;">'+esc(selNode.npcs)+'</span></div>'
 +'<div style="font-size:10px;color:#a89670;">🎁 <b>地域特产：</b><span style="color:#e3c16f;">'+esc(selNode.goods)+'</span></div>'
 +(function(){var _sa=getStationedAt(selNode,curSt);return _sa.length?('<div style="font-size:10px;color:#9be0a8;margin-top:2px;">🚩 <b>驻守本处：</b>'+esc(_sa.join('、'))+'</div>'):'';})()
++(function(){var _sps=getShopPinsAt(selNode.id);if(!_sps.length)return '';return '<div style="margin-top:4px;padding:5px 7px;background:#1a1409;border:1px solid #c9a24a;border-radius:4px;font-size:10px;color:#ffe699;"><div style="font-weight:bold;margin-bottom:3px;">🏪 本城名下独立门店（'+_sps.length+'家）</div>'+_sps.map(function(sp){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px;"><span>'+sp.typeIc+' <b>'+esc(sp.name)+'</b> <span style="color:#bfb086;font-size:9px;">('+sp.lv+'阶 · ★'+sp.rep+' · 存货'+sp.stockPct+'%)</span></span><button type="button" class="eld-map-bbtn" data-map-open-shop="'+esc(sp.name)+'" style="border-color:#e6c065;color:#fff0c2;background:#2b200e;flex-shrink:0;">🏪 打开门店</button></div>';}).join('')+'</div>';})()
 +routeBoxH
 +'</div>'
 ) : '';
@@ -1373,6 +1386,14 @@ if (!target) return;
 if (target === m || (target.closest && target.closest('[data-hb-close]'))) {
 if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
 closeHandbook();
+return;
+}
+var shopOpenB = target.closest && target.closest('[data-map-open-shop]');
+if (shopOpenB) {
+if (ev) { ev.stopPropagation(); if (ev.cancelable) ev.preventDefault(); }
+var _shNm = shopOpenB.getAttribute('data-map-open-shop') || '';
+closeHandbook();
+if (topWin.__eldCraft && typeof topWin.__eldCraft.openModal === 'function') topWin.__eldCraft.openModal('shop', _shNm);
 return;
 }
 var retryB = target.closest && target.closest('[data-map-retry]');

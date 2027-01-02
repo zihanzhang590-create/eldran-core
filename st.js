@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.52 */
+/* @eld-ver:8.5.0 */
 var _ELD_ST_MEM=(topWin.__eldLsMem||(topWin.__eldLsMem={}));
 function _stPurgeBloat(){
 try{['eld_hot_mod_hb','eld_hot_mod_st','eld_hot_mod_bt','eld_hot_mod_cc','eld_hot_mod_cc_css'].forEach(function(bk){try{topWin.localStorage.removeItem(bk);}catch(e){}});}catch(e){}
@@ -735,38 +735,134 @@ var DRG_LOC_LAWS=[
 ];
 
 var SHOP_TYPES=[
-{id:'smith',ic:'⚔️',n:'武器防具工坊',craft:'锻造/附魔',baseRev:48,margin:0.38,hook:'承接冒险者修甲、开刃与铭文急单，黑炉街/要塞地段客流加成 +25%',goods:['【精铸】精钢武器','【精铸】护胸甲','矮人磨刀修甲包','附魔铭文石']},
-{id:'alch',ic:'🧪',n:'炼金魔药屋',craft:'炼金',baseRev:44,margin:0.42,hook:'可与大圣堂施疗院或佣兵团签周供药单，战事/地牢热潮期销量暴涨',goods:['高级生命药水','圣光解咒露','岩肤护盾合剂','龙息抗性合剂']},
-{id:'cafe',ic:'🍰',n:'甜点茶肆 · 特色酒馆',craft:'料理',baseRev:40,margin:0.44,hook:'街区客流最稳，附带【风闻情报采集】与熟客闲聊奇遇',goods:['蜜烤羊排与麦酒','绯铃花蜜千层酥','雪兔酿微醺特调','龙焰炙烤串']},
-{id:'lux',ic:'💍',n:'奇珍饰品 · 华服裁缝阁',craft:'裁缝/镶嵌',baseRev:56,margin:0.46,hook:'客单价与毛利双冠，节庆期间与圣都/海港贵妇圈极易触发爆单',goods:['镶宝秘银饰品','星绸定制礼服','精灵织雾披风','玫瑰香薰礼盒']},
-{id:'mount',ic:'🐎',n:'宠兽 · 坐骑驿坊',craft:'驯兽/锻造',baseRev:46,margin:0.39,hook:'主营马铠马鞍与战马/魔宠寄养，商道枢纽与边陲开拓带刚需',goods:['【精铸】钢片战马铠','双人军用鞍具','魔兽营养草料','驯兽哨与护蹄铁']},
-{id:'pawn',ic:'🗝️',n:'暗巷杂货 · 黑市典当行',craft:'鉴宝/技师',baseRev:58,margin:0.48,hook:'罗布尔/黑礁湾/枯骨沙峡专属：收售孤品遗物免皇室税，高利伴暗巷风波',goods:['古遗迹残片','无主魔导配件','匿踪披风与伪造路引','绝版奇珍孤品']}
+{id:'smith',ic:'⚔️',n:'武器防具工坊',craft:'锻造/附魔',craftTab:'forge',craftRe:/锻造|铁匠|附魔|铭文/,craftMentor:'铁砧堡铁匠铺 / 圣都黑炉街工坊',baseRev:48,margin:0.38,hook:'承接冒险者修甲、开刃与铭文急单，黑炉街/要塞地段客流加成 +25%',goods:['【精铸】精钢武器','【精铸】护胸甲','矮人磨刀修甲包','附魔铭文石']},
+{id:'alch',ic:'🧪',n:'炼金魔药屋',craft:'炼金',craftTab:'alchemy',craftRe:/炼金|魔药|药师/,craftMentor:'奥蕾莉亚炼金塔 / 科洛诺斯学院',baseRev:44,margin:0.42,hook:'可与大圣堂施疗院或佣兵团签周供药单，战事/地牢热潮期销量暴涨',goods:['高级生命药水','圣光解咒露','岩肤护盾合剂','龙息抗性合剂']},
+{id:'cafe',ic:'🍰',n:'甜点茶肆 · 特色酒馆',craft:'料理',craftTab:'cook',craftRe:/料理|烹饪|厨师|酿酒/,craftMentor:'圣都甜点街 / 银溪渡橡木酒馆',baseRev:40,margin:0.44,hook:'街区客流最稳，附带【风闻情报采集】与熟客闲聊奇遇',goods:['蜜烤羊排与麦酒','绯铃花蜜千层酥','雪兔酿微醺特调','龙焰炙烤串']},
+{id:'lux',ic:'💍',n:'奇珍饰品 · 华服裁缝阁',craft:'裁缝/镶嵌',craftTab:'tailor',craftRe:/裁缝|织造|附魔|镶嵌|珠宝/,craftMentor:'维尔薇特丝绸阁 / 圣都贵妇沙龙',baseRev:56,margin:0.46,hook:'客单价与毛利双冠，节庆期间与圣都/海港贵妇圈极易触发爆单',goods:['镶宝秘银饰品','星绸定制礼服','精灵织雾披风','玫瑰香薰礼盒']},
+{id:'mount',ic:'🐎',n:'宠兽 · 坐骑驿坊',craft:'驯兽/锻造',craftTab:'forge',craftRe:/锻造|驯兽|铁匠|皮匠/,craftMentor:'战歌原野马场 / 铁砧堡鞍具坊',baseRev:46,margin:0.39,hook:'主营马铠马鞍与战马/魔宠寄养，商道枢纽与边陲开拓带刚需',goods:['【精铸】钢片战马铠','双人军用鞍具','魔兽营养草料','驯兽哨与护蹄铁']},
+{id:'pawn',ic:'🗝️',n:'暗巷杂货 · 黑市典当行',craft:'鉴宝/技师',craftTab:'tech',craftRe:/技师|机关|锻造|附魔|鉴宝/,craftMentor:'罗布尔沉钟暗市 / 黑礁湾拍卖行',baseRev:58,margin:0.48,hook:'罗布尔/黑礁湾/枯骨沙峡专属：收售孤品遗物免皇室税，高利伴暗巷风波',goods:['古遗迹残片','无主魔导配件','匿踪披风与伪造路引','绝版奇珍孤品']}
 ];
 var SHOP_ZONES=[
-{id:'front',n:'边陲镇/开拓村',rent:6,buy:120,mult:0.85,tax:0.05},
-{id:'mid',n:'中环商道镇（银溪渡/晨钟城）',rent:12,buy:240,mult:1.05,tax:0.08},
-{id:'hub',n:'罗布尔/东海大港/荒漠绿洲',rent:16,buy:320,mult:1.25,tax:0.04},
-{id:'cap',n:'圣都核心街区/王都旺铺',rent:25,buy:520,mult:1.55,tax:0.12}
+{id:'holy_cap',nodeId:'holy_cap',city:'圣都',aliases:/圣都|银辉王都|帝都|白百合/,n:'圣都 · 圣辉商贸街',rent:25,buy:520,mult:1.55,tax:0.12},
+{id:'aurelia',nodeId:'aurelia',city:'奥蕾莉亚',aliases:/奥蕾莉亚/,n:'奥蕾莉亚 · 魔导学街',rent:18,buy:360,mult:1.30,tax:0.09},
+{id:'robul',nodeId:'robul',city:'罗布尔',aliases:/罗布尔|沉钟/,n:'罗布尔 · 沉钟商巷',rent:16,buy:320,mult:1.25,tax:0.04},
+{id:'silveranchor',nodeId:'silveranchor',city:'银锚湾',aliases:/银锚湾|银锚|东海大港/,n:'银锚湾 · 海港长街',rent:16,buy:320,mult:1.25,tax:0.05},
+{id:'crimson_desert',nodeId:'crimson_desert',city:'绯砂绿洲',aliases:/绯砂绿洲|绯砂/,n:'绯砂绿洲 · 沙舟商市',rent:16,buy:320,mult:1.25,tax:0.05},
+{id:'mirror_lake',nodeId:'mirror_lake',city:'银溪渡',aliases:/银溪渡|银溪/,n:'银溪渡 · 中环商道街',rent:12,buy:240,mult:1.05,tax:0.08},
+{id:'bell_city',nodeId:'bell_city',city:'晨钟城',aliases:/晨钟城|晨钟/,n:'晨钟城 · 钟楼市集',rent:12,buy:240,mult:1.05,tax:0.08},
+{id:'anvil',nodeId:'anvil',city:'铁砧堡',aliases:/铁砧堡|铁砧|黑炉/,n:'铁砧堡 · 黑炉匠街',rent:10,buy:200,mult:1.10,tax:0.06},
+{id:'silverfrost',nodeId:'silverfrost',city:'银霜镇',aliases:/银霜镇|银霜/,n:'银霜镇 · 雪线商坊',rent:10,buy:200,mult:1.00,tax:0.06},
+{id:'oak_town',nodeId:'oak_town',city:'橡木镇',aliases:/橡木镇|橡木/,n:'橡木镇 · 边陲集市',rent:6,buy:120,mult:0.85,tax:0.05}
 ];
+function resolveShopZone(sh,st){
+var zId=sh&&sh.zoneId||'';
+var exact=SHOP_ZONES.find(function(z){return z.id===zId;});
+if(exact)return exact;
+var probe=String((sh&&sh.name)||'')+' '+String((sh&&sh.rawZone)||'');
+for(var i=0;i<SHOP_ZONES.length;i++){if(SHOP_ZONES[i].aliases&&SHOP_ZONES[i].aliases.test(probe))return SHOP_ZONES[i];}
+if(zId==='cap')return SHOP_ZONES[0];
+if(zId==='hub')return SHOP_ZONES[2];
+if(zId==='front')return SHOP_ZONES[9];
+return SHOP_ZONES[5];
+}
 var SHOP_PRICES=[
-{id:'low',n:'薄利走量',pM:0.85,volM:1.35,repD:+0.2,tip:'价格×0.85 · 客流+35% · 口碑快涨'},
-{id:'mid',n:'平价稳流',pM:1.00,volM:1.00,repD:+0.1,tip:'标准市价 · 客流与口碑均衡稳健'},
-{id:'high',n:'精品高溢价',pM:1.30,volM:0.78,repD:0,reqRep:3.0,tip:'价格×1.30 · 需口碑≥3.0★ · 高毛利'},
-{id:'vip',n:'限量竞拍',pM:1.65,volM:0.58,repD:-0.1,reqRep:4.0,tip:'价格×1.65 · 需口碑≥4.0★ · 仅适配手作/稀缺货'}
+{id:'low',n:'薄利走量',pM:0.85,volM:1.35,repD:+0.2,tip:'价格×0.85 · 客流+35% · 口碑快涨(+0.2★/周) · 存货消耗最快(~14%/日)'},
+{id:'mid',n:'平价稳流',pM:1.00,volM:1.00,repD:+0.1,tip:'标准市价 · 客流与口碑均衡(+0.1★/周) · 存货消耗适中(~10%/日)'},
+{id:'high',n:'精品高溢价',pM:1.30,volM:0.78,repD:0,reqRep:3.0,tip:'价格×1.30 · 需口碑≥3.0★ · 高毛利 · 存货消耗较慢(~8%/日)'},
+{id:'vip',n:'限量竞拍',pM:1.65,volM:0.58,repD:-0.1,reqRep:4.0,tip:'价格×1.65 · 需口碑≥4.0★ · 仅适配手作/稀缺货 · 存货消耗最慢(~6%/日)'}
 ];
-var SHOP_MGRS_HIRE=[
-{id:'hire_clerk',n:'雇佣·稳重账房老班',wage:4,perk:'账目零差错 · 损耗 -5% · 防偷盗',revM:1.03,costM:0.96},
-{id:'hire_charm',n:'雇佣·交际花掌柜蜜拉',wage:6,perk:'客单价 +14% · 熟客回头率飙升',revM:1.14,costM:1.00},
-{id:'hire_guard',n:'雇佣·退役铁壁护店官',wage:6,perk:'免疫地痞勒索与暗巷打劫 · 治安稳固',revM:1.04,costM:1.00},
-{id:'hire_sharp',n:'雇佣·精明赤狐买手',wage:7,perk:'进货砍价 -8% · 易淘到低价稀缺货',revM:1.08,costM:0.92}
+var SHOP_RECRUIT_POOL=[
+{id:'rec_mila',n:'交际花掌柜·蜜拉',race:'纯血人族',age:24,wage:6,tier:2,bio:'曾任圣都玫瑰沙龙首席招待，极擅维系贵客与打听风闻',perk:'客单价 +15% · 熟客回头率飙升',revM:1.15,costM:1.00,isCraft:false},
+{id:'rec_borin',n:'矮人匠徒·博林',race:'矮人',age:34,wage:5,tier:1,bio:'铁砧堡出师的稳重锻造手，懂得挑拣精钢与日常修甲',perk:'工匠打理 · 损耗 -6% · 解锁手作渠道',revM:1.08,costM:0.94,isCraft:true},
+{id:'rec_evelyn',n:'半精灵账房·伊芙琳',race:'半精灵',age:26,wage:5,tier:1,bio:'曾在金秤商行实习三年，对账目与客单溢价嗅觉敏锐',perk:'账目零差错 · 客单 +10% · 成本 -4%',revM:1.10,costM:0.96,isCraft:false},
+{id:'rec_marcus',n:'退役百夫长·马库斯',race:'纯血人族',age:41,wage:6,tier:2,bio:'北境边军退役老兵，往柜台后一站便无人敢来闹事收保护费',perk:'铁壁护店 · 免疫地痞勒索与盗窃 · 客单 +5%',revM:1.05,costM:1.00,isCraft:false},
+{id:'rec_tina',n:'赤狐买手·缇娜',race:'赤狐兽人',age:22,wage:7,tier:2,bio:'走遍沙海与商道的精明货郎，总能从行商手里压出底价',perk:'进货砍价 -9% · 营收 +9% · 易淘稀缺货',revM:1.09,costM:0.91,isCraft:false},
+{id:'rec_greta',n:'退役施疗药师·格蕾塔',race:'纯血人族',age:46,wage:6,tier:2,bio:'白露溪修道院退下的老药师，配药稳重且深受街坊信赖',perk:'药师亲掌 · 客单 +12% · 解锁手作渠道',revM:1.12,costM:0.95,isCraft:true},
+{id:'rec_violetta',n:'镜海织锦娘·维奥莱塔',race:'纯血人族',age:25,wage:6,tier:2,bio:'维涅齐亚流落大陆的裁缝名手，审美出众极受贵妇追捧',perk:'华服审美 · 客单 +14% · 解锁手作渠道',revM:1.14,costM:0.97,isCraft:true},
+{id:'rec_coco',n:'猫裔茶艺师·可可',race:'猫裔',age:19,wage:4,tier:1,bio:'手脚麻利爱笑的猫耳姑娘，泡茶待客极具亲和力',perk:'客流亲和 +11% · 低薪稳健',revM:1.11,costM:1.00,isCraft:false},
+{id:'rec_harold',n:'旧商队镖头·哈罗德',race:'犬裔',age:38,wage:6,tier:1,bio:'跑过十年极北商路的忠厚镖头，懂货源也能守店',perk:'护店稳货 · 进货 -6% · 免失窃',revM:1.06,costM:0.94,isCraft:false},
+{id:'rec_leo',n:'精灵鉴宝学徒·利奥',race:'精灵',age:29,wage:6,tier:2,bio:'阿卡迪亚旁听生，擅长辨认古遗迹残片与宝石成色',perk:'鉴宝慧眼 · 客单 +13% · 成本 -4%',revM:1.13,costM:0.96,isCraft:true}
+];
+var SHOP_MGRS_LEGACY=[
+{id:'hire_clerk',n:'雇佣·稳重账房老班',wage:4,perk:'账目零差错 · 损耗 -5% · 防偷盗',revM:1.03,costM:0.96,isCraft:false},
+{id:'hire_charm',n:'雇佣·交际花掌柜蜜拉',wage:6,perk:'客单价 +14% · 熟客回头率飙升',revM:1.14,costM:1.00,isCraft:false},
+{id:'hire_guard',n:'雇佣·退役铁壁护店官',wage:6,perk:'免疫地痞勒索与暗巷打劫 · 治安稳固',revM:1.04,costM:1.00,isCraft:false},
+{id:'hire_sharp',n:'雇佣·精明赤狐买手',wage:7,perk:'进货砍价 -8% · 易淘到低价稀缺货',revM:1.08,costM:0.92,isCraft:false}
+];
+var SHOP_PARTNER_GUILDS=[
+{id:'g_frost',name:'银霜商行（白露联营）',loc:'极北·银霜镇 / 白露溪',npc:'银霜商行执事',reqBiz:15,fee:40,rate:0.50,perk:'极北霜花蜜/寒铁稳供 · 进货成本 50%'},
+{id:'g_scale',name:'金秤皇家商会',loc:'圣都·中环商贸区',npc:'金秤执事 / 商会总管',reqBiz:20,fee:50,rate:0.52,perk:'圣都百货全品类稳供 · 进货成本 52%'},
+{id:'g_fox',name:'赤狐沙舟联行',loc:'绯砂绿洲 / 罗布尔',npc:'赤狐行商掌柜',reqBiz:15,fee:40,rate:0.50,perk:'玫瑰岩盐/荒漠香料直调 · 进货成本 50%'}
 ];
 var SHOP_VIP_ORDERS=[
-{id:'vo1',client:'圣殿巡逻分队后勤官',title:'急订 12 份【精铸修甲与止血补给包】',need:'smith|alch',pay:38,rep:+0.3,desc:'三日内交付，额外赠圣都治安好感'},
-{id:'vo2',client:'鎏金商行大小姐随从',title:'定制【霜月晚宴限定华服与宝石胸针】',need:'lux',pay:54,rep:+0.4,desc:'要求精品以上品质，口碑极速飙升'},
-{id:'vo3',client:'银溪渡商队大镖头',title:'紧急采购【双人马鞍×3 + 高阶护蹄铁】',need:'mount|smith',pay:42,rep:+0.3,desc:'商队明晨启程，加付 25% 加急运费'},
-{id:'vo4',client:'学者巷匿名神秘藏家',title:'悬赏代寻/鉴定【古代星辉残片孤品】',need:'pawn|lux',pay:65,rep:+0.3,desc:'高额封口费与黑市暗线情报一条'},
-{id:'vo5',client:'冒险者协会 C 级小队',title:'包场庆功宴 + 10 份便携行军干粮',need:'cafe|alch',pay:32,rep:+0.4,desc:'顺带打听到一条邻近地牢暗室风闻'}
+{id:'vo1',client:'圣殿巡逻分队后勤官',title:'急订 12 份【精铸修甲与止血补给包】',need:'smith|alch',pay:38,rep:+0.3,desc:'三日内交付，额外赠圣都治安好感',bagLabel:'【精铸】兵甲/修甲包 或 生命/止血药水',bagRe:/修甲|补给包|生命药水|止血|【(?:精铸|魔导|史诗)】.*(?:剑|甲|盾|刃|枪|斧)/,craftTab:'forge',stockCost:35,guildBuyCost:17,howToGet:'① 点「⚒️ 去工坊制作」锻造精铸件或炼制止血药水；② 保持货架存货 ≥35% 直接从库存配货打包；③ 已解锁商行直供可垫资 17 金急调代配'},
+{id:'vo2',client:'鎏金商行大小姐随从',title:'定制【霜月晚宴限定华服与宝石胸针】',need:'lux',pay:54,rep:+0.4,desc:'要求精品以上品质，口碑极速飙升',bagLabel:'星绸/礼服/披风 或 宝石/秘银饰品',bagRe:/礼服|华服|披风|胸针|吊坠|项链|戒指|宝石|丝绸|星绸|饰品/,craftTab:'tailor',stockCost:35,guildBuyCost:24,howToGet:'① 点「⚒️ 去工坊制作」在裁缝/附魔台缝制华服或饰品；② 保持货架存货 ≥35% 直接从门店柜台配齐；③ 已解锁商行直供可垫资 24 金急调代配'},
+{id:'vo3',client:'银溪渡商队大镖头',title:'紧急采购【双人马鞍×3 + 高阶护蹄铁】',need:'mount|smith',pay:42,rep:+0.3,desc:'商队明晨启程，加付 25% 加急运费',bagLabel:'马鞍 / 马铠 / 护蹄铁 / 精铸铁件',bagRe:/马鞍|马铠|鞍具|蹄铁|【(?:精铸|魔导|史诗)】|精钢|秘银/,craftTab:'forge',stockCost:35,guildBuyCost:19,howToGet:'① 点「⚒️ 去工坊制作」在锻造台打造马铠/精钢件；② 保持货架存货 ≥35% 直接从驿坊库存配货；③ 已解锁商行直供可垫资 19 金急调代配'},
+{id:'vo4',client:'学者巷匿名神秘藏家',title:'悬赏代寻/鉴定【古代星辉残片孤品】',need:'pawn|lux',pay:65,rep:+0.3,desc:'高额封口费与黑市暗线情报一条',bagLabel:'遗迹残片 / 魔晶 / 魔导配件 / 孤品奇珍',bagRe:/残片|遗物|古物|魔晶|魔导|孤品|核心|矿石|原质|星辉/,craftTab:'tech',stockCost:40,guildBuyCost:29,howToGet:'① 前往「🗝️ 遗迹探索」或黑市淘古遗迹残片/魔导配件，或在技师台拼装魔导件；② 保持典当存货 ≥40% 从镇店藏品调货；③ 已解锁商行直供可垫资 29 金跨黑市急寻'},
+{id:'vo5',client:'冒险者协会 C 级小队',title:'包场庆功宴 + 10 份便携行军干粮',need:'cafe|alch',pay:32,rep:+0.4,desc:'顺带打听到一条邻近地牢暗室风闻',bagLabel:'任意料理/干粮/花茶/酒水 或 恢复药水',bagRe:/羊排|干粮|麦酒|花蜜|千层|雪兔酿|烤串|花茶|甜点|料理|药水|合剂/,craftTab:'cook',stockCost:30,guildBuyCost:14,howToGet:'① 点「⚒️ 去工坊制作」在料理台烹制大餐或干粮；② 保持门店存货 ≥30% 现场备餐打包；③ 已解锁商行直供可垫资 14 金直调食材办席'}
 ];
+function getShopGameDay(ts){
+var m=String(ts||'').match(/(\d+)\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+if(!m)return 0;
+return (parseInt(m[1],10)||0)*372+(parseInt(m[2],10)||0)*31+(parseInt(m[3],10)||0);
+}
+function getShopBagList(st){
+var out=[];
+[st&&st.随身物品,st&&st.行囊].forEach(function(arr){
+if(Array.isArray(arr))arr.forEach(function(x){var s=String(x||'').trim();if(s&&s!=='无'&&s!=='空'&&out.indexOf(s)===-1)out.push(s);});
+});
+return out;
+}
+function isPlayerAtShop(sh,st){
+var loc=String((st&&st.所在地)||'').trim();
+if(!loc||loc==='未知')return true;
+var zn=resolveShopZone(sh,st);
+if(sh&&sh.name&&loc.indexOf(sh.name)!==-1)return true;
+if(zn.city&&loc.indexOf(zn.city)!==-1)return true;
+if(zn.aliases&&zn.aliases.test(loc))return true;
+return false;
+}
+function isPlayerAtEstate(est,st){
+var loc=String((st&&st.所在地)||'').trim();
+if(!loc||loc==='未知'||!est)return true;
+var en=String(est.name||'').trim(),ez=String(est.zone||'').trim();
+if(en&&loc.indexOf(en)!==-1)return true;
+var enCore=en.replace(/(?:庄园|领地|男爵领|子爵领|伯爵领|公爵领|自由领|自治领|商行|血堡|龙巢|魔巢|海湾|港|号|领)$/,'').trim();
+if(enCore.length>=2&&loc.indexOf(enCore)!==-1)return true;
+var toks=ez.split(/[·•\s\/、，,()（）]+/).map(function(x){return x.trim();}).filter(function(x){return x.length>=2&&!/^(?:东境|西境|北境|南境|极北|东海|荒漠|永夜|炼狱|近郊|西郊|南郊|北郊|外郊|中环|内环)$/.test(x);});
+for(var i=0;i<toks.length;i++){
+if(loc.indexOf(toks[i])!==-1)return true;
+if(/圣都|帝都|银辉王都/.test(toks[i])&&/圣都|帝都|银辉王都|白百合/.test(loc))return true;
+}
+if(/白百合|圣赐|晨露/.test(en)&&/圣都|帝都|银辉王都|白百合|晨露/.test(loc))return true;
+return false;
+}
+function calcShopRecruitMeta(sh,st){
+var rep=Math.max(1,Math.min(5,Number(sh&&sh.rep)||3));
+var rObj=(st&&st.声望)||{};
+var biz=Number(rObj.商界||0);
+var maxFac=Math.max(Number(rObj.人族||0),Number(rObj.龙族||0),Number(rObj.魔族||0),Number(rObj.炼狱||0),0);
+var score=(rep-1)*16+Math.max(0,biz)*0.6+maxFac*0.25;
+var cnt=score>=72?4:(score>=46?3:(score>=22?2:1));
+var tier2Rate=score>=60?0.72:(score>=35?0.45:0.20);
+return {rep:rep,biz:biz,maxFac:maxFac,score:Math.round(score),cnt:cnt,tier2Rate:tier2Rate};
+}
+function rollShopApplicants(sh,st){
+var meta=calcShopRecruitMeta(sh,st);
+var hired=Array.isArray(sh&&sh.hiredMgrs)?sh.hiredMgrs:[];
+var avail=SHOP_RECRUIT_POOL.filter(function(p){return !hired.some(function(h){return h.id===p.id||h.n===p.n;});});
+var t2=avail.filter(function(p){return p.tier>=2;}),t1=avail.filter(function(p){return p.tier<2;});
+var picked=[],used={};
+for(var i=0;i<meta.cnt;i++){
+var wantT2=(Math.random()<meta.tier2Rate)&&t2.some(function(x){return !used[x.id];});
+var pool=(wantT2?t2:t1).filter(function(x){return !used[x.id];});
+if(!pool.length)pool=avail.filter(function(x){return !used[x.id];});
+if(!pool.length)break;
+var pick=pool[Math.floor(Math.random()*pool.length)];
+used[pick.id]=1;picked.push(pick);
+}
+return {meta:meta,list:picked};
+}
 function getShopKey(){return getWhKey()+'_shops_v1';}
 function loadShopData(){
 try{var raw=_stLsGet(getShopKey());if(raw){var o=JSON.parse(raw);if(o&&Array.isArray(o.list))return o;}}catch(e){}
@@ -781,66 +877,194 @@ var bi=s.indexOf('{');if(bi===-1)return;
 var nm=s.slice(0,bi).trim(),inner=s.slice(bi+1).replace(/\}\s*$/,'');
 if(!/门店|店长[：:]|货源[：:]|定价[：:]/.test(inner))return;
 var tpId=/炼金|魔药/.test(inner)?'alch':(/茶肆|甜点|酒馆|料理/.test(inner)?'cafe':(/饰品|华服|裁缝|奇珍/.test(inner)?'lux':(/宠兽|坐骑|驿坊|马铠/.test(inner)?'mount':(/典当|黑市|暗巷/.test(inner)?'pawn':'smith'))));
-var zId=/圣都|王都|核心/.test(inner)?'cap':(/罗布尔|港|绿洲|沙海/.test(inner)?'hub':(/中环|银溪|晨钟/.test(inner)?'mid':'front'));
+var zId='';
+var probeZ=nm+' '+inner;
+for(var zi=0;zi<SHOP_ZONES.length;zi++){if(SHOP_ZONES[zi].aliases&&SHOP_ZONES[zi].aliases.test(probeZ)){zId=SHOP_ZONES[zi].id;break;}}
+if(!zId)zId=/圣都|王都|核心/.test(inner)?'holy_cap':(/罗布尔|港|绿洲|沙海/.test(inner)?'robul':(/中环|商道/.test(inner)?'mirror_lake':'oak_town'));
 var own=/自有|买断/.test(inner),lvM=inner.match(/([123])阶/),lv=lvM?parseInt(lvM[1],10):1;
-var mgrM=inner.match(/店长[：:]([^|｜}]+)/),srcM=inner.match(/货源[：:]([^|｜}]+)/),prM=inner.match(/定价[：:]([^|｜}]+)/),repM=inner.match(/口碑[：:](\d+(?:\.\d+)?)/);
+var mgrM=inner.match(/店长[：:]([^|｜}]+)/),srcM=inner.match(/货源[：:]([^|｜}]+)/),prM=inner.match(/定价[：:]([^|｜}]+)/),repM=inner.match(/口碑[：:](\d+(?:\.\d+)?)/),stkM=inner.match(/库存[：:]([^|｜}]+)/);
 var srcT=srcM?srcM[1].trim():'本地散批';
 var srcMode=/手作/.test(srcT)?'craft':(/跨区|稀缺/.test(srcT)?'cross':(/商行|直供/.test(srcT)?'guild':'local'));
 var prT=prM?prM[1].trim():'平价稳流';
 var prId=/薄利/.test(prT)?'low':(/溢价|精品/.test(prT)?'high':(/竞拍|限量/.test(prT)?'vip':'mid'));
-out.push({id:'st_'+nm,name:nm,typeId:tpId,zoneId:zId,owned:own,lv:lv,mgr:mgrM?mgrM[1].trim():'亲自看店',srcMode:srcMode,guildName:(srcT.match(/[（(]([^）)]+)[）)]/)||[])[1]||'',priceId:prId,rep:repM?parseFloat(repM[1]):3.0,stock:'充足',craftItem:'',fromStat:true});
+var stkPct=80;
+if(stkM){
+var spM=stkM[1].match(/(\d+)\s*%/);
+if(spM)stkPct=Math.max(0,Math.min(100,parseInt(spM[1],10)));
+else if(/断货|空|售罄/.test(stkM[1]))stkPct=0;
+else if(/告急|紧缺|缺货/.test(stkM[1]))stkPct=15;
+else if(/偏低|不足|半空/.test(stkM[1]))stkPct=35;
+}
+var gNm=(srcT.match(/[（(]([^）)]+)[）)]/)||[])[1]||'';
+var uGld=(srcMode==='guild'||srcMode==='cross')&&gNm?[gNm]:[];
+out.push({id:'st_'+nm,name:nm,typeId:tpId,zoneId:zId,rawZone:inner.split(/[|｜]/)[0]||'',owned:own,lv:lv,mgr:mgrM?mgrM[1].trim():'亲自看店',hiredMgrs:[],recruitPool:[],srcMode:srcMode,guildName:gNm,unlockedGuilds:uGld,unlockedCross:(srcMode==='cross'),priceId:prId,rep:repM?parseFloat(repM[1]):3.0,stockPct:stkPct,crossBatch:(srcMode==='cross'?stkPct:0),lastStockDay:getShopGameDay(st&&st.时间||''),craftItem:'',fromStat:true});
 });
 return out;
 }
 function getMergedShops(st){
 var db=loadShopData(),stList=parseShopsFromStatus(st),byNm={};
-db.list.forEach(function(x){byNm[x.name]=x;});
-stList.forEach(function(sx){if(!byNm[sx.name]){db.list.push(sx);byNm[sx.name]=sx;}});
+var dirty=false;
+db.list.forEach(function(x){
+if(typeof x.stockPct!=='number'||isNaN(x.stockPct)){x.stockPct=80;dirty=true;}
+if(!Array.isArray(x.unlockedGuilds)){x.unlockedGuilds=(x.guildName&&(x.srcMode==='guild'||x.srcMode==='cross'))?[x.guildName]:[];dirty=true;}
+if(!Array.isArray(x.hiredMgrs)){x.hiredMgrs=[];dirty=true;}
+if(!Array.isArray(x.recruitPool)){x.recruitPool=[];dirty=true;}
+if(!SHOP_ZONES.some(function(z){return z.id===x.zoneId;})){x.zoneId=resolveShopZone(x,st).id;dirty=true;}
+if(typeof x.crossBatch!=='number'||isNaN(x.crossBatch)){x.crossBatch=(x.srcMode==='cross'?x.stockPct:0);dirty=true;}
+if(typeof x.lastStockDay!=='number'){x.lastStockDay=getShopGameDay(st&&st.时间||'');dirty=true;}
+byNm[x.name]=x;
+});
+stList.forEach(function(sx){if(!byNm[sx.name]){db.list.push(sx);byNm[sx.name]=sx;dirty=true;}});
+var curDay=getShopGameDay(st&&st.时间||'');
+if(curDay>0){
+db.list.forEach(function(sh){
+if(!sh.lastStockDay){sh.lastStockDay=curDay;dirty=true;return;}
+var dd=curDay-sh.lastStockDay;
+if(dd>0){
+var isSelf=/亲自/.test(sh.mgr||'');
+if(!isSelf||isPlayerAtShop(sh,st)){
+var burn=getShopDailyBurn(sh,st);
+var drop=Math.min(100,Math.round(Math.min(14,dd)*burn));
+sh.stockPct=Math.max(0,Math.round((Number(sh.stockPct)||0)-drop));
+if(sh.crossBatch>0)sh.crossBatch=Math.max(0,Math.round(sh.crossBatch-drop));
+}
+sh.lastStockDay=curDay;
+dirty=true;
+}
+});
+}
+if(dirty)saveShopData(db);
 return db;
 }
-function getShopCandidates(st){
-var out=[{id:'self',n:'亲自看店（零薪资·口碑×1.5·亲历熟客剧情）',wage:0,perk:'老板亲临 · 零抽成 · 可亲自打铁/炼药/谈单 · 口碑成长最快',revM:1.12,costM:0.98}];
-[['伴侣','🌹伴侣·'],['队友','⚔️队友·'],['仆从','🏛️仆从·']].forEach(function(g){
-(Array.isArray(st[g[0]])?st[g[0]]:[]).forEach(function(raw){
+topWin.__eldGetShopMapPins=function(){
+try{
+var st=getLatestStat()||{},list=getMergedShops(st).list||[];
+return list.map(function(sh){
+var zn=resolveShopZone(sh,st),tp=SHOP_TYPES.find(function(x){return x.id===sh.typeId;})||SHOP_TYPES[0];
+return {id:sh.id,name:sh.name,nodeId:zn.nodeId,city:zn.city,zoneName:zn.n,typeIc:tp.ic,typeName:tp.n,lv:sh.lv||1,rep:Number(sh.rep||3).toFixed(1),stockPct:typeof sh.stockPct==='number'?Math.round(sh.stockPct):80};
+});
+}catch(e){return [];}
+};
+function getShopCandidates(st,sh){
+var out=[{id:'self',n:'亲自看店（需本人在本店所在城镇·零薪资·口碑×1.5）',wage:0,perk:'老板亲临 · 零抽成 · 可亲自打铁/炼药/谈单 · 口碑成长最快（离城须委任店长，否则暂歇）',revM:1.12,costM:0.98,isCraft:false,isSelf:true}];
+[['伴侣','🌹伴侣·'],['队友','⚔️队友·'],['仆从','🏛️仆从·'],['亲眷','🏠亲眷·']].forEach(function(g){
+(Array.isArray(st&&st[g[0]])?st[g[0]]:[]).forEach(function(raw){
 var nm=String(raw||'').split('{')[0].trim();if(!nm||nm==='无')return;
-var isCraft=/铁匠|锻造|炼金|附魔|裁缝|料理|技师/.test(raw),isChar=/魅魔|圣女|精灵|女仆|王女|女爵|花灵|狐/.test(raw),isWar=/战士|圣骑|骑士|龙|魔狼/.test(raw);
-var perk=isCraft?'工匠亲掌 · 定制单溢价 +25% · 口碑飙升':(isChar?'魅力待客 · 客单价 +15% · 熟客云集':(isWar?'武力震慑 · 免疫地痞勒索与盗窃':'忠心代管 · 离店照常营业免薪资'));
-out.push({id:'npc_'+nm,n:g[1]+nm+'（免薪委托店长）',wage:0,perk:perk,revM:(isChar?1.15:(isCraft?1.14:1.06)),costM:(isCraft?0.94:1.00)});
+var isCraft=/铁匠|锻造|炼金|附魔|裁缝|料理|技师/.test(raw),isChar=/魅魔|圣女|精灵|女仆|王女|女爵|花灵|狐|养女|义妹/.test(raw),isWar=/战士|圣骑|骑士|龙|魔狼/.test(raw);
+var perk=isCraft?'工匠亲掌 · 定制单溢价 +25% · 解锁手作渠道':(isChar?'魅力待客 · 客单价 +15% · 熟客云集':(isWar?'武力震慑 · 免疫地痞勒索与盗窃':'忠心代管 · 离店照常营业免薪资'));
+out.push({id:'npc_'+nm,n:g[1]+nm+'（免薪委托店长）',wage:0,perk:perk,revM:(isChar?1.15:(isCraft?1.14:1.06)),costM:(isCraft?0.94:1.00),isCraft:isCraft});
 });
 });
-SHOP_MGRS_HIRE.forEach(function(h){out.push(h);});
+var hired=Array.isArray(sh&&sh.hiredMgrs)?sh.hiredMgrs:[];
+hired.forEach(function(h){
+if(!out.some(function(x){return x.id===h.id;}))out.push(Object.assign({},h,{n:'雇佣·'+h.n+'（周薪'+h.wage+'金）',isHired:true}));
+});
+if(sh&&sh.mgr&&!/亲自/.test(sh.mgr)&&!out.some(function(x){return x.id===sh.mgr||x.n.indexOf(sh.mgr)!==-1;})){
+var leg=SHOP_MGRS_LEGACY.find(function(l){return l.id===sh.mgr||l.n.indexOf(sh.mgr)!==-1;})||SHOP_RECRUIT_POOL.find(function(p){return p.id===sh.mgr||p.n.indexOf(sh.mgr)!==-1;});
+if(leg)out.push(Object.assign({},leg,{n:'雇佣·'+leg.n.replace(/^雇佣·/,'')+'（周薪'+leg.wage+'金）',isHired:true}));
+}
 return out;
 }
-function getGuildSupplyList(st){
+function getGuildSupplyList(st,sh){
 var out=[];
+var signed=Array.isArray(sh&&sh.unlockedGuilds)?sh.unlockedGuilds:[];
 normAssetArr(st&&st.不动资产).forEach(function(raw){
 var eo=parseAssetObj(raw);
-if(eo&&eo.kind==='shp')out.push({name:eo.name,own:true,lbl:'自有商行直供 · '+eo.name+'（进货成本 45%·零中间商）'});
+if(eo&&eo.kind==='shp')out.push({name:eo.name,own:true,unlocked:true,rate:0.45,lbl:'✅ 自有商行直供 · '+eo.name+'（进货成本 45%·零中间商）'});
 });
-out.push({name:'银霜商行（白露联营）',own:false,lbl:'签约联营 · 银霜商行（进货成本 50%·极北霜花蜜/寒铁直调）'});
-out.push({name:'金秤皇家商会',own:false,lbl:'签约联营 · 金秤皇家商会（进货成本 52%·圣都百货稳供）'});
-out.push({name:'赤狐沙舟联行',own:false,lbl:'签约联营 · 赤狐沙舟联行（进货成本 50%·玫瑰岩盐/荒漠香料直调）'});
+SHOP_PARTNER_GUILDS.forEach(function(pg){
+var isUnl=(signed.indexOf(pg.name)!==-1);
+out.push({id:pg.id,name:pg.name,own:false,unlocked:isUnl,rate:pg.rate,loc:pg.loc,npc:pg.npc,reqBiz:pg.reqBiz,fee:pg.fee,perk:pg.perk,lbl:(isUnl?'✅ 已签约 · ':'🔒 未签约 · ')+pg.name+'（进货成本 '+Math.round(pg.rate*100)+'%）'});
+});
 return out;
+}
+function getShopChannelState(sh,st){
+var tp=SHOP_TYPES.find(function(x){return x.id===sh.typeId;})||SHOP_TYPES[0];
+var bizRep=(st&&st.声望&&st.声望.商界!=null)?Number(st.声望.商界):0;
+var allEsts=normAssetArr(st&&st.不动资产).map(parseAssetObj).filter(Boolean);
+var ownGuilds=allEsts.filter(function(e){return e.kind==='shp';});
+var gList=getGuildSupplyList(st,sh);
+var availGuilds=gList.filter(function(g){return g.unlocked;});
+var guildUnlocked=availGuilds.length>0;
+var hasCrossFleet=allEsts.some(function(e){return (e.kind==='shp'&&(e.assetLv||1)>=2)||e.kind==='sea'||e.kind==='prt';});
+var zoneSet={};
+allEsts.forEach(function(e){
+var z=String(e.zone||'')+' '+String(e.name||'');
+var dk=/极北|雪山|龙脊|银霜/.test(z)?'north':(/东海|港|海湾|潮风|月钩/.test(z)?'sea':(/荒漠|绯砂|沙海|绿洲/.test(z)?'desert':(/永夜|血堡|黑暗|魔境/.test(z)?'dark':(/炼狱|炽渊|赤狱/.test(z)?'hell':'east'))));
+zoneSet[dk]=1;
+});
+var zoneCnt=Object.keys(zoneSet).length;
+var crossUnlocked=!!(hasCrossFleet||zoneCnt>=2||sh.unlockedCross);
+var profTxt=(Array.isArray(st&&st.副职)?st.副职.join(' '):String(st&&st.副职||''));
+var hasProf=!!(tp.craftRe&&tp.craftRe.test(profTxt));
+var mgrs=getShopCandidates(st,sh);
+var curMg=mgrs.find(function(x){return x.n.indexOf(sh.mgr)!==-1||x.id===sh.mgr;})||mgrs[0];
+var hasCraftMgr=!!(curMg&&curMg.isCraft);
+var bagAll=getShopBagList(st);
+var bagCrafts=bagAll.filter(function(it){return /【(?:精铸|魔导|史诗|圣遗|禁忌)】|药水|合剂|解咒|礼服|华服|披风|马铠|马鞍|鞍具|千层|羊排|花茶|雪兔酿|烤串|饰品|胸针|吊坠|残片|魔导配件/.test(it);});
+var craftUnlocked=!!(hasProf||hasCraftMgr||bagCrafts.length>0||sh.srcMode==='craft');
+var activeGuild=availGuilds.find(function(g){return g.name===sh.guildName;})||availGuilds[0]||null;
+return {
+  tp:tp,bizRep:bizRep,ownGuilds:ownGuilds,gList:gList,availGuilds:availGuilds,activeGuild:activeGuild,
+  hasCrossFleet:hasCrossFleet,zoneCnt:zoneCnt,hasProf:hasProf,hasCraftMgr:hasCraftMgr,bagCrafts:bagCrafts,
+  local:{unlocked:true,rate:0.65},
+  guild:{unlocked:guildUnlocked,rate:activeGuild?activeGuild.rate:0.50},
+  cross:{unlocked:crossUnlocked,rate:activeGuild?Math.min(0.55,activeGuild.rate+0.05):0.52},
+  craft:{unlocked:craftUnlocked,rate:0.06}
+};
+}
+function getShopDailyBurn(sh,st){
+var pr=SHOP_PRICES.find(function(x){return x.id===sh.priceId;})||SHOP_PRICES[1];
+var mgrs=getShopCandidates(st,sh);
+var mg=mgrs.find(function(x){return x.n.indexOf(sh.mgr)!==-1||x.id===sh.mgr;})||mgrs[0];
+var lvB=1+(Math.max(1,Math.min(3,sh.lv||1))-1)*0.15;
+var ownSup=normAssetArr(st&&st.不动资产).some(function(raw){var e=parseAssetObj(raw);return e&&e.kind==='shp';});
+var base=10*(pr.volM||1)*lvB*(mg.costM||1)*((sh.srcMode==='guild'&&ownSup)?0.78:1);
+return Math.max(4,Math.min(22,Math.round(base)));
 }
 function calcShopEcon(sh,st){
 var tp=SHOP_TYPES.find(function(x){return x.id===sh.typeId;})||SHOP_TYPES[0];
-var zn=SHOP_ZONES.find(function(x){return x.id===sh.zoneId;})||SHOP_ZONES[0];
+var zn=resolveShopZone(sh,st);
 var pr=SHOP_PRICES.find(function(x){return x.id===sh.priceId;})||SHOP_PRICES[1];
-var mgrs=getShopCandidates(st);
+var mgrs=getShopCandidates(st,sh);
 var mg=mgrs.find(function(x){return x.n.indexOf(sh.mgr)!==-1||x.id===sh.mgr;})||mgrs[0];
+var ch=getShopChannelState(sh,st);
+var atShop=isPlayerAtShop(sh,st);
+var isSelfMgr=!!(mg&&mg.isSelf)||/亲自/.test(sh.mgr||'');
+var ownerAway=(isSelfMgr&&!atShop);
+var effSrc=sh.srcMode||'local';
+if(effSrc==='guild'&&!ch.guild.unlocked)effSrc='local';
+if(effSrc==='cross'&&!ch.cross.unlocked)effSrc=ch.guild.unlocked?'guild':'local';
+if(effSrc==='craft'&&!ch.craft.unlocked)effSrc='local';
+var stockPct=Math.max(0,Math.min(100,typeof sh.stockPct==='number'?Math.round(sh.stockPct):80));
+var crossBatch=Math.max(0,Math.min(100,typeof sh.crossBatch==='number'?Math.round(sh.crossBatch):0));
+var crossActive=(effSrc==='cross'&&crossBatch>0);
+var stockMult=stockPct>=50?1.00:(stockPct>=20?0.72:(stockPct>=1?0.40:0.10));
+var stockLabel=stockPct>=50?'🟢 货源充足':(stockPct>=20?'🟡 货架偏空(营收×72%)':(stockPct>=1?'🟠 严重缺货(营收×40%)':'🔴 断货歇业(营收×10%)'));
+var stockCol=stockPct>=50?'#7be094':(stockPct>=20?'#ffd54f':(stockPct>=1?'#ff9800':'#ff6b6b'));
 var lvM=[1,1.0,1.65,2.45][Math.max(1,Math.min(3,sh.lv||1))];
 var repM=0.75+(Math.min(5,Math.max(1,Number(sh.rep)||3))-1)*0.15;
-var srcRevM=sh.srcMode==='cross'?1.72:(sh.srcMode==='craft'?1.45:(sh.srcMode==='guild'?1.12:1.0));
-var cogsRate=sh.srcMode==='craft'?0.08:(sh.srcMode==='guild'?0.45:(sh.srcMode==='cross'?0.52:0.65));
+var srcRevM=effSrc==='cross'?(crossActive?1.72:1.12):(effSrc==='craft'?1.45:(effSrc==='guild'?1.12:1.0));
+var cogsRate=effSrc==='craft'?0.06:(effSrc==='guild'?ch.guild.rate:(effSrc==='cross'?ch.cross.rate:0.65));
 cogsRate=Math.max(0.05,cogsRate*(mg.costM||1));
 var repPenalty=(pr.reqRep&&(Number(sh.rep)||3)<pr.reqRep)?0.68:1.0;
-var _hasCoinSh=Array.isArray(st&&st.专长)&&st.专长.some(function(x){return String(x||'').indexOf('铜臭嗅觉')!==-1;});var gross=Math.round(tp.baseRev*zn.mult*lvM*repM*pr.pM*pr.volM*srcRevM*(mg.revM||1)*repPenalty*(_hasCoinSh?1.15:1));
-var cogs=Math.round(gross*cogsRate);
+var _hasCoinSh=Array.isArray(st&&st.专长)&&st.专长.some(function(x){return String(x||'').indexOf('铜臭嗅觉')!==-1;});
+var grossFull=Math.round(tp.baseRev*zn.mult*lvM*repM*pr.pM*pr.volM*srcRevM*(mg.revM||1)*repPenalty*(_hasCoinSh?1.15:1));
+var gross=ownerAway?0:Math.round(grossFull*stockMult);
+var cogs=ownerAway?0:Math.round(gross*cogsRate);
 var rent=sh.owned?0:Math.round(zn.rent*(sh.lv===3?1.8:(sh.lv===2?1.35:1)));
-var tax=sh.typeId==='pawn'?0:Math.round(gross*zn.tax);
+var tax=(sh.typeId==='pawn'||ownerAway)?0:Math.round(gross*zn.tax);
 var wage=mg.wage||0;
 var net=gross-cogs-rent-tax-wage;
-return {tp:tp,zn:zn,pr:pr,mg:mg,gross:gross,cogs:cogs,rent:rent,tax:tax,wage:wage,net:net,cogsPct:Math.round(cogsRate*100),repWarn:repPenalty<1};
+var dailyBurn=getShopDailyBurn(sh,st);
+var restockNeed=Math.max(0,100-stockPct);
+var restockCost=effSrc==='craft'?0:(restockNeed>0?Math.max(3,Math.round(grossFull*cogsRate*0.65*(restockNeed/100))):0);
+return {tp:tp,zn:zn,pr:pr,mg:mg,ch:ch,effSrc:effSrc,atShop:atShop,isSelfMgr:isSelfMgr,ownerAway:ownerAway,gross:gross,grossFull:grossFull,cogs:cogs,rent:rent,tax:tax,wage:wage,net:net,cogsPct:Math.round(cogsRate*100),repWarn:repPenalty<1,stockPct:stockPct,crossBatch:crossBatch,crossActive:crossActive,stockMult:stockMult,stockLabel:stockLabel,stockCol:stockCol,dailyBurn:dailyBurn,restockNeed:restockNeed,restockCost:restockCost};
+}
+function formatShopStatLine(sh,se){
+var stkTag=se.stockPct>=50?'充足':(se.stockPct>=20?'偏低':(se.stockPct>=1?'告急':'断货'));
+var srcLbl=se.effSrc==='craft'?'自家手作':(se.effSrc==='cross'?'跨区稀缺调货('+((sh.guildName||se.ch.activeGuild&&se.ch.activeGuild.name)||'专线')+')':(se.effSrc==='guild'?'商行直供('+((sh.guildName||se.ch.activeGuild&&se.ch.activeGuild.name)||'商行')+')':'本地散批'));
+return sh.name+'{门店·'+se.zn.n+'|'+se.tp.n+'·'+sh.lv+'阶('+(sh.owned?'自有':'租赁')+')|店长:'+sh.mgr+'|货源:'+srcLbl+'|定价:'+se.pr.n+'|口碑:'+Number(sh.rep||3).toFixed(1)+'★|周营业额:'+se.gross+'金|库存:'+se.stockPct+'%('+stkTag+')|周净利:'+se.net+'金}';
 }
 function buildShopBannerHtml(typeId,title,subTxt,st){
 if(typeof topWin.__eldGetLocBannerUrls!=='function')return '';
@@ -1787,7 +2011,7 @@ return;
 }
 if(state.jSub==='pigeon'){
 var _pgAway=[],_pgIn=[];
-[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️']].forEach(function(rf){
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['亲眷','🏠']].forEach(function(rf){
 (Array.isArray(st[rf[0]])?st[rf[0]]:[]).forEach(function(raw){
 var sR=String(raw||'').trim(),nmR=sR.split('{')[0].trim();if(!nmR||nmR==='无')return;
 var awM=sR.match(/不在场\s*[（(]([^）)]+)[）)]/);
@@ -1830,13 +2054,13 @@ var _sfxOn=true,_autoBgmOn=true,_offCheckOn=true;
 try{_sfxOn=_stLsGet('eld_sfx_on')!=='0';_autoBgmOn=_stLsGet('eld_auto_bgm')!=='0';_offCheckOn=_stLsGet('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.2.0'):'V8.2.0（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.5.0'):'V8.5.0（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
 +'<div style="font-size:11px;font-weight:bold;color:#9ad6ff;margin-bottom:5px;">☁️ 云端热更中心 & 运行状态（'+(_isHot?'云端热更底包模式':'完整离线包模式')+'）</div>'
 +'<div style="font-size:10px;color:#d6e8f5;line-height:1.7;">'
-+'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 117 · 战斗 V3.26.3 · 352具名NPC · 676条世界书 · 1,997张立绘 · 509实景 · 7首智能切歌）<br>'
++'• 当前运行版本：<b>'+esc(_curVerTxt)+'</b>（核心 ver 118 · 战斗 V3.27.0 · 352具名NPC · 676条世界书 · 2,003张立绘 · 509实景 · 7首智能切歌）<br>'
 +'• 云端最新版本：<b id="cf-cloud-ver" style="color:#ffe082;">'+esc(_latVerTxt)+'</b><br>'
 +'• 当前钉选 CDN 线路：<b style="color:#9be0a8;">'+esc(_cdnNames[_pinIdx]||_cdnNames[0])+'</b>（四线容灾自动切换）<br>'
 +'• 世界书热更保护红线：自动保留 <b>UID 121</b>（旅者初始设定）、<b>UID ≥ 9000</b> 与所有含 <b>[自建]</b> 条目'
@@ -1892,7 +2116,7 @@ _jTotNet+=_je.netRev;_jTotVault+=(_jw.gold||0);_jTotGuard+=(eo.kind==='sea'?eo.p
 return '<div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px dashed #2e2618;"><span><b>'+esc(eo.name)+'</b> <span style="color:#a6956c;">('+esc(eo.zone)+'·'+esc(eo.castle.split('·')[0])+')</span></span><span style="color:'+(_je.netRev>=0?'#9be0a8':'#ff9a8b')+';">周净 '+(_je.netRev>=0?'+':'-')+fmtMoney(Math.abs(_je.netRev))+'｜库'+(_jw.gold||0)+'金</span></div>';
 }).join('');
 var _awayList=[],_injList=[],_inList=[];
-[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['亲眷','🏠'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
 (Array.isArray(st[rf[0]])?st[rf[0]]:[]).forEach(function(raw){
 var sR=String(raw||'').trim(),nmR=sR.split('{')[0].trim();if(!nmR)return;
 var injM=sR.match(/重伤休养至([^|)）}]+)/);
@@ -1931,7 +2155,7 @@ var jBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 var _chArr=[];try{var _ck='eld_chron_'+String((topWin.SillyTavern&&topWin.SillyTavern.getContext&&topWin.SillyTavern.getContext().chatId)||'def');_chArr=JSON.parse(_stLsGet(_ck)||'[]');if(!Array.isArray(_chArr))_chArr=[];if(typeof topWin.__eldSanitizeChronicle==='function'){var _sanC=topWin.__eldSanitizeChronicle(_chArr);if(_sanC.length!==_chArr.length){_chArr=_sanC;_stLsSet(_ck,JSON.stringify(_chArr));}}}catch(e){}
 var _chH=_chArr.length?_chArr.slice(-12).reverse().map(function(it){return '<div style="font-size:9.5px;padding:2px 0;border-bottom:1px dashed #292216;color:#d6c69c;"><span style="color:#a6956c;">['+esc(it.t||'近期')+']</span> '+esc(it.e)+'</div>';}).join(''):'<div style="font-size:9.5px;color:#8a7a55;">推进剧情后自动记录升级、封爵、新资产、伴侣入队与好感突破节点。</div>';
 var _bonds=[];
-[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['亲眷','🏠'],['奴隶','⛓️'],['坐骑','🐎']].forEach(function(rf){
 (Array.isArray(st[rf[0]])?st[rf[0]]:[]).forEach(function(raw){
 var nm=String(raw).split('{')[0].trim(),fm=String(raw).match(/好感[：:]\s*(-?\d+)\s*\/\s*(\d+)/);
 if(nm&&nm!=='无'){var fv=fm?parseInt(fm[1],10):0,fmax=fm?parseInt(fm[2],10):100;var pct=Math.max(0,Math.min(100,Math.round(fv*100/Math.max(1,fmax))));var _bUrls=(typeof topWin.__eldGetPortraitUrls==='function'?topWin.__eldGetPortraitUrls(nm):[]);var _bu=_bUrls[0]||'',_bFb=esc(_bUrls.slice(1).join('|'));var _bAva=_bu?('<div class="eld-bond-ava" data-vn-spk="'+esc(nm)+'" data-vn-fac="'+esc((topWin.__eldNpcFac&&topWin.__eldNpcFac[nm])||'n')+'" data-vn-url="'+esc(_bu)+'" data-vn-fb="'+_bFb+'" style="flex:0 0 30px;width:30px;height:40px;border-radius:3px;overflow:hidden;border:1px solid #c9a24a;cursor:pointer;position:relative;background:#0e0b08;"><img referrerpolicy="no-referrer" src="'+esc(_bu)+'" data-fb="'+_bFb+'" loading="eager" onload="window.__eldPinCdn&&window.__eldPinCdn(this)" style="width:100% !important;height:100% !important;max-width:none !important;min-width:100% !important;margin:0 !important;padding:0 !important;border:none !important;object-fit:cover !important;object-position:50% 6% !important;transform:scale(1.8);transform-origin:50% 8%;display:block !important;" onerror="var fb=(this.getAttribute(\'data-fb\')||\'\').split(\'|\').filter(Boolean);var p=this.parentNode;if(fb.length){var nx=fb.shift();this.setAttribute(\'data-fb\',fb.join(\'|\'));this.src=nx;if(p){p.setAttribute(\'data-vn-url\',nx);p.setAttribute(\'data-vn-fb\',fb.join(\'|\'));}}else if(p){p.style.display=\'none\';}"></div>'):'';_bonds.push('<div style="padding:4px 6px;background:#14100a;border:1px solid #453823;border-radius:3px;font-size:9.5px;display:flex;align-items:center;gap:6px;">'+_bAva+'<div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;"><b>'+rf[1]+' '+esc(nm)+'</b><span style="color:#ff9ab5;">♥ '+fv+'/'+fmax+'</span></div><div style="position:relative;height:5px;background:#241c10;border-radius:2px;overflow:hidden;margin-top:3px;"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#a83254,#ff7aa2);"></div><span style="position:absolute;left:40%;top:0;bottom:0;width:1px;background:rgba(255,230,150,.5);"></span><span style="position:absolute;left:60%;top:0;bottom:0;width:1px;background:rgba(255,230,150,.6);"></span><span style="position:absolute;left:80%;top:0;bottom:0;width:1px;background:rgba(255,215,120,.8);"></span></div><div style="font-size:8px;color:#b89c78;margin-top:2px;">'+(fv>=100?'<span style="color:#ffe680;">✦ 100 誓约圆满</span>':(fv>=80?'距 100 誓约差 '+(100-fv)+' 点':(fv>=60?'距 80 托付差 '+(80-fv)+' 点':(fv>=40?'距 60 隐秘差 '+(60-fv)+' 点':'距 40 信任差 '+(40-fv)+' 点'))))+'</div></div></div>');}
@@ -2034,25 +2258,27 @@ if(!state.shopNewMode&&_sList.length){
 if(!_sdb.selId||!_sList.some(function(x){return x.id===_sdb.selId;}))_sdb.selId=_sList[0].id;
 }
 var _curSh=(!state.shopNewMode&&_sList.length)?(_sList.find(function(x){return x.id===_sdb.selId;})||_sList[0]):null;
-var _mgrOpts=getShopCandidates(st),_gOpts=getGuildSupplyList(st);
+var _mgrOpts=getShopCandidates(st,_curSh),_gOpts=getGuildSupplyList(st,_curSh);
+var _ownGOpts=_gOpts.filter(function(g){return g.own;});
 var _shBarH='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;align-items:center;">'
 +_sList.map(function(sx){
 var _t0=SHOP_TYPES.find(function(a){return a.id===sx.typeId;})||SHOP_TYPES[0];
 var _act=(!state.shopNewMode&&_curSh&&_curSh.id===sx.id);
-return '<button type="button" class="eld-cf-sbtn'+(_act?' pri':'')+'" data-shop-pick="'+esc(sx.id)+'" style="padding:3px 8px;font-size:10px;">'+_t0.ic+' '+esc(sx.name)+'（'+sx.lv+'阶）</button>';
+var _sp0=typeof sx.stockPct==='number'?Math.round(sx.stockPct):80;
+return '<button type="button" class="eld-cf-sbtn'+(_act?' pri':'')+'" data-shop-pick="'+esc(sx.id)+'" style="padding:3px 8px;font-size:10px;">'+_t0.ic+' '+esc(sx.name)+'（'+sx.lv+'阶·存'+_sp0+'%）</button>';
 }).join('')
 +'<button type="button" class="eld-cf-sbtn'+(state.shopNewMode||!_sList.length?' pri':'')+'" data-cf-act="shop-new-toggle" style="padding:3px 8px;font-size:10px;border-color:#7fb88a;color:#c7f2d0;">➕ 盘店开张（租/买）</button></div>';
 
 var _shBody='';
 if(state.shopNewMode||!_curSh){
-var _ntId=state.shNewType||'smith',_nzId=state.shNewZone||'mid',_nOwn=!!state.shNewOwn,_nMgr=state.shNewMgr||'self',_nGuild=state.shNewGuild||(_gOpts[0]?_gOpts[0].name:'');
+var _ntId=state.shNewType||'smith',_nzId=state.shNewZone||'mirror_lake',_nOwn=!!state.shNewOwn,_nMgr=state.shNewMgr||'self',_nGuild=state.shNewGuild||(_ownGOpts[0]?_ownGOpts[0].name:'');
 var _ntp=SHOP_TYPES.find(function(x){return x.id===_ntId;})||SHOP_TYPES[0];
-var _nzn=SHOP_ZONES.find(function(x){return x.id===_nzId;})||SHOP_ZONES[1];
+var _nzn=SHOP_ZONES.find(function(x){return x.id===_nzId;})||SHOP_ZONES[5];
 var _openCost=_nOwn?_nzn.buy:(_nzn.rent*2);
 var _newBan=buildShopBannerHtml(_ntId,_ntp.ic+' '+_ntp.n+'（业态内景预览）',_nzn.n+' · '+_ntp.craft,st);
 _shBody=_newBan+'<div class="eld-cf-box" style="border-color:#c9a24a;">'
-+'<div style="font-size:11px;font-weight:bold;color:#ffe680;margin-bottom:5px;">🏪 盘下新门店 · 独立街区零售与定制经营（非领地套壳）</div>'
-+'<div style="font-size:9.5px;color:#bfb086;line-height:1.55;margin-bottom:7px;">• 与领地（农牧税防）和商行（跨陆大宗批发）彻底区分：支持<b>先租后买</b>、<b>亲自看店或委托伴侣/掌柜代管</b>、<b>绑定自家/合作商行低价直供与跨区特产调货</b>，以及<b>自家手作精品零成本上架</b>！</div>'
++'<div style="font-size:11px;font-weight:bold;color:#ffe680;margin-bottom:5px;">🏪 盘下新门店 · 明确落户城镇与独立零售经营</div>'
++'<div style="font-size:9.5px;color:#bfb086;line-height:1.55;margin-bottom:7px;">• 支持<b>先租后买</b>、<b>亲自看店或委任伴侣/队友/仆从/亲眷/招聘雇员</b>；选定确切城镇落户后自动在<b>大陆舆图</b>标出门店位置并支持一键导航回店！</div>'
 +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px;">'
 +'<div><div style="font-size:9.5px;color:#d6c69c;margin-bottom:2px;">门店招牌名</div><input type="text" id="eld-sh-nm" value="'+esc(state.shNewName||(_ntp.n.split(' ')[0]+'·星辉铺'))+'" style="width:100%;box-sizing:border-box;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px 6px;font-size:10.5px;"></div>'
 +'<div><div style="font-size:9.5px;color:#d6c69c;margin-bottom:2px;">产权方式</div><div style="display:flex;gap:4px;"><button type="button" class="eld-cf-sbtn'+(!_nOwn?' pri':'')+'" data-cf-act="shop-new-rent" style="flex:1;padding:4px;font-size:10px;">租铺起步（首付'+(_nzn.rent*2)+'金·周租'+_nzn.rent+'金）</button><button type="button" class="eld-cf-sbtn'+(_nOwn?' pri':'')+'" data-cf-act="shop-new-buy" style="flex:1;padding:4px;font-size:10px;">直接买断（'+_nzn.buy+'金·免周租）</button></div></div></div>'
@@ -2062,17 +2288,18 @@ var _sel=(tp.id===_ntId);
 return '<div data-shop-new-type="'+tp.id+'" style="cursor:pointer;padding:5px 6px;border-radius:3px;border:1px solid '+(_sel?'#d4af37':'#3a2f1d')+';background:'+(_sel?'#221c10':'#120f0a')+';"><div style="font-size:10.5px;font-weight:bold;color:#f3e7c6;">'+tp.ic+' '+tp.n+'</div><div style="font-size:9px;color:#a6956c;">联动：'+tp.craft+'｜基准毛利 '+Math.round(tp.margin*100)+'%</div></div>';
 }).join('')+'</div>'
 +'<div style="font-size:9px;color:#9be0a8;margin-bottom:6px;">✦ 业态特色：'+esc(_ntp.hook)+'</div>'
-+'<div style="font-size:9.5px;color:#d6c69c;margin-bottom:3px;">2. 选择落户地段</div>'
-+'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:6px;">'+SHOP_ZONES.map(function(zn){
++'<div style="font-size:9.5px;color:#d6c69c;margin-bottom:3px;">2. 选择确切落户城镇（对应舆图真实坐标）</div>'
++'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:6px;max-height:145px;overflow-y:auto;">'+SHOP_ZONES.map(function(zn){
 var _sel=(zn.id===_nzId);
-return '<div data-shop-new-zone="'+zn.id+'" style="cursor:pointer;padding:4px 6px;border-radius:3px;border:1px solid '+(_sel?'#d4af37':'#3a2f1d')+';background:'+(_sel?'#221c10':'#120f0a')+';font-size:9.5px;"><b style="color:#f3e7c6;">'+zn.n+'</b><div style="color:#a6956c;">周租 '+zn.rent+'金 · 买断 '+zn.buy+'金 · 客流×'+zn.mult+'</div></div>';
+return '<div data-shop-new-zone="'+zn.id+'" style="cursor:pointer;padding:4px 6px;border-radius:3px;border:1px solid '+(_sel?'#d4af37':'#3a2f1d')+';background:'+(_sel?'#221c10':'#120f0a')+';font-size:9.5px;"><b style="color:#f3e7c6;">📍 '+zn.n+'</b><div style="color:#a6956c;font-size:8.5px;">周租 '+zn.rent+'金 · 买断 '+zn.buy+'金 · 客流×'+zn.mult+'</div></div>';
 }).join('')+'</div>'
 +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px;">'
-+'<div><div style="font-size:9.5px;color:#d6c69c;margin-bottom:2px;">3. 老板 / 委托店长</div><select id="eld-sh-mgr" style="width:100%;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:10px;">'+_mgrOpts.map(function(m){return '<option value="'+esc(m.id)+'"'+(_nMgr===m.id?' selected':'')+'>'+esc(m.n)+'</option>';}).join('')+'</select></div>'
-+'<div><div style="font-size:9.5px;color:#d6c69c;margin-bottom:2px;">4. 初始联动供货商行（可选）</div><select id="eld-sh-gld" style="width:100%;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:10px;"><option value="">本地散批（65%成本·暂不绑商行）</option>'+_gOpts.map(function(g){return '<option value="'+esc(g.name)+'"'+(_nGuild===g.name?' selected':'')+'>'+esc(g.lbl)+'</option>';}).join('')+'</select></div></div>'
++'<div><div style="font-size:9.5px;color:#d6c69c;margin-bottom:2px;">3. 老板 / 委托店长（含伴侣/队友/仆从/亲眷）</div><select id="eld-sh-mgr" style="width:100%;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:10px;">'+_mgrOpts.map(function(m){return '<option value="'+esc(m.id)+'"'+(_nMgr===m.id?' selected':'')+'>'+esc(m.n)+'</option>';}).join('')+'</select></div>'
++'<div><div style="font-size:9.5px;color:#d6c69c;margin-bottom:2px;">4. 初始供货方式</div><select id="eld-sh-gld" style="width:100%;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:10px;"><option value="">本地散批（65%成本·开业后可签约商行）</option>'+_ownGOpts.map(function(g){return '<option value="'+esc(g.name)+'"'+(_nGuild===g.name?' selected':'')+'>'+esc(g.lbl)+'</option>';}).join('')+'</select></div></div>'
 +'<button type="button" class="eld-cf-btn" data-cf-act="shop-create">🎉 签契挂牌开张（启动资金 '+_openCost+' 金 · 生成同步开店指令）</button></div>';
 }else{
 var _se=calcShopEcon(_curSh,st);
+var _ch=_se.ch;
 var _curBan=buildShopBannerHtml(_curSh.typeId,_se.tp.ic+' '+_curSh.name,_se.tp.n+' · '+_curSh.lv+'阶 · '+_se.zn.n,st);
 var _wkId=getGameWeekId(st.时间||'')||'W1';
 var _wkLk=topWin.__eldWeekLock;
@@ -2085,32 +2312,121 @@ var _vSeed=0;for(var _vi=0;_vi<(_curSh.name+_wkId).length;_vi++)_vSeed=(_vSeed*3
 var _matchOrders=SHOP_VIP_ORDERS.filter(function(o){return o.need.indexOf(_curSh.typeId)!==-1;});
 var _vipOrd=(_matchOrders.length?_matchOrders:SHOP_VIP_ORDERS)[_vSeed%(_matchOrders.length||SHOP_VIP_ORDERS.length)];
 var _buyCost=_se.zn.buy,_upgCost=_curSh.lv===1?160:(_curSh.lv===2?340:0);
-var _bagCrafts=(Array.isArray(st.行囊)?st.行囊:[]).filter(function(it){return /【(?:精铸|魔导|史诗|圣遗|禁忌)】|药水|合剂|解咒|礼服|马铠|鞍|千层|羊排|花茶/.test(String(it||''));}).slice(0,12);
+var _bagAll=getShopBagList(st);
+var _bagCrafts=_ch.bagCrafts;
+var _vipBagHit=_bagAll.find(function(x){return _vipOrd.bagRe&&_vipOrd.bagRe.test(x);})||'';
+var _vipAccepted=(_curSh.vipAcceptedWeek===_wkId)&&!_shVipDone;
+var _vipStockOk=(_se.stockPct>=(_vipOrd.stockCost||35));
+var _vipGuildOk=!!_ch.guild.unlocked;
+var _vipMode=state.shopVipMode||(_vipBagHit?'bag':(_vipStockOk?'stock':(_vipGuildOk?'guild':'bag')));
+if(_vipMode==='bag'&&!_vipBagHit&&_vipStockOk&&!state.shopVipMode)_vipMode='stock';
+var _vipCanSubmit=(_vipMode==='bag'&&!!_vipBagHit)||(_vipMode==='stock'&&_vipStockOk)||(_vipMode==='guild'&&_vipGuildOk);
+var _recMeta=calcShopRecruitMeta(_curSh,st);
+var _recPool=Array.isArray(_curSh.recruitPool)?_curSh.recruitPool:[];
+
+// Build channel unlock guide box when player clicks a locked channel (or opens extra signing)
+var _guideH='';
+if(state.shopGuide==='guild'){
+_guideH='<div style="margin-top:5px;padding:6px;background:#101520;border:1px solid #4e6d99;border-radius:4px;font-size:9.5px;line-height:1.55;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#9ad6ff;">🔒 商行直供 · 渠道获取与签约指引</strong><button type="button" class="eld-cf-sbtn" data-shop-guide="" style="padding:1px 6px;font-size:8.5px;">收起</button></div>'
++'<div style="color:#cbdbe8;margin-bottom:4px;">• <b>途径 1（最省 · 45%成本）</b>：名下置办自有商行（如金穗微风/鎏金驼铃），自动解锁免签约。当前自有商行：<b>'+_ch.ownGuilds.length+' 家</b>。<br>• <b>途径 2（签约联营 · 50%~52%成本）</b>：前往下方对应城镇找商行执事签约（当前商界声望：<b style="color:#ffe082;">'+_ch.bizRep+'</b>，声望达标或付签约费即可签契）：</div>'
++SHOP_PARTNER_GUILDS.map(function(pg){
+var _isS=_ch.availGuilds.some(function(g){return g.name===pg.name;});
+var _repOk=(_ch.bizRep>=pg.reqBiz);
+return '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;padding:4px 5px;margin-bottom:3px;background:#0a0e16;border:1px solid '+(_isS?'#4c8559':'#2b3c55')+';border-radius:3px;">'
++'<div style="min-width:0;"><div style="color:#f3e7c6;font-weight:bold;">'+(_isS?'✅ ':'🔒 ')+esc(pg.name)+'</div><div style="font-size:8.5px;color:#9bb6cf;">📍 '+esc(pg.loc)+' · 找 <b>'+esc(pg.npc)+'</b></div><div style="font-size:8.5px;color:'+(_repOk?'#9be0a8':'#e6c07b')+';">'+esc(pg.perk)+'（'+(_repOk?'商界≥'+pg.reqBiz+'已达标·免押金签约':'商界需≥'+pg.reqBiz+' 或 付签约费 '+pg.fee+'金')+'）</div></div>'
++(_isS?'<span style="color:#9be0a8;font-size:9px;flex-shrink:0;">已签约</span>':'<button type="button" class="eld-cf-sbtn" data-shop-sign="'+pg.id+'" style="padding:3px 6px;font-size:9px;border-color:#68a0d8;color:#d6ecff;flex-shrink:0;">🤝 签约洽谈</button>')+'</div>';
+}).join('')+'</div>';
+}else if(state.shopGuide==='cross'){
+var _crRepOk=(_ch.bizRep>=40&&_ch.guild.unlocked);
+_guideH='<div style="margin-top:5px;padding:6px;background:#171022;border:1px solid #7d5ca8;border-radius:4px;font-size:9.5px;line-height:1.55;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#e0c6ff;">🔒 跨区稀缺调货（×1.72 溢价）· 商路打通指引</strong><button type="button" class="eld-cf-sbtn" data-shop-guide="" style="padding:1px 6px;font-size:8.5px;">收起</button></div>'
++'<div style="color:#d6c8eb;margin-bottom:5px;">需具备跨大陆运力或打通异域产区专线（<b>满足以下任一即解锁</b>）：<br>'
++(_ch.hasCrossFleet?'✅':'⬜')+' <b>方式 1</b>：名下持有 <b>2阶跨陆商行 / 舰船 / 海湾港口</b>（自有跨陆运力）<br>'
++(_ch.zoneCnt>=2?'✅':'⬜')+' <b>方式 2</b>：名下同时持有 <b>≥2 个不同大区</b> 的不动资产（当前覆盖 <b>'+_ch.zoneCnt+'</b> 个大区）<br>'
++(_crRepOk?'✅':'⬜')+' <b>方式 3</b>：已解锁「商行直供」且 <b>商界声望 ≥ 40</b>（当前 '+_ch.bizRep+'/40）➔ 前往 <b>极北·银霜镇</b>（霜花蜜/寒铁）、<b>东海·月钩岬/银锚湾</b>（东海珍珠）或 <b>荒漠·绯砂绿洲</b>（玫瑰岩盐）找当地大镖头/船长打通专线（打点费 60 金）</div>'
++'<div style="display:flex;gap:4px;flex-wrap:wrap;">'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-cross-open" style="padding:3px 8px;font-size:9px;border-color:#b287f0;color:#efe0ff;">🗺️ 发起打通跨区特产商路'+(_crRepOk?'（已达标 · 60金签契）':'（生成前往产区接洽指令）')+'</button>'
++'<button type="button" class="eld-cf-sbtn" data-shop-jump="trade" style="padding:3px 7px;font-size:9px;">📈 查看七大商路行情</button></div></div>';
+}else if(state.shopGuide==='craft'){
+_guideH='<div style="margin-top:5px;padding:6px;background:#121912;border:1px solid #4c8559;border-radius:4px;font-size:9.5px;line-height:1.55;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#a8ebd8;">🔒 自家手作精品（0进货本）· 解锁指引</strong><button type="button" class="eld-cf-sbtn" data-shop-guide="" style="padding:1px 6px;font-size:8.5px;">收起</button></div>'
++'<div style="color:#cbe8d4;margin-bottom:5px;">满足以下任一条件即自动解锁零成本手作货架：<br>'
++(_ch.hasProf?'✅':'⬜')+' <b>方式 1</b>：主角习得本业态副职（<b>'+esc(_se.tp.craft)+'</b> · 拜师地点：<b>'+esc(_se.tp.craftMentor)+'</b>）<br>'
++(_ch.hasCraftMgr?'✅':'⬜')+' <b>方式 2</b>：委任具备<b>工匠词条</b>的伴侣/队友/仆从/亲眷/雇员担任本店店长<br>'
++(_bagCrafts.length?'✅':'⬜')+' <b>方式 3</b>：行囊中持有亲手打造/炼制的成品（当前匹配 <b>'+_bagCrafts.length+'</b> 件）</div>'
++'<button type="button" class="eld-cf-sbtn pri" data-shop-jump="'+esc(_se.tp.craftTab||'forge')+'" style="padding:3px 8px;font-size:9px;">⚒️ 立即前往「工艺工坊」亲手制作</button></div>';
+}
+
+var _repInfoH=state.shopRepInfo?('<div style="background:#17130a;border:1px solid #8a6e38;border-radius:4px;padding:5px 7px;margin-bottom:6px;font-size:9px;line-height:1.55;color:#e6dcc0;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;"><strong style="color:#ffe082;">★ 门店口碑增减全渠道（当前 ★'+Number(_curSh.rep||3).toFixed(1)+' / 5.0 · 影响客流、高溢价门槛与招聘人才）</strong><button type="button" class="eld-cf-sbtn" data-cf-act="shop-rep-info" style="padding:1px 5px;font-size:8.5px;">收起</button></div>'
++'<span style="color:#9be0a8;">📈 涨口碑途径</span>：① 交付每周大客户定制单 <b>+0.3★~+0.4★</b>（最快）；② 定价选「薄利走量」周结 <b>+0.2★</b> /「平价稳流」周结 <b>+0.1★</b>；③ 老板亲临看店营业周结额外 <b>+0.1★</b>；④ 上架自家手作精品触发好评。<br>'
++'<span style="color:#ff9a8b;">📉 掉口碑风险</span>：① 断货歇业(0%)周结 <b>-0.3★</b> / 严重缺货(<20%)周结 <b>-0.1★</b>；②「限量竞拍」周结 <b>-0.1★</b>；③ 口碑不足硬开高溢价客流直降 32%。</div>'):'';
+
+var _zoneEditH=state.shopZoneEdit?('<div style="display:flex;gap:4px;align-items:center;margin-bottom:6px;padding:4px 6px;background:#10141c;border:1px solid #486285;border-radius:4px;font-size:9px;">'
++'<span style="color:#9ad6ff;flex-shrink:0;">📍 定锚具体城镇：</span>'
++'<select id="eld-sh-cur-zone" style="flex:1;background:#0a0e14;border:1px solid #486285;color:#f0f6ff;border-radius:3px;padding:3px;font-size:9.5px;">'+SHOP_ZONES.map(function(z){return '<option value="'+z.id+'"'+(_se.zn.id===z.id?' selected':'')+'>'+esc(z.n)+'（周租'+z.rent+'金·客流×'+z.mult+'）</option>';}).join('')+'</select>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-zone-toggle" style="padding:2px 6px;font-size:8.5px;">完成</button></div>'):'';
+
+var _awayBannerH=_se.ownerAway?('<div style="background:#2b1114;border:1px solid #c94252;border-radius:4px;padding:6px 7px;margin-bottom:6px;font-size:9.5px;line-height:1.5;color:#ffd0d5;">'
++'<b>⏸️ 老板当前不在【'+esc(_se.zn.city)+'】· 无人看店已暂歇（周营收 0 金，仍须付周租）！</b><div style="font-size:8.5px;color:#f0b0b8;margin:2px 0 4px;">您当前位于「'+esc(st.所在地||'外地')+'」，设定「亲自看店」时须本人在门店所在城镇方可营业；离城请委任伴侣/队友/仆从/亲眷或招聘店长代管！</div>'
++'<div style="display:flex;gap:4px;flex-wrap:wrap;"><button type="button" class="eld-cf-sbtn pri" data-cf-act="shop-nav-back" style="padding:2.5px 7px;font-size:9px;">🧭 一键导航回【'+esc(_se.zn.city)+'】看店</button><button type="button" class="eld-cf-sbtn" data-cf-act="shop-recruit" style="padding:2.5px 7px;font-size:9px;border-color:#d4af37;color:#ffe699;">📣 立即发布招聘店长</button></div></div>'):'';
+
+var _restockDisabled=(_se.effSrc==='craft'?(!_bagCrafts.length&&_se.stockPct>=95):(_se.stockPct>=95&&(_se.effSrc!=='cross'||_se.crossBatch>=60)));
+var _restockLbl=_se.effSrc==='craft'?(_bagCrafts.length?'📦 上架手作补货（+45% · 0金）':'⚒️ 行囊无手作（点此去工坊）'):(_restockDisabled?'✅ 货架存货充足（'+_se.stockPct+'%）':('📦 '+(_se.effSrc==='cross'?'跨区调货补满':(_se.effSrc==='guild'?'商行直供补满':'本地散批补满'))+'（+'+_se.restockNeed+'% · -'+_se.restockCost+'金）'));
+
 _shBody=_curBan+'<div class="eld-cf-box" style="border-color:#c9a24a;">'
-+'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">'
 +'<div><span style="font-size:12px;font-weight:bold;color:#ffe680;">'+_se.tp.ic+' '+esc(_curSh.name)+'</span> <span style="font-size:9.5px;padding:1px 5px;border-radius:3px;background:#261e10;border:1px solid #8a6e38;color:#f3d88c;">'+_se.tp.n+' · '+_curSh.lv+'阶'+(_curSh.owned?' · 自有产权':' · 租赁铺')+'</span></div>'
-+'<span style="font-size:10.5px;font-weight:bold;color:#ffd54f;">口碑 ★'+Number(_curSh.rep||3).toFixed(1)+' / 5.0</span></div>'
-+'<div style="font-size:9.5px;color:#bfb086;margin-bottom:6px;">📍 '+esc(_se.zn.n)+' ｜ ✦ '+esc(_se.tp.hook)+'</div>'
++'<div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10.5px;font-weight:bold;color:#ffd54f;">口碑 ★'+Number(_curSh.rep||3).toFixed(1)+' / 5.0</span><button type="button" class="eld-cf-sbtn" data-cf-act="shop-rep-info" style="padding:1px 5px;font-size:8.5px;color:#ffe082;border-color:#8a6e38;">ⓘ 口碑明细</button></div></div>'
++'<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:9.5px;color:#bfb086;margin-bottom:5px;">'
++'<span>📍 <b style="color:#f5e6be;">'+esc(_se.zn.n)+'</b>（'+(_se.atShop?'<span style="color:#9be0a8;">🟢 本人在场</span>':'<span style="color:#ffab91;">🟡 当前离店</span>')+'）</span>'
++'<div style="display:flex;gap:3px;flex-wrap:wrap;">'
++(!_se.atShop?'<button type="button" class="eld-cf-sbtn pri" data-cf-act="shop-nav-back" style="padding:1.5px 6px;font-size:8.5px;">🧭 一键导航回店</button>':'')
++'<button type="button" class="eld-cf-sbtn" data-shop-map="'+_se.zn.nodeId+'" style="padding:1.5px 6px;font-size:8.5px;border-color:#5b8bb0;color:#c8e6ff;">🗺️ 舆图位置</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-zone-toggle" style="padding:1.5px 6px;font-size:8.5px;">📍 定锚城镇</button>'
++'</div></div>'
++_zoneEditH+_repInfoH+_awayBannerH
++'<div style="font-size:9px;color:#a89b78;margin-bottom:5px;">✦ '+esc(_se.tp.hook)+'</div>'
+
++'<div style="background:#100e09;border:1px solid '+(_se.stockPct<20?'#c94252':(_se.stockPct<50?'#b88b35':'#3f5a44'))+';border-radius:4px;padding:5px 7px;margin-bottom:6px;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;margin-bottom:3px;gap:4px;flex-wrap:wrap;"><b style="color:'+_se.stockCol+';">📦 货架存货：'+_se.stockPct+'%（'+_se.stockLabel+'）</b><span style="color:#b8aa88;font-size:8.5px;">日耗约 -'+_se.dailyBurn+'%/天（随游戏日期与营业递减）</span></div>'
++'<div style="height:6px;background:#241e14;border-radius:3px;overflow:hidden;"><div style="height:100%;width:'+_se.stockPct+'%;background:'+_se.stockCol+';transition:width .25s;"></div></div>'
++(_se.effSrc==='cross'?('<div style="font-size:8.5px;margin-top:3px;color:'+(_se.crossActive?'#d8b8ff':'#ffab91')+';">'+(_se.crossActive?('✨ 跨区稀缺特产在售余量：<b>'+_se.crossBatch+'%</b>（×1.72 稀缺溢价生效中）'):'⚠️ 跨区稀缺特产已售罄！当前仅按普通溢价计算，请点下方「跨区调货补满」运入新货恢复 ×1.72 溢价！')+'</div>'):'')
++'</div>'
+
 +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:7px;text-align:center;">'
-+'<div style="background:#120f0a;border:1px solid #3a2f1d;border-radius:3px;padding:4px;"><div style="font-size:9px;color:#a6956c;">预估周营收</div><div style="font-size:11px;font-weight:bold;color:#f5e6be;">'+_se.gross+' 金</div></div>'
++'<div style="background:#120f0a;border:1px solid #3a2f1d;border-radius:3px;padding:4px;"><div style="font-size:9px;color:#a6956c;">预估周营收'+(_se.ownerAway?'<span style="color:#ff6b6b;">(暂歇)</span>':(_se.stockMult<1?('<span style="color:#ff9800;">×'+Math.round(_se.stockMult*100)+'%</span>'):''))+'</div><div style="font-size:11px;font-weight:bold;color:#f5e6be;">'+_se.gross+' 金</div></div>'
 +'<div style="background:#120f0a;border:1px solid #3a2f1d;border-radius:3px;padding:4px;"><div style="font-size:9px;color:#a6956c;">进货成本('+_se.cogsPct+'%)</div><div style="font-size:11px;font-weight:bold;color:#e6b89c;">-'+_se.cogs+' 金</div></div>'
 +'<div style="background:#120f0a;border:1px solid #3a2f1d;border-radius:3px;padding:4px;"><div style="font-size:9px;color:#a6956c;">租/税/薪</div><div style="font-size:11px;font-weight:bold;color:#e6a89c;">-'+(_se.rent+_se.tax+_se.wage)+' 金</div></div>'
 +'<div style="background:#141a10;border:1px solid '+(_se.net>=0?'#4c8559':'#8a4545')+';border-radius:3px;padding:4px;"><div style="font-size:9px;color:#b8d8be;">预估周净利</div><div style="font-size:11.5px;font-weight:bold;color:'+(_se.net>=0?'#9be0a8':'#ff9a8b')+';">'+(_se.net>=0?'+':'-')+Math.abs(_se.net)+' 金</div></div></div>'
 
 +'<div style="background:#13100b;border:1px solid #3a2f1d;border-radius:4px;padding:6px;margin-bottom:6px;">'
-+'<div style="font-size:10px;font-weight:bold;color:#f3d88c;margin-bottom:4px;">👤 老板 / 委托店长（当前：'+esc(_se.mg.n)+'）</div>'
++'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px;"><span style="font-size:10px;font-weight:bold;color:#f3d88c;">👤 老板 / 委托店长（含亲眷 · 已录用雇员）</span><div style="display:flex;gap:3px;">'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-recruit" style="padding:2px 7px;font-size:8.5px;border-color:#d4af37;color:#ffe699;">📣 发布招聘（引'+_recMeta.cnt+'人上门）</button>'
++(_se.mg&&_se.mg.isHired?'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-fire" style="padding:2px 6px;font-size:8.5px;border-color:#8a3535;color:#ff9e9e;">🚪 解雇</button>':'')
++'</div></div>'
 +'<select id="eld-sh-cur-mgr" style="width:100%;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:10px;margin-bottom:3px;">'+_mgrOpts.map(function(m){var _ms=(m.id===_curSh.mgr||m.n.indexOf(_curSh.mgr)!==-1);return '<option value="'+esc(m.id)+'"'+(_ms?' selected':'')+'>'+esc(m.n)+'</option>';}).join('')+'</select>'
-+'<div style="font-size:9px;color:#9be0a8;">✦ 店长词条：'+esc(_se.mg.perk)+'</div></div>'
++'<div style="font-size:9px;color:#9be0a8;">✦ 店长词条：'+esc(_se.mg.perk)+'</div>'
++(_recPool.length?('<div style="margin-top:5px;padding:5px;background:#0e1218;border:1px solid #486285;border-radius:4px;font-size:9px;">'
++'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:4px;flex-wrap:wrap;"><strong style="color:#9ad6ff;">📣 本次上门应聘者（口碑 ★'+_recMeta.rep.toFixed(1)+' + 商界 '+_recMeta.biz+' ➔ 吸引 '+_recPool.length+' 人）</strong><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="shop-recruit-rp" style="padding:1px 5px;font-size:8.5px;color:#ffe082;">📜 演绎面试剧情</button><button type="button" class="eld-cf-sbtn" data-cf-act="shop-recruit-close" style="padding:1px 5px;font-size:8.5px;">收起</button></div></div>'
++_recPool.map(function(ap){
+return '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;padding:4px 5px;margin-bottom:3px;background:#090c11;border:1px solid '+(ap.tier>=2?'#9c7b38':'#29374a')+';border-radius:3px;">'
++'<div style="min-width:0;"><div style="color:#f5e6be;font-weight:bold;">'+(ap.tier>=2?'🌟 ':'👤 ')+esc(ap.n)+' <span style="color:#9bb6cf;font-weight:normal;font-size:8.5px;">('+esc(ap.race)+' · '+ap.age+'岁 · 周薪 '+ap.wage+'金)</span></div><div style="font-size:8.5px;color:#b8aa88;">'+esc(ap.bio)+'</div><div style="font-size:8.5px;color:#9be0a8;">✦ '+esc(ap.perk)+'</div></div>'
++'<button type="button" class="eld-cf-sbtn pri" data-shop-hire="'+esc(ap.id)+'" style="padding:3px 7px;font-size:8.5px;flex-shrink:0;">✅ 录用</button></div>';
+}).join('')+'</div>'):'')
++'</div>'
 
 +'<div style="background:#13100b;border:1px solid #3a2f1d;border-radius:4px;padding:6px;margin-bottom:6px;">'
-+'<div style="font-size:10px;font-weight:bold;color:#f3d88c;margin-bottom:4px;">🚚 供货渠道与「商行联动」（三源进货）</div>'
++'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:4px;"><span style="font-size:10px;font-weight:bold;color:#f3d88c;">🚚 供货渠道与「商行联动」（须解锁方可使用）</span><span style="font-size:8.5px;color:#a6956c;">点 🔒 查看获取指引</span></div>'
 +'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:5px;">'
-+'<button type="button" class="eld-cf-sbtn'+(_curSh.srcMode==='local'?' pri':'')+'" data-shop-src="local" style="padding:4px;font-size:9.5px;">🧺 本地散批（65%成本）</button>'
-+'<button type="button" class="eld-cf-sbtn'+(_curSh.srcMode==='guild'?' pri':'')+'" data-shop-src="guild" style="padding:4px;font-size:9.5px;">🐪 商行直供（45%成本）</button>'
-+'<button type="button" class="eld-cf-sbtn'+(_curSh.srcMode==='cross'?' pri':'')+'" data-shop-src="cross" style="padding:4px;font-size:9.5px;">✨ 跨区稀缺调货（×1.72溢价）</button>'
-+'<button type="button" class="eld-cf-sbtn'+(_curSh.srcMode==='craft'?' pri':'')+'" data-shop-src="craft" style="padding:4px;font-size:9.5px;">⚒️ 自家手作精品（0进货本）</button></div>'
-+((_curSh.srcMode==='guild'||_curSh.srcMode==='cross')?('<select id="eld-sh-cur-gld" style="width:100%;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:10px;">'+_gOpts.map(function(g){return '<option value="'+esc(g.name)+'"'+(_curSh.guildName===g.name?' selected':'')+'>'+esc(g.lbl)+'</option>';}).join('')+'</select>'):'')
-+(_curSh.srcMode==='craft'?('<div style="font-size:9px;color:#b8dcf2;">'+(_bagCrafts.length?('行囊可上架手作：'+_bagCrafts.slice(0,5).map(function(x){return '<span data-shop-craft="'+esc(x)+'" style="cursor:pointer;display:inline-block;padding:1px 5px;margin:2px 3px 0 0;border-radius:3px;border:1px solid '+(_curSh.craftItem===x?'#ffd54f':'#4a6378')+';background:'+(_curSh.craftItem===x?'#29210e':'#101820')+';color:#e6f2ff;">'+esc(String(x).slice(0,18))+'</span>';}).join('')):'提示：用工坊亲手锻造/炼金/料理成品后即可零成本摆上招牌柜台！')+'</div>'):'')
++'<button type="button" class="eld-cf-sbtn'+(_se.effSrc==='local'?' pri':'')+'" data-shop-src="local" style="padding:4px;font-size:9.5px;">🧺 本地散批（65%成本）</button>'
++'<button type="button" class="eld-cf-sbtn'+(_se.effSrc==='guild'?' pri':'')+'" data-shop-src="guild" data-shop-locked="'+(_ch.guild.unlocked?'0':'1')+'" style="padding:4px;font-size:9.5px;'+(_ch.guild.unlocked?'':'opacity:.72;border-style:dashed;color:#b8b0a0;')+'">'+(_ch.guild.unlocked?('🐪 商行直供（'+Math.round(_ch.guild.rate*100)+'%成本）'):'🔒 商行直供（未解锁·点看指引）')+'</button>'
++'<button type="button" class="eld-cf-sbtn'+(_se.effSrc==='cross'?' pri':'')+'" data-shop-src="cross" data-shop-locked="'+(_ch.cross.unlocked?'0':'1')+'" style="padding:4px;font-size:9.5px;'+(_ch.cross.unlocked?'':'opacity:.72;border-style:dashed;color:#b8b0a0;')+'">'+(_ch.cross.unlocked?'✨ 跨区稀缺调货（×1.72溢价）':'🔒 跨区调货（未解锁·点看指引）')+'</button>'
++'<button type="button" class="eld-cf-sbtn'+(_se.effSrc==='craft'?' pri':'')+'" data-shop-src="craft" data-shop-locked="'+(_ch.craft.unlocked?'0':'1')+'" style="padding:4px;font-size:9.5px;'+(_ch.craft.unlocked?'':'opacity:.72;border-style:dashed;color:#b8b0a0;')+'">'+(_ch.craft.unlocked?'⚒️ 自家手作精品（0进货本）':'🔒 自家手作（未解锁·点看指引）')+'</button></div>'
++((_se.effSrc==='guild'||_se.effSrc==='cross')&&_ch.availGuilds.length?('<div style="display:flex;gap:4px;align-items:center;"><select id="eld-sh-cur-gld" style="flex:1;background:#0e0c08;border:1px solid #59492c;color:#f5ebd0;border-radius:3px;padding:4px;font-size:9.5px;">'+_ch.availGuilds.map(function(g){return '<option value="'+esc(g.name)+'"'+((_curSh.guildName||(_ch.activeGuild&&_ch.activeGuild.name))===g.name?' selected':'')+'>'+esc(g.lbl)+'</option>';}).join('')+'</select><button type="button" class="eld-cf-sbtn" data-shop-guide="guild" style="padding:3px 6px;font-size:8.5px;flex-shrink:0;">➕ 签更多商行</button></div>'):'')
++(_se.effSrc==='craft'?('<div style="font-size:9px;color:#b8dcf2;margin-top:3px;">'+(_bagCrafts.length?('行囊可上架手作（点选后点下方补货上架，+45%库存 · 0金）：<div>'+_bagCrafts.slice(0,6).map(function(x){return '<span data-shop-craft="'+esc(x)+'" style="cursor:pointer;display:inline-block;padding:1.5px 6px;margin:3px 3px 0 0;border-radius:3px;border:1px solid '+((_curSh.craftItem||_bagCrafts[0])===x?'#ffd54f':'#4a6378')+';background:'+((_curSh.craftItem||_bagCrafts[0])===x?'#29210e':'#101820')+';color:#e6f2ff;">'+esc(String(x).slice(0,22))+'</span>';}).join('')+'</div>'):'行囊暂无可上架手作成品：<button type="button" class="eld-cf-sbtn" data-shop-jump="'+esc(_se.tp.craftTab||'forge')+'" style="padding:1px 6px;font-size:8.5px;margin-left:3px;">⚒️ 去工坊制作</button>')+'</div>'):'')
++_guideH
 +'</div>'
 
 +'<div style="background:#13100b;border:1px solid #3a2f1d;border-radius:4px;padding:6px;margin-bottom:6px;">'
@@ -2122,19 +2438,38 @@ return '<button type="button" class="eld-cf-sbtn'+(_curSh.priceId===p.id?' pri':
 +'<div style="background:#18140b;border:1px dashed #8a6e38;border-radius:4px;padding:6px;margin-bottom:7px;">'
 +'<div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;"><b style="color:#ffe082;">📜 本周大客户定制单（'+esc(_vipOrd.client)+'）</b><span style="color:#9be0a8;font-weight:bold;">报酬 +'+_vipOrd.pay+'金 · 口碑+'+_vipOrd.rep+'★</span></div>'
 +'<div style="font-size:9.5px;color:#e6dcc0;margin:2px 0;">'+esc(_vipOrd.title)+' — <span style="color:#a6956c;">'+esc(_vipOrd.desc)+'</span></div>'
-+(_shVipDone?('<div style="display:flex;gap:5px;align-items:center;margin-top:3px;"><button type="button" class="eld-cf-sbtn" disabled style="padding:3px 8px;font-size:9.5px;opacity:.68;">🔒 本周定制单已交付（下周一解锁）</button>'+(_canUndoVip?'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-undo-vip" style="padding:2px 6px;font-size:9px;">↩ 误点撤销</button>':'')+'</div>'):'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-vip-order" style="margin-top:3px;padding:3px 8px;font-size:9.5px;border-color:#c9a24a;color:#ffe680;">🤝 承接 / 交付本周定制单</button>')+'</div>'
++'<div style="font-size:8.5px;color:#b8c8d8;margin-bottom:4px;">💡 <b>筹备指引</b>：'+esc(_vipOrd.howToGet)+'</div>'
++(_shVipDone?('<div style="display:flex;gap:5px;align-items:center;margin-top:3px;"><button type="button" class="eld-cf-sbtn" disabled style="padding:3px 8px;font-size:9.5px;opacity:.68;">🔒 本周定制单已交付（下周一解锁）</button>'+(_canUndoVip?'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-undo-vip" style="padding:2px 6px;font-size:9px;">↩ 误点撤销</button>':'')+'</div>'):(
+!_vipAccepted?('<button type="button" class="eld-cf-sbtn" data-cf-act="shop-vip-accept" style="margin-top:2px;padding:4px 9px;font-size:9.5px;border-color:#c9a24a;color:#ffe680;">📋 接下此定制单（免费接单 · 不锁死可筹备）</button>'):(
+'<div style="background:#100d07;border:1px solid #4a3d24;border-radius:3px;padding:5px;margin-top:4px;font-size:9px;">'
++'<div style="color:#ffe082;font-weight:bold;margin-bottom:4px;">📦 已接单 · 选择交付方式并验货提交（真正填入/发送后才锁定）：</div>'
++'<div style="display:flex;flex-direction:column;gap:3px;margin-bottom:5px;">'
++'<div data-vip-mode="bag" style="cursor:pointer;padding:4px 6px;border-radius:3px;border:1px solid '+(_vipMode==='bag'?'#e6c065':'#332b1c')+';background:'+(_vipMode==='bag'?'#241d10':'#120f09')+';display:flex;justify-content:space-between;align-items:center;gap:4px;">'
++'<div><b style="color:'+(_vipBagHit?'#9be0a8':'#ffb4a8')+';">'+(_vipBagHit?'✅':'❌')+' 方案 A · 🎒 行囊成品直交（纯赚 +'+_vipOrd.pay+'金）</b><div style="color:#b8aa88;font-size:8.5px;">'+(_vipBagHit?('已匹配行囊成品：【'+esc(_vipBagHit)+'】'):('缺少：'+esc(_vipOrd.bagLabel)))+'</div></div>'
++(!_vipBagHit?('<button type="button" class="eld-cf-sbtn" data-shop-jump="'+esc(_vipOrd.craftTab||'forge')+'" style="padding:2px 6px;font-size:8.5px;flex-shrink:0;">⚒️ 去工坊做</button>'):'')+'</div>'
++'<div data-vip-mode="stock" style="cursor:pointer;padding:4px 6px;border-radius:3px;border:1px solid '+(_vipMode==='stock'?'#e6c065':'#332b1c')+';background:'+(_vipMode==='stock'?'#241d10':'#120f09')+';">'
++'<b style="color:'+(_vipStockOk?'#9be0a8':'#ffb4a8')+';">'+(_vipStockOk?'✅':'❌')+' 方案 B · 📦 门店现货打包交付（耗存货 -'+_vipOrd.stockCost+'% · 纯赚 +'+_vipOrd.pay+'金）</b>'
++'<div style="color:#b8aa88;font-size:8.5px;">'+(_vipStockOk?('当前存货 '+_se.stockPct+'% 充足，可直接从货架抽调打包交付'):('当前存货仅 '+_se.stockPct+'%（需 ≥'+_vipOrd.stockCost+'%，请先点下方补货！）'))+'</div></div>'
++'<div data-vip-mode="guild" style="cursor:pointer;padding:4px 6px;border-radius:3px;border:1px solid '+(_vipMode==='guild'?'#e6c065':'#332b1c')+';background:'+(_vipMode==='guild'?'#241d10':'#120f09')+';">'
++'<b style="color:'+(_vipGuildOk?'#9be0a8':'#a6956c')+';">'+(_vipGuildOk?'✅':'🔒')+' 方案 C · 🐪 合作商行急调代配（垫资 -'+_vipOrd.guildBuyCost+'金 · 净赚 +'+(_vipOrd.pay-_vipOrd.guildBuyCost)+'金 + 口碑）</b>'
++'<div style="color:#b8aa88;font-size:8.5px;">'+(_vipGuildOk?('由【'+esc((_ch.activeGuild&&_ch.activeGuild.name)||'合作商行')+'】紧急调货配齐，省心稳赚差价与人脉'):'须先解锁「商行直供」渠道方可使用商行代配')+'</div></div>'
++'</div>'
++'<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">'
++'<button type="button" class="eld-cf-sbtn'+(_vipCanSubmit?' pri':'')+'" data-cf-act="shop-vip-submit"'+(_vipCanSubmit?'':' disabled')+' style="padding:4px 10px;font-size:9.5px;'+(_vipCanSubmit?'border-color:#7be094;color:#d6ffdf;':'opacity:.55;')+'">'+(_vipCanSubmit?'📦 确认提交交付（生成结款预览）':'⚠️ 当前所选方案未就绪')+'</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="shop-vip-cancel" style="padding:3px 7px;font-size:9px;color:#cfb894;">✖ 暂缓/放弃接单</button></div></div>'
+)))+'</div>'
 
 +'<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;">'
-+'<button type="button" class="eld-cf-btn" data-cf-act="shop-open-day" style="padding:6px 4px;font-size:10.5px;">🔔 开门营业 · 接待熟客与议价</button>'
-+'<button type="button" class="eld-cf-btn" data-cf-act="shop-restock" style="padding:6px 4px;font-size:10.5px;background:linear-gradient(180deg,#203344,#14222e);border-color:#5b8bb0;color:#d4eeff;">📦 商行补货 / 跨区调货</button>'
-+(_shSettleDone?('<button type="button" class="eld-cf-sbtn" disabled style="padding:6px 4px;font-size:10px;opacity:.7;">🔒 '+(_allPdDone?'已随周一总账结清':'本周已结账（下周一解锁）')+'</button>'):('<button type="button" class="eld-cf-btn" data-cf-act="shop-settle" style="padding:6px 4px;font-size:10.5px;background:linear-gradient(180deg,#233a27,#162619);border-color:#5fa86e;color:#d6f7dd;">💰 周营业结账（预估 '+(_se.net>=0?'+':'-')+Math.abs(_se.net)+' 金）</button>'))
-+(!_curSh.owned?('<button type="button" class="eld-cf-btn" data-cf-act="shop-buyout" style="padding:6px 4px;font-size:10.5px;">🏛️ 买断旺铺产权（'+_buyCost+'金·免周租）</button>'):(_upgCost?('<button type="button" class="eld-cf-btn" data-cf-act="shop-upgrade" style="padding:6px 4px;font-size:10.5px;">⬆️ 扩建升阶至 '+(_curSh.lv+1)+' 阶（'+_upgCost+'金）</button>'):'<button type="button" class="eld-cf-sbtn" disabled style="padding:6px 4px;font-size:10px;opacity:.7;">👑 已达 3 阶旗舰名店</button>'))
++'<button type="button" class="eld-cf-btn" data-cf-act="shop-open-day"'+((_se.stockPct<=0||_se.ownerAway)?' disabled':'')+' style="padding:6px 4px;font-size:10px;'+((_se.stockPct<=0||_se.ownerAway)?'opacity:.55;':'')+'">'+(_se.ownerAway?'⏸️ 老板离城（先回店或委任店长）':(_se.stockPct<=0?'🚫 已断货（请先补货再营业）':('🔔 开门营业（耗货 -'+_se.dailyBurn+'% · 迎客/口碑）')))+'</button>'
++'<button type="button" class="eld-cf-btn" data-cf-act="shop-restock"'+(_restockDisabled?' disabled':'')+' style="padding:6px 4px;font-size:10px;background:linear-gradient(180deg,#203344,#14222e);border-color:#5b8bb0;color:#d4eeff;'+(_restockDisabled?'opacity:.6;':'')+'">'+_restockLbl+'</button>'
++(_shSettleDone?('<button type="button" class="eld-cf-sbtn" disabled style="padding:6px 4px;font-size:10px;opacity:.7;">🔒 '+(_allPdDone?'已随周一总账结清':'本周已结账（下周一解锁）')+'</button>'):('<button type="button" class="eld-cf-btn" data-cf-act="shop-settle" style="padding:6px 4px;font-size:10px;background:linear-gradient(180deg,#233a27,#162619);border-color:#5fa86e;color:#d6f7dd;">💰 周营业结账（预估 '+(_se.net>=0?'+':'-')+Math.abs(_se.net)+' 金）</button>'))
++(!_curSh.owned?('<button type="button" class="eld-cf-btn" data-cf-act="shop-buyout" style="padding:6px 4px;font-size:10px;">🏛️ 买断旺铺产权（'+_buyCost+'金·免周租）</button>'):(_upgCost?('<button type="button" class="eld-cf-btn" data-cf-act="shop-upgrade" style="padding:6px 4px;font-size:10px;">⬆️ 扩建升阶至 '+(_curSh.lv+1)+' 阶（'+_upgCost+'金）</button>'):'<button type="button" class="eld-cf-sbtn" disabled style="padding:6px 4px;font-size:10px;opacity:.7;">👑 已达 3 阶旗舰名店</button>'))
 +'</div>'+(_canUndoSettle?'<div style="margin-top:4px;text-align:right;"><button type="button" class="eld-cf-sbtn" data-cf-act="shop-undo-settle" style="padding:2px 7px;font-size:9px;">↩ 60秒内误点未发撤销周结</button></div>':'')+'</div>';
 }
 
-var _shRepH=state.report?('<div class="eld-cf-rep"><pre>'+esc(state.report)+'</pre><div class="eld-cf-acts"><button type="button" class="eld-cf-sbtn pri" data-cf-act="fill">📋 填入输入框</button><button type="button" class="eld-cf-sbtn" data-cf-act="send">⚡ 填入并发送</button><button type="button" class="eld-cf-sbtn" data-cf-act="cart-add" style="border-color:#c9a24a;color:#ffe680;">➕ 暂存合并</button></div></div>'):'';
+var _shRepH=state.report?('<div class="eld-cf-rep">'+(state.pendingShopCommit?'<div style="font-size:9px;color:#9be0a8;margin-bottom:4px;padding:3px 6px;background:#102216;border:1px solid #3c7349;border-radius:3px;">📌 <b>待发送预览（尚未上锁/扣库存）</b>：点下方「填入/发送/暂存」后正式生效；直接关闭不会误锁！</div>':'')+'<pre>'+esc(state.report)+'</pre><div class="eld-cf-acts"><button type="button" class="eld-cf-sbtn pri" data-cf-act="fill">📋 填入输入框</button><button type="button" class="eld-cf-sbtn" data-cf-act="send">⚡ 填入并发送</button><button type="button" class="eld-cf-sbtn" data-cf-act="cart-add" style="border-color:#c9a24a;color:#ffe680;">➕ 暂存合并</button></div></div>'):'';
 var shIn='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH+_shBarH+_shBody+_shRepH+_cartBarH;
-_renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span class="eld-cf-tt">🏪 独立门店经营 · 店长与商行直供中枢</span>'+(isModal?'<button type="button" class="eld-cf-x" data-cf-act="close">✕ 关闭</button>':'')+'</div>'+(isModal?('<div class="eld-cf-scroll">'+shIn+'</div><div class="eld-cf-foot"><button type="button" class="eld-cf-foot-btn" data-cf-act="close">收 起 并 关 闭</button></div>'):shIn)+'</div>');
+_renderHost('<div class="eld-cf-wrap"><div class="eld-cf-hd"><span class="eld-cf-tt">🏪 独立门店经营 · 渠道/存货/定制中枢</span>'+(isModal?'<button type="button" class="eld-cf-x" data-cf-act="close">✕ 关闭</button>':'')+'</div>'+(isModal?('<div class="eld-cf-scroll">'+shIn+'</div><div class="eld-cf-foot"><button type="button" class="eld-cf-foot-btn" data-cf-act="close">收 起 并 关 闭</button></div>'):shIn)+'</div>');
 return;
 }
 
@@ -2723,8 +3058,10 @@ var curWeekId=getGameWeekId(st.时间||''),harvLocked=!!(curWeekId&&wh.lastHarvW
 var hasTradeAsset=(est.kind==='shp')||rawEsts.some(function(x){return x.kind==='shp';})||_normAsts.some(function(s){return /船员[：:]|周航运利[：:]/.test(s);});
 var kLbl=est.kind==='prt'?{ic:'🌊',ttl:'独立海湾与港口政务面板',pop:'港务人手',mor:'港誉',pro:'泊位/税率',proV:(ec.prtInfo?(Math.min(est.berthUsed||3,ec.prtInfo.berthMax)+'/'+ec.prtInfo.berthMax+'位 · '+ec.prtInfo.tariff+'%'):'3/4 · 10%'),lawT:'《海湾港口双轨与维护铁律》',locT:'港规（含自定义）',audit:est.isImpPort?'帝国海务总署 / 银帆舰队':'法外自由自治（须防海盗/海怪）'}:est.kind==='sea'?{ic:'⚓',ttl:'舰船政务与改造面板',pop:'船员',mor:'士气',pro:'船体',proV:est.hullHp+'/'+est.hullMax,lawT:'《海商总法与东海海规》',locT:'船长船规（含自定义）',audit:'港口海务总署 / 自由港海规'}:est.kind==='lair'?{ic:'👹',ttl:'魔巢政务与魔窟双仓（魔物专属）',pop:'魔仆',mor:'魔威',pro:'魔窟',proV:(est.foodLabel||(est.food+'晶')),lawT:'《荒野弱肉强食与巢主铁律》',locT:'魔巢巢规（含自定义）',audit:'无帝国督查（高调劫掠将招冒险者讨伐队）'}:est.kind==='free'?{ic:'🏕️',ttl:'自由自治领政务（化外万族免税）',pop:'领民',mor:'民心',pro:'繁荣',proV:est.prosp+'/100',lawT:'《化外万族主权自治》',locT:'万族自治法典（去人族偏置·完全自主）',audit:'无帝国督查院越境查法（仅受领民与邻境自然博弈）'}:est.kind==='drg'?{ic:'🐉',ttl:'真龙龙巢政务与宝窟双仓',pop:'眷属',mor:'龙威',pro:'宝窟',proV:(est.foodLabel||(est.food+'晶')),lawT:'《极北龙庭祖律》',locT:'龙巢巢律（含自定义）',audit:'极北【赤焰王庭·蒂娜皇室】督察'}:est.kind==='bld'?{ic:'🦇',ttl:'暗夜血堡政务与双仓',pop:'采血领民',mor:'威望',pro:'血窖',proV:est.food+'瓶',lawT:'《猩红圣约血律》',locT:'血堡血律（含自定义）',audit:'血庭【血律裁决团】定期巡查'}:est.kind==='shp'?{ic:'⚖️',ttl:'商行经营与双仓',pop:'雇员',mor:'商誉',pro:'商脉',proV:est.prosp+'/100',lawT:'《金秤商约总则》',locT:'商行商规（含自定义）',audit:'帝国检控司/商会联合稽查'}:{ic:'🏰',ttl:'领地政务与双仓总览',pop:'领民',mor:'民心',pro:'繁荣',proV:est.prosp+'/100',lawT:'《圣辉帝国总法》',locT:'领地内法（含自定义）',audit:'圣都【帝国封地督查院·贝拉】每周查法'};
 var estSelH=rawEsts.length>1?('<select class="eld-cf-inp" id="cf-esel" style="margin-bottom:5px;">'+rawEsts.map(function(x,xi){return '<option value="'+xi+'"'+(xi===state.eIdx?' selected':'')+'>管辖资产：'+esc(x.name)+'（'+esc(x.zone)+'）</option>';}).join('')+'</select>'):'';
+var atEst=isPlayerAtEstate(est,st);
+var estLocBarH=atEst?('<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 7px;margin-bottom:5px;border-radius:3px;background:#101f14;border:1px solid #3c7349;font-size:9px;color:#9be0a8;"><span>🟢 <b>领主亲临本地</b>（'+esc(st.所在地||est.name)+' · 颁布法律/建设升阶/私仓实物存取/征兵全权限开放）</span></div>'):('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 7px;margin-bottom:5px;border-radius:3px;background:#26180f;border:1px solid #b86a35;font-size:9px;color:#ffd5a8;"><span>🟡 <b>领主当前在外</b>（位于：'+esc(st.所在地||'外地')+'）｜✅ 远程可用：<b>领钱/周结/查账/公仓变现/外交</b> ｜ 🔒 须返领亲办：<b>颁布或废除法律、扩建升阶、私仓/金库实物存取、征兵</b></span><button type="button" class="eld-cf-sbtn pri" data-cf-act="est-nav-back" style="padding:2px 7px;font-size:8.5px;flex-shrink:0;">🧭 一键启程返回【'+esc(est.name)+'】</button></div>');
 var _tNow=getTierDef(est.kind,est.assetLv||1);
-var subTabs='<div class="eld-est-subtabs" style="grid-template-columns:repeat(3,1fr);gap:3px;">'
+var subTabs=estLocBarH+'<div class="eld-est-subtabs" style="grid-template-columns:repeat(3,1fr);gap:3px;">'
 +'<div class="eld-cf-tab'+(state.eSub==='ov'?' act':'')+'" data-esub="ov">📊 账本('+esc(_tNow.n.split('·')[0])+')</div>'
 +'<div class="eld-cf-tab'+(state.eSub==='bld'?' act':'')+'" data-esub="bld">🏗️ '+(est.kind==='sea'?'火炮/改造':'设施')+'('+ec.usedMan+'/'+est.pop+')</div>'
 +'<div class="eld-cf-tab'+(state.eSub==='upg'?' act':'')+'" data-esub="upg">⬆️ 升阶目标</div>'
@@ -2793,7 +3130,7 @@ if(_ok)_matchedNbrs.push({ns:_s,ni:ni});else _hiddenNbrN++;
 });
 var _dipLbl1=_myDom==='drg'?'🐉龙域互市':(_myDom==='bld'?'🩸血庭互市':(_myDom==='lair'?'👹黑窖交易':(_myDom==='sea'?'⚓通航互市':'🤝通商')));
 var _dipLbl2=_myDom==='drg'?'🛡️龙庭联防':(_myDom==='bld'?'🦇暗夜盟约':(_myDom==='lair'?'⚔️巢域结盟':(_myDom==='sea'?'🛡️海路护航':'🛡️联防')));
-var nbrBox=(_matchedNbrs.length||_hiddenNbrN)?('<div style="background:#0d0e17;border:1px solid #485085;border-radius:3px;padding:6px 8px;margin-top:6px;font-size:10px;"><div style="color:#b8c7ff;font-weight:bold;margin-bottom:4px;">🗺️ 【'+esc(est.name)+'】同域邻领外交速览（'+_matchedNbrs.length+'位可交互'+(_hiddenNbrN?' · 已隔离 '+_hiddenNbrN+' 处跨区邻领':'')+'）</div>'+(_matchedNbrs.length?_matchedNbrs.map(function(it){var ns=it.ns,ni=it.ni,nNm=ns.split('{')[0].trim(),nIn=ns.slice(ns.indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);var ld=nIn[1]||'',rl=nIn[2]||'';return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #252947;"><div style="min-width:0;"><strong style="color:#dce2ff;">'+esc(nNm)+'</strong> <span style="color:#9da8e0;font-size:9px;">'+esc(ld)+' · '+esc(rl)+'</span></div><div style="display:flex;gap:3px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-nbr-act="trade:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl1+'</button><button type="button" class="eld-cf-sbtn" data-nbr-act="ally:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl2+'</button></div></div>';}).join(''):'<div style="color:#8f96b8;font-size:9.5px;padding:2px 0;">当前资产所在域（'+esc(est.zone)+'）暂无直接相邻的邻领；其余 '+_hiddenNbrN+' 处邻领归属名下其他领地，已自动隔离防串台。</div>')+(function(){
+var nbrBox=(_matchedNbrs.length||_hiddenNbrN)?('<div style="background:#0d0e17;border:1px solid #485085;border-radius:3px;padding:6px 8px;margin-top:6px;font-size:10px;"><div style="color:#b8c7ff;font-weight:bold;margin-bottom:4px;">🗺️ 【'+esc(est.name)+'】同域邻领外交速览（'+_matchedNbrs.length+'位可交互'+(_hiddenNbrN?' · 已隔离 '+_hiddenNbrN+' 处跨区邻领':'')+'）</div>'+(_matchedNbrs.length?_matchedNbrs.map(function(it){var ns=it.ns,ni=it.ni,nNm=ns.split('{')[0].trim(),nIn=ns.slice(ns.indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);var ld=nIn[1]||'',rl=nIn[2]||'';var _wEng=topWin.__eldNpcWallet,_tObj=(_wEng&&typeof _wEng.getEstateTreasury==='function')?_wEng.getEstateTreasury(nNm,ns,ld):null,_tTxt=_tObj?(_wEng.fmtText(_tObj)):'';return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 0;border-bottom:1px dashed #252947;"><div style="min-width:0;"><div><strong style="color:#dce2ff;">'+esc(nNm)+'</strong> <span style="color:#9da8e0;font-size:9px;">'+esc(ld)+' · '+esc(rl)+'</span></div>'+(_tTxt?('<div style="color:#f0cf7b;font-size:9px;margin-top:1px;">🏦 府库：<b style="color:#ffe8a3;">'+esc(_tTxt)+'</b> <span style="color:#8f96b8;">（吞并全额缴获）</span></div>'):'')+'</div><div style="display:flex;gap:3px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;"><button type="button" class="eld-cf-sbtn" data-nbr-act="trade:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl1+'</button><button type="button" class="eld-cf-sbtn" data-nbr-act="ally:'+ni+'" style="padding:1px 5px;font-size:9px;">'+_dipLbl2+'</button><button type="button" class="eld-cf-sbtn" data-nbr-act="annex:'+ni+'" style="padding:1px 5px;font-size:9px;border-color:#c94252;color:#ffb8c0;" title="整军征伐吞并该邻领，成功后 100% 全额缴获其领地府库四币">⚔️ 征伐吞并</button></div></div>';}).join(''):'<div style="color:#8f96b8;font-size:9.5px;padding:2px 0;">当前资产所在域（'+esc(est.zone)+'）暂无直接相邻的邻领；其余 '+_hiddenNbrN+' 处邻领归属名下其他领地，已自动隔离防串台。</div>')+(function(){
 if(_myDom!=='man')return '';
 var _sdcAll=[
 ['赤焰圣冠庄园','赫斯缇亚·单脉炽焰红(东崖5km)'],
@@ -2879,19 +3216,19 @@ if(rc.goodLaws.length)pTags.push('<span style="color:#8ec5eb;">⚖️良法×'+r
 if(rc.harshLaws.length)pTags.push('<span style="color:#ff8a80;">⚠️苛政(+60%价·强募-2'+kLbl.mor+')</span>');
 if(ec.eco.popCostMult<1||ec.eco.gdCostMult<1)pTags.push('<span style="color:'+ec.eco.c+';">'+esc(ec.eco.name)+'折扣</span>');
 if(!pTags.length)pTags.push('<span style="color:#a6956c;">标准定价（升'+kLbl.mor+'≥80或颁良法最高6折）</span>');
-var popBlockMsg=!rc.popOkMor?('⚠️ '+kLbl.mor+'不足'+ec.eco.minPopMor+'（当前'+est.morale+'），声望低迷暂禁扩员，请先稳住'+kLbl.mor+'！'):rc.foodBlocked?('⚠️ 粮食赤字（周净'+ec.foodNet+'KG），养不起新人口，请先扩建良田/牧场！'):(rc.popCapLeft<=0?('✦ 已达当前阶位'+kLbl.pop+'上限（'+rc.popMax+'人），请前往【⬆️ 升阶目标】提升阶位！'):(rc.popLeft<=0?('⏳ 本周扩员额度已用尽（'+rc.popUsed+'/'+rc.popWeekCap+'人），提升'+(rc.isProKind?'繁荣度':'威望')+'或颁布良法可提高周额！'):''));
+var popBlockMsg=!atEst?('🔒 领主当前不在本领地，暂禁远程征兵/募民，请点击顶部「🧭 一键启程返回」亲临领地办理！'):(!rc.popOkMor?('⚠️ '+kLbl.mor+'不足'+ec.eco.minPopMor+'（当前'+est.morale+'），声望低迷暂禁扩员，请先稳住'+kLbl.mor+'！'):rc.foodBlocked?('⚠️ 粮食赤字（周净'+ec.foodNet+'KG），养不起新人口，请先扩建良田/牧场！'):(rc.popCapLeft<=0?('✦ 已达当前阶位'+kLbl.pop+'上限（'+rc.popMax+'人），请前往【⬆️ 升阶目标】提升阶位！'):(rc.popLeft<=0?('⏳ 本周扩员额度已用尽（'+rc.popUsed+'/'+rc.popWeekCap+'人），提升'+(rc.isProKind?'繁荣度':'威望')+'或颁布良法可提高周额！'):'')));
 var popBtns=[1,5,10].map(function(n){
-var cost=n*rc.popUnit,ok=(rc.popOkMor&&!rc.foodBlocked&&rc.popLeft>=n&&availGold>=cost);
+var cost=n*rc.popUnit,ok=(atEst&&rc.popOkMor&&!rc.foodBlocked&&rc.popLeft>=n&&availGold>=cost);
 return '<button type="button" class="eld-cf-sbtn'+(ok?' pri':'')+'" data-erec="pop:'+n+'"'+(ok?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">➕ '+esc(ec.eco.recPopLbl)+kLbl.pop+' +'+n+'人（'+cost+'金）</button>';
 }).join('');
 var gdSec='';
 if(est.kind!=='sea'){
-var gdBlockMsg=!rc.gdOkMor?('⚠️ '+kLbl.mor+'不足'+ec.eco.minGdMor+'暂禁扩编守备'):rc.foodBlocked?('⚠️ 粮食赤字暂禁扩兵'):(rc.gdCapLeft<=0?('🔒 已达兵营容量上限（'+ec.barrCap+'人），请增建兵营/护卫营'):(rc.gdLeft<=0?('⏳ 本周扩编军额已满（'+rc.gdUsed+'/'+rc.gdWeekCap+'人）'):''));
+var gdBlockMsg=!atEst?('🔒 领主当前不在本地，暂禁远程征兵'):(!rc.gdOkMor?('⚠️ '+kLbl.mor+'不足'+ec.eco.minGdMor+'暂禁扩编守备'):rc.foodBlocked?('⚠️ 粮食赤字暂禁扩兵'):(rc.gdCapLeft<=0?('🔒 已达兵营容量上限（'+ec.barrCap+'人），请增建兵营/护卫营'):(rc.gdLeft<=0?('⏳ 本周扩编军额已满（'+rc.gdUsed+'/'+rc.gdWeekCap+'人）'):'')));
 var gdBtns=[1,5].map(function(n){
-var cLoc=n*rc.gdLocalUnit,okLoc=(rc.gdOkMor&&!rc.foodBlocked&&rc.gdLeft>=n&&ec.freeMan>=n&&availGold>=cLoc);
+var cLoc=n*rc.gdLocalUnit,okLoc=(atEst&&rc.gdOkMor&&!rc.foodBlocked&&rc.gdLeft>=n&&ec.freeMan>=n&&availGold>=cLoc);
 return '<button type="button" class="eld-cf-sbtn" data-erec="gdl:'+n+'"'+(okLoc?'':' disabled')+' style="font-size:9px;padding:2.5px 6px;" title="从空闲'+kLbl.pop+'转化，成本更省">'+esc(ec.eco.recLocLbl)+' +'+n+'（'+cLoc+'金）</button>';
 }).join('')+[1,5].map(function(n){
-var cMerc=n*rc.gdMercUnit,okMerc=(rc.gdOkMor&&!rc.foodBlocked&&rc.gdLeft>=n&&availGold>=cMerc);
+var cMerc=n*rc.gdMercUnit,okMerc=(atEst&&rc.gdOkMor&&!rc.foodBlocked&&rc.gdLeft>=n&&availGold>=cMerc);
 return '<button type="button" class="eld-cf-sbtn" data-erec="gdm:'+n+'"'+(okMerc?'':' disabled')+' style="font-size:9px;padding:2.5px 6px;border-color:#a67c3b;color:#ffe699;" title="直接征召/唤灵精锐，不扣'+kLbl.pop+'">'+esc(ec.eco.recMercLbl)+' +'+n+'（'+cMerc+'金）</button>';
 }).join('');
 gdSec='<div style="border-top:1px dashed #3d3421;margin-top:5px;padding-top:5px;">'
@@ -2908,6 +3245,7 @@ return '<div class="eld-est-recbox" style="background:linear-gradient(180deg,#15
 })()+nbrBox+'</div>';
 }else if(state.eSub==='bld'){
 var bListUI=getBldList(est.kind),_tCurB=getTierDef(est.kind,est.assetLv||1),_maxFL=_tCurB.maxFacLv||1;
+var _awayBldBan=!atEst?'<div style="background:#2b1114;border:1px solid #c94252;border-radius:4px;padding:5px 7px;margin-bottom:6px;font-size:9.5px;color:#ffd0d5;">🔒 <b>领主当前不在本地，暂禁远程兴建、拆除或升阶设施！</b>请点击顶部「🧭 一键启程返回」亲临现场监工。</div>':'';
 var _shipGunH='';
 if(est.kind==='sea'){
 var _se=getShipEffCan(est),_cOrds=['凡铁','精铸','魔导','史诗'],_cIdx=Math.max(0,_cOrds.indexOf(est.cannonTier||'凡铁')),_maxCIdx=Math.max(0,_cOrds.indexOf(_tCurB.maxCanTier||'精铸'));
@@ -2917,32 +3255,33 @@ _shipGunH='<div class="eld-cf-box" style="border-color:#4a8db8;background:#0b172
 +'<div style="font-size:11px;font-weight:bold;color:#8ec5eb;margin-bottom:4px;">💣 舰炮与船壳改装（每 2 名空闲水手操 1 门有效火炮 · 操帆基数 '+_se.sail+' 人）</div>'
 +'<div style="font-size:10px;color:#d6eef5;line-height:1.6;">• 当前有效火炮：<b style="color:#9be0a8;">'+_se.eff+' 门</b> / 已装 '+_se.tot+' 门（上限 '+(_tCurB.maxCan||2)+' 门）'+(_se.idle>0?(' ｜ <span style="color:#ff9e9e;">⚠️ '+_se.idle+' 门缺人哑炮！</span>'):'')+'<br>• 火炮品阶：<b>'+esc(est.cannonTier||'凡铁')+'</b> ｜ 船壳装甲：<b>'+esc(est.hullTier||'加固橡木壳')+'</b>（船体 '+est.hullHp+'/'+est.hullMax+'）</div>'
 +'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="sea-add-can"'+((_se.tot<(_tCurB.maxCan||2)&&availGold>=35)?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">➕ 增装火炮(35金)</button>'
-+(_nextCT?('<button type="button" class="eld-cf-sbtn" data-cf-act="sea-upg-can"'+(availGold>=_cUpgCost?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">⬆️ 升炮阶➔'+_nextCT+'('+_cUpgCost+'金)</button>'):'<span style="font-size:9.5px;color:#a6956c;">炮阶已达本船级上限</span>')
-+(_nextHT?('<button type="button" class="eld-cf-sbtn" data-cf-act="sea-upg-hull"'+(availGold>=_hUpgCost?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">🛡️ 换船壳➔'+_nextHT+'('+_hUpgCost+'金)</button>'):'')
-+(est.hullHp<est.hullMax?('<button type="button" class="eld-cf-sbtn pri" data-cf-act="sea-repair"'+(availGold>=15?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">🔧 船坞全修(15金)</button>'):'')
++'<button type="button" class="eld-cf-sbtn" data-cf-act="sea-add-can"'+((atEst&&_se.tot<(_tCurB.maxCan||2)&&availGold>=35)?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">➕ 增装火炮(35金)</button>'
++(_nextCT?('<button type="button" class="eld-cf-sbtn" data-cf-act="sea-upg-can"'+((atEst&&availGold>=_cUpgCost)?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">⬆️ 升炮阶➔'+_nextCT+'('+_cUpgCost+'金)</button>'):'<span style="font-size:9.5px;color:#a6956c;">炮阶已达本船级上限</span>')
++(_nextHT?('<button type="button" class="eld-cf-sbtn" data-cf-act="sea-upg-hull"'+((atEst&&availGold>=_hUpgCost)?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">🛡️ 换船壳➔'+_nextHT+'('+_hUpgCost+'金)</button>'):'')
++(est.hullHp<est.hullMax?('<button type="button" class="eld-cf-sbtn pri" data-cf-act="sea-repair"'+((atEst&&availGold>=15)?'':' disabled')+' style="font-size:9.5px;padding:3px 7px;">🔧 船坞全修(15金)</button>'):'')
 +'</div></div>';
 }
 var _rcBld=calcRecruitInfo(est,wh,ec,curWeekId);
-subBody=_shipGunH+'<div class="eld-cf-meta"><span class="eld-cf-pill'+(ec.freeMan>=0?' ok':'')+'">👥 空闲'+kLbl.pop+'：'+ec.freeMan+' / '+est.pop+'</span><span class="eld-cf-pill'+(availGold>0?' ok':'')+'">💰 可用金币：'+availGold+' / '+myGold+'金</span><span class="eld-cf-pill ok">🏗️ 设施上限 Lv.'+_maxFL+'</span>'+(ec.hasQuarry?'<span class="eld-cf-pill ok">🪵 采石场-15%</span>':'')+(_rcBld.popLeft>0?'<span class="eld-cf-pill" data-esub="ov" style="cursor:pointer;border-color:#d4af37;color:#ffe699;">📯 去招人(余'+_rcBld.popLeft+'·'+_rcBld.popUnit+'金/人)</span>':'')+'</div>'
+subBody=_awayBldBan+_shipGunH+'<div class="eld-cf-meta"><span class="eld-cf-pill'+(ec.freeMan>=0?' ok':'')+'">👥 空闲'+kLbl.pop+'：'+ec.freeMan+' / '+est.pop+'</span><span class="eld-cf-pill'+(availGold>0?' ok':'')+'">💰 可用金币：'+availGold+' / '+myGold+'金</span><span class="eld-cf-pill ok">🏗️ 设施上限 Lv.'+_maxFL+'</span>'+(ec.hasQuarry?'<span class="eld-cf-pill ok">🪵 采石场-15%</span>':'')+(_rcBld.popLeft>0?'<span class="eld-cf-pill" data-esub="ov" style="cursor:pointer;border-color:#d4af37;color:#ffe699;">📯 去招人(余'+_rcBld.popLeft+'·'+_rcBld.popUnit+'金/人)</span>':'')+'</div>'
 +bListUI.map(function(bd){
 var _flv=Math.max(1,Math.min(3,(est.bldLvs&&est.bldLvs[bd.k])||1)),_nxLv=_flv<3?_flv+1:0,_lm=[1,1,1.6,2.3],_rm=[1,1,1.85,2.85],_um=[1,1,1.5,2.1],_curMan=Math.round(bd.man*_lm[_flv]),_curRev=Math.round(bd.rev*_rm[_flv]),_curUpk=Math.round(bd.upk*_um[_flv]),_exMan=_nxLv?((Math.round(bd.man*_lm[_nxLv])-_curMan)*(est.blds[bd.k]||0)):0,_upC=_nxLv?Math.max(5,Math.round(bd.cost*(_nxLv===2?1.2:2.0)*(est.blds[bd.k]||1))):0;
 var cnt=est.blds[bd.k]||0,effCost=Math.max(1,Math.round(bd.cost*(ec.hasQuarry&&bd.k!=='quarry'?0.85:1)*(ec.facDisc||1)));
-var lackMan=(ec.freeMan<_curMan),lackGold=(availGold<effCost),canAdd=(!lackMan&&!lackGold);
-var disTip=lackMan?('缺'+(_curMan-ec.freeMan)+'人'):(lackGold?('缺'+(effCost-availGold)+'金'):'');
-var _bcCls=(cnt>0&&_nxLv&&_nxLv<=_maxFL&&ec.freeMan>=_exMan&&availGold>=_upC)?' can-upg':(cnt>0?' has-cnt':((lackMan||lackGold)?' is-lack':''));return '<div class="eld-est-bcard'+_bcCls+'"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;"><strong>'+bd.ic+' '+bd.n+(_flv>1?' <span style="font-size:9px;color:#8ec5eb;border:1px solid #3c6e91;padding:0 3px;border-radius:2px;">Lv.'+_flv+'</span>':'')+' <span style="color:#ffe082;">×'+cnt+'</span>'+(cnt>0&&bd.uQty?' <span style="font-size:9px;color:#9be0a8;">['+bd.unit+Math.round(bd.uQty*_rm[_flv])*cnt+bd.uSuff+']</span>':'')+'</strong><div style="display:flex;align-items:center;gap:4px;">'+(disTip?'<span style="font-size:9px;color:#ff9a8b;">'+disTip+'</span>':'')+'<button type="button" class="eld-mini-pm" data-ebld="'+bd.k+'" data-edir="-1"'+(cnt<=0?' disabled':'')+'>−</button><button type="button" class="eld-mini-pm" data-ebld="'+bd.k+'" data-edir="1"'+(canAdd?'':' disabled')+'>+</button>'+(cnt>0&&_nxLv?('<button type="button" class="eld-cf-sbtn" data-efac-upg="'+bd.k+'"'+(_nxLv<=_maxFL&&ec.freeMan>=_exMan&&availGold>=_upC?'':' disabled')+' style="padding:1px 5px;font-size:9px;margin-left:2px;">'+(_nxLv>_maxFL?('🔒Lv.'+_nxLv+'(需资产升阶)'):('⬆️Lv.'+_nxLv+'('+_upC+'金/+'+_exMan+'人)'))+'</button>'):(cnt>0?'<span style="font-size:9px;color:#ffe082;">Lv.'+_flv+'满</span>':''))+'</div></div><div style="font-size:9.5px;color:#a6956c;">需'+_curMan+'人｜造价'+effCost+'金｜周入'+fmtMoney(_curRev)+'/维'+fmtMoney(_curUpk)+'｜'+bd.desc+'</div></div>';
+var lackMan=(ec.freeMan<_curMan),lackGold=(availGold<effCost),canAdd=(atEst&&!lackMan&&!lackGold);
+var disTip=!atEst?'🔒需返领':(lackMan?('缺'+(_curMan-ec.freeMan)+'人'):(lackGold?('缺'+(effCost-availGold)+'金'):''));
+var _bcCls=(atEst&&cnt>0&&_nxLv&&_nxLv<=_maxFL&&ec.freeMan>=_exMan&&availGold>=_upC)?' can-upg':(cnt>0?' has-cnt':((lackMan||lackGold)?' is-lack':''));return '<div class="eld-est-bcard'+_bcCls+'"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;"><strong>'+bd.ic+' '+bd.n+(_flv>1?' <span style="font-size:9px;color:#8ec5eb;border:1px solid #3c6e91;padding:0 3px;border-radius:2px;">Lv.'+_flv+'</span>':'')+' <span style="color:#ffe082;">×'+cnt+'</span>'+(cnt>0&&bd.uQty?' <span style="font-size:9px;color:#9be0a8;">['+bd.unit+Math.round(bd.uQty*_rm[_flv])*cnt+bd.uSuff+']</span>':'')+'</strong><div style="display:flex;align-items:center;gap:4px;">'+(disTip?'<span style="font-size:9px;color:#ff9a8b;">'+disTip+'</span>':'')+'<button type="button" class="eld-mini-pm" data-ebld="'+bd.k+'" data-edir="-1"'+((!atEst||cnt<=0)?' disabled':'')+'>−</button><button type="button" class="eld-mini-pm" data-ebld="'+bd.k+'" data-edir="1"'+(canAdd?'':' disabled')+'>+</button>'+(cnt>0&&_nxLv?('<button type="button" class="eld-cf-sbtn" data-efac-upg="'+bd.k+'"'+((atEst&&_nxLv<=_maxFL&&ec.freeMan>=_exMan&&availGold>=_upC)?'':' disabled')+' style="padding:1px 5px;font-size:9px;margin-left:2px;">'+(_nxLv>_maxFL?('🔒Lv.'+_nxLv+'(需资产升阶)'):('⬆️Lv.'+_nxLv+'('+_upC+'金/+'+_exMan+'人)'))+'</button>'):(cnt>0?'<span style="font-size:9px;color:#ffe082;">Lv.'+_flv+'满</span>':''))+'</div></div><div style="font-size:9.5px;color:#a6956c;">需'+_curMan+'人｜造价'+effCost+'金｜周入'+fmtMoney(_curRev)+'/维'+fmtMoney(_curUpk)+'｜'+bd.desc+'</div></div>';
 }).join('');
 }
 else if(state.eSub==='upg'){
 var _tiersU=ASSET_TIERS[est.kind]||ASSET_TIERS.est,_curLvU=est.assetLv||1,_curTU=getTierDef(est.kind,_curLvU);
 var _nxtTU=_tiersU.find(function(x){return x.lv===_curLvU+1;});
 var _bizRep=(st.声望&&st.声望.商界!=null)?Number(st.声望.商界):0;
-subBody='<div class="eld-cf-box" style="border-color:#d4af37;"><div style="font-size:12px;font-weight:bold;color:#ffe082;margin-bottom:4px;">⬆️ '+esc(est.name)+' · 当前阶位：'+esc(_curTU.n)+'</div>'
+subBody=(!atEst?'<div style="background:#2b1114;border:1px solid #c94252;border-radius:4px;padding:5px 7px;margin-bottom:6px;font-size:9.5px;color:#ffd0d5;">🔒 <b>领主当前不在本地，暂禁远程办理资产升阶与奇观奠基！</b>请点击顶部「🧭 一键启程返回」亲临主持。</div>':'')
++'<div class="eld-cf-box" style="border-color:#d4af37;"><div style="font-size:12px;font-weight:bold;color:#ffe082;margin-bottom:4px;">⬆️ '+esc(est.name)+' · 当前阶位：'+esc(_curTU.n)+'</div>'
 +'<div style="font-size:10px;color:#d6c69c;line-height:1.6;">• 当前加成：'+kLbl.pop+'上限 <b>'+_curTU.popMax+'</b> ｜ 设施上限 <b>Lv.'+_curTU.maxFacLv+'</b> ｜ 全局倍率 <b>×'+_curTU.revM.toFixed(2)+'</b>'+(est.kind==='prt'?(' ｜ 最大泊位 <b>'+_curTU.berthMax+'位</b> · 基准周泊 <b>'+_curTU.wkShips+'艘</b> · 基础维护 <b>'+fmtMoney(_curTU.baseMaint)+'</b>'):'')+(est.kind==='sea'?(' ｜ 船体上限 <b>'+_curTU.hullMax+'</b> · 最大炮位 <b>'+_curTU.maxCan+'门</b> · 炮阶上限 <b>'+_curTU.maxCanTier+'</b>'):'')+(_curTU.facDisc&&_curTU.facDisc<1?' ｜ <b style="color:#9be0a8;">全设施造价 -15%</b>':'')+'</div></div>';
 if(!_nxtTU){
 var _WONDER_MAP={est:{n:'🏛️ 白百合星辉大圣堂',cost:3200,fx:'全局收益+20% · 守备+2阶 · 尊号「圣辉柱石」'},free:{n:'👑 万族议会穹顶',cost:3200,fx:'全局收益+20% · 万族招贤 · 尊号「自由王城之主」'},prt:{n:'🗼 太古海神灯塔',cost:2800,fx:'全港免海怪风暴 · 来船+35% · 关税+20%'},drg:{n:'🐉 赤曜星辰龙殿',cost:3800,fx:'龙眠EXP+10% · 魔晶翻倍 · 尊号「双界龙庭之主」'},lair:{n:'👹 太古魔渊王座',cost:2800,fx:'全局收益+20% · 魔威锁满100 · 巢卫+2阶 · 尊号「万魔之主」'},shp:{n:'⚖️ 金秤圣贸总塔',cost:2600,fx:'跨陆免税 · 全商路+25% · 尊号「金秤大班」'},bld:{n:'🩸 永夜绯月圣殿',cost:2600,fx:'全域血雾遮阳 · 血酒翻倍 · 威望锁满100'},sea:{n:'⛵ 太古星帆核心',cost:2400,fx:'船体+1500 · 炮威+30% · 深海古迹直航'}};
 var _wd=_WONDER_MAP[est.kind]||_WONDER_MAP.est;
-subBody+='<div class="eld-cf-box" style="border-color:#3c7349;background:#101f14;color:#9be0a8;font-size:11px;text-align:center;">'+(est.kind==='free'?'👑 已登顶化外终局【自由王城】，全面对标帝国 ✦圣阶领地（0皇室税·全设施造价-15%）！':'✦ 已达本资产体系最高阶位！')+'</div>'+'<div class="eld-cf-box" style="border-color:#d4af37;background:linear-gradient(180deg,#241b0c,#120e07);">'+'<div style="font-size:11.5px;font-weight:bold;color:#ffe680;margin-bottom:3px;">✨ 满阶终局奇观工程：'+_wd.n+'</div>'+'<div style="font-size:10px;color:#e3d2a4;line-height:1.55;">• 造价：<b>'+_wd.cost+' 金</b>（可用随身+金库合计：<b>'+availGold+' 金</b>）<br>• 永久世界级奇观被动：'+_wd.fx+'</div>'+(function(){var _wBuilt=String(est.rawFull||'').indexOf(_wd.n)!==-1||(_wd.n==='太古海神灯塔'&&String(est.rawFull||'').indexOf('深海珊瑚灯塔')!==-1);return '<button type="button" class="eld-cf-sbtn" data-cf-act="est-wonder" style="margin-top:6px;width:100%;border-color:#f0c960;color:#fff2c2;"'+((_wBuilt||availGold<_wd.cost)?' disabled':'')+'>'+(_wBuilt?('✅ 奇观【'+_wd.n+'】已落成'):(availGold>=_wd.cost?('🏛️ 斥资 '+_wd.cost+' 金兴建【'+_wd.n+'】并生成指令'):('资金尚差 '+(_wd.cost-availGold)+' 金')))+'</button></div>';})();
+subBody+='<div class="eld-cf-box" style="border-color:#3c7349;background:#101f14;color:#9be0a8;font-size:11px;text-align:center;">'+(est.kind==='free'?'👑 已登顶化外终局【自由王城】，全面对标帝国 ✦圣阶领地（0皇室税·全设施造价-15%）！':'✦ 已达本资产体系最高阶位！')+'</div>'+'<div class="eld-cf-box" style="border-color:#d4af37;background:linear-gradient(180deg,#241b0c,#120e07);">'+'<div style="font-size:11.5px;font-weight:bold;color:#ffe680;margin-bottom:3px;">✨ 满阶终局奇观工程：'+_wd.n+'</div>'+'<div style="font-size:10px;color:#e3d2a4;line-height:1.55;">• 造价：<b>'+_wd.cost+' 金</b>（可用随身+金库合计：<b>'+availGold+' 金</b>）<br>• 永久世界级奇观被动：'+_wd.fx+'</div>'+(function(){var _wBuilt=String(est.rawFull||'').indexOf(_wd.n)!==-1||(_wd.n==='太古海神灯塔'&&String(est.rawFull||'').indexOf('深海珊瑚灯塔')!==-1);return '<button type="button" class="eld-cf-sbtn" data-cf-act="est-wonder" style="margin-top:6px;width:100%;border-color:#f0c960;color:#fff2c2;"'+((!atEst||_wBuilt||availGold<_wd.cost)?' disabled':'')+'>'+(!atEst?'🔒 须返领亲自主持奇观奠基':(_wBuilt?('✅ 奇观【'+_wd.n+'】已落成'):(availGold>=_wd.cost?('🏛️ 斥资 '+_wd.cost+' 金兴建【'+_wd.n+'】并生成指令'):('资金尚差 '+(_wd.cost-availGold)+' 金'))))+'</button></div>';})();
 }else{
 var _reqList=[],_allOk=true;
 var _gOk=(availGold>=_nxtTU.cost);if(!_gOk)_allOk=false;
@@ -2956,7 +3295,7 @@ if(_nxtTU.reqBiz>0){var _bOk=(_bizRep>=_nxtTU.reqBiz);if(!_bOk)_allOk=false;_req
 subBody+='<div class="eld-cf-box"><div style="font-size:11px;font-weight:bold;color:#f5deb0;margin-bottom:5px;">🎯 下一目标阶位：'+esc(_nxtTU.n)+'</div>'
 +'<div style="font-size:10px;color:#9be0a8;margin-bottom:6px;">升阶解锁：'+kLbl.pop+'上限→<b>'+_nxtTU.popMax+'</b> ｜ 设施上限→<b>Lv.'+_nxtTU.maxFacLv+'</b> ｜ 收益倍率→<b>×'+_nxtTU.revM.toFixed(2)+'</b>'+(est.kind==='sea'?(' ｜ 船体→<b>'+_nxtTU.hullMax+'HP</b> · 炮位→<b>'+_nxtTU.maxCan+'门</b>'):'')+'</div>'
 +_reqList.map(function(rq){return '<div style="font-size:10px;padding:3px 6px;margin-bottom:3px;border-radius:3px;background:'+(rq.ok?'#112416;color:#9be0a8;border:1px solid #3c7349;':'#261111;color:#ff9e9e;border:1px solid #8a3232;')+'">'+(rq.ok?'✅ ':'❌ ')+esc(rq.t)+'</div>';}).join('')
-+'<button type="button" class="eld-cf-sbtn pri" data-cf-act="asset-upgrade-tier"'+(_allOk?'':' disabled')+' style="width:100%;margin-top:6px;padding:6px;font-size:11px;">'+(_allOk?('⬆️ 立即升阶至【'+esc(_nxtTU.n)+'】并生成同步指令填入输入框'):'🔒 尚有条件未达标（请先补齐上方红项）')+'</button></div>';
++'<button type="button" class="eld-cf-sbtn pri" data-cf-act="asset-upgrade-tier"'+((atEst&&_allOk)?'':' disabled')+' style="width:100%;margin-top:6px;padding:6px;font-size:11px;">'+(!atEst?'🔒 领主在外，须返领亲办升阶':(_allOk?('⬆️ 立即升阶至【'+esc(_nxtTU.n)+'】并生成同步指令填入输入框'):'🔒 尚有条件未达标（请先补齐上方红项）'))+'</button></div>';
 }
 subBody+='<div class="eld-cf-box" style="opacity:.88;"><div style="font-size:10.5px;font-weight:bold;color:#e3c16f;margin-bottom:4px;">📜 全阶位成长路线图</div>'
 +_tiersU.map(function(tr){return '<div style="font-size:9.5px;color:'+(tr.lv===_curLvU?'#ffe082;font-weight:bold;':'#a6956c;')+'margin-bottom:2px;">'+(tr.lv===_curLvU?'▶ ':'○ ')+esc(tr.n)+'：上限'+tr.popMax+'人｜设施Lv.'+tr.maxFacLv+'｜倍率×'+tr.revM.toFixed(2)+(tr.hullMax?('｜船体'+tr.hullMax+'·'+tr.maxCan+'炮'):'')+'</div>';}).join('')+'</div>';
@@ -2992,23 +3331,24 @@ subBody='<div class="eld-cf-meta"><span class="eld-cf-pill ok">🌐 总资产 '+
 else if(state.eSub==='law'){
 var supListUI=getSupList(est.kind),locListUI=getLawCats(est.kind),lawMap=wh.lawDetails||{};
 var lawNoun=(est.kind==='prt')?'港规':(est.kind==='sea')?'船规':(est.kind==='lair')?'巢规':(est.kind==='free')?'自治法':(est.kind==='drg')?'巢律':(est.kind==='bld')?'血律':(est.kind==='shp')?'商规':'领地内法';
-subBody='<div style="font-size:10px;color:#ff9e9e;font-weight:bold;margin-bottom:3px;">🔒 '+kLbl.lawT+'（全境锁定红线 · 巡查依据：'+kLbl.audit+'）</div>'
+subBody=(!atEst?'<div style="background:#2b1114;border:1px solid #c94252;border-radius:4px;padding:5px 7px;margin-bottom:6px;font-size:9.5px;color:#ffd0d5;">🔒 <b>领主当前不在本领地，暂禁远程颁布或废除'+lawNoun+'！</b>请点击上方「🧭 一键启程返回」亲临领地后用印颁行。</div>':'')
++'<div style="font-size:10px;color:#ff9e9e;font-weight:bold;margin-bottom:3px;">🔒 '+kLbl.lawT+'（全境锁定红线 · 巡查依据：'+kLbl.audit+'）</div>'
 +supListUI.map(function(sl){return '<details class="eld-est-law sup"><summary><span>⚖️ '+sl.n+'</span><span style="font-size:9px;">[强制遵守]</span></summary><div class="eld-est-law-b">'+sl.d+'</div></details>';}).join('')
 +'<div class="eld-cf-box" style="margin:7px 0 5px;border-color:#8a7243;"><div style="font-size:10px;color:#ffe082;font-weight:bold;margin-bottom:4px;">✍️ 自主立法 · 颁布自定义'+lawNoun+'（法律名＋具体条文）</div>'
 +'<input class="eld-cf-inp" id="cf-custlaw" style="margin:0 0 4px;" placeholder="法律名称，如：《领内免税夜市令》 / 《异族匠人庇护法》" value="'+esc(state.eCustLaw)+'">'
 +'<textarea class="eld-cf-inp" id="cf-custlaw-desc" rows="2" style="margin:0 0 4px;resize:vertical;" placeholder="具体法律条文内容（选填，将零Token存档并在巡查官查法时完整呈交AI审阅）">'+esc(state.eCustLawDesc)+'</textarea>'
-+'<button type="button" class="eld-cf-sbtn pri" data-cf-act="add-custlaw" style="width:100%;">📜 颁布并写入'+lawNoun+'法典</button>'
-+((est.customLaws&&est.customLaws.length)?('<div style="margin-top:6px;">'+est.customLaws.map(function(cl,ci){var det=lawMap[cl]||'（无附加细则，由领主与巡查官现场阐释）';return '<details class="eld-est-law" style="border-color:#c9a24a;background:#1f180c;"><summary><span>✍️ '+esc(cl)+'</span><span style="font-size:9px;color:#ffe082;">[自定法]</span></summary><div class="eld-est-law-b"><div style="margin-bottom:4px;">'+esc(det)+'</div><button type="button" class="eld-cf-sbtn" data-del-claw="'+ci+'" style="padding:2px 7px;font-size:9.5px;border-color:#8a3535;color:#ff9e9e;">🗑️ 废除此法</button></div></details>';}).join('')+'</div>'):'<div style="font-size:9px;color:#8a7a55;margin-top:4px;">暂无自定义法典（若条文触碰总法红线，周一/周四巡查官将率队上门核查！）</div>')+'</div>'
++'<button type="button" class="eld-cf-sbtn pri" data-cf-act="add-custlaw"'+(atEst?'':' disabled title="须亲临领地现场签署颁布"')+' style="width:100%;'+(atEst?'':'opacity:.5;')+'">'+(atEst?('📜 颁布并写入'+lawNoun+'法典'):'🔒 须亲临领地方可颁布自定义法典')+'</button>'
++((est.customLaws&&est.customLaws.length)?('<div style="margin-top:6px;">'+est.customLaws.map(function(cl,ci){var det=lawMap[cl]||'（无附加细则，由领主与巡查官现场阐释）';return '<details class="eld-est-law" style="border-color:#c9a24a;background:#1f180c;"><summary><span>✍️ '+esc(cl)+'</span><span style="font-size:9px;color:#ffe082;">[自定法]</span></summary><div class="eld-est-law-b"><div style="margin-bottom:4px;">'+esc(det)+'</div><button type="button" class="eld-cf-sbtn" data-del-claw="'+ci+'"'+(atEst?'':' disabled title="须亲临领地现场废除"')+' style="padding:2px 7px;font-size:9.5px;border-color:#8a3535;color:#ff9e9e;'+(atEst?'':'opacity:.45;')+'">'+(atEst?'🗑️ 废除此法':'🔒 须返领废除')+'</button></div></details>';}).join('')+'</div>'):'<div style="font-size:9px;color:#8a7a55;margin-top:4px;">暂无自定义法典（若条文触碰总法红线，周一/周四巡查官将率队上门核查！）</div>')+'</div>'
 +'<div style="font-size:10px;color:#e3c16f;font-weight:bold;margin:5px 0 3px;">📜 标准'+kLbl.locT+'</div>'
 +locListUI.map(function(cat){
 return '<div style="font-size:9.5px;color:#a89670;margin:4px 0 2px;">【'+cat.cat+'】</div>'+cat.opts.map(function(op){
 var on=(est.laws.indexOf(op.n)!==-1);
-return '<details class="eld-est-law"'+(on?' style="border-color:#c9a24a;background:#1f180c;"':'')+'><summary><span>'+(on?'✅ ':'○ ')+op.n+'</span><span style="font-size:9px;color:#d9b56c;">'+op.fx.split('｜')[0]+'</span></summary><div class="eld-est-law-b"><div>'+op.d+'</div><div style="color:#9be0a8;margin:3px 0;">影响：'+op.fx+'</div>'+(on?'<span style="font-size:9.5px;color:#ffe680;">✦ 当前已生效</span>':'<button type="button" class="eld-cf-sbtn pri" data-elaw-cat="'+cat.cat+'" data-elaw-n="'+op.n+'" style="padding:3px 8px;font-size:10px;">📜 颁布此法</button>')+'</div></details>';
+return '<details class="eld-est-law"'+(on?' style="border-color:#c9a24a;background:#1f180c;"':'')+'><summary><span>'+(on?'✅ ':'○ ')+op.n+'</span><span style="font-size:9px;color:#d9b56c;">'+op.fx.split('｜')[0]+'</span></summary><div class="eld-est-law-b"><div>'+op.d+'</div><div style="color:#9be0a8;margin:3px 0;">影响：'+op.fx+'</div>'+(on?'<span style="font-size:9.5px;color:#ffe680;">✦ 当前已生效</span>':'<button type="button" class="eld-cf-sbtn pri" data-elaw-cat="'+cat.cat+'" data-elaw-n="'+op.n+'"'+(atEst?'':' disabled title="须亲临领地现场颁布"')+' style="padding:3px 8px;font-size:10px;'+(atEst?'':'opacity:.5;')+'">'+(atEst?'📜 颁布此法':'🔒 须亲临领地颁布')+'</button>')+'</div></details>';
 }).join('');
 }).join('');
 }else{
 var bagArr=(Array.isArray(st.随身物品)?st.随身物品:[]).filter(function(x){return x&&x!=='空'&&x!=='无';});
-var rosterNames=[];['伴侣','队友','仆从'].forEach(function(rk){(Array.isArray(st[rk])?st[rk]:[]).forEach(function(rs){var nm=String(rs).split('{')[0].trim();if(nm&&rosterNames.indexOf(nm)===-1)rosterNames.push(nm);});});
+var rosterNames=[];['伴侣','队友','仆从','亲眷'].forEach(function(rk){(Array.isArray(st[rk])?st[rk]:[]).forEach(function(rs){var nm=String(rs).split('{')[0].trim();if(nm&&rosterNames.indexOf(nm)===-1)rosterNames.push(nm);});});
 var _allWhStf=loadWhAll().byAsset||{};var _roleNms=(est.kind==='prt')?{acct:'港务总管',stew:'船坞大匠',drill:'缉私水师长'}:(est.kind==='sea')?{acct:'总舵手',stew:'水手长',drill:'首席炮长'}:(est.kind==='lair')?{acct:'黑窖军师',stew:'巢穴大萨满',drill:'督战头目'}:{acct:'大账房',stew:'总管家',drill:'守备教头'};
 function findStaffBusy(rn,slotK){
 var sKeys=['acct','stew','drill'];
@@ -3022,24 +3362,26 @@ var pubSelCnt=Object.keys(state.selPub).filter(function(k){return state.selPub[k
 var privOutSelCnt=Object.keys(state.selPrivOut).filter(function(k){return state.selPrivOut[k]&&wh.priv[k];}).length;
 var privInSelCnt=Object.keys(state.selPrivIn).filter(function(k){return state.selPrivIn[k]&&bagArr[k]&&!state.privInDone[k];}).length;
 var availBagCnt=bagArr.filter(function(_,bi){return !state.privInDone[bi];}).length;
-subBody='<div class="eld-cf-box" style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#ffe082;font-size:10.5px;">📦 公仓 · '+esc(est.name)+'产业存货（零Token）</strong><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-harvest"'+(harvLocked?' disabled':'')+' style="padding:2px 7px;font-size:9.5px;'+(harvLocked?'opacity:.5;cursor:not-allowed;':'')+'">'+(harvLocked?'✅ 本周已入库':'📥 结算本周产出')+'</button></div>'
-+(wh.pub.length?('<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-all" style="padding:1px 6px;font-size:9px;">☑ 全选/取消</button><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-bsell"'+(pubSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">💰批量变现('+pubSelCnt+')</button><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-btake"'+(pubSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒批量支取('+pubSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-pub-bship"'+(pubSelCnt&&hasTradeAsset?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🚢批量调拨('+pubSelCnt+')</button></div>'+wh.pub.map(function(it,idx){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #2e2618;font-size:9.5px;"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;min-width:0;"><input type="checkbox" data-wh-ck="pub:'+idx+'"'+(state.selPub[idx]?' checked':'')+'><span>'+esc(it.n)+' <b style="color:#ffe082;">×'+it.q+'</b> <span style="color:#8f856d;">('+fmtMoney(it.v*it.q)+')</span></span></label><div style="display:flex;gap:2px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-wh-pub="sell:'+idx+'" style="padding:1px 4px;font-size:8.5px;">💰</button><button type="button" class="eld-cf-sbtn" data-wh-pub="take:'+idx+'" style="padding:1px 4px;font-size:8.5px;">🎒</button><button type="button" class="eld-cf-sbtn pri" data-wh-pub="ship:'+idx+'"'+(hasTradeAsset?'':' disabled title="需名下有商行或舰船"')+' style="padding:1px 4px;font-size:8.5px;'+(hasTradeAsset?'':'opacity:.4;')+'">🚢</button></div></div>';}).join('')):'<div style="font-size:9.5px;color:#8a7a55;">公仓暂无未变现货物（每周可点击右上角「结算本周产出」一次！）</div>')+'</div>'
+subBody='<div class="eld-cf-box" style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:#ffe082;font-size:10.5px;">📦 公仓 · '+esc(est.name)+'产业存货（零Token · 远程可结算变现）</strong><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-harvest"'+(harvLocked?' disabled':'')+' style="padding:2px 7px;font-size:9.5px;'+(harvLocked?'opacity:.5;cursor:not-allowed;':'')+'">'+(harvLocked?'✅ 本周已入库':'📥 结算本周产出')+'</button></div>'
++(wh.pub.length?('<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-all" style="padding:1px 6px;font-size:9px;">☑ 全选/取消</button><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-bsell"'+(pubSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">💰批量变现('+pubSelCnt+')</button><button type="button" class="eld-cf-sbtn" data-cf-act="wh-pub-btake"'+(pubSelCnt&&atEst?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒批量支取('+pubSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-pub-bship"'+(pubSelCnt&&hasTradeAsset?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🚢批量调拨('+pubSelCnt+')</button></div>'+wh.pub.map(function(it,idx){return '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed #2e2618;font-size:9.5px;"><label style="display:flex;align-items:center;gap:4px;cursor:pointer;min-width:0;"><input type="checkbox" data-wh-ck="pub:'+idx+'"'+(state.selPub[idx]?' checked':'')+'><span>'+esc(it.n)+' <b style="color:#ffe082;">×'+it.q+'</b> <span style="color:#8f856d;">('+fmtMoney(it.v*it.q)+')</span></span></label><div style="display:flex;gap:2px;flex-shrink:0;"><button type="button" class="eld-cf-sbtn" data-wh-pub="sell:'+idx+'" style="padding:1px 4px;font-size:8.5px;">💰</button><button type="button" class="eld-cf-sbtn" data-wh-pub="take:'+idx+'"'+(atEst?'':' disabled title="支取实物进随身行囊须亲临本地"')+' style="padding:1px 4px;font-size:8.5px;'+(atEst?'':'opacity:.4;')+'">🎒</button><button type="button" class="eld-cf-sbtn pri" data-wh-pub="ship:'+idx+'"'+(hasTradeAsset?'':' disabled title="需名下有商行或舰船"')+' style="padding:1px 4px;font-size:8.5px;'+(hasTradeAsset?'':'opacity:.4;')+'">🚢</button></div></div>';}).join('')):'<div style="font-size:9.5px;color:#8a7a55;">公仓暂无未变现货物（每周可点击右上角「结算本周产出」一次！）</div>')+'</div>'
 +'<div class="eld-cf-box" style="margin-bottom:6px;border-color:#8a6d3b;">'
 +'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:4px;"><strong style="color:#ffe082;font-size:10.5px;">'+(est.kind==='drg'?'🐉 宝窟金库（可直接用于建设龙巢设施）':est.kind==='lair'?'👹 魔窟黑窖金库（可直接用于扩建魔巢设施）':'💰 资产金库（建房自动优先扣除）')+'</strong><span style="font-size:10.5px;color:#9be0a8;">存金：<b style="color:#ffe082;">'+(wh.gold||0)+' 金</b>｜随身可存：<b>'+walletAvail+' 金</b></span></div>'
++(!atEst?'<div style="font-size:8.5px;color:#ffb74d;margin-bottom:4px;">🔒 现钱随身携带，仅亲临本领地时可存入/提取现款（远程仍可领周收益及查看存金）。</div>':'')
 +'<div style="display:flex;flex-wrap:wrap;gap:4px;">'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-in10"'+(walletAvail>=10?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 存10金</button>'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-in50"'+(walletAvail>=50?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 存50金</button>'
-+'<button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-gold-inall"'+(walletAvail>0?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 全存随身金</button>'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-out10"'+((wh.gold||0)>=10?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 取10金</button>'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-out50"'+((wh.gold||0)>=50?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 取50金</button>'
-+'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-outall"'+((wh.gold||0)>0?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 全部取出</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-in10"'+(atEst&&walletAvail>=10?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 存10金</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-in50"'+(atEst&&walletAvail>=50?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 存50金</button>'
++'<button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-gold-inall"'+(atEst&&walletAvail>0?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📥 全存随身金</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-out10"'+(atEst&&(wh.gold||0)>=10?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 取10金</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-out50"'+(atEst&&(wh.gold||0)>=50?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 取50金</button>'
++'<button type="button" class="eld-cf-sbtn" data-cf-act="wh-gold-outall"'+(atEst&&(wh.gold||0)>0?'':' disabled')+' style="padding:2px 6px;font-size:9px;">📤 全部取出</button>'
 +'</div><div style="font-size:8.8px;color:#a89a74;margin-top:3px;">提示：公仓变现所得金币自动直接计入本金库（无需出窗即可立刻用于兴建建筑），兴建建筑时系统优先消耗金库金币，不足再由随身金币补足。</div></div>'
 +'<div class="eld-cf-box" style="margin-bottom:6px;"><div style="color:#a8ebd8;font-weight:bold;font-size:10.5px;margin-bottom:4px;">'+(est.kind==='drg'?'🧳 宝窟珍藏私仓（自由存取装备与奇珍 · 点击[取出]即可拿回行囊）':est.kind==='lair'?'👹 魔窟密窖私仓（自由存取战利品与珍稀装备 · 点击[取出]拿回行囊）':'🔐 私仓 · 领主私人宝库（支持单件[取出]/[存入]与批量全取）')+'</div>'
-+'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;"><span style="font-size:9.5px;color:#bfb086;">私库存品（'+wh.priv.length+'件 · 💾即存即保不吞物）：</span><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-priv-bout"'+(privOutSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒批量取出('+privOutSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-priv-allout"'+(wh.priv.length?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒一键全取</button></div></div>'
-+(wh.priv.length?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">'+wh.priv.map(function(pi,idx){return '<span style="display:inline-flex;align-items:center;gap:3px;background:#141a18;border:1px solid '+(state.selPrivOut[idx]?'#66d1b6':'#2f4740')+';border-radius:2px;padding:2px 5px;font-size:9px;"><label style="display:inline-flex;align-items:center;gap:3px;cursor:pointer;margin:0;"><input type="checkbox" data-wh-ck="pout:'+idx+'"'+(state.selPrivOut[idx]?' checked':'')+'><span>'+esc(pi)+'</span></label><button type="button" class="eld-cf-sbtn" data-wh-priv-out="'+idx+'" style="padding:1px 5px;font-size:8.5px;margin-left:3px;color:#9be0a8;border-color:#3f7a68;">取出</button></span>';}).join('')+'</div>':'<div style="font-size:9px;color:#7a705a;margin-bottom:5px;">私仓空空如也</div>')
-+'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;"><span style="font-size:9.5px;color:#bfb086;">当前行囊（可存'+availBagCnt+'件）：</span><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-priv-bin"'+(privInSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">📥批量存入('+privInSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-priv-allin"'+(availBagCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">📥一键全存</button></div></div>'
-+(bagArr.length?'<div style="display:flex;flex-wrap:wrap;gap:4px;">'+bagArr.map(function(bi,idx){var usedP=!!state.privInDone[idx];return '<span style="display:inline-flex;align-items:center;gap:3px;background:#17130d;border:1px solid '+(usedP?'#332b1c':(state.selPrivIn[idx]?'#c9a24a':'#4a3d26'))+';border-radius:2px;padding:2px 5px;font-size:9px;'+(usedP?'opacity:.4;':'')+'"><label style="display:inline-flex;align-items:center;gap:3px;margin:0;'+(usedP?'':'cursor:pointer;')+'"><input type="checkbox" data-wh-ck="pin:'+idx+'"'+(state.selPrivIn[idx]&&!usedP?' checked':'')+(usedP?' disabled':'')+'><span>'+(usedP?'✓ ':'')+esc(bi)+'</span></label>'+(!usedP?'<button type="button" class="eld-cf-sbtn" data-wh-priv-in="'+idx+'" style="padding:1px 5px;font-size:8.5px;margin-left:3px;color:#ffe082;border-color:#8a6d3b;">存入</button>':'')+'</span>';}).join('')+'</div>':'<div style="font-size:9px;color:#7a705a;">当前行囊为空</div>')+'</div>'
-+'<div class="eld-cf-box"><div style="color:#f3d27a;font-weight:bold;font-size:10.5px;margin-bottom:4px;">👥 留守人事委任槽（大账房+12%收｜总管家+3'+kLbl.mor+'｜守备教头Lv+2）</div>'
++(!atEst?'<div style="font-size:8.5px;color:#ffb74d;margin-bottom:4px;">🔒 实物须亲临本地存取（远程可查阅存品清单）。</div>':'')
++'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;"><span style="font-size:9.5px;color:#bfb086;">私库存品（'+wh.priv.length+'件 · 💾即存即保不吞物）：</span><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-priv-bout"'+(atEst&&privOutSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒批量取出('+privOutSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-priv-allout"'+(atEst&&wh.priv.length?'':' disabled')+' style="padding:1px 6px;font-size:9px;">🎒一键全取</button></div></div>'
++(wh.priv.length?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">'+wh.priv.map(function(pi,idx){return '<span style="display:inline-flex;align-items:center;gap:3px;background:#141a18;border:1px solid '+(state.selPrivOut[idx]?'#66d1b6':'#2f4740')+';border-radius:2px;padding:2px 5px;font-size:9px;"><label style="display:inline-flex;align-items:center;gap:3px;cursor:pointer;margin:0;"><input type="checkbox" data-wh-ck="pout:'+idx+'"'+(state.selPrivOut[idx]?' checked':'')+'><span>'+esc(pi)+'</span></label><button type="button" class="eld-cf-sbtn" data-wh-priv-out="'+idx+'"'+(atEst?'':' disabled')+' style="padding:1px 5px;font-size:8.5px;margin-left:3px;color:#9be0a8;border-color:#3f7a68;'+(atEst?'':'opacity:.4;')+'">取出</button></span>';}).join('')+'</div>':'<div style="font-size:9px;color:#7a705a;margin-bottom:5px;">私仓空空如也</div>')
++'<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px;flex-wrap:wrap;"><span style="font-size:9.5px;color:#bfb086;">当前行囊（可存'+availBagCnt+'件）：</span><div style="display:flex;gap:3px;"><button type="button" class="eld-cf-sbtn" data-cf-act="wh-priv-bin"'+(atEst&&privInSelCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">📥批量存入('+privInSelCnt+')</button><button type="button" class="eld-cf-sbtn pri" data-cf-act="wh-priv-allin"'+(atEst&&availBagCnt?'':' disabled')+' style="padding:1px 6px;font-size:9px;">📥一键全存</button></div></div>'
++(bagArr.length?'<div style="display:flex;flex-wrap:wrap;gap:4px;">'+bagArr.map(function(bi,idx){var usedP=!!state.privInDone[idx];return '<span style="display:inline-flex;align-items:center;gap:3px;background:#17130d;border:1px solid '+(usedP?'#332b1c':(state.selPrivIn[idx]?'#c9a24a':'#4a3d26'))+';border-radius:2px;padding:2px 5px;font-size:9px;'+(usedP?'opacity:.4;':'')+'"><label style="display:inline-flex;align-items:center;gap:3px;margin:0;'+(usedP?'':'cursor:pointer;')+'"><input type="checkbox" data-wh-ck="pin:'+idx+'"'+(state.selPrivIn[idx]&&!usedP?' checked':'')+(usedP?' disabled':'')+'><span>'+(usedP?'✓ ':'')+esc(bi)+'</span></label>'+(!usedP?'<button type="button" class="eld-cf-sbtn" data-wh-priv-in="'+idx+'"'+(atEst?'':' disabled')+' style="padding:1px 5px;font-size:8.5px;margin-left:3px;color:#ffe082;border-color:#8a6d3b;'+(atEst?'':'opacity:.4;')+'">存入</button>':'')+'</span>';}).join('')+'</div>':'<div style="font-size:9px;color:#7a705a;">当前行囊为空</div>')+'</div>'
++'<div class="eld-cf-box"><div style="color:#f3d27a;font-weight:bold;font-size:10.5px;margin-bottom:4px;">👥 留守人事委任槽（含伴侣/队友/仆从/亲眷 · 大账房+12%收｜总管家+3'+kLbl.mor+'｜守备教头Lv+2）</div>'
 +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:9.5px;">'
 +'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'⚓ 港务总管(+15%关税泊位)':est.kind==='sea'?'🧭 总舵手(+12%利·闪+10%)':est.kind==='lair'?'🗝️ 黑窖军师(+12%周收)':'大账房(+12%周收)')+'</div><select class="eld-cf-inp" id="cf-stf-acct" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.acct,'acct')+'</select></div>'
 +'<div><div style="color:#bfb086;margin-bottom:2px;">'+(est.kind==='prt'?'🔧 船坞大匠(港建-20%·修+30%)':est.kind==='sea'?'⚓ 水手长(+3士气·水手+2级)':est.kind==='lair'?'🔥 巢穴大萨满(+3周魔威)':'总管家(+3周'+kLbl.mor+')')+'</div><select class="eld-cf-inp" id="cf-stf-stew" style="margin:0;padding:3px;">'+mkStfOpts(wh.staff.stew,'stew')+'</select></div>'
@@ -3129,7 +3471,7 @@ var rateTxt=od.blocked?('⛔ '+od.blocked):(rec&&rec.gemSocket?'💎 100% 稳定
 var rateBox='<div class="eld-cf-box"><div class="eld-cf-rate"><span>当前选中：<strong style="color:#ffe082;">'+esc(rec?rec.n:'无')+'</strong></span><span style="color:'+(od.blocked?'#ff8a80':od.fin>=75?'#9be0a8':od.fin>=50?'#ffd54f':'#ffab91')+';font-weight:bold;">'+rateTxt+'</span></div><div class="eld-cf-opts">'+
 (!(rec&&(rec.repair||rec.gemSocket))?'<label><input type="checkbox" data-cf-opt="boost"'+(state.useBoost?' checked':'')+((od.base>=95||(boostCnt<=0&&!state.ignoreBag))?' disabled':'')+'> 投入【'+cMeta.boost+'】'+(od.base>=95?'(已达上限无需增幅)':'(+15%'+(state.ignoreBag?'':'｜余'+boostCnt)+')')+'</label>':'')+
 (od.canBoom?'<label><input type="checkbox" data-cf-opt="charm"'+(state.useCharm?' checked':'')+(charmCnt<=0&&!state.ignoreBag?' disabled':'')+'> 【宗师保底护符】(防炸炉'+(state.ignoreBag?'':'｜余'+charmCnt)+')</label>':'')+
-'<label><input type="checkbox" data-cf-opt="ignoreBag"'+(state.ignoreBag?' checked':'')+'> 现买/借用现场材料</label>'+((function(){var rns=[];['伴侣','队友','仆从','奴隶','坐骑'].forEach(function(rk){(Array.isArray(st[rk])?st[rk]:[]).forEach(function(rs){var n=String(rs).split('{')[0].trim();if(n&&rns.indexOf(n)===-1)rns.push(n);});});return rns.length?('<label style="display:inline-flex;align-items:center;gap:4px;">'+(rec&&rec.repair?'🔧 修缮对象：':'🎁 赠予：')+'<select id="cf-gift" style="background:#120f0a;color:#ffe082;border:1px solid #594a2e;font-size:10px;padding:1px 4px;"><option value="">'+(rec&&rec.repair?'主角自身装备(武器/防具/马铠)':'自用入行囊')+'</option>'+rns.map(function(n){return '<option value="'+esc(n)+'"'+(state.giftTo===n?' selected':'')+'>'+esc(n)+(rec&&rec.repair?'的装备':'换装')+'</option>';}).join('')+'</select></label>'):'';})())+'</div>'+
+'<label><input type="checkbox" data-cf-opt="ignoreBag"'+(state.ignoreBag?' checked':'')+'> 现买/借用现场材料</label>'+((function(){var rns=[];['伴侣','队友','仆从','亲眷','奴隶','坐骑'].forEach(function(rk){(Array.isArray(st[rk])?st[rk]:[]).forEach(function(rs){var n=String(rs).split('{')[0].trim();if(n&&rns.indexOf(n)===-1)rns.push(n);});});return rns.length?('<label style="display:inline-flex;align-items:center;gap:4px;">'+(rec&&rec.repair?'🔧 修缮对象：':'🎁 赠予：')+'<select id="cf-gift" style="background:#120f0a;color:#ffe082;border:1px solid #594a2e;font-size:10px;padding:1px 4px;"><option value="">'+(rec&&rec.repair?'主角自身装备(武器/防具/马铠)':'自用入行囊')+'</option>'+rns.map(function(n){return '<option value="'+esc(n)+'"'+(state.giftTo===n?' selected':'')+'>'+esc(n)+(rec&&rec.repair?'的装备':'换装')+'</option>';}).join('')+'</select></label>'):'';})())+'</div>'+
 '<button type="button" class="eld-cf-btn" data-cf-act="roll"'+(canGo?'':' disabled')+'>'+(od.blocked?'⛔ 阶位不足':!matsOk?'📦 行囊原料不足（可勾选现买材料）':!mpOk?'💧 魔力不足（需 '+effMp+' MP，当前 '+curMp+'）':(rec&&rec.gemSocket?'💎 执行宝石镶嵌/换珠（耗 '+effMp+'MP · '+rec.min+'分）':rec&&rec.repair?'🔧 执行兵甲修缮（耗 '+effMp+'MP · '+rec.min+'分）':'🔥 启动工坊掷骰制作（耗 '+effMp+'MP · '+rec.min+'分）'))+'</button>'+
 (state.report?'<div class="eld-cf-rep"><div style="color:#f3d27a;font-weight:bold;font-size:11px;">📜 工艺造物结算报告</div><pre>'+esc(state.report)+'</pre><div class="eld-cf-acts"><button type="button" class="eld-cf-sbtn pri" data-cf-act="fill">📋 填入输入框</button><button type="button" class="eld-cf-sbtn" data-cf-act="send">⚡ 填入并发送</button><button type="button" class="eld-cf-sbtn" data-cf-act="cart-add" style="border-color:#c9a24a;color:#ffe680;">🧺 加入暂存单</button></div></div>':'')+
 '</div>';
@@ -3226,9 +3568,18 @@ var nPs=nbrActEl.getAttribute('data-nbr-act').split(':'),nKind=nPs[0],nIdx=parse
 var stN=getLatestStat(),nRaw=(Array.isArray(stN.邻领)?stN.邻领:[])[nIdx];
 if(nRaw){
 var nNm=String(nRaw).split('{')[0].trim(),_eN=state.eObj.name,_eK=state.eObj.kind;
+if(nKind==='annex'){
+var _nIn=String(nRaw).slice(String(nRaw).indexOf('{')+1).replace(/\}\s*$/,'').split(/[|｜]/);
+var _wEng=topWin.__eldNpcWallet,_tObj=(_wEng&&typeof _wEng.getEstateTreasury==='function')?_wEng.getEstateTreasury(nNm,String(nRaw),_nIn[1]||''):null;
+var _tParts=[];
+if(_tObj){if(_tObj.g>0)_tParts.push('金币 +'+_tObj.g);if(_tObj.s>0)_tParts.push('银币 +'+_tObj.s);if(_tObj.sh>0)_tParts.push('圣辉币 +'+_tObj.sh);if(_tObj.r>0)_tParts.push('赤币 +'+_tObj.r);}
+var _tLoot=_tParts.length?_tParts.join('、'):'府库已空';
+state.eChanges.push('由【'+_eN+'】整军向同域邻领【'+nNm+'】发起【⚔️ 征伐吞并】战令（请按双方守备与领主战力触发 [BattleStart] 决战或迫降谈判；吞并成功后 100% 全额缴获其领地府库：'+_tLoot+'，严格按币种分账同步至 /财富/金币、/财富/银币、/财富/圣辉币、/财富/赤币，并将该领地从 /邻领 移除或并入名下 /不动资产）');
+}else{
 var _tAct=_eK==='drg'?'遣眷属商议龙域互市与魔晶易货':(_eK==='bld'?'遣血使商议暗夜血庭互市':(_eK==='lair'?'遣头目商议黑窖易货与掠道分账':(_eK==='prt'||_eK==='sea'?'派船队商议通航互市与免税泊位':'派使商议通商互市与余粮换货')));
 var _aAct=_eK==='drg'?'提议龙域守望与雪线联防协定':(_eK==='bld'?'提议永夜暗影互助盟约':(_eK==='lair'?'提议荒野巢域互不侵犯协定':(_eK==='prt'||_eK==='sea'?'提议东海航路联合护航协定':'派使提议双边联防协定')));
 state.eChanges.push('由【'+_eN+'】向同域邻领【'+nNm+'】'+(nKind==='trade'?_tAct:_aAct));
+}
 state.report='';draw();
 }
 return;
@@ -3244,6 +3595,7 @@ return;
 }
 var delClEl=t.closest&&t.closest('[data-del-claw]');
 if(delClEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var dci=parseInt(delClEl.getAttribute('data-del-claw'),10);
 if(!isNaN(dci)&&state.eObj.customLaws&&state.eObj.customLaws[dci]){
 var rmn=state.eObj.customLaws.splice(dci,1)[0];
@@ -3255,6 +3607,7 @@ return;
 var whPubEl=t.closest&&t.closest('[data-wh-pub]');
 if(whPubEl&&state.eObj){
 var wParts=whPubEl.getAttribute('data-wh-pub').split(':'),wAct=wParts[0],wIdx=parseInt(wParts[1],10),whD=loadWhData(state.eObj.name);
+if(wAct==='take'&&!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var item=whD.pub[wIdx];
 if(item){
 if(wAct==='ship'){
@@ -3276,6 +3629,7 @@ return;
 }
 var whPinEl=t.closest&&t.closest('[data-wh-priv-in]');
 if(whPinEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var stW=getLatestStat(),bagW=(Array.isArray(stW.随身物品)?stW.随身物品:[]).filter(function(x){return x&&x!=='空'&&x!=='无';});
 var biW=parseInt(whPinEl.getAttribute('data-wh-priv-in'),10),itNm=bagW[biW];
 if(itNm&&!state.privInDone[biW]){state.privInDone[biW]=true;var whD2=loadWhData(state.eObj.name);whD2.priv.push(itNm);saveWhData(whD2,state.eObj.name);state.whDirty=true;state.eChanges.push('存入私仓【'+itNm+'】(请从 /随身物品 remove)');state.report='';draw();}
@@ -3283,12 +3637,14 @@ return;
 }
 var whPoutEl=t.closest&&t.closest('[data-wh-priv-out]');
 if(whPoutEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var poIdx=parseInt(whPoutEl.getAttribute('data-wh-priv-out'),10),whD3=loadWhData(state.eObj.name),poNm=whD3.priv[poIdx];
 if(poNm){whD3.priv.splice(poIdx,1);saveWhData(whD3,state.eObj.name);state.whDirty=true;state.selPrivOut={};var stB0=getLatestStat(),bg0=(Array.isArray(stB0.随身物品)?stB0.随身物品:[]).filter(function(x){return x&&x!=='空'&&x!=='无';});bg0.forEach(function(x,xi){if(x===poNm&&state.privInDone[xi])delete state.privInDone[xi];});state.eChanges.push('自私仓支取【'+poNm+'】(请 insert 入 /随身物品)');state.report='';draw();}
 return;
 }
 var ebldEl=t.closest&&t.closest('[data-ebld]');
 if(ebldEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var bk=ebldEl.getAttribute('data-ebld'),dir=parseInt(ebldEl.getAttribute('data-edir'),10)||0;
 var bd=getBldList(state.eObj.kind).find(function(x){return x.k===bk;});
 if(bd){
@@ -3318,6 +3674,7 @@ return;
 }
 var erecEl=t.closest&&t.closest('[data-erec]');
 if(erecEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var _rp=String(erecEl.getAttribute('data-erec')||'').split(':'),_rType=_rp[0],_rN=parseInt(_rp[1],10)||0;
 if(_rN>0){
 var _whR=loadWhData(state.eObj.name),_ecR=calcAssetEcon(state.eObj,_whR),_stR=getLatestStat(),_wkR=getGameWeekId((_stR&&_stR.时间)||'');
@@ -3359,6 +3716,7 @@ return;
 }
 var elawEl=t.closest&&t.closest('[data-elaw-n]');
 if(elawEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var lcat=elawEl.getAttribute('data-elaw-cat'),ln=elawEl.getAttribute('data-elaw-n');
 var cDef=getLawCats(state.eObj.kind).find(function(x){return x.cat===lcat;});
 if(cDef){
@@ -3369,11 +3727,11 @@ state.eObj.laws.push(ln);state.eChanges.push('颁布【'+ln+'】');state.report=
 return;
 }
 var grpEl=t.closest&&t.closest('[data-cf-grp]');
-if(grpEl){stopAutoFish();var _gk=grpEl.getAttribute('data-cf-grp');state.tab=(state.grpMem&&state.grpMem[_gk])||(_gk==='biz'?'estate':(_gk==='adv'?'fish':(_gk==='journal'?'journal':'forge')));state.selIdx=0;state.report='';if(state.tab==='dungeon')autoPickDungeon();if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
+if(grpEl){stopAutoFish();var _gk=grpEl.getAttribute('data-cf-grp');state.tab=(state.grpMem&&state.grpMem[_gk])||(_gk==='biz'?'estate':(_gk==='adv'?'fish':(_gk==='journal'?'journal':'forge')));state.selIdx=0;state.report='';state.pendingShopCommit=null;if(state.tab==='dungeon')autoPickDungeon();if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
 var jsubEl=t.closest&&t.closest('[data-cf-jsub]');
 if(jsubEl){state.jSub=jsubEl.getAttribute('data-cf-jsub')||'ov';if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
 var tabEl=t.closest&&t.closest('[data-cf-tab]');
-if(tabEl){stopAutoFish();state.tab=tabEl.getAttribute('data-cf-tab');state.selIdx=0;state.report='';if(state.tab==='dungeon')autoPickDungeon();if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
+if(tabEl){stopAutoFish();state.tab=tabEl.getAttribute('data-cf-tab');state.selIdx=0;state.report='';state.pendingShopCommit=null;if(state.tab==='dungeon')autoPickDungeon();if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
 var idxEl=t.closest&&t.closest('[data-cf-idx]');
 if(idxEl){state.selIdx=parseInt(idxEl.getAttribute('data-cf-idx'),10)||0;state.report='';draw();return;}
 var _encSlotEl=t.closest&&t.closest('[data-enc-slot]');
@@ -3402,6 +3760,7 @@ var _fgCatEl=t.closest&&t.closest('[data-fg-cat]');
 if(_fgCatEl){state.forgeCat=_fgCatEl.getAttribute('data-fg-cat')||'all';var _fi3=(RECIPES.forge||[]).findIndex(function(r){return matchForgeCat(r,state.forgeCat);});if(_fi3>=0)state.selIdx=_fi3;state.report='';draw();return;}
 var _facUpgEl=t.closest&&t.closest('[data-efac-upg]');
 if(_facUpgEl&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var _fbk=_facUpgEl.getAttribute('data-efac-upg'),_fbd=getBldList(state.eObj.kind).find(function(x){return x.k===_fbk;});
 if(_fbd){
 var _cntF=state.eObj.blds[_fbk]||0,_flv0=Math.max(1,Math.min(3,(state.eObj.bldLvs&&state.eObj.bldLvs[_fbk])||1)),_nxL=_flv0+1;
@@ -3494,91 +3853,278 @@ draw();return;
 }
 
 
+function commitPendingShopAction(){
+var pc=state.pendingShopCommit;
+if(!pc)return;
+state.pendingShopCommit=null;
+var _stC=getLatestStat()||{},_dbC=getMergedShops(_stC),_wkLkC=topWin.__eldWeekLock;
+if(pc.type==='create'&&pc.newShop){
+_dbC.list.push(pc.newShop);_dbC.selId=pc.newShop.id;saveShopData(_dbC);state.shopNewMode=false;return;
+}
+var _shC=_dbC.list.find(function(x){return x.id===pc.shopId;})||_dbC.list[0];
+if(!_shC)return;
+var _curDC=getShopGameDay(_stC.时间||'');if(_curDC>0)_shC.lastStockDay=_curDC;
+if(pc.type==='open-day'){
+var _dr=Math.max(4,Number(pc.burn)||10);
+_shC.stockPct=Math.max(0,Math.round((Number(_shC.stockPct)||0)-_dr));
+if(_shC.crossBatch>0)_shC.crossBatch=Math.max(0,Math.round(_shC.crossBatch-_dr));
+}else if(pc.type==='restock'){
+if(pc.mode==='craft'){
+_shC.stockPct=Math.min(100,Math.round((Number(_shC.stockPct)||0)+45));
+}else{
+_shC.stockPct=100;
+if(pc.mode==='cross')_shC.crossBatch=100;
+}
+}else if(pc.type==='settle'){
+_shC.lastSettleWeek=pc.wkId;
+if(_wkLkC)_wkLkC.markClaimed(pc.wkId,'shops',_shC.id);
+_shC.rep=Math.min(5.0,Math.max(1.0,+((Number(_shC.rep)||3)+(Number(pc.repD)||0)).toFixed(1)));
+var _wBurn=(pc.dailyBurn===0)?0:Math.max(15,Math.min(50,Math.round((Number(pc.dailyBurn)||10)*3.5)));
+_shC.stockPct=Math.max(0,Math.round((Number(_shC.stockPct)||0)-_wBurn));
+if(_shC.crossBatch>0)_shC.crossBatch=Math.max(0,Math.round(_shC.crossBatch-_wBurn));
+}else if(pc.type==='vip-submit'){
+_shC.lastVipWeek=pc.wkId;_shC.vipAcceptedWeek='';
+if(_wkLkC)_wkLkC.markClaimed(pc.wkId,'shopVip',_shC.id);
+_shC.rep=Math.min(5.0,+((Number(_shC.rep)||3)+(Number(pc.repD)||0.3)).toFixed(1));
+if(pc.vipMode==='stock'){
+var _sCost=Math.max(10,Number(pc.stockCost)||35);
+_shC.stockPct=Math.max(0,Math.round((Number(_shC.stockPct)||0)-_sCost));
+if(_shC.crossBatch>0)_shC.crossBatch=Math.max(0,Math.round(_shC.crossBatch-_sCost));
+}
+}else if(pc.type==='buyout'){
+_shC.owned=true;
+}else if(pc.type==='upgrade'){
+_shC.lv=Math.min(3,(Number(_shC.lv)||1)+1);
+}else if(pc.type==='guild-sign'&&pc.guildName){
+if(!Array.isArray(_shC.unlockedGuilds))_shC.unlockedGuilds=[];
+if(_shC.unlockedGuilds.indexOf(pc.guildName)===-1)_shC.unlockedGuilds.push(pc.guildName);
+_shC.srcMode='guild';_shC.guildName=pc.guildName;state.shopGuide='';
+}else if(pc.type==='cross-open'){
+_shC.unlockedCross=true;_shC.srcMode='cross';state.shopGuide='';
+}
+saveShopData(_dbC);
+}
 var _spPick=t.closest&&t.closest('[data-shop-pick]');
-if(_spPick){var _dbp=getMergedShops(getLatestStat()||{});_dbp.selId=_spPick.getAttribute('data-shop-pick');saveShopData(_dbp);state.shopNewMode=false;state.report='';if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
+if(_spPick){var _dbp=getMergedShops(getLatestStat()||{});_dbp.selId=_spPick.getAttribute('data-shop-pick');saveShopData(_dbp);state.shopNewMode=false;state.shopGuide='';state.shopVipMode='';state.report='';state.pendingShopCommit=null;if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
 var _spNT=t.closest&&t.closest('[data-shop-new-type]');
 if(_spNT){state.shNewType=_spNT.getAttribute('data-shop-new-type');state.shNewName='';draw();return;}
 var _spNZ=t.closest&&t.closest('[data-shop-new-zone]');
 if(_spNZ){state.shNewZone=_spNZ.getAttribute('data-shop-new-zone');draw();return;}
+var _spGuide=t.closest&&t.closest('[data-shop-guide]');
+if(_spGuide){state.shopGuide=_spGuide.getAttribute('data-shop-guide')||'';draw();return;}
+var _spJump=t.closest&&t.closest('[data-shop-jump]');
+if(_spJump){var _jt=_spJump.getAttribute('data-shop-jump')||'forge';state.tab=_jt;state.report='';state.pendingShopCommit=null;if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
+var _spVipM=t.closest&&t.closest('[data-vip-mode]');
+if(_spVipM){state.shopVipMode=_spVipM.getAttribute('data-vip-mode')||'bag';state.report='';state.pendingShopCommit=null;if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;}
+var _spSign=t.closest&&t.closest('[data-shop-sign]');
+if(_spSign){
+var _stSg=getLatestStat()||{},_dbSg=getMergedShops(_stSg),_shSg=_dbSg.list.find(function(x){return x.id===_dbSg.selId;})||_dbSg.list[0];
+var _pg=SHOP_PARTNER_GUILDS.find(function(x){return x.id===_spSign.getAttribute('data-shop-sign');});
+if(_shSg&&_pg){
+var _bizS=(_stSg.声望&&_stSg.声望.商界!=null)?Number(_stSg.声望.商界):0;
+var _freeS=(_bizS>=_pg.reqBiz);
+state.pendingShopCommit={type:'guild-sign',shopId:_shSg.id,guildName:_pg.name};
+state.report=['【🤝 门店商行直供 · 签约联营指令】','门店：'+_shSg.name+'｜目标合作商行：【'+_pg.name+'】','前往地点：'+_pg.loc+'｜对接人：'+_pg.npc,'签约条件：'+(_freeS?('当前商界声望 '+_bizS+' ≥ '+_pg.reqBiz+'，凭商誉免押金签约（0金）'):('当前商界声望 '+_bizS+' < '+_pg.reqBiz+'，须支付签约押金 -'+_pg.fee+' 金（若剧情议价成功可酌减）')),'签约权益：'+_pg.perk+'（解锁本店「🐪 商行直供」渠道，后续补货成本骤降！）','请演绎前往【'+_pg.loc+'】拜会【'+_pg.npc+'】洽谈供货契约的生动剧情，'+(_freeS?'无需扣押金，':'扣除 /财富/金币 -'+_pg.fee+'，')+'并在文末更新 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();
+}
+return;
+}
 var _spSrc=t.closest&&t.closest('[data-shop-src]');
-if(_spSrc){var _dbs=getMergedShops(getLatestStat()||{}),_cs=_dbs.list.find(function(x){return x.id===_dbs.selId;})||_dbs.list[0];if(_cs){_dbs.selId=_cs.id;_cs.srcMode=_spSrc.getAttribute('data-shop-src');if((_cs.srcMode==='guild'||_cs.srcMode==='cross')&&!_cs.guildName){var _g0=getGuildSupplyList(getLatestStat()||{})[0];if(_g0)_cs.guildName=_g0.name;}saveShopData(_dbs);state.report='';if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();}return;}
+if(_spSrc){
+var _stSr=getLatestStat()||{},_dbs=getMergedShops(_stSr),_cs=_dbs.list.find(function(x){return x.id===_dbs.selId;})||_dbs.list[0];
+var _wantSrc=_spSrc.getAttribute('data-shop-src');
+if(_cs){
+var _chS=getShopChannelState(_cs,_stSr);
+var _isUnl=(_wantSrc==='local')||(_wantSrc==='guild'&&_chS.guild.unlocked)||(_wantSrc==='cross'&&_chS.cross.unlocked)||(_wantSrc==='craft'&&_chS.craft.unlocked);
+if(!_isUnl){
+state.shopGuide=(state.shopGuide===_wantSrc?'':_wantSrc);
+state.report='';state.pendingShopCommit=null;
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;
+}
+_dbs.selId=_cs.id;_cs.srcMode=_wantSrc;state.shopGuide='';
+if((_cs.srcMode==='guild'||_cs.srcMode==='cross')&&(!_cs.guildName||!_chS.availGuilds.some(function(g){return g.name===_cs.guildName;}))){
+if(_chS.activeGuild)_cs.guildName=_chS.activeGuild.name;
+}
+saveShopData(_dbs);state.report='';state.pendingShopCommit=null;if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();
+}
+return;
+}
 var _spPr=t.closest&&t.closest('[data-shop-price]');
-if(_spPr){var _dbpr=getMergedShops(getLatestStat()||{}),_cpr=_dbpr.list.find(function(x){return x.id===_dbpr.selId;})||_dbpr.list[0];if(_cpr){_dbpr.selId=_cpr.id;_cpr.priceId=_spPr.getAttribute('data-shop-price');saveShopData(_dbpr);state.report='';if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();}return;}
+if(_spPr){var _dbpr=getMergedShops(getLatestStat()||{}),_cpr=_dbpr.list.find(function(x){return x.id===_dbpr.selId;})||_dbpr.list[0];if(_cpr){_dbpr.selId=_cpr.id;_cpr.priceId=_spPr.getAttribute('data-shop-price');saveShopData(_dbpr);state.report='';state.pendingShopCommit=null;if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();}return;}
 var _spCr=t.closest&&t.closest('[data-shop-craft]');
 if(_spCr){var _dbc=getMergedShops(getLatestStat()||{}),_cc=_dbc.list.find(function(x){return x.id===_dbc.selId;})||_dbc.list[0];if(_cc){_dbc.selId=_cc.id;_cc.craftItem=_spCr.getAttribute('data-shop-craft');saveShopData(_dbc);if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();}return;}
+var _spMap=t.closest&&t.closest('[data-shop-map]');
+if(_spMap){
+var _mNodeId=_spMap.getAttribute('data-shop-map')||'';
+state.pendingShopCommit=null;
+if(isModal)closeModal();
+if(topWin.__eldBgm&&typeof topWin.__eldBgm.openHandbook==='function'){topWin.__eldBgm.openHandbook('atlas',_mNodeId);}
+return;
+}
+var _spHire=t.closest&&t.closest('[data-shop-hire]');
+if(_spHire){
+var _stH2=getLatestStat()||{},_dbH2=getMergedShops(_stH2),_shH2=_dbH2.list.find(function(x){return x.id===_dbH2.selId;})||_dbH2.list[0];
+var _apId=_spHire.getAttribute('data-shop-hire')||'';
+if(_shH2&&_apId){
+var _ap=(Array.isArray(_shH2.recruitPool)?_shH2.recruitPool:[]).find(function(x){return x.id===_apId;})||SHOP_RECRUIT_POOL.find(function(x){return x.id===_apId;});
+if(_ap){
+if(!Array.isArray(_shH2.hiredMgrs))_shH2.hiredMgrs=[];
+if(!_shH2.hiredMgrs.some(function(h){return h.id===_ap.id;}))_shH2.hiredMgrs.push({id:_ap.id,n:_ap.n,race:_ap.race,age:_ap.age,wage:_ap.wage,tier:_ap.tier,bio:_ap.bio,perk:_ap.perk,revM:_ap.revM,costM:_ap.costM,isCraft:!!_ap.isCraft});
+_shH2.mgr=_ap.n;
+_shH2.recruitPool=(Array.isArray(_shH2.recruitPool)?_shH2.recruitPool:[]).filter(function(x){return x.id!==_ap.id;});
+saveShopData(_dbH2);
+var _seH2=calcShopEcon(_shH2,_stH2),_statH2=formatShopStatLine(_shH2,_seH2);
+state.pendingShopCommit=null;
+state.report=['【🤝 门店招聘面试 · 正式录用新店长】','门店：'+_shH2.name+'（'+_seH2.zn.n+'）','录用人选：【'+_ap.n+'】（'+_ap.race+' · '+_ap.age+'岁 · 周薪 '+_ap.wage+' 金）','履历背景：'+_ap.bio,'掌柜专长：'+_ap.perk,'（本录用已在面板即时生效，后续也可随时切换其他亲眷/伴侣或点「🚪 解雇」调整）','请演绎当场敲定契约、交接钥匙与账本的生动入职剧情，并同步 /不动资产：',_statH2,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+if(topWin.__eldSfx)topWin.__eldSfx.play('coin');
+draw();
+}
+}
+return;
+}
 
 var actEl=t.closest&&t.closest('[data-cf-act]');
 if(actEl){
 var act=actEl.getAttribute('data-cf-act');
-if(act==='close'){stopAutoFish();closeModal();return;}
+if(act==='close'){state.pendingShopCommit=null;stopAutoFish();closeModal();return;}
 
-if(act==='shop-new-toggle'){state.shopNewMode=!state.shopNewMode;state.report='';draw();return;}
+if(act==='est-nav-back'&&state.eObj){
+var _stEB=getLatestStat()||{};
+state.report=['【🧭 启程返回名下领地/资产】','当前所在：'+(_stEB.所在地||'外地')+' ➔ 目标返回：【'+state.eObj.name+'】（'+state.eObj.zone+'）','返回目的：亲临本地坐镇处理政务（颁布/废除领地内法、扩建升阶设施、金库与私仓实物存取、征兵扩编等须领主亲办事务）。','请描写一路动身返抵【'+state.eObj.name+'】的简明行旅与留守管家/卫队迎驾场景，同步推进 /时间 并将 /所在地 更新为「'+state.eObj.name+'（'+state.eObj.zone+'）」，文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');
+draw();return;
+}
+if(act==='shop-rep-info'){state.shopRepInfo=!state.shopRepInfo;draw();return;}
+if(act==='shop-zone-toggle'){state.shopZoneEdit=!state.shopZoneEdit;draw();return;}
+if(act==='shop-new-toggle'){state.shopNewMode=!state.shopNewMode;state.report='';state.pendingShopCommit=null;draw();return;}
 if(act==='shop-new-rent'){state.shNewOwn=false;draw();return;}
 if(act==='shop-new-buy'){state.shNewOwn=true;draw();return;}
 if(act==='shop-create'){
 var _stS=getLatestStat(),_nmEl=host.querySelector('#eld-sh-nm'),_mgEl=host.querySelector('#eld-sh-mgr'),_glEl=host.querySelector('#eld-sh-gld');
-var _sNm=(_nmEl&&_nmEl.value.trim())||'星辉杂货铺',_tpId=state.shNewType||'smith',_znId=state.shNewZone||'mid',_own=!!state.shNewOwn;
+var _sNm=(_nmEl&&_nmEl.value.trim())||'星辉杂货铺',_tpId=state.shNewType||'smith',_znId=state.shNewZone||'aurelia',_own=!!state.shNewOwn;
 var _mgId=(_mgEl&&_mgEl.value)||'self',_glNm=(_glEl&&_glEl.value)||'';
-var _tp=SHOP_TYPES.find(function(x){return x.id===_tpId;})||SHOP_TYPES[0],_zn=SHOP_ZONES.find(function(x){return x.id===_znId;})||SHOP_ZONES[1];
+var _tp=SHOP_TYPES.find(function(x){return x.id===_tpId;})||SHOP_TYPES[0],_zn=resolveShopZone({zoneId:_znId},_stS);
 var _mgObj=getShopCandidates(_stS).find(function(x){return x.id===_mgId;})||getShopCandidates(_stS)[0];
 var _cost=_own?_zn.buy:(_zn.rent*2);
-var _newSh={id:'sh_'+Date.now(),name:_sNm,typeId:_tpId,zoneId:_znId,owned:_own,lv:1,mgr:_mgObj.n.split('（')[0],srcMode:(_glNm?'guild':'local'),guildName:_glNm,priceId:'mid',rep:3.0,stock:'充足',craftItem:''};
-var _dbn=getMergedShops(_stS);_dbn.list.push(_newSh);_dbn.selId=_newSh.id;saveShopData(_dbn);state.shopNewMode=false;
+var _newSh={id:'sh_'+Date.now(),name:_sNm,typeId:_tpId,zoneId:_zn.id,owned:_own,lv:1,mgr:_mgObj.isSelf?'亲自看店':_mgObj.n.split('（')[0],srcMode:(_glNm?'guild':'local'),guildName:_glNm,unlockedGuilds:(_glNm?[_glNm]:[]),unlockedCross:false,priceId:'mid',rep:3.0,stockPct:80,crossBatch:0,lastStockDay:getShopGameDay(_stS&&_stS.时间||''),craftItem:'',hiredMgrs:[],recruitPool:[]};
 var _seN=calcShopEcon(_newSh,_stS);
-var _statFmt=_sNm+'{门店·'+_zn.n+'|'+_tp.n+'·1阶('+(_own?'自有':'租赁')+')|店长:'+_newSh.mgr+'|货源:'+(_glNm?'商行直供('+_glNm+')':'本地散批')+'|定价:平价稳流|口碑:3.0★|周营业额:'+_seN.gross+'金|库存:充足|周净利:'+_seN.net+'金}';
-state.report=['【🏪 独立门店盘店开张同步指令】','店名：'+_sNm+'｜业态：'+_tp.n+'（1阶）｜地段：'+_zn.n,'产权：'+(_own?'直接买断（永久免周租）':'租赁起步（首付两周押租，后续周租 '+_zn.rent+' 金）')+'｜本次启动资金：-'+_cost+' 金','掌柜委任：'+_newSh.mgr+'（'+_mgObj.perk+'）','供货渠道：'+(_glNm?'联动商行直供【'+_glNm+'】（进货成本 45%）':'本地散批（65% 成本）'),'请演绎签契挂牌开张与首批街坊登门的生动剧情，扣除 /财富/金币 -'+_cost+'，并将下方条目写入 /不动资产：',_statFmt,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+var _statFmt=formatShopStatLine(_newSh,_seN);
+state.pendingShopCommit={type:'create',newShop:_newSh};
+state.report=['【🏪 独立门店盘店开张同步指令】','店名：'+_sNm+'｜业态：'+_tp.n+'（1阶）｜地段：'+_zn.n,'产权：'+(_own?'直接买断（永久免周租）':'租赁起步（首付两周押租，后续周租 '+_zn.rent+' 金）')+'｜本次启动资金：-'+_cost+' 金','掌柜委任：'+_newSh.mgr+'（'+_mgObj.perk+'）','供货渠道：'+(_glNm?'自有商行直供【'+_glNm+'】（进货成本 45%）':'本地散批（65% 成本 · 开业后可签约商行/打通跨区商路）')+'｜初始货架存货：80%（充足）','请演绎签契挂牌开张与首批街坊登门的生动剧情，扣除 /财富/金币 -'+_cost+'，并将下方条目写入 /不动资产：',_statFmt,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
 draw();return;
 }
-if(act==='shop-open-day'||act==='shop-restock'||act==='shop-settle'||act==='shop-vip-order'||act==='shop-buyout'||act==='shop-upgrade'||act==='shop-undo-settle'||act==='shop-undo-vip'){
+if(act==='shop-recruit'||act==='shop-recruit-close'||act==='shop-recruit-rp'||act==='shop-fire'||act==='shop-nav-back'||act==='shop-open-day'||act==='shop-restock'||act==='shop-settle'||act==='shop-vip-accept'||act==='shop-vip-cancel'||act==='shop-vip-submit'||act==='shop-vip-order'||act==='shop-buyout'||act==='shop-upgrade'||act==='shop-undo-settle'||act==='shop-undo-vip'||act==='shop-cross-open'){
 var _stA=getLatestStat(),_dbA=getMergedShops(_stA),_shA=_dbA.list.find(function(x){return x.id===_dbA.selId;})||_dbA.list[0];
 if(!_shA)return;
 var _wkA=getGameWeekId(_stA.时间||'')||'W1',_wkLkA=topWin.__eldWeekLock;
 var _seA=calcShopEcon(_shA,_stA);
-var _statLine=_shA.name+'{门店·'+_seA.zn.n+'|'+_seA.tp.n+'·'+_shA.lv+'阶('+(_shA.owned?'自有':'租赁')+')|店长:'+_shA.mgr+'|货源:'+(_shA.srcMode==='craft'?'自家手作':(_shA.srcMode==='cross'?'跨区稀缺调货('+(_shA.guildName||'商行')+')':(_shA.srcMode==='guild'?'商行直供('+(_shA.guildName||'商行')+')':'本地散批')))+'|定价:'+_seA.pr.n+'|口碑:'+Number(_shA.rep||3).toFixed(1)+'★|周营业额:'+_seA.gross+'金|库存:充足|周净利:'+_seA.net+'金}';
-if(act==='shop-undo-settle'){
+var _chA=_seA.ch;
+if(act==='shop-recruit'){
+var _rolled=rollShopApplicants(_shA,_stA);
+_shA.recruitPool=(_rolled&&Array.isArray(_rolled.list))?_rolled.list:[];saveShopData(_dbA);state.report='';state.pendingShopCommit=null;
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;
+}else if(act==='shop-recruit-close'){
+_shA.recruitPool=[];saveShopData(_dbA);draw();return;
+}else if(act==='shop-recruit-rp'){
+var _rpList=Array.isArray(_shA.recruitPool)?_shA.recruitPool:[];
+if(!_rpList.length){draw();return;}
+var _rmR=calcShopRecruitMeta(_shA,_stA);
+state.pendingShopCommit=null;
+state.report=['【📣 门店张贴招聘启事 · 应聘者上门面试剧情】','门店：'+_shA.name+'（'+_seA.zn.n+' · 口碑 ★'+_rmR.rep.toFixed(1)+' · 商界声望 '+_rmR.biz+'）','受本店口碑与老板声望吸引，今日共有 '+_rpList.length+' 位应聘者前来应试：'].concat(_rpList.map(function(ap,ai){return (ai+1)+'. 【'+ap.n+'】（'+ap.race+'·'+ap.age+'岁·期望周薪 '+ap.wage+' 金）：'+ap.bio+'｜专长：'+ap.perk;})).concat(['请演绎这 '+_rpList.length+' 位应聘者依次登门自我介绍与展示本领的生动面试剧情（后续可在门店面板直接点「✅ 录用」委任），文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。']).join('\n');
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;
+}else if(act==='shop-fire'){
+var _oldMgr=_shA.mgr;
+if(Array.isArray(_shA.hiredMgrs))_shA.hiredMgrs=_shA.hiredMgrs.filter(function(h){return h.n!==_oldMgr&&_oldMgr.indexOf(h.n)===-1;});
+_shA.mgr='亲自看店';saveShopData(_dbA);state.report='';state.pendingShopCommit=null;
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;
+}else if(act==='shop-nav-back'){
+state.pendingShopCommit=null;
+state.report=['【🧭 一键导航 · 启程返回名下门店】','当前所在：'+(_stA.所在地||'外地')+' ➔ 目标门店：【'+_shA.name+'】（位于 '+_seA.zn.n+' · 城镇：'+_seA.zn.city+'）','返回目的：回到门店所在城镇亲自坐镇看店、核验库存、接待大客户或面试招聘店长。','请描写动身启程抵达【'+_seA.zn.city+'】推开【'+_shA.name+'】店门的简明旅途场景，同步推进 /时间 并将 /所在地 更新为「'+_seA.zn.city+' · '+_shA.name+'」，文末输出 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;
+}else if(act==='shop-undo-settle'){
 if(_wkLkA&&_wkLkA.canUndo(_wkA,'shops',_shA.id)&&topWin.confirm('仅限误点后尚未发送给 AI 时撤销，确认解锁本店本周结账？')){
-_wkLkA.undo(_wkA,'shops',_shA.id);if(_shA.lastSettleWeek===_wkA)_shA.lastSettleWeek='';saveShopData(_dbA);state.report='';
+_wkLkA.undo(_wkA,'shops',_shA.id);if(_shA.lastSettleWeek===_wkA)_shA.lastSettleWeek='';saveShopData(_dbA);state.report='';state.pendingShopCommit=null;
 }
 draw();return;
 }else if(act==='shop-undo-vip'){
 if(_wkLkA&&_wkLkA.canUndo(_wkA,'shopVip',_shA.id)&&topWin.confirm('仅限误点后尚未发送给 AI 时撤销，确认解锁本店本周定制单？')){
-_wkLkA.undo(_wkA,'shopVip',_shA.id);if(_shA.lastVipWeek===_wkA)_shA.lastVipWeek='';saveShopData(_dbA);state.report='';
+_wkLkA.undo(_wkA,'shopVip',_shA.id);if(_shA.lastVipWeek===_wkA)_shA.lastVipWeek='';saveShopData(_dbA);state.report='';state.pendingShopCommit=null;
 }
 draw();return;
+}else if(act==='shop-vip-accept'){
+_shA.vipAcceptedWeek=_wkA;saveShopData(_dbA);state.report='';state.pendingShopCommit=null;if(topWin.__eldSfx)topWin.__eldSfx.play('click');draw();return;
+}else if(act==='shop-vip-cancel'){
+_shA.vipAcceptedWeek='';saveShopData(_dbA);state.report='';state.pendingShopCommit=null;draw();return;
+}else if(act==='shop-cross-open'){
+var _crOk=(_chA.bizRep>=40&&_chA.guild.unlocked);
+state.pendingShopCommit={type:'cross-open',shopId:_shA.id};
+state.report=['【🗺️ 门店打通跨区稀缺特产商路指令】','门店：'+_shA.name+'（'+_seA.tp.n+'）｜当前商界声望：'+_chA.bizRep,'推荐接洽产区与对接人：极北·银霜镇（霜花蜜/寒铁商队镖头）｜东海·月钩岬/银锚湾（东海珍珠船长）｜荒漠·绯砂绿洲（赤狐沙舟领队）','打点契约费用：'+(_crOk?'-60 金（商界声望≥40 且已签商行，直接批复跨区配额）':'-60 金（须先在产区完成押镖/试单赢得当地行商认可）'),'打通后即可解锁本店「✨ 跨区稀缺调货」，此后每次跨区调货补仓即挂起稀缺特产享 ×1.72 溢价！','请演绎派使或亲赴异域产区签下跨区稀缺供货专线契约的剧情，扣除 /财富/金币 -60，并在文末更新 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+draw();return;
 }else if(act==='shop-open-day'){
+if(_seA.ownerAway||_seA.stockPct<=0){draw();return;}
 var _isSelf=/亲自/.test(_shA.mgr);
-state.report=['【🔔 门店开门营业 · 接待熟客与店面经营】','门店：'+_shA.name+'（'+_seA.tp.n+' · '+_shA.lv+'阶 · '+_seA.zn.n+' · 口碑 ★'+Number(_shA.rep||3).toFixed(1)+'）','当前掌柜：'+_shA.mgr+'（'+(_isSelf?'老板亲自坐镇看店，零抽成且口碑成长×1.5':'委托店长全权照料：'+_seA.mg.perk)+'）','当前货架策略：'+_seA.pr.n+'｜主营货品：'+(_shA.craftItem?_shA.craftItem+'（自家手作招牌）':_seA.tp.goods.join('、')),'请演绎今日开门迎客的鲜活街区日常（可含熟客闲聊打听风闻、挑剔客人讨价还价、或突发商战/奇珍典当/大主顾光临），结算当日小额营收与口碑微增，文末更新 28 行 [StatusPanel]。'].join('\n');
+var _afterStk=Math.max(0,_seA.stockPct-_seA.dailyBurn);
+var _simSh=Object.assign({},_shA,{stockPct:_afterStk});
+var _statAfter=formatShopStatLine(_simSh,calcShopEcon(_simSh,_stA));
+state.pendingShopCommit={type:'open-day',shopId:_shA.id,burn:_seA.dailyBurn};
+state.report=['【🔔 门店开门营业 · 接待熟客与店面经营】','门店：'+_shA.name+'（'+_seA.tp.n+' · '+_shA.lv+'阶 · '+_seA.zn.n+' · 口碑 ★'+Number(_shA.rep||3).toFixed(1)+'）','当前掌柜：'+_shA.mgr+'（'+(_isSelf?'老板亲自坐镇看店，零抽成且口碑成长×1.5':'委托店长全权照料：'+_seA.mg.perk)+'）','当前货架策略：'+_seA.pr.n+'｜本日预计耗货：-'+_seA.dailyBurn+'%（营业后存货 '+_seA.stockPct+'% ➔ '+_afterStk+'%）','主营货品：'+(_shA.craftItem?_shA.craftItem+'（自家手作招牌）':_seA.tp.goods.join('、')),'请演绎今日开门迎客的鲜活街区日常（熟客闲聊风闻、讨价还价、或大主顾光临），结算当日小额营收与口碑微增，并同步 /不动资产：',_statAfter,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
 }else if(act==='shop-restock'){
-var _rstCost=Math.max(4,Math.round(_seA.cogs*0.6));
-state.report=['【📦 门店联动商行补货 / 跨区特产调货】','门店：'+_shA.name+'（'+_seA.tp.n+'）｜供货模式：'+(_shA.srcMode==='cross'?'跨区稀缺特产直调（×1.72 溢价）':(_shA.srcMode==='guild'?'商行大宗直供（45% 进货价）':(_shA.srcMode==='craft'?'自家手作精品上架（零进货本）':'本地散批补货'))),'联营商行：'+(_shA.guildName||'本地行商')+'｜预估补货支出：'+(_shA.srcMode==='craft'?'0 金（消耗行囊成品 '+(_shA.craftItem||'自造精品')+'）':('-'+_rstCost+' 金')),'请演绎商行货车/掌柜前来交接货单、清点稀缺特产或摆放手作招牌的剧情，同步库存充足状态与资产变动。'].join('\n');
+if(_seA.effSrc==='craft'&&!_chA.bagCrafts.length){
+state.tab=_seA.tp.craftTab||'forge';state.report='';state.pendingShopCommit=null;draw();return;
+}
+var _pickItem=_shA.craftItem||(_chA.bagCrafts[0]||'');
+var _newStk=_seA.effSrc==='craft'?Math.min(100,_seA.stockPct+45):100;
+var _simR=Object.assign({},_shA,{stockPct:_newStk,crossBatch:(_seA.effSrc==='cross'?100:_shA.crossBatch)});
+var _statR=formatShopStatLine(_simR,calcShopEcon(_simR,_stA));
+state.pendingShopCommit={type:'restock',shopId:_shA.id,mode:_seA.effSrc};
+state.report=['【📦 门店补货 / 渠道调货同步指令】','门店：'+_shA.name+'（'+_seA.tp.n+'）｜当前渠道：'+(_seA.effSrc==='cross'?'✨ 跨区稀缺特产直调（×1.72 溢价）':(_seA.effSrc==='guild'?'🐪 商行大宗直供（'+_seA.cogsPct+'% 进货本）':(_seA.effSrc==='craft'?'⚒️ 自家手作精品上架（0 金进货本）':'🧺 本地散批补货（65% 成本）'))),'补货来源：'+(_seA.effSrc==='craft'?('从 /随身物品 上架【'+(_pickItem||'自造精品')+'】×1'):((_shA.guildName||(_chA.activeGuild&&_chA.activeGuild.name))||'本地行商批发')),'存货变化：'+_seA.stockPct+'% ➔ '+_newStk+'%'+(_seA.effSrc==='cross'?'（✨ 稀缺特产余量补满至 100%，×1.72 溢价全面激活！）':'')+'｜本次补货支出：'+(_seA.effSrc==='craft'?'0 金（请从 /随身物品 remove【'+(_pickItem||'对应手作')+'】）':('-'+_seA.restockCost+' 金（请 delta /财富/金币 -'+_seA.restockCost+'）')),'请演绎货车/掌柜交接货单、清点补齐货架或将手作精品摆上招牌柜台的剧情，并同步 /不动资产：',_statR,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
 }else if(act==='shop-settle'){
 if((_wkLkA&&(_wkLkA.isClaimed(_wkA,'allPayday','all')||_wkLkA.isClaimed(_wkA,'shops',_shA.id)))||_shA.lastSettleWeek===_wkA){draw();return;}
-if(topWin.__eldSfx)topWin.__eldSfx.play('coin');
-_shA.lastSettleWeek=_wkA;
-if(_wkLkA)_wkLkA.markClaimed(_wkA,'shops',_shA.id);
-_shA.rep=Math.min(5.0,Math.max(1.0,+((Number(_shA.rep)||3)+(_seA.pr.repD||0)+(/亲自/.test(_shA.mgr)?0.1:0)).toFixed(1)));
-saveShopData(_dbA);
-state.report=['【💰 独立门店周营业结账同步指令】','门店：'+_shA.name+'（'+_seA.tp.n+' · '+_shA.lv+'阶 · 店长：'+_shA.mgr+'）','周流水明细：毛营收 +'+_seA.gross+' 金 ｜ 进货成本('+_seA.cogsPct+'%) -'+_seA.cogs+' 金 ｜ 房租 -'+_seA.rent+' 金 ｜ 商税 -'+_seA.tax+' 金 ｜ 店长薪资 -'+_seA.wage+' 金','👉 本周纯利：'+(_seA.net>=0?'+':'-')+Math.abs(_seA.net)+' 金（最新口碑：★'+_shA.rep.toFixed(1)+'）','请演绎掌柜呈报周账本与分红交割，/财富/金币 结算 '+(_seA.net>=0?'+':'-')+Math.abs(_seA.net)+' 金，并更新 /不动资产：',_statLine].join('\n');
-}else if(act==='shop-vip-order'){
+var _repDelta=_seA.ownerAway?0:((_seA.pr.repD||0)+(/亲自/.test(_shA.mgr)?0.1:0)+(_seA.stockPct===0?-0.3:(_seA.stockPct<20?-0.1:0)));
+var _nextRep=Math.min(5.0,Math.max(1.0,+((Number(_shA.rep)||3)+_repDelta).toFixed(1)));
+var _wBurnS=_seA.ownerAway?0:Math.max(15,Math.min(50,Math.round(_seA.dailyBurn*3.5)));
+var _nextStkS=Math.max(0,_seA.stockPct-_wBurnS);
+var _simS=Object.assign({},_shA,{rep:_nextRep,stockPct:_nextStkS});
+var _statS=formatShopStatLine(_simS,calcShopEcon(_simS,_stA));
+state.pendingShopCommit={type:'settle',shopId:_shA.id,wkId:_wkA,repD:_repDelta,dailyBurn:_seA.ownerAway?0:_seA.dailyBurn};
+state.report=['【💰 独立门店周营业结账同步指令】','门店：'+_shA.name+'（'+_seA.tp.n+' · '+_shA.lv+'阶 · 店长：'+_shA.mgr+'）','库存核算状态：'+(_seA.ownerAway?'⏸️ 老板不在店暂歇（未营业 · 0 耗货）':(_seA.stockPct+'%（'+_seA.stockLabel+'）➔ 本周出货后剩余 '+_nextStkS+'%')),'周流水明细：毛营收 +'+_seA.gross+' 金 ｜ 进货成本('+_seA.cogsPct+'%) -'+_seA.cogs+' 金 ｜ 房租 -'+_seA.rent+' 金 ｜ 商税 -'+_seA.tax+' 金 ｜ 店长薪资 -'+_seA.wage+' 金','👉 本周纯利：'+(_seA.net>=0?'+':'-')+Math.abs(_seA.net)+' 金（最新口碑：★'+_nextRep.toFixed(1)+'）','请演绎掌柜呈报周账本与分红交割，/财富/金币 结算 '+(_seA.net>=0?'+':'-')+Math.abs(_seA.net)+' 金，并更新 /不动资产：',_statS,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
+}else if(act==='shop-vip-submit'||act==='shop-vip-order'){
 if((_wkLkA&&_wkLkA.isClaimed(_wkA,'shopVip',_shA.id))||_shA.lastVipWeek===_wkA){draw();return;}
 var _vsA=0;for(var _vi2=0;_vi2<(_shA.name+_wkA).length;_vi2++)_vsA=(_vsA*31+(_shA.name+_wkA).charCodeAt(_vi2))&0xffff;
 var _mOrd=SHOP_VIP_ORDERS.filter(function(o){return o.need.indexOf(_shA.typeId)!==-1;});
 var _voA=(_mOrd.length?_mOrd:SHOP_VIP_ORDERS)[_vsA%(_mOrd.length||SHOP_VIP_ORDERS.length)];
-_shA.lastVipWeek=_wkA;
-if(_wkLkA)_wkLkA.markClaimed(_wkA,'shopVip',_shA.id);
-_shA.rep=Math.min(5.0,+((Number(_shA.rep)||3)+_voA.rep).toFixed(1));saveShopData(_dbA);
-state.report=['【📜 门店大客户定制单承接与交付】','门店：'+_shA.name+'（掌柜：'+_shA.mgr+'）','委托方：'+_voA.client+'｜单目：'+_voA.title,'约定报酬：+'+_voA.pay+' 金 · 口碑 +'+_voA.rep+'★（'+_voA.desc+'）','请演绎客户上门提货验货、满意结款并留下专属人脉/风闻钩子的剧情，结算 /财富/金币 +'+_voA.pay+' 并更新口碑与 28 行 [StatusPanel]。'].join('\n');
+var _bagA=getShopBagList(_stA);
+var _bagHitA=_bagA.find(function(x){return _voA.bagRe&&_voA.bagRe.test(x);})||'';
+var _vMode=state.shopVipMode||(_bagHitA?'bag':(_seA.stockPct>=(_voA.stockCost||35)?'stock':(_chA.guild.unlocked?'guild':'bag')));
+if(_vMode==='bag'&&!_bagHitA){draw();return;}
+if(_vMode==='stock'&&_seA.stockPct<(_voA.stockCost||35)){draw();return;}
+if(_vMode==='guild'&&!_chA.guild.unlocked){draw();return;}
+var _netVipPay=(_vMode==='guild')?(_voA.pay-_voA.guildBuyCost):_voA.pay;
+var _nextRepV=Math.min(5.0,+((Number(_shA.rep)||3)+_voA.rep).toFixed(1));
+var _nextStkV=(_vMode==='stock')?Math.max(0,_seA.stockPct-(_voA.stockCost||35)):_seA.stockPct;
+var _simV=Object.assign({},_shA,{rep:_nextRepV,stockPct:_nextStkV});
+var _statV=formatShopStatLine(_simV,calcShopEcon(_simV,_stA));
+var _fulfillTxt=_vMode==='bag'?('🎒 行囊成品直交：从 /随身物品 提交【'+_bagHitA+'】×1，全额结款 +'+_voA.pay+' 金'):(_vMode==='stock'?('📦 门店现货打包交付：消耗门店存货 -'+_voA.stockCost+'%（'+_seA.stockPct+'% ➔ '+_nextStkV+'%），全额结款 +'+_voA.pay+' 金'):('🐪 合作商行【'+((_chA.activeGuild&&_chA.activeGuild.name)||'联营商行')+'】急调代配：货款总收 +'+_voA.pay+' 金 ➖ 商行采购成本 -'+_voA.guildBuyCost+' 金 ＝ 净赚 +'+_netVipPay+' 金'));
+state.pendingShopCommit={type:'vip-submit',shopId:_shA.id,wkId:_wkA,repD:_voA.rep,vipMode:_vMode,stockCost:_voA.stockCost||35};
+state.report=['【📜 门店大客户定制单 · 验货交付结款指令】','门店：'+_shA.name+'（掌柜：'+_shA.mgr+'）','委托方：'+_voA.client+'｜单目：'+_voA.title,'交付方式：'+_fulfillTxt,'收益结算：/财富/金币 +'+_netVipPay+' 金 · 门店口碑 +'+_voA.rep+'★（升至 ★'+_nextRepV.toFixed(1)+'）｜附加：'+_voA.desc,'请演绎客户上门验货、满意结款并留下专属人脉/风闻钩子的剧情，同步 /财富/金币 +'+_netVipPay+(_vMode==='bag'?('、remove /随身物品【'+_bagHitA+'】'):'')+' 及最新 /不动资产：',_statV,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
 }else if(act==='shop-buyout'){
-var _boC=_seA.zn.buy;_shA.owned=true;saveShopData(_dbA);
-state.report=['【🏛️ 门店旺铺产权买断指令】','门店：'+_shA.name+'（'+_seA.zn.n+'）｜买断总价：-'+_boC+' 金（此后永久免周租，解锁 2–3 阶扩建！）','请扣除 /财富/金币 -'+_boC+'，演绎去市政厅/商会过户地契的剧情，并更新 /不动资产为自有产权。'].join('\n');
+var _boC=_seA.zn.buy;
+var _simB=Object.assign({},_shA,{owned:true});
+var _statB=formatShopStatLine(_simB,calcShopEcon(_simB,_stA));
+state.pendingShopCommit={type:'buyout',shopId:_shA.id};
+state.report=['【🏛️ 门店旺铺产权买断指令】','门店：'+_shA.name+'（'+_seA.zn.n+'）｜买断总价：-'+_boC+' 金（此后永久免周租，解锁 2–3 阶扩建！）','请扣除 /财富/金币 -'+_boC+'，演绎去市政厅/商会过户地契的剧情，并更新 /不动资产：',_statB,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
 }else if(act==='shop-upgrade'&&_shA.lv<3){
-var _upC=_shA.lv===1?160:340;_shA.lv+=1;saveShopData(_dbA);
-state.report=['【⬆️ 门店扩建升阶指令】','门店：'+_shA.name+' 升阶至 '+_shA.lv+' 阶（'+(_shA.lv===2?'双层招牌店 · 客流×1.65':'三阶旗舰名店 · 客流×2.45')+'）｜扩建造价：-'+_upC+' 金','请扣除 /财富/金币 -'+_upC+'，演绎装潢扩建与新店重张剪彩剧情，并更新 /不动资产。'].join('\n');
+var _upC=_shA.lv===1?160:340;
+var _simU=Object.assign({},_shA,{lv:_shA.lv+1});
+var _statU=formatShopStatLine(_simU,calcShopEcon(_simU,_stA));
+state.pendingShopCommit={type:'upgrade',shopId:_shA.id};
+state.report=['【⬆️ 门店扩建升阶指令】','门店：'+_shA.name+' 升阶至 '+(_shA.lv+1)+' 阶（'+(_shA.lv===1?'双层招牌店 · 客流×1.65':'三阶旗舰名店 · 客流×2.45')+'）｜扩建造价：-'+_upC+' 金','请扣除 /财富/金币 -'+_upC+'，演绎装潢扩建与新店重张剪彩剧情，并更新 /不动资产：',_statU,'文末输出完整 28 行 [StatusPanel] 与 <UpdateVariable>。'].join('\n');
 }
 draw();return;
 }
 
 if(act==='est-wonder'&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var _wm={est:{n:'白百合星辉大圣堂',cost:3200,fx:'全局收益+20%·守备+2阶·尊号「圣辉柱石」'},free:{n:'万族议会穹顶',cost:3200,fx:'全局收益+20%·万族招贤·尊号「自由王城之主」'},prt:{n:'太古海神灯塔',cost:2800,fx:'全港免风暴海怪·来船+35%·关税+20%'},drg:{n:'赤曜星辰龙殿',cost:3800,fx:'龙眠EXP+10%·魔晶翻倍·尊号「双界龙庭之主」'},lair:{n:'太古魔渊王座',cost:2800,fx:'全局收益+20%·魔威锁满100·巢卫+2阶·尊号「万魔之主」'},shp:{n:'金秤圣贸总塔',cost:2600,fx:'跨陆免税·全商路+25%·尊号「金秤大班」'},bld:{n:'永夜绯月圣殿',cost:2600,fx:'全域血雾遮阳·血酒翻倍·威望锁满100'},sea:{n:'太古星帆核心',cost:2400,fx:'船体+1500·炮威+30%·深海古迹直航'}};
 var _w0=_wm[state.eObj.kind]||_wm.est;
 if(String(state.eObj.rawFull||'').indexOf(_w0.n)!==-1||(_w0.n==='太古海神灯塔'&&String(state.eObj.rawFull||'').indexOf('深海珊瑚灯塔')!==-1))return;
@@ -3660,7 +4206,7 @@ return;
 if(act==='wiki-cat'){state.wikiCat=actEl.getAttribute('data-wk')||'exp';state.wikiQ='';draw();return;}
 if(act==='pigeon-fill'||act==='pigeon-cart'){
 var _pSt=getLatestStat(),_pAw=[],_pEs=normAssetArr(_pSt&&_pSt.不动资产).map(function(x){return String(x).split('{')[0].trim();}).filter(Boolean);
-[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️']].forEach(function(rf){(Array.isArray(_pSt[rf[0]])?_pSt[rf[0]]:[]).forEach(function(raw){var sR=String(raw||'').trim(),nm=sR.split('{')[0].trim(),mA=sR.match(/不在场\s*[（(]([^）)]+)[）)]/);if(nm&&(mA||/不在场/.test(sR)))_pAw.push(nm+(mA?'('+mA[1]+')':''));});});
+[['伴侣','🌹'],['队友','⚔️'],['仆从','🏛️'],['亲眷','🏠']].forEach(function(rf){(Array.isArray(_pSt[rf[0]])?_pSt[rf[0]]:[]).forEach(function(raw){var sR=String(raw||'').trim(),nm=sR.split('{')[0].trim(),mA=sR.match(/不在场\s*[（(]([^）)]+)[）)]/);if(nm&&(mA||/不在场/.test(sR)))_pAw.push(nm+(mA?'('+mA[1]+')':''));});});
 var _pInEl=host.querySelector('#cf-pigeon-note');var _pNote=(_pInEl?_pInEl.value.trim():'')||(state.pigeonNote||'');
 var _pTxt='【🕊️ 查收驿鸽来信与领地邸报】\n在当前驻地休整片刻，取下刚落窗沿的驿鸽/风铃雀信筒，展开来自远方的留守伴侣短家书与产业近况邸报。'
 +(_pAw.length?('\n留守人员参考：'+_pAw.join('、')):'')
@@ -3908,6 +4454,7 @@ if(state.report){
 var _tMap={forge:'锻造',alchemy:'炼金',enchant:'附魔',tech:'技师',tailor:'裁缝',cook:'料理',custom:'自创造物',fish:'垂钓',auth:'觉醒星盘',estate:'资产政务',trade:'跑商计划',shop:'门店经营',dungeon:'遗迹探索',voyage:'远洋遭遇'};
 addCartItem(_tMap[state.tab]||'行动',state.report);
 if(state.tab==='estate'){state.whSubmitted=true;state.whDirty=false;}
+if(state.tab==='shop'){commitPendingShopAction();}
 state.report='';draw();
 }
 return;
@@ -4349,6 +4896,7 @@ state.report=rep;draw();return;
 
 
 if(/^(sea-add-can|sea-upg-can|sea-upg-hull|sea-repair)$/.test(act)&&state.eObj&&state.eObj.kind==='sea'){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var _whS=loadWhData(state.eObj.name),_stS=getLatestStat(),_myGS=(_stS.财富&&_stS.财富.金币!=null)?Number(_stS.财富.金币):0;
 var _pAvS=Math.max(0,_myGS-state.eCostG-(state.eVaultNetIn||0)),_avGS=_pAvS+(_whS.gold||0);
 var _tS=getTierDef('sea',state.eObj.assetLv||1);
@@ -4364,6 +4912,7 @@ else if(act==='sea-repair'&&state.eObj.hullHp<state.eObj.hullMax&&_avGS>=15){sta
 return;
 }
 if(act==='asset-upgrade-tier'&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var _tiersA=ASSET_TIERS[state.eObj.kind]||ASSET_TIERS.est,_nxA=_tiersA.find(function(x){return x.lv===(state.eObj.assetLv||1)+1;});
 if(_nxA){
 var _whA=loadWhData(state.eObj.name),_stA=getLatestStat(),_myGA=(_stA.财富&&_stA.财富.金币!=null)?Number(_stA.财富.金币):0;
@@ -4388,6 +4937,7 @@ return;
 
 if(act==='est-reset'){if(state.whDirty&&state.whSnap){try{saveWhAll(JSON.parse(state.whSnap));}catch(e){}}state.eObj=null;state.eCostG=0;state.eVaultNetIn=0;state.eVaultSpend=0;state.eChanges=[];state.privInDone={};state.selPub={};state.selPrivOut={};state.selPrivIn={};state.whDirty=false;state.report='';draw();return;}
 if(act==='add-custlaw'&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var clTxt=String(state.eCustLaw||'').replace(/[|｜{}；;]/g,'').trim().replace(/^[《<]+|[》>]+$/g,'').trim();
 var clDesc=String(state.eCustLawDesc||'').replace(/[\r\n]+/g,' ').trim();
 if(clTxt){
@@ -4406,6 +4956,7 @@ var whPA=loadWhData(state.eObj.name),allOn=whPA.pub.length>0&&whPA.pub.every(fun
 state.selPub={};if(!allOn)whPA.pub.forEach(function(_,i){state.selPub[i]=true;});draw();return;
 }
 if((act==='wh-pub-bsell'||act==='wh-pub-btake'||act==='wh-pub-bship')&&state.eObj){
+if(act==='wh-pub-btake'&&!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var whPB=loadWhData(state.eObj.name),idxs=Object.keys(state.selPub).map(Number).filter(function(i){return state.selPub[i]&&whPB.pub[i];}).sort(function(a,b){return b-a;});
 if(idxs.length){
 if(act==='wh-pub-bship'){
@@ -4427,6 +4978,7 @@ state.report='';draw();
 return;
 }
 if((act==='wh-priv-bout'||act==='wh-priv-allout')&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var whPO=loadWhData(state.eObj.name);
 var oIdxs=(act==='wh-priv-allout')?whPO.priv.map(function(_,i){return i;}).reverse():Object.keys(state.selPrivOut).map(Number).filter(function(i){return state.selPrivOut[i]&&whPO.priv[i];}).sort(function(a,b){return b-a;});
 if(oIdxs.length){
@@ -4440,6 +4992,7 @@ state.report='';draw();
 return;
 }
 if((act==='wh-priv-bin'||act==='wh-priv-allin')&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var stPI=getLatestStat(),bagPI=(Array.isArray(stPI.随身物品)?stPI.随身物品:[]).filter(function(x){return x&&x!=='空'&&x!=='无';});
 var iIdxs=(act==='wh-priv-allin')?bagPI.map(function(_,i){return i;}).filter(function(i){return !state.privInDone[i];}):Object.keys(state.selPrivIn).map(Number).filter(function(i){return state.selPrivIn[i]&&bagPI[i]&&!state.privInDone[i];});
 if(iIdxs.length){
@@ -4470,6 +5023,7 @@ if(added.length)state.eChanges.push('本周产业产出入公仓（'+added.join(
 state.report='';draw();return;
 }
 if(/^wh-gold-(in|out)/.test(act)&&state.eObj){
+if(!isPlayerAtEstate(state.eObj,getLatestStat())){draw();return;}
 var whG=loadWhData(state.eObj.name),stGG=getLatestStat(),myG0=(stGG.财富&&stGG.财富.金币!=null)?Number(stGG.财富.金币):0,pAv=Math.max(0,myG0-state.eCostG-(state.eVaultNetIn||0));
 if(act.indexOf('wh-gold-in')===0){
 var amtI=act==='wh-gold-inall'?pAv:(act==='wh-gold-in50'?50:10);amtI=Math.min(amtI,pAv);
@@ -4519,7 +5073,7 @@ RL.push('请承接以上政务、仓库存取与管家回报生动描写运转�
 state.report=RL.join('\n');draw();return;
 }
 
-if(act==='fill'||act==='send'){if(!fillBox(state.report,act==='send'))alert('未找到酒馆输入框，请手动复制。');else{if(state.tab==='estate'){state.whSubmitted=true;state.whDirty=false;}if(isModal)closeModal();}return;}
+if(act==='fill'||act==='send'){if(!fillBox(state.report,act==='send'))alert('未找到酒馆输入框，请手动复制。');else{if(state.tab==='estate'){state.whSubmitted=true;state.whDirty=false;}if(state.tab==='shop'){commitPendingShopAction();}if(isModal)closeModal();}return;}
 if(act==='roll'){
 var st=getLatestStat(),clvs=getCraftLevels(st),curLv=Number(st.等级)||1,curHp=(st.生命&&st.生命.当前!=null)?Number(st.生命.当前):100,maxHp=(st.生命&&st.生命.上限!=null)?Number(st.生命.上限):100;
 var activeK=(state.tab==='custom')?state.cType:state.tab,cMeta=CRAFTS.find(function(x){return x.k===activeK;})||CRAFTS[0],myTier=clvs[activeK]||0;
@@ -4603,8 +5157,9 @@ draw();
 };
 host.onchange=function(ev){
 var t=ev.target;if(!t)return;
-if(t.id==='eld-sh-cur-mgr'){var _dbm=getMergedShops(getLatestStat()),_cm=_dbm.list.find(function(x){return x.id===_dbm.selId;})||_dbm.list[0];if(_cm){var _mo=getShopCandidates(getLatestStat()).find(function(x){return x.id===t.value;});_cm.mgr=_mo?_mo.n.split('（')[0]:'亲自看店';saveShopData(_dbm);state.report='';draw();}return;}
-if(t.id==='eld-sh-cur-gld'){var _dbg=getMergedShops(getLatestStat()),_cg=_dbg.list.find(function(x){return x.id===_dbg.selId;})||_dbg.list[0];if(_cg){_cg.guildName=t.value||'';saveShopData(_dbg);state.report='';draw();}return;}
+if(t.id==='eld-sh-cur-mgr'){var _stM=getLatestStat(),_dbm=getMergedShops(_stM),_cm=_dbm.list.find(function(x){return x.id===_dbm.selId;})||_dbm.list[0];if(_cm){var _mo=getShopCandidates(_stM,_cm).find(function(x){return x.id===t.value;});_cm.mgr=_mo?(_mo.isSelf?'亲自看店':_mo.n.split('（')[0]):'亲自看店';saveShopData(_dbm);state.report='';state.pendingShopCommit=null;draw();}return;}
+if(t.id==='eld-sh-cur-zone'){var _stZ=getLatestStat(),_dbz=getMergedShops(_stZ),_cz=_dbz.list.find(function(x){return x.id===_dbz.selId;})||_dbz.list[0];if(_cz&&SHOP_ZONES.some(function(z){return z.id===t.value;})){_cz.zoneId=t.value;saveShopData(_dbz);state.report='';state.pendingShopCommit=null;draw();}return;}
+if(t.id==='eld-sh-cur-gld'){var _dbg=getMergedShops(getLatestStat()),_cg=_dbg.list.find(function(x){return x.id===_dbg.selId;})||_dbg.list[0];if(_cg){_cg.guildName=t.value||'';saveShopData(_dbg);state.report='';state.pendingShopCommit=null;draw();}return;}
 var whCk=t.getAttribute&&t.getAttribute('data-wh-ck');
 if(whCk){var cp=whCk.split(':'),ckK=cp[0],ckI=cp[1];if(ckK==='pub')state.selPub[ckI]=!!t.checked;else if(ckK==='pout')state.selPrivOut[ckI]=!!t.checked;else if(ckK==='pin')state.selPrivIn[ckI]=!!t.checked;draw();return;}
 var opt=t.getAttribute&&t.getAttribute('data-cf-opt');
