@@ -1,4 +1,4 @@
-/* @eld-ver:8.6.1 */
+/* @eld-ver:8.6.2 */
 var _ELD_ST_MEM=(topWin.__eldLsMem||(topWin.__eldLsMem={}));
 function _stPurgeBloat(){
 try{['eld_hot_mod_hb','eld_hot_mod_st','eld_hot_mod_bt','eld_hot_mod_cc','eld_hot_mod_cc_css'].forEach(function(bk){try{topWin.localStorage.removeItem(bk);}catch(e){}});}catch(e){}
@@ -2069,7 +2069,7 @@ var _sfxOn=true,_autoBgmOn=true,_offCheckOn=true;
 try{_sfxOn=_stLsGet('eld_sfx_on')!=='0';_autoBgmOn=_stLsGet('eld_auto_bgm')!=='0';_offCheckOn=_stLsGet('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.6.1'):'V8.6.1（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.6.2'):'V8.6.2（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
