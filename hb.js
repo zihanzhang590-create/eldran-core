@@ -1,4 +1,4 @@
-/* @eld-ver:8.4.51 */
+/* @eld-ver:8.4.52 */
 var MAP_ELDRAN_V7_COMMIT = '106f4692afea8549213c83d9000cbbe606e207b2';
 var MAP_MIRRORS = [
 'https://testingcf.jsdelivr.net/gh/zihanzhang590-create/eldran-assets-4@' + MAP_ELDRAN_V7_COMMIT + '/maps/eldran_world_map_v7.webp',
@@ -914,6 +914,7 @@ var HB_TABS = [
 {
 k: 'map', t: '📜 版本新志',
 html:
+'<div class="hb-sec"><div class="hb-h">V8.4.52 核心引擎纯 ASCII 自解压瘦身（根治满缓存热更无限弹窗）（核心 ver 117 · 战斗 V3.26.3）</div><div class="hb-li">• <b>🗜️ 解决热更刷新死循环（-355 KB / 省 66% 存储占用）</b>：将 <code>core.js</code> 主体升级为纯 ASCII <code>gzip+base64</code> 自解压封装，文件由 1.22 MB（UTF-16 占 2.22 MB）骤降至 <b>750 KB 纯 ASCII</b>，无需重下新卡即可突破手机浏览器 5 MB <code>localStorage</code> 配额上限并释放海量缓存空间。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.51 亲眷可折叠美化卡 · 在场自动去重 · 手札更名「版本新志」（核心 ver 116 · 战斗 V3.26.3）</div><div class="hb-li">• <b>🏠 亲眷折叠美化卡</b>：状态栏「🏠 亲眷」条目由平铺原始框全面升级为与伴侣/仆从统一的可折叠 <code>eld-m-card</code> 美卡（支持收起/展开、点名字弹立绘、关系徽章、依赖/好感双进度条、在场/留守徽标与孤儿院直达按钮）。</div><div class="hb-li">• <b>🧹 入亲眷自动去重「在场」</b>：前端自动过滤已入「亲眷 / 伴侣 / 队友 / 仆从 / 奴隶 / 坐骑」六栏的人物不再重复出现在「👥 在场」中，并同步加固世界书 <code>UID 5</code> 防重复规则。</div><div class="hb-li">• <b>📜 手札标签更名</b>：旅者手札更新日志页签由旧称「V7.0新志」更名为「版本新志」。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.5 细化全职业技能 MP 倍率曲线 & 重刃破甲双端穿甲对齐（核心 ver 115 · 战斗 V3.26.3）</div><div class="hb-li">• <b>⚔️ 消除 16–35 MP 与 55–64 MP 倍率断层</b>：战斗引擎与状态栏详情窗同步升级为 11 档平滑倍率阶梯（18MP ×2.25 → 24MP ×2.55 → 28MP ×2.85 → 32MP ×3.15 → 62MP武系奥义 ×4.05 → 65–79MP ×4.40 → 80+MP ×4.60），彻底解决重刃破甲分支（裂地碎甲劈/重岳崩山砸/断岳破空斩）蓝耗越高反而同倍率的问题。</div><div class="hb-li">• <b>🛡️ 穿甲词条 1:1 对齐</b>：补齐 <code>bt.js</code> 与 <code>core.js</code> 的 <code>isPierce</code> 穿甲词库（含崩山砸/断岳/裂空/破空/重力碾压/灭世魔龙天灾），状态栏详情窗与实战 50% 穿甲完全同步。</div></div>' +
 '<div class="hb-sec"><div class="hb-h">V8.4.4 修复正则卡亲眷栏缺失 & 真龙伴侣/队友双形态识别（核心 ver 114 · 战斗 V3.26.2）</div><div class="hb-li">• <b>🏠 亲眷栏 & 全卡 custom-eld- 类名对齐</b>：修复 SillyTavern 正则净化加 <code>custom-</code> 前缀导致状态栏「🏠 亲眷：」栏、部分领地/门店副项未显示的问题，白百合孤儿院与洲际局势入口现已稳定呈现。</div><div class="hb-li">• <b>🐉 真龙 NPC 双形态解析修复</b>：修复伙伴折叠卡「年龄｜Lv｜种族·职业」顺序导致此前仅读取年龄字段而未识别真龙（如艾丝特尔 Lv.20）的问题，同步内置全卡 21 位具名真龙血脉兜底表与精准职业魔攻/物攻核算。</div></div>' +
