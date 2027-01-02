@@ -1,4 +1,4 @@
-/* @eld-ver:8.5.1 */
+/* @eld-ver:8.6.0 */
 (function(){
 var topWin=window;try{while(topWin.parent&&topWin.parent!==topWin){if(topWin.parent.document)topWin=topWin.parent;else break;}}catch(e){}
 var doc=topWin.document;if(!doc||!doc.body)return;
@@ -237,7 +237,7 @@ return _eldStLoad;
 
 function initBgm(){
 var _bgmAlive = false;
-try { _bgmAlive = !!(topWin.__eldBgm && topWin.__eldBgm.ver === 119 && topWin.__eldBgm.ownerWin === window && doc.getElementById('eld-float-bgm') && doc.getElementById('eld-float-bgm-style')); } catch (e) { _bgmAlive = false; }
+try { _bgmAlive = !!(topWin.__eldBgm && topWin.__eldBgm.ver === 120 && topWin.__eldBgm.ownerWin === window && doc.getElementById('eld-float-bgm') && doc.getElementById('eld-float-bgm-style')); } catch (e) { _bgmAlive = false; }
 if (_bgmAlive) {
 if (typeof topWin.__eldBgm.sync === 'function') topWin.__eldBgm.sync();
 return;
@@ -1504,7 +1504,7 @@ try { if (topWin.__eldAcq && typeof topWin.__eldAcq.clearPrompt === 'function') 
 try { delete topWin.__eldBgm; } catch (e) { topWin.__eldBgm = null; }
 }
 topWin.__eldBgm = {
-ver: 119, ownerWin: window, toggle: togglePlay, next: nextTrack, playTrack: playTrack, playOpeningTrack: playOpeningTrack,
+ver: 120, ownerWin: window, toggle: togglePlay, next: nextTrack, playTrack: playTrack, playOpeningTrack: playOpeningTrack,
 openLocalModal: openLocalBgmModal, closeLocalModal: closeLocalBgmModal,
 getLocalCacheStats: function () { return { ready: _bgmReadyCount(), idb: _bgmIdbCount(), localDir: _bgmLocalDirOk, total: T.length, openReady: _bgmIsReady(_BGM_OPEN_IDX) }; },
 openHandbook: openHandbook, closeHandbook: closeHandbook, destroy: destroy, resetPos: resetOrbPos,
@@ -1523,7 +1523,7 @@ var scanStatus = (function(){
 function ensureStatusCss() {
 var SID = 'eld-sp-global-style';
 var old = doc.getElementById(SID);
-if (old && old.getAttribute('data-v') === '8510') return;
+if (old && old.getAttribute('data-v') === '8600') return;
 if (old) old.remove();
 var rawRules = [
 ['.eld-sp-card', 'width:100%;max-width:390px;margin:10px auto 6px;background:linear-gradient(180deg,#17130c 0%,#0b0906 100%);border:1px solid #6b5836;border-radius:4px;padding:11px 12px;font-family:Georgia,"Songti SC",serif;color:#c9b98f;font-size:11.5px;box-shadow:0 4px 14px rgba(0,0,0,.55),inset 0 0 0 1px #241d11;contain:layout style;'],
@@ -2109,7 +2109,7 @@ return alt === c ? c : (c + ',' + alt);
 }).join(',');
 }
 var cssEl = doc.createElement('style');
-cssEl.id = SID; cssEl.setAttribute('data-v', '8510');
+cssEl.id = SID; cssEl.setAttribute('data-v', '8600');
 cssEl.textContent = rawRules.map(function (r) { return dualSel(r[0]) + '{' + r[1] + '}'; }).join('') + '@keyframes eldHpPulse{0%,100%{opacity:1}50%{opacity:.55}}@keyframes eldWxSnow{0%{background-position:0 0}100%{background-position:40px 240px}}@keyframes eldWxFall{0%{background-position:0 0,30px -40px}100%{background-position:40px 240px,110px 200px}}@keyframes eldWxRain{0%{background-position:0 0}100%{background-position:-60px 260px}}@keyframes eldWxRise{0%{background-position:0 220px,40px 260px}100%{background-position:28px 0,80px 20px}}@keyframes eldWxAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}@keyframes eldWxSand{0%{background-position:0% 0}100%{background-position:200% 0}}';
 doc.head.appendChild(cssEl);
 var _scSt = doc.getElementById('eld-ui-scale-css'); if (_scSt) doc.head.appendChild(_scSt);
@@ -2148,10 +2148,10 @@ var FISHING_BADGES = [
 ];
 
 var HUNTER_BADGES = [
-{ re: /绯月狩王/, t: '🗡️ 绯月狩王', fg: '#ffd6d6', bg: '#3b1116', bd: '#d9535f' },
-{ re: /暗夜狩魔人/, t: '🗡️ 暗夜狩魔人', fg: '#e8eef5', bg: '#1d242e', bd: '#9cb0c9' },
-{ re: /银刃血猎/, t: '🗡️ 银刃血猎', fg: '#dce6f0', bg: '#1a2026', bd: '#889db3' },
-{ re: /见习夜哨|血猎/, t: '🗡️ 暗夜血猎', fg: '#c7d2de', bg: '#171b21', bd: '#6a7a8c' }
+{ re: /白狼宗师|绯月狩王/, t: '🐺 白狼宗师', fg: '#ffd6d6', bg: '#3b1116', bd: '#d9535f' },
+{ re: /狩魔大师|暗夜狩魔人/, t: '🐺 狩魔大师', fg: '#e8eef5', bg: '#1d242e', bd: '#9cb0c9' },
+{ re: /银狼猎魔|银刃血猎/, t: '🐺 银狼猎魔人', fg: '#dce6f0', bg: '#1a2026', bd: '#889db3' },
+{ re: /猎魔人|猎魔徽|见习猎魔|见习夜哨|血猎/, t: '🐺 猎魔人', fg: '#c7d2de', bg: '#171b21', bd: '#6a7a8c' }
 ];
 var FESTS = [
 { m: 1, d: 15, span: 3, n: '极北龙庭·极光龙祭暨赤焰试炼（魔晶寒铁翻倍）', pre: '露丝卡正于龙脊王城外市冰台雕凿冰晶', act: '露丝卡着冰蓝星纹礼裙现身龙脊王城外市冰台' },
@@ -2541,6 +2541,7 @@ if (bj === '刺客') return !/匕|短刃|暗刃|餐刃|短剑|细剑|双镰|镰|
 if (bj === '法师') return !/杖|典|扇|宝珠|球|铭文笔|笔|浑天仪|魔晶|书|残卷/.test(w);
 if (bj === '咒术师') return !/杖|典|扇|骨铃|铃|鞭|宝珠|球|丝梭|梭|浑天仪|魔晶|短匕|残卷|细剑/.test(w);
 if (bj === '祭司') return !/杖|圣徽|典|琴|竖琴|锤|棍|棒|圣矛|采药镰|镰/.test(w);
+if (bj === '猎魔人') return !/剑|刃|匕|银剑|钢剑|双剑|湖女|手弩|弩|铳|银链/.test(w);
 if (bj === '龙骑士') return !/枪|戟|重剑|大剑|长剑|巨剑|龙鳞盾|盾|矛/.test(w);
 if (bj === '亚龙血脉' || /亚龙|飞龙|地行龙/.test(race)) return !/爪|牙|息|【(?:幼爪|钢爪|魔爪|古爪|太古龙爪)】/.test(w);
 return false;
@@ -2567,7 +2568,7 @@ statTxt = '⚠️跨职·×0.65'; pillColor = '#ff7b72';
 var _isDCw = /龙之子|半龙人/.test(lvStrG), _lvNw = ((lvStrG.match(/Lv\.?\s*(\d+)/i)||[0,1])[1]|0), _dcClaw = _lvNw>=50?2.1:_lvNw>=30?1.8:_lvNw>=15?1.5:_lvNw>=5?1.25:1.0;
 var mult = /【圣遗(?:·传家)?】/.test(txt) ? 2.2 : /【(?:准圣遗|太古龙爪)(?:·传家)?】/.test(txt) ? 2.1 : /【禁忌(?:·传家)?】/.test(txt) ? 1.9 : /【(?:史诗|古爪)(?:·传家)?】/.test(txt) ? 1.8 : /【(?:魔导|魔爪)(?:·传家)?】/.test(txt) ? 1.5 : /【(?:精铸|钢爪)(?:·传家)?】/.test(txt) ? 1.25 : /【(?:凡铁|幼爪)(?:·传家)?】/.test(txt) ? 1.0 : (_isDCw ? _dcClaw : 0.8);
 var effM = (mult * durScale).toFixed(2).replace(/\.?0+$/, '');
-var tags = []; if (/猎血秘银|银弹手铳|银链缚蝠/.test(txt)) tags.push('血+40%'); if (/银辉蚀血/.test(txt)) tags.push('蚀血+25%'); var tag = tags.length ? ('·' + tags.join('/')) : '';
+var tags = []; if (/猎魔.*双剑|钢剑.*银剑|银剑.*钢剑/.test(txt)) tags.push('⚔️钢/🥈银双剑'); if (/猎血秘银|银弹手铳|银链缚蝠/.test(txt)) tags.push('血+40%'); if (/银辉蚀血/.test(txt)) tags.push('蚀血+25%'); var tag = tags.length ? ('·' + tags.join('/')) : '';
 statTxt = (info.dur < 100 ? ('耐' + info.dur + '%·') : '') + '伤×' + effM + tag;
 if (info.dur < 30) pillColor = '#ff8a80'; else if (info.dur < 60) pillColor = '#ffd54f';
 } else {
@@ -2604,7 +2605,7 @@ if(!oCell&&grid){
 var _offTxt='无';
 if(wCell&&wCell.children.length>=2){
   var _wRaw0=(wCell.children[1].textContent||'').trim();
-  var _mSpW=_wRaw0.match(/^(.+?)\s*[＋+]\s*((?:【[^】]+】)?[^＋+]*盾[^＋+]*)$/)||_wRaw0.match(/^(.+?)\s*[|｜]\s*(?:副手|盾牌|盾)[：:]\s*(.+)$/);
+  var _mSpW=_wRaw0.match(/^(.+?)\s*[＋+]\s*((?:【[^】]+】)?[^＋+]*(?:盾|法印|印记|五印|狼派徽|猫派徽|狮鹫徽|熊派徽|猎魔徽记|法焦)[^＋+]*)$/)||_wRaw0.match(/^(.+?)\s*[|｜]\s*(?:副手|盾牌|盾|法印|印记)[：:]\s*(.+)$/);
   if(_mSpW){wCell.children[1].textContent=_mSpW[1].trim();_offTxt=_mSpW[2].trim();if(oCell)oCell.setAttribute('data-sp-off',_offTxt);}
 }
 if(_offTxt==='无'&&oCell&&oCell.getAttribute('data-sp-off')){_offTxt=oCell.getAttribute('data-sp-off');}
@@ -2617,21 +2618,37 @@ if(oCell&&oCell.children.length>=2){
   var _oVal=oCell.children[1];
   if(_offTxt&&_offTxt!=='无')_oVal.textContent=_offTxt;
   var _oFin=(_oVal.textContent||'').trim();
+  var _oHdr=oCell.children[0];
   if(_oFin&&_oFin!=='无'&&!/^\$\d+$/.test(_oFin)){
     oCell.style.display='';
     var _oDm=_oFin.match(/耐久\s*(\d+)\s*%/),_oDur=/破损\s*0%?|耐久\s*0%/.test(_oFin)?0:(_oDm?Math.max(0,Math.min(100,parseInt(_oDm[1],10))):100);
-    var _oHdr=oCell.children[0],_oStat=_oHdr.querySelector('.eld-gear-stat');
+    var _oStat=_oHdr.querySelector('.eld-gear-stat');
     if(!_oStat){_oStat=doc.createElement('span');_oStat.className='eld-gear-stat';_oHdr.appendChild(_oStat);}
     var _oClean0=_oFin.replace(/^【[^】]+】/,'').replace(/[（(][^）)]*[）)]/g,'').trim();
-    var _oIsRd=/圆盾|圆木盾|木圆盾|轻盾|小盾|护臂盾/.test(_oClean0),_oIsTw=/塔盾|重盾|大盾|壁垒盾|城盾|巨盾/.test(_oClean0);
-    var _oMul=_oIsRd?0.80:(_oIsTw?1.35:1.0);
-    var _oBaseN=/【(?:圣遗|准圣遗)/.test(_oFin)?0:(/【狱/.test(_oFin)?6500:(/【(?:史诗|禁忌)/.test(_oFin)?4500:(/【魔导/.test(_oFin)?2200:(/【精铸/.test(_oFin)?1000:400))));
-    var _oPool=_oBaseN?String(Math.round(_oBaseN*_oMul)):'∞';
-    _oStat.textContent='挡伤池'+_oPool+' · '+_oDur+'%';
-    _oVal.style.color='';_oVal.style.cursor='pointer';
-    _oVal.onclick=function(ev){ev.stopPropagation();var _oClean=_oFin.replace(/^【[^】]+】/,'').replace(/[（(][^）)]*[）)]/g,'').trim();var _oTm=_oFin.match(/^【([^】]+)】/),_oTier=_oTm?_oTm[1].replace(/·传家$/,''):'凡铁';var _oRd=/圆盾|圆木盾|木圆盾|轻盾|小盾|护臂盾/.test(_oClean),_oTw=/塔盾|重盾|大盾|壁垒盾|城盾|巨盾/.test(_oClean),_oShMul=_oRd?0.80:(_oTw?1.35:1.0);var _oShp=_oRd?'圆盾（耐久×0.8 · 弹反+10% · 反伤40%）':(_oTw?'塔盾（耐久×1.35 · 弹反-10% · 破防留60%）':'鸢盾（耐久×1.0 · 攻守均衡 · 反伤35%）');var _oBaseM=/圣遗|准圣遗/.test(_oTier)?0:(_oTier==='狱'?6500:(_oTier==='史诗'||_oTier==='禁忌'?4500:(_oTier==='魔导'?2200:(_oTier==='精铸'?1000:400))));var _oBp=_oBaseM?(Math.round(_oBaseM*_oShMul).toLocaleString()+' 点（基准'+_oBaseM.toLocaleString()+'×'+_oShMul+'）'):'∞（永不破损）';var _oSk=/圣遗|准圣遗/.test(_oTier)?'【盾技】白荆棘圣盾天幕(28MP·群)':(_oTier==='狱'?'【盾技】熔炉焦盾震(24MP)':(_oTier==='史诗'||_oTier==='禁忌'?'【盾技】不动圣壁(22MP·群)':(_oTier==='魔导'?'【盾技】星辉护盾墙(16MP)':(_oTier==='精铸'?'【盾技】举盾撞击(10MP)':'无（仅基础持盾防御与弹反）'))));var _oRows=['<div class="dm-row"><span class="dm-tag">副手盾牌</span><span class="dm-tag">品阶：'+esc(_oTier)+'</span><span class="dm-tag">当前耐久：'+_oDur+'%</span></div>','<div class="dm-row"><strong>🛡️ 副手盾牌机制（战斗 V3.22.0 · 按挡伤池计耐久）</strong><div>盾型：<b>'+_oShp+'</b></div><div>实际挡伤耐久池：<b style="color:#9ee8ff;">'+_oBp+'</b>（【资质】磐石铁骨额外+20%）</div><div>专属盾技：<b style="color:#ffe699;">'+_oSk+'</b></div><div style="font-size:10px;color:#bfb086;margin-top:3px;">• 持盾防御：完挡常规物伤与箭矢（由盾池承伤）；重刃/破甲/高阶触发重压破防；毒/火/纯法穿透（【专长】元素庇护盾可挡40%~55%法伤）。<br>• 持盾弹反：仅弹反近战物理，成功0伤+反伤30%~40%+致失衡+回8%MP；失败受120%易伤（【专长】铁壁弹反降为105%且胜率+15%）。</div></div>'];if(typeof openDetailModal==='function')openDetailModal(_oFin,_oRows.join(''));};
+    var _oIsSign=/法印|印记|五印|狼派徽|猫派徽|狮鹫徽|熊派徽|猎魔徽记|法焦/.test(_oClean0);
+    if(_oIsSign){
+      if(_oHdr.childNodes[0]&&_oHdr.childNodes[0].nodeType===3)_oHdr.childNodes[0].nodeValue='✨ 副手 / 猎魔人法印';
+      var _sPow=/【(?:圣遗|准圣遗)/.test(_oFin)?58:(/【狱/.test(_oFin)?50:(/【(?:史诗|禁忌)/.test(_oFin)?42:(/【魔导/.test(_oFin)?28:(/【精铸/.test(_oFin)?16:8))));
+      var _sFocM=_oFin.match(/伊格尼|昆恩|阿尔德|亚登|亚克席/),_sFoc=_sFocM?_sFocM[0]:'';
+      _oHdr.style.cssText='display:flex;justify-content:space-between;align-items:center;';
+      _oStat.textContent='法印+'+_sPow+'%'+(_sFoc?('·'+_sFoc):'·五印');
+      _oStat.style.cssText='font-size:8.5px;padding:0 4px;border-radius:2px;background:#121e2b;border:1px solid #4e7ea6;color:#9ee8ff;white-space:nowrap;';
+      _oVal.style.color='';_oVal.style.cursor='pointer';
+      _oVal.onclick=function(ev){ev.stopPropagation();var _sTm=_oFin.match(/^【([^】]+)】/),_sTier=_sTm?_sTm[1].replace(/·传家$/,''):'凡铁';var _sRows=['<div class="dm-row"><span class="dm-tag">猎魔人法印</span><span class="dm-tag">品阶：'+esc(_sTier)+'</span><span class="dm-tag">法印强度：+'+_sPow+'%</span>'+(_sFoc?'<span class="dm-tag">专精：'+esc(_sFoc)+'（威力+20% / 耗活力-10⚡）</span>':'<span class="dm-tag">五印通用共振</span>')+'</div>','<div class="dm-row"><strong>✨ 猎魔人五法印 · ⚡活力与🔴肾上腺素机制（战斗 V3.28.0）</strong><div style="font-size:10.5px;line-height:1.6;color:#d6e6f5;margin-top:3px;">• <b>🔥 伊格尼(60⚡)</b>：扇形群火灼烧 + 融甲35%(2T)，克冰/史莱姆/花灵。<br>• <b>🛡️ 昆恩(55⚡)</b>：护盾 + 免疫常规异常 + 碎盾爆发反震并击退失衡。<br>• <b>💨 阿尔德(50⚡)</b>：全敌念动震波、打断蓄力并挂【失衡2T】(受暴击率+25%)。<br>• <b>🟣 亚登(55⚡)</b>：3回合紫光法阵，压制幽魂/暗夜闪避归零并每回合脉冲减攻。<br>• <b>🧠 亚克席(60⚡)</b>：精神魅惑控敌(可令其倒戈攻击同伴)，并使我方下次剑击必暴！<br>• <b>⚡ 活力值 &amp; 🔴 肾上腺素</b>：法印 0 耗 MP，消耗独立活力(0–100，随甲重/学派/防御/褐枭回复)；剑击与闪避攒 0–3 点肾上腺素（每点剑伤&amp;法印+8%，活力不足可耗1点触发<b>愤怒掌控</b>代施法印，死斗致命伤触发<b>不死之身</b>免死回血）。</div></div>'];if(typeof openDetailModal==='function')openDetailModal(_oFin,_sRows.join(''));};
+    }else{
+      if(_oHdr.childNodes[0]&&_oHdr.childNodes[0].nodeType===3)_oHdr.childNodes[0].nodeValue='🛡️ 副手 / 盾牌';
+      var _oIsRd=/圆盾|圆木盾|木圆盾|轻盾|小盾|护臂盾/.test(_oClean0),_oIsTw=/塔盾|重盾|大盾|壁垒盾|城盾|巨盾/.test(_oClean0);
+      var _oMul=_oIsRd?0.80:(_oIsTw?1.35:1.0);
+      var _oBaseN=/【(?:圣遗|准圣遗)/.test(_oFin)?0:(/【狱/.test(_oFin)?6500:(/【(?:史诗|禁忌)/.test(_oFin)?4500:(/【魔导/.test(_oFin)?2200:(/【精铸/.test(_oFin)?1000:400))));
+      var _oPool=_oBaseN?String(Math.round(_oBaseN*_oMul)):'∞';
+      _oStat.textContent='挡伤池'+_oPool+' · '+_oDur+'%';
+      _oVal.style.color='';_oVal.style.cursor='pointer';
+      _oVal.onclick=function(ev){ev.stopPropagation();var _oClean=_oFin.replace(/^【[^】]+】/,'').replace(/[（(][^）)]*[）)]/g,'').trim();var _oTm=_oFin.match(/^【([^】]+)】/),_oTier=_oTm?_oTm[1].replace(/·传家$/,''):'凡铁';var _oRd=/圆盾|圆木盾|木圆盾|轻盾|小盾|护臂盾/.test(_oClean),_oTw=/塔盾|重盾|大盾|壁垒盾|城盾|巨盾/.test(_oClean),_oShMul=_oRd?0.80:(_oTw?1.35:1.0);var _oShp=_oRd?'圆盾（耐久×0.8 · 弹反+10% · 反伤40%）':(_oTw?'塔盾（耐久×1.35 · 弹反-10% · 破防留60%）':'鸢盾（耐久×1.0 · 攻守均衡 · 反伤35%）');var _oBaseM=/圣遗|准圣遗/.test(_oTier)?0:(_oTier==='狱'?6500:(_oTier==='史诗'||_oTier==='禁忌'?4500:(_oTier==='魔导'?2200:(_oTier==='精铸'?1000:400))));var _oBp=_oBaseM?(Math.round(_oBaseM*_oShMul).toLocaleString()+' 点（基准'+_oBaseM.toLocaleString()+'×'+_oShMul+'）'):'∞（永不破损）';var _oSk=/圣遗|准圣遗/.test(_oTier)?'【盾技】白荆棘圣盾天幕(28MP·群)':(_oTier==='狱'?'【盾技】熔炉焦盾震(24MP)':(_oTier==='史诗'||_oTier==='禁忌'?'【盾技】不动圣壁(22MP·群)':(_oTier==='魔导'?'【盾技】星辉护盾墙(16MP)':(_oTier==='精铸'?'【盾技】举盾撞击(10MP)':'无（仅基础持盾防御与弹反）'))));var _oRows=['<div class="dm-row"><span class="dm-tag">副手盾牌</span><span class="dm-tag">品阶：'+esc(_oTier)+'</span><span class="dm-tag">当前耐久：'+_oDur+'%</span></div>','<div class="dm-row"><strong>🛡️ 副手盾牌机制（战斗 V3.22.0 · 按挡伤池计耐久）</strong><div>盾型：<b>'+_oShp+'</b></div><div>实际挡伤耐久池：<b style="color:#9ee8ff;">'+_oBp+'</b>（【资质】磐石铁骨额外+20%）</div><div>专属盾技：<b style="color:#ffe699;">'+_oSk+'</b></div><div style="font-size:10px;color:#bfb086;margin-top:3px;">• 持盾防御：完挡常规物伤与箭矢（由盾池承伤）；重刃/破甲/高阶触发重压破防；毒/火/纯法穿透（【专长】元素庇护盾可挡40%~55%法伤）。<br>• 持盾弹反：仅弹反近战物理，成功0伤+反伤30%~40%+致失衡+回8%MP；失败受120%易伤（【专长】铁壁弹反降为105%且胜率+15%）。</div></div>'];if(typeof openDetailModal==='function')openDetailModal(_oFin,_oRows.join(''));};
+    }
   }else{
-    _oVal.textContent='无（单手兵器可配圆盾/鸢盾/塔盾）';
+    if(_oHdr.childNodes[0]&&_oHdr.childNodes[0].nodeType===3)_oHdr.childNodes[0].nodeValue=/猎魔人/.test(lvStrG)?'✨ 副手 / 猎魔人法印':'🛡️ 副手 / 盾牌';
+    var _oldOs=_oHdr.querySelector('.eld-gear-stat');if(_oldOs)_oldOs.remove();
+    _oVal.textContent=/猎魔人/.test(lvStrG)?'无（可配五印徽记增幅猎魔人法印）':'无（单手兵器可配盾牌 · 猎魔人可配五印徽记）';
     _oVal.style.color='#786c54';_oVal.style.cursor='';_oVal.onclick=null;
   }
 }
@@ -3085,7 +3102,12 @@ var KNOWN_ITEM_INFO=[
 [/官徽/,'🏛️ 帝国常佩官徽','圣辉帝国正式官职凭证，享对应官署特权、周一官职周俸与地方敬畏。'],
 [/协会|黑铁牌|青铜牌|精钢牌|白银牌|黄金.*徽章|秘银徽章|星辉传说徽章/,'🏅 冒险者协会凭证','全大陆通用身份铁牌，凭牌合法购械、免入城税并按阶承接对应悬赏。'],
 [/钓.*徽|银钩徽/,'🎣 月钩岬海钓徽章','月钩岬海钓协会常佩阶位徽章，渔市售价与珍鱼悬赏优先礼遇。'],
-[/血猎|夜哨|狩魔人|绯月狩王/,'🗡️ 暗夜血猎凭证','隐秘猎血者身份印记，战斗对血族与暗夜系伤害天然 +30%。'],
+[/燕子魔药/,'🧪 猎魔人魔药（毒性+20%）','战中立回 22% 生命，随后 4 回合每回合额外再生 10% 生命。'],
+[/雷霆魔药/,'🧪 猎魔人魔药（毒性+25%）','整场战斗剑术伤害 +30%、暴击率 +15%。'],
+[/褐枭魔药/,'🧪 猎魔人魔药（毒性+20%）','立即回复 +40 ⚡活力，整场战斗每回合额外回复 +25 活力。'],
+[/白蜂蜜魔药/,'🧪 猎魔清毒剂','立即清零全部魔药毒性并恢复 25% 生命（同步清空魔药增益）。'],
+[/高等猎魔剑油|猎魔剑油/,'🗡️ 猎魔剑油（0毒性）','涂抹双剑后整场对魔物/血族/不死/魔族/真龙/梦魇伤害 +25% 并附流血。'],
+[/猎魔人|猎魔徽|白狼宗师|狩魔大师|银狼猎魔|血猎|夜哨|狩魔人|绯月狩王/,'🐺 猎魔人徽记','青草银血试炼猎魔凭证：主手钢/银双剑 0 回合切换不占副手，副手法印耗⚡活力施放五印，并免除血奴感染。'],
 [/黎明断誓|蚀月银牙|逐星之羽|星陨残卷|裂穹残脊/,'🌟 太古星辉遗兵','【准圣遗】级太古神兵（武器×2.1 / 永不磨损），附带独一无二的星辉战技。'],
 [/蚯蚓面团|海虾磷光饵|月露星粉诱饵|深海魔晶秘饵|海渊龙涎圣饵/,'🪱 垂钓秘饵','用于交互垂钓台提升贵重鱼咬钩率与惊喜奇物爆率，并缩短单竿耗时。'],
 [/星液蒸馏纯露/,'🌌 界隙湖特产','高阶炼金绝佳溶剂（提纯魔药/经验药水）；亦可直饮立即恢复 90 魔力，附带 1 小时【以太微醺】。'],
@@ -5142,7 +5164,8 @@ var isVamp = /血族|吸血鬼|血奴|绯月亲王|永夜真祖|绯雾暗夜|苍
 var isPureBeast = /亚龙|飞龙|地行龙|火灵|冰元素|魔兽|海怪/.test(pureLv);
 var isBeast = isPureBeast || /花灵|史莱姆|哥布林|食尸鬼|豺狼人|食人魔|狗头人|人偶/.test(pureLv);
 var isFactionNonHuman = !isVamp && !isNm && !isUnd && !isBeast && /真龙|龙裔|龙之子|半龙人|魔王|魔裔|魅魔|魔狼|精灵|人鱼|人马|矮人|狐裔|战兽人|熊裔|狮裔|蛮牛|哈比|羽翼|拉弥亚|阿剌克涅|蛇尾|蛛网|星裔|星民|云羊/.test(pureLv);
-var isHunter = !isVamp && !/圣·/.test(pureLv) && /血猎|狩魔人|绯月狩王|见习夜哨/.test(bagTxt + ' ' + pureLv);
+var _oValTxt = ((qOne(card, 'eld-sp-oval') || {}).textContent || '');
+var isHunter = !isVamp && !/圣·/.test(pureLv) && /猎魔人|猎魔徽|五印徽记|狼学派|猫学派|狮鹫学派|熊学派|血猎|狩魔人|绯月狩王|见习夜哨/.test(bagTxt + ' ' + pureLv + ' ' + _oValTxt);
 var badgeRow = qOne(card, 'eld-sp-badges');
 if (badgeRow && badgeRow.getAttribute('data-sig') !== sig) {
 var bHtml = '';
@@ -9028,7 +9051,7 @@ if(needNow)scanAll();
 
 /* === V6.7.2 离线版低频只读新版探测（每周至多1次，热更底包模式下自动跳过） === */
 (function(){
-  var CUR_VER=((topWin.__eldHotUpdateState&&topWin.__eldHotUpdateState.manifest&&topWin.__eldHotUpdateState.manifest.version)||(topWin.__eldHotManifest&&topWin.__eldHotManifest.version)||(topWin.__eldManifest&&topWin.__eldManifest.version)||'8.5.1');
+  var CUR_VER=((topWin.__eldHotUpdateState&&topWin.__eldHotUpdateState.manifest&&topWin.__eldHotUpdateState.manifest.version)||(topWin.__eldHotManifest&&topWin.__eldHotManifest.version)||(topWin.__eldManifest&&topWin.__eldManifest.version)||'8.6.0');
   function cmpV(a,b){
     var pa=String(a||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
     var pb=String(b||'').replace(/^v/i,'').split('.').map(function(x){return parseInt(x,10)||0;});
@@ -9076,14 +9099,14 @@ if(needNow)scanAll();
   ];
   var _mem=topWin.__eldHotMem||(topWin.__eldHotMem={});
   var _origGet=topWin.__eldGetModule;
-  var DEF_MOD_VER={core:'8.5.1',st:'8.5.1',hb:'8.5.1',bt:'8.5.1',cc:'8.5.1',cc_css:'8.5.1'};
+  var DEF_MOD_VER={core:'8.6.0',st:'8.6.0',hb:'8.6.0',bt:'8.6.0',cc:'8.6.0',cc_css:'8.6.0'};
   function getMf(){
     var st=topWin.__eldHotUpdateState;
     return (st&&st.manifest)||topWin.__eldHotManifest||topWin.__eldManifest||null;
   }
   function getTag(){
     var mf=getMf(),st=topWin.__eldHotUpdateState;
-    return String((mf&&mf.tag)||(st&&st.latestTag)||'v8.5.1');
+    return String((mf&&mf.tag)||(st&&st.latestTag)||'v8.6.0');
   }
   function getExpectVer(k){
     var mf=getMf();

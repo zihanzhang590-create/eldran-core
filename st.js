@@ -1,4 +1,4 @@
-/* @eld-ver:8.5.1 */
+/* @eld-ver:8.6.0 */
 var _ELD_ST_MEM=(topWin.__eldLsMem||(topWin.__eldLsMem={}));
 function _stPurgeBloat(){
 try{['eld_hot_mod_hb','eld_hot_mod_st','eld_hot_mod_bt','eld_hot_mod_cc','eld_hot_mod_cc_css'].forEach(function(bk){try{topWin.localStorage.removeItem(bk);}catch(e){}});}catch(e){}
@@ -183,10 +183,13 @@ forge:[
 {n:'【魔导】星辉秘法典 / 晨曦圣约录（副手法器）',tier:2,mp:24,min:240,mats:[['高阶魔导丝绸/暗影蛛丝',2,1],['高纯度魔晶结晶',1,1],['古代残缺符文',1,1]],out:'魔导副手法器（2槽 · 法伤/治疗+11% · 耗蓝-10% · 强效回流）'},
 {n:'【史诗】太古星轨魔典 / 圣光真言典（副手法器）',tier:3,mp:36,min:360,mats:[['高阶魔导丝绸',3,1],['霸主级魔兽核心/霸主核心',1,1],['古代残缺符文',2,1],['星辉秘银',2,1]],out:'史诗副手法器（3槽 · 法伤/治疗+14% · 耗蓝-10% · 顶级回流）'},
 
-{n:'【精铸】猎血秘银折刃剑/双短匕',tier:1,mp:18,min:210,mats:[['星辉秘银',2,1],['高纯冷银锭',2,1],['完整魔晶',1,1]],out:'冷门猎血秘银武器（血族+40%封吸血，常规-25%）'},
+{n:'【精铸】猎魔钢剑 / 猎魔银剑（猎魔人双剑·不占副手）',tier:1,mp:18,min:210,mats:[['百炼冷钢',2,0],['星辉秘银',2,1],['高纯冷银锭',2,1],['完整魔晶',1,1]],out:'猎魔人双剑（钢剑斩人/兽+18%暴+8%，银剑斩魔/血族/龙/灵体+35%挂抑愈，战中0回合切换且不占副手）'},
+{n:'【魔导】狼派猎魔双剑（钢/银）（猎魔人双剑·不占副手）',tier:2,mp:26,min:300,mats:[['北境寒铁',2,0],['星辉秘银',3,1],['高纯冷银锭',2,1],['高纯度魔晶结晶',1,1]],out:'魔导猎魔双剑（×1.50 · 钢/银0回合自由切换，副手留给五印徽记）'},
+{n:'【精铸】狼派五印徽记（猎魔人副手法印）',tier:1,mp:16,min:180,mats:[['星辉秘银',2,1],['完整魔晶',1,1],['古代残缺符文/魔兽碎晶',1,0]],out:'猎魔人副手法印（1槽 · 法印强度+16% · 消耗⚡活力施放五印，0耗MP）'},
+{n:'【魔导】狮鹫五印法焦 / 熊派昆恩护印（猎魔人副手法印）',tier:2,mp:24,min:260,mats:[['星辉秘银',3,1],['高纯度魔晶结晶',1,1],['古代残缺符文',1,1]],out:'魔导猎魔副手法印（2槽 · 法印强度+28% · 指定专精法印威力+20%且耗活力-10⚡）'},
 {n:'【魔导】灼炎重剑/寒霜龙骨矛/星辉秘银杖',tier:2,mp:24,min:270,mats:[['北境寒铁/星辉秘银',3,0],['高纯度魔晶结晶',1,1],['熔岩核/极地冰晶/狮鹫羽',1,1]],out:'魔导神兵（×1.5，附元素武器技）'},
 {n:'【魔导】亚龙鳞重战甲',tier:2,mp:24,min:270,mats:[['亚龙鳞片',3,1],['北境寒铁',2,0],['高纯度魔晶结晶',1,1]],out:'魔导重甲（减伤60%，附【防具】龙鳞壁垒）'},
-{n:'【魔导】双管银弹手铳',tier:2,mp:25,min:300,mats:[['星辉秘银',3,1],['魔导齿轮',2,0],['高纯度魔晶结晶',1,1]],out:'血猎魔导火铳（附【武器】双管银弹齐射）'},
+{n:'【魔导】双管银弹手铳',tier:2,mp:25,min:300,mats:[['星辉秘银',3,1],['魔导齿轮',2,0],['高纯度魔晶结晶',1,1]],out:'猎魔魔导火铳（附【武器】双管银弹齐射）'},
 {n:'【凡铁】桦木铁钩钓竿',tier:0,mp:6,min:60,mats:[['精铁矿',1,0],['粗木柄/麻线',2,0]],out:'入门钓竿（贵重鱼1.0%｜奇物0.4%｜0附魔槽）'},
 {n:'【精铸】百炼发条碳木竿',tier:1,mp:14,min:150,mats:[['百炼冷钢',1,0],['魔导齿轮/韧木',2,0],['完整魔晶',1,1]],out:'精铸钓竿（贵重鱼2.2%｜奇物0.7%｜1附魔槽）'},
 {n:'【魔导】星辉秘银导魔竿',tier:2,mp:22,min:240,mats:[['星辉秘银',2,1],['高纯度魔晶结晶',1,1],['暗影蛛丝/狮鹫羽',1,1]],out:'魔导神竿（贵重鱼3.5%｜奇物1.0%｜2附魔槽）'},
@@ -219,6 +222,11 @@ alchemy:[
 {n:'低级魔力药水',tier:1,mp:8,min:35,mats:[['发光浆果/薄荷叶',2,0],['魔兽碎晶',1,0]],out:'立即恢复 50 魔力'},
 {n:'净化解毒剂',tier:1,mp:10,min:40,mats:[['安神草',2,0],['毒囊/尸毒腺体',1,0]],out:'解除毒素/尸毒/麻痹并回30HP'},
 {n:'【大蒜白银涂油】',tier:1,mp:10,min:45,mats:[['星辉秘银粉',1,0],['浓缩大蒜精萃',2,0]],out:'1战对血族/暗夜+30%伤并封吸血'},
+{n:'燕子魔药',tier:1,mp:10,min:40,mats:[['止血草',2,0],['魔兽碎晶',1,0],['安神草',1,0]],out:'猎魔人魔药（毒性+20%）：立回22%HP，4回合每回合再回10%HP（常规体可饮但带微毒）'},
+{n:'雷霆魔药',tier:1,mp:12,min:45,mats:[['火绒草/恶狼尖牙',2,0],['魔兽碎晶',1,0]],out:'猎魔人魔药（毒性+25%）：整场剑术伤+30%、暴击+15%'},
+{n:'褐枭魔药',tier:1,mp:12,min:45,mats:[['薄荷叶/发光浆果',2,0],['魔兽碎晶',1,0]],out:'猎魔人魔药（毒性+20%）：立回+40⚡活力，整场每回合活力回复+25'},
+{n:'白蜂蜜魔药',tier:1,mp:10,min:40,mats:[['安神草',2,0],['薄荷叶/止血草',1,0]],out:'猎魔清毒剂：清零毒性并回25%HP（同时清空魔药增益）'},
+{n:'高等猎魔剑油',tier:2,mp:14,min:55,mats:[['星辉秘银粉',1,0],['毒囊/浓缩大蒜精萃',1,0],['完整魔晶',1,1]],out:'猎魔人剑油（0毒性）：全战双剑对魔物/血族/龙/灵体+25%并挂流血'},
 {n:'【抗寒暖身药剂】/【炎抗清凉药剂】',tier:1,mp:10,min:45,mats:[['火绒草/寒霜薄荷',1,0],['魔兽碎晶',1,0]],out:'4小时免疫严寒/灼热侵蚀'},
 {n:'狂熊力量药剂',tier:1,mp:10,min:45,mats:[['止血草/火绒草',2,0],['魔兽碎晶',1,0],['恶狼尖牙/霜鬃恶狼肉',1,0]],out:'整场战斗物理与战技伤害 +25%'},
 {n:'疾风迅捷药水',tier:1,mp:10,min:45,mats:[['薄荷叶/发光浆果',2,0],['魔兽碎晶',1,0]],out:'整场战斗闪避率提升至 35%'},
@@ -611,6 +619,12 @@ var BRANCH_DATA={
 {n:'晨曦纯愈',w:'祈祷圣杖/法典',fx:'全治疗量+20%',sks:[[5,'【神术】晨露圣光愈(16MP)'],[15,'【神术】生命圣泉咏叹(26MP·群)'],[25,'【奥义】神圣复苏圣咏(65MP·群)']]},
 {n:'圣盾结界',w:'圣杖/竖琴/圣徽',fx:'护盾+20%且盾阵抗群伤-10%',sks:[[5,'【神术】圣辉穹顶盾(20MP·群)'],[15,'【神术】白百合绝对结界(28MP·群)'],[25,'【奥义】天穹圣域大庇护(68MP·群)']]},
 {n:'战牧惩戒',w:'战锤/钝器/圣矛',fx:'惩戒神术与钝击伤+35%·破魔15%·圣力灌注·治疗+15%',sks:[[5,'【神术】破魔战锤光击(16MP)'],[15,'【神术】净世圣光贯枪(26MP)'],[25,'【奥义】炽阳圣裁天罚锤(70MP·群)']]}
+],
+'猎魔人':[
+{n:'狼学派',w:'钢/银双剑＋五印徽记',fx:'剑伤+8%·法印强度+12%·活力回复+5/回合',sks:[[5,'【战技】狼牙剑印斩(14MP)'],[15,'【战技】白狼连环旋斩(22MP·群)'],[25,'【奥义】凯尔莫罕终焉双斩(64MP)']]},
+{n:'猫学派',w:'钢/银双剑＋轻甲',fx:'轻甲暴击+12%·暴伤+20%·闪避+8%',sks:[[5,'【战技】猫影瞬步连刃(14MP)'],[15,'【战技】迅猫割喉绝击(22MP)'],[25,'【奥义】绯猫影刃终舞(64MP)']]},
+{n:'狮鹫学派',w:'钢/银双剑＋五印法焦',fx:'法印强度+28%·活力回复+12/回合',sks:[[5,'【战技】狮鹫双印共振(16MP·群)'],[15,'【战技】秘印超载爆破(24MP·群)'],[25,'【奥义】五印归一·狂猎裁决(68MP·群)']]},
+{n:'熊学派',w:'钢/银双剑＋重甲',fx:'开战+1肾上腺素·昆恩+25%·重甲减伤8%且免活力惩罚',sks:[[5,'【战技】拜年重劈(14MP)'],[15,'【战技】巨熊破盾怒斩(22MP)'],[25,'【奥义】凛冬熊王碎岳斩(64MP·群)']]}
 ]
 };
 var EST_BLD=[
@@ -2055,7 +2069,7 @@ var _sfxOn=true,_autoBgmOn=true,_offCheckOn=true;
 try{_sfxOn=_stLsGet('eld_sfx_on')!=='0';_autoBgmOn=_stLsGet('eld_auto_bgm')!=='0';_offCheckOn=_stLsGet('eld_off_ver_chk')!=='0';}catch(e){}
 var _cdnNames=['testingcf.jsdelivr','fastly.jsdelivr','cdn.jsdelivr','raw.githubusercontent'];
 var _pinIdx=(typeof topWin.__eldBestCdnIdx==='number')?topWin.__eldBestCdnIdx:0;
-var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.5.1'):'V8.5.1（完整离线版）';
+var _curVerTxt=_isHot?(_hs.curTag||(_hs.manifest&&_hs.manifest.version)||'v8.6.0'):'V8.6.0（完整离线版）';
 var _latVerTxt=_isHot?(_hs.latestTag||(_hs.manifest&&_hs.manifest.version)||'检测中...'):(topWin.__eldCloudNotice?('V'+topWin.__eldCloudNotice+'（云端发现新版）'):'点击下方按钮只读检测');
 var cBody='<div class="eld-cf-tabs">'+tabsH+'</div>'+_extraTabsH
 +'<div class="eld-cf-box" style="border-color:#72a4cc;background:#0c1520;">'
@@ -2990,7 +3004,7 @@ var isPl=(tgtObj.id==='player_main');
 var curR=tgtObj.race,curJ=tgtObj.job,curLv=tgtObj.lv;
 var isWyvT=/亚龙|飞龙|地行龙/.test(curR);
 var isDrgAwake=(/真龙觉醒|觉醒真龙/.test(state.aMode)||(isWyvT&&curLv>=30));
-var isHtrA=/血猎|狩魔人|绯月狩王|见习夜哨/.test(tgtObj.bag+' '+tgtObj.status);
+var isHtrA=/猎魔人|猎魔徽|五印徽记|狼学派|猫学派|狮鹫学派|熊学派|血猎|狩魔人|绯月狩王|见习夜哨/.test(tgtObj.bag+' '+tgtObj.status+' '+curJ);
 var isPureOrd=(curR==='纯血人族'||curR==='人类')&&!/傀儡术士/.test(curR)&&!isHtrA;
 var isUncert=(curJ==='未认证');
 var recA=getAuthRecFor(tgtObj.id);
@@ -4885,7 +4899,7 @@ if(act==='auth-roll'){
 var stA=getLatestStat(),rA=parseAuthRoster(stA),uA=rA.find(function(x){return x.id===state.aTarget;})||rA[0];
 var isPlA=(uA.id==='player_main'),curR=uA.race,curJ=uA.job,curLv=uA.lv;
 if(curJ!=='未认证'||getAuthRecFor(uA.id)){draw();return;}
-var isPureOrd=(curR==='纯血人族'||curR==='人类')&&!/傀儡术士/.test(curR)&&!/血猎|狩魔人|绯月狩王|见习夜哨/.test(uA.bag+' '+uA.status);
+var isPureOrd=(curR==='纯血人族'||curR==='人类')&&!/傀儡术士/.test(curR)&&!/猎魔人|猎魔徽|五印徽记|狼学派|猫学派|狮鹫学派|熊学派|血猎|狩魔人|绯月狩王|见习夜哨/.test(uA.bag+' '+uA.status+' '+curJ);
 var jDef=AUTH_JOBS.find(function(x){return x.k===state.aJob;})||AUTH_JOBS[0];
 var roll=+(Math.random()*100).toFixed(2);
 var isHoly=(isPureOrd&&roll<=3.0);
