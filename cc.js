@@ -1,4 +1,4 @@
-/* @eld-ver:8.6.0 */
+/* @eld-ver:8.6.1 */
 (function(){
 function el(id){return document.getElementById(id);}
 function msg(t,err){var m=el('statusMsg');if(m){m.textContent=t;m.style.color=err?'#d46a5b':'#c9a24a';}}
@@ -66,7 +66,7 @@ qb.innerHTML='<div class="qb-wrap">'
 return '<div class="qb-card" data-qsc="'+sc.id+'"><div><div class="qb-cn">'+sc.t+'</div><div class="qb-tag">'+sc.tag+'</div><div class="qb-cd">'+sc.d+'</div></div>'
 +'<div class="qb-acts"><button type="button" class="qb-go" data-qgo="'+sc.id+'">⚡ 3秒启程</button><button type="button" class="qb-ed" data-qed="'+sc.id+'">🎨 微调</button></div></div>';
 }).join('')+'</div>'
-+'<div class="qb-msg" id="qbMsg">✦ 提示：已保留完整 62 种族、81 血脉、23 分支（含猎魔人四学派）与 8 类资产捏人，随时可切回旧版界面 · <span style="color:#8be9b5;">面板引擎 V8.6.0</span></div></div>';
++'<div class="qb-msg" id="qbMsg">✦ 提示：已保留完整 62 种族、81 血脉、23 分支（含猎魔人四学派）与 8 类资产捏人，随时可切回旧版界面 · <span style="color:#8be9b5;">面板引擎 V8.6.1</span></div></div>';
 var qhm=el('qbHardMode');if(qhm)qhm.onchange=function(){_setHardModeOn(qhm.checked,true);};
 _syncHardModeUi(hmOn);
 var tf=el('qbTabFull');if(tf)tf.onclick=function(){tryStartOpeningBgm();showFullMode();};
@@ -100,7 +100,7 @@ _syncHardModeUi(_getHardModeOn());
 function openCfg(){
 showQuickMode();
 }
-try{document.documentElement.dataset.eldCcVer='8.6.0';}catch(e){}
+try{document.documentElement.dataset.eldCcVer='8.6.1';}catch(e){}
 function _ccUi(pc){document.body.classList.toggle('eld-pc-mode',!!pc);}
 function _ccSkin(sk){document.body.classList.remove('eld-skin-frost','eld-skin-crimson');if(sk==='frost'||sk==='crimson')document.body.classList.add('eld-skin-'+sk);}
 var _lastCcSc=-1,_ccRsTm=null,_ccLastH=0;
